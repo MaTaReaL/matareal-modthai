@@ -191,7 +191,16 @@ export const MODS: ModEntry[] = [
       { "role": "Thai Font", "name": "Mitr (SIL Open Font License 1.1)" }
     ],
     "genres": ["ปาร์ตี้", "แอ็กชัน", "จำลองสถานการณ์", "ผจญภัย"],
+    "critics": {
+      "metacriticSlug": "moving-out-2",
+      "metacriticScore": 80,
+      "metacriticUrl": "https://www.metacritic.com/game/moving-out-2/",
+      "openCriticScore": 81,
+      "openCriticTier": "Strong",
+      "openCriticUrl": "https://opencritic.com/game/15346/moving-out-2"
+    },
     "releasedOrder": "2026-11-28",
+    "estimatedPriceThb": 900,
     "tags": ["แปลภาษาไทย 100%", "2,629 ข้อความ", "ฟอนต์ Mitr", "Unity IL2CPP", "Steam / Xbox Game Pass (PC)"],
     "seoKeywords": [
       "Moving Out 2 ม็อดไทย",
@@ -228,7 +237,9 @@ export const MODS: ModEntry[] = [
     },
     "stores": [
       { "platform": "steam", "label": "Steam (PC)", "url": "https://store.steampowered.com/app/1641700/Moving_Out_2/", "steamAppId": 1641700 },
-      { "platform": "xbox", "label": "Xbox / Game Pass (PC)", "url": "https://www.xbox.com/th-TH/games/store/moving-out-2/9p88k6nqw12h" }
+      { "platform": "xbox", "label": "Xbox / Game Pass (PC)", "url": "https://www.xbox.com/th-TH/games/store/moving-out-2/9p88k6nqw12h" },
+      { "platform": "playstation", "label": "PlayStation Store (PS5 / PS4)", "url": "https://store.playstation.com/en-th/product/EP4064-PPSA07433_00-MOVINGOUT2000000" },
+      { "platform": "nintendo", "label": "Nintendo Switch", "url": "https://www.nintendo.com/us/store/products/moving-out-2-switch/" }
     ],
     "files": [
       {
