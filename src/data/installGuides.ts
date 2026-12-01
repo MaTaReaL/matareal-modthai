@@ -546,4 +546,10 @@ export const INSTALL_GUIDES: Record<string, ModInstallGuide> = {
     ],
   },
   "terminus-day-zero": makeFtfGuide("TDZ_ThaiMod", "DayZero.exe", "DayZero_Data/"),
+  "hela": makeSingleFolderMergeGuide(
+    "Hela",
+    "แตกไฟล์ ZIP → เปิดโฟลเดอร์ Hela_ThaiMod/ (ข้าม README_TH.txt และ OFL_FONT_LICENSE.txt)",
+    "Hela.exe",
+    true
+  ),
 };

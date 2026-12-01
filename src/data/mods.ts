@@ -9,6 +9,149 @@ import type { ModEntry } from "./types";
  */
 export const MODS: ModEntry[] = [
   {
+    "slug": "hela",
+    "gameTitle": "Hela: of Mice & Magic",
+    "thaiTitle": "เฮลา: หนูและเวทมนตร์ ม็อดภาษาไทย",
+    "shortDescription": "Hela: of Mice & Magic (เฮลา: หนูและเวทมนตร์) - ม็อดภาษาไทย 100% แปลครบ 3,723 ข้อความ สำนวนนิยายแฟนตาซี พร้อมโลโก้ไทยและฟอนต์ไมตรี+มะลิ | AI Model : Gemini 4 Neon | รองรับ : Steam / Xbox Game Pass",
+    "overview": "ม็อดแปลภาษาไทยฉบับสมบูรณ์สำหรับเกม Hela: of Mice & Magic แปลครบทั้งหมด 3,723 ข้อความ (100%) ออกแบบสำนวนให้อยู่ในโทนนิยายแฟนตาซีโบราณอย่างสม่ำเสมอตลอดทั้งเกม (ข้า / เจ้า / ท่าน / เขา / นาง) พร้อมปรับจังหวะความยาวซับไตเติลให้กระชับใกล้เคียงภาษาอังกฤษ เพื่อให้อ่านทันทุกฉากคัทซีนและบทสนทนา โลโก้ภาษาไทย “เฮลา” สไตล์ลายมือพู่กันตรงตามต้นฉบับ ฟอนต์ไทย Maitree ครบทุกน้ำหนักคู่กับ Mali สำหรับข้อความลายมือ พร้อมแทรกเครดิตผู้แปลภาษาไทยในหน้าเครดิตท้ายเกม และติดตั้งผ่านระบบ ~mods โดยไม่แก้ไขไฟล์ต้นฉบับของเกม",
+    "features": [
+      "แปลครบ 100% (3,723 ข้อความ): เนื้อเรื่องหลัก บทสนทนาแม่มดและผู้พิทักษ์พิธีกรรม จดหมาย เควสต์ เครื่องราง โอสถวิเศษ คู่มือภาคสนาม เมนูทั้งหมด และคำแนะนำปุ่มควบคุม",
+      "สำนวนนิยายแฟนตาซีโบราณสม่ำเสมอทั้งเกม (ข้า / เจ้า / ท่าน / เขา / นาง) พร้อมปรับซับไตเติลให้กระชับอ่านทันทุกคัทซีน",
+      "ออกแบบโลโก้เกมภาษาไทย “เฮลา” สไตล์ลายมือพู่กันตรงตามต้นฉบับ พร้อมคงตราสัญลักษณ์หนูครบถ้วน",
+      "ฟอนต์ไทยอ่านง่าย สระไม่ลอย 100%: ใช้ฟอนต์ Maitree ครบทุกน้ำหนักสำหรับข้อความหลักและเมนู คู่กับฟอนต์ Mali สำหรับข้อความลายมือ",
+      "ติดตั้งผ่านระบบ ~mods แบบไม่ทับไฟล์ต้นฉบับของเกม รองรับทั้ง Steam และ Xbox Game Pass (PC) รวมถึงโหมด Co-op ตามปกติ"
+    ],
+    "installSteps": [
+      "ดาวน์โหลดและแตกไฟล์ Hela_ThaiMod_v1.0.zip แล้วเปิดเข้าไปในโฟลเดอร์ Hela_ThaiMod",
+      "เปิดโฟลเดอร์หลักของเกม: Steam เลือก จัดการ → เปิดหาไฟล์ภายในเครื่อง; Xbox Game Pass เลือก จัดการ → ไฟล์ → เรียกดู แล้วเข้าโฟลเดอร์ Content",
+      "ลากโฟลเดอร์ Hela ที่อยู่ข้างในไปวางรวมในโฟลเดอร์หลักของเกม (กดวางทับหากระบบถาม)",
+      "เข้าเกมและตั้งค่าภาษาเป็น English ตัวเกมจะแสดงผลภาษาไทยทันที"
+    ],
+    "installPathExample": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Hela\\ หรือ C:\\XboxGames\\Hela\\Content\\",
+    "uninstallNote": "ห้ามลบทั้งโฟลเดอร์ ~mods หากมีม็อดอื่นอยู่ ให้ลบเฉพาะ 3 ไฟล์ ได้แก่ pakchunk99-HelaThai_P.pak, pakchunk99-HelaThai_P.utoc และ pakchunk99-HelaThai_P.ucas ในโฟลเดอร์ Hela\\Content\\Paks\\~mods\\",
+    "credits": [
+      {
+        "role": "Thai Localization, Font & Logo",
+        "name": "MaTaReaL"
+      },
+      {
+        "role": "AI Translation Model",
+        "name": "Gemini 4 Neon"
+      },
+      {
+        "role": "Thai Fonts",
+        "name": "Maitree (SIL OFL 1.1), Mali (SIL OFL 1.1), iannnnn-OWL"
+      }
+    ],
+    "genres": [
+      "ผจญภัย",
+      "อินดี้",
+      "แคชชวล",
+      "แอ็กชัน"
+    ],
+    "critics": {
+      "metacriticSlug": "hela-of-mice-and-magic",
+      "metacriticScore": 76,
+      "metacriticUrl": "https://www.metacritic.com/game/hela-of-mice-and-magic/"
+    },
+    "releasedOrder": "2026-12-01",
+    "estimatedPriceThb": 729,
+    "tags": [
+      "แปลภาษาไทย 100%",
+      "3,723 ข้อความ",
+      "โลโก้ไทย",
+      "ฟอนต์ไมตรี + มะลิ",
+      "Unreal Engine 5",
+      "Steam / Xbox Game Pass (PC)"
+    ],
+    "seoKeywords": [
+      "Hela ม็อดไทย",
+      "Hela ม็อดภาษาไทย",
+      "Hela แปลไทย",
+      "Hela of Mice and Magic ม็อดไทย",
+      "เฮลา หนูและเวทมนตร์ ม็อดไทย",
+      "MaTaReaL ม็อดไทย"
+    ],
+    "nexusModUrl": "",
+    "media": {
+      "header": "/mods/hela/header.webp",
+      "cover": "/mods/hela/cover.webp",
+      "ogImage": "/mods/hela/og-share.jpg",
+      "gallery": [
+        {
+          "src": "/mods/hela/cover.webp",
+          "alt": "ภาพปกม็อดภาษาไทย Hela: of Mice & Magic",
+          "caption": "ภาพปกม็อดภาษาไทย Hela: of Mice & Magic (เฮลา: หนูและเวทมนตร์)",
+          "tag": "Cover"
+        }
+      ]
+    },
+    "specs": {
+      "version": "v1.0",
+      "aiModel": "Gemini 4 Neon",
+      "fontUsed": "Maitree + Mali",
+      "translatedLines": "3,723 ข้อความ (100%)",
+      "coveragePercent": 100,
+      "engine": "Unreal Engine 5 (IoStore ~mods)",
+      "fileSize": "1.26 MB",
+      "releasedAt": "1 ธ.ค. 2026",
+      "updatedAt": "1 ธ.ค. 2026",
+      "supportedGamePlatform": "Steam / Xbox Game Pass (PC)"
+    },
+    "stores": [
+      {
+        "platform": "steam",
+        "label": "Steam (PC)",
+        "url": "https://store.steampowered.com/app/3161310/Hela_of_Mice__Magic/",
+        "steamAppId": 3161310
+      },
+      {
+        "platform": "xbox",
+        "label": "Xbox / Game Pass (PC)",
+        "url": "https://www.xbox.com/th-TH/games/store/hela/9nmbdprkk1xf"
+      }
+    ],
+    "files": [
+      {
+        "id": "hela-thaimod-v1-0",
+        "fileName": "Hela_ThaiMod_v1.0.zip",
+        "label": "ม็อดแปลภาษาไทย 100% (v1.0)",
+        "version": "v1.0",
+        "size": "1.26 MB",
+        "uploadedAt": "1 ธ.ค. 2026",
+        "sha256": "24297629c6966017f771ec632edc0722db7e1f8016ba67b69480e43aeb750d93",
+        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/hela-v1.0/Hela_ThaiMod_v1.0.zip",
+        "backupUrl": "https://drive.google.com/open?id=1duS_WKoCw9KfRlZ1c3p6dhOIe6wH56E0",
+        "backupHost": "Google Drive",
+        "primaryHost": "GitHub Releases",
+        "installNote": "แตกไฟล์ ZIP แล้วเปิดโฟลเดอร์ Hela_ThaiMod จากนั้นลากโฟลเดอร์ Hela ไปวางรวมในโฟลเดอร์หลักของเกม (Steam: หน้าแรกของเกม | Xbox: โฟลเดอร์ Content)",
+        "knownNotice": "เกม Hela: of Mice & Magic ยังไม่มีหน้าเกมในระบบของ Nexus Mods จึงเปิดให้ดาวน์โหลดผ่าน GitHub Releases และ Google Drive บนหน้านี้โดยตรง"
+      }
+    ],
+    "fallbackSteam": {
+      "name": "Hela: of Mice & Magic",
+      "releaseDate": "1 ธ.ค. 2026",
+      "developers": ["Windup"],
+      "publishers": ["Knights Peak", "Boltray Games (China)", "Shochiku"],
+      "genres": ["แอ็คชัน", "ผจญภัย", "แคชชวล", "อินดี้"],
+      "shortDescription": "สวมบทหนูน้อยผู้กล้าหาญคู่หูของแม่มด ออกสำรวจดินแดนสวีเดนตอนเหนืออันแสนอบอุ่น แก้ปริศนา ปรุงโอสถ และช่วยฟื้นฟูธรรมชาติในโหมดเล่นเดี่ยวหรือ Co-op สูงสุด 4 คน",
+      "minimumSpecs": [
+        { "label": "ระบบปฏิบัติการ", "value": "Windows 10 64-bit" },
+        { "label": "โปรเซสเซอร์", "value": "Intel Core i5-8600K / AMD Ryzen 5 2600" },
+        { "label": "หน่วยความจำ", "value": "แรม 16 GB" },
+        { "label": "กราฟิกส์", "value": "NVIDIA GeForce GTX 1060 6GB / AMD Radeon RX 580 8GB" },
+        { "label": "พื้นที่จัดเก็บข้อมูล", "value": "พื้นที่ว่าง 15 GB" }
+      ],
+      "recommendedSpecs": [
+        { "label": "ระบบปฏิบัติการ", "value": "Windows 11 64-bit" },
+        { "label": "โปรเซสเซอร์", "value": "Intel Core i7-12700K / AMD Ryzen 7 7800X3D" },
+        { "label": "หน่วยความจำ", "value": "แรม 16 GB" },
+        { "label": "กราฟิกส์", "value": "NVIDIA GeForce RTX 3070 / AMD Radeon RX 6700 XT" },
+        { "label": "พื้นที่จัดเก็บข้อมูล", "value": "พื้นที่ว่าง 15 GB" }
+      ]
+    }
+  },
+  {
     "slug": "terminus-day-zero",
     "gameTitle": "Terminus: Day Zero",
     "thaiTitle": "เทอร์มินัส วันที่ศูนย์ ม็อดภาษาไทย",
