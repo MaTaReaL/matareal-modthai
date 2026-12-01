@@ -9,6 +9,245 @@ import type { ModEntry } from "./types";
  */
 export const MODS: ModEntry[] = [
   {
+    "slug": "terminus-day-zero",
+    "gameTitle": "Terminus: Day Zero",
+    "thaiTitle": "เทอร์มินัส วันที่ศูนย์ ม็อดภาษาไทย",
+    "shortDescription": "ม็อดภาษาไทย 100% สำหรับ Terminus: Day Zero แปลครบ 201 ข้อความ + ภาพวาด โน้ต และป้ายในแมพครบ 25 ภาพ พร้อมโลโก้ภาษาไทยและฟอนต์ 4 ชุด | AI Model : Gemini 4 Neon | รองรับ : Steam",
+    "overview": "ม็อดแปลภาษาไทยฉบับสมบูรณ์สำหรับเกม Terminus: Day Zero (ภาคปฐมบทเล่นฟรีของจักรวาล Terminus: Zombie Survivors) แปลและตรวจเกลาครบทั้ง 201 ข้อความหลัก (100%) เทียบกับสคริปต์เกาหลี อังกฤษ และญี่ปุ่น เพื่อให้สรรพนามและคำเรียกของน้องเดซี่เป็นธรรมชาติที่สุด พร้อมแปลและวาดทับข้อความภาษาไทยลงบนภาพวาด โน้ตแม่ แผนที่สีเทียน รูปถ่าย หน้าจอโหลด และป้ายชี้ของในแมพครบทั้ง 25 ภาพ โลโก้ภาษาไทย “เทอร์มินัส วันที่ศูนย์” และระบบฟอนต์ไทยแยกครบ 4 บทบาทตามอารมณ์ต้นฉบับ (แก้สระซ้อน 2 ชั้นและช่องว่างคั่นตัวอักษร 100%)",
+    "features": [
+      "แปลครบ 201 ข้อความหลัก (100%) เทียบสคริปต์เกาหลี อังกฤษ และญี่ปุ่น พร้อมปรับสรรพนามและคำเรียกให้ตรงวัยของเดซี่ (ลุงแฟรงก์, ลุงคริส, พี่สเตลล่า, น้าแนนซี่)",
+      "แปลและวาดทับภาพวาด โน้ต และป้ายในแมพครบทุกภาพ (25 ภาพ): โน้ตลายมือแม่, แผนที่สีเทียนบ้านน้าทั้งในเกมและหน้าโหลด, รูปถ่ายพี่สเตลล่า, ป้ายตอนต่อไป, หน้าจอโหลดทั้ง 2 แบบ, ป้ายวิธีขว้าง และป้ายชื่อสิ่งของในแมพครบ 17 ชิ้น",
+      "ออกแบบโลโก้เกมภาษาไทย “เทอร์มินัส วันที่ศูนย์” สไตล์บล็อกปูนขาวขัดถลอกและแปรงสีแดงตรงต้นฉบับ",
+      "ระบบฟอนต์ไทยแยก 4 บทบาท: KRR KanFroy (หัวข้อสยองขวัญ), FC Crayon (ปุ่มเมนูสีเทียน), Mali Medium (ลายมือเด็ก) และ IBM Plex Sans Thai (คำอธิบายย่อย) แก้สระซ้อนและช่องไฟสมบูรณ์ 100%",
+      "ทำงานผ่าน Unity Doorstop + Harmony ไม่แก้ไขไฟล์ต้นฉบับของเกม ถอนการติดตั้งคืนค่าเดิมได้ทันที"
+    ],
+    "installSteps": [
+      "ดาวน์โหลดและแตกไฟล์ TDZ_ThaiMod_v1.0.zip แล้วเปิดเข้าไปในโฟลเดอร์ TDZ_ThaiMod",
+      "เปิด Steam คลิกขวาที่เกม Terminus: Day Zero เลือก จัดการ → เปิดหาไฟล์ภายในเครื่อง",
+      "คัดลอกไฟล์ winhttp.dll, ไฟล์ doorstop_config.ini และโฟลเดอร์ ThaiMod (รวม 3 รายการ) ไปวางลงในโฟลเดอร์หลักของเกม (หน้าเดียวกับ DayZero.exe)",
+      "เข้าเกมได้ทันที (หากเมนูยังไม่เป็นไทย ให้ตั้งภาษาในเกมเป็น English)"
+    ],
+    "installPathExample": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Terminus Day Zero\\",
+    "uninstallNote": "ลบไฟล์ winhttp.dll, ไฟล์ doorstop_config.ini และโฟลเดอร์ ThaiMod ออกจากโฟลเดอร์หลักของเกม ตัวเกมจะกลับเป็นภาษาอังกฤษต้นฉบับทันที",
+    "credits": [
+      {
+        "role": "Thai Localization, Font & Artwork",
+        "name": "MaTaReaL"
+      },
+      {
+        "role": "AI Translation Model",
+        "name": "Gemini 4 Neon"
+      },
+      {
+        "role": "Thai Fonts",
+        "name": "KRR KanFroy, FC Crayon, Mali (SIL OFL 1.1), IBM Plex Sans Thai (SIL OFL 1.1)"
+      }
+    ],
+    "genres": [
+      "สยองขวัญ",
+      "เอาชีวิตรอด",
+      "ผจญภัย",
+      "อินดี้"
+    ],
+    "releasedOrder": "2026-12-01",
+    "estimatedPriceThb": 0,
+    "tags": [
+      "แปลภาษาไทย 100%",
+      "แปลภาพวาด & โน้ต 25 ภาพ",
+      "โลโก้ไทย",
+      "Unity 6 Mono",
+      "Steam (PC)"
+    ],
+    "seoKeywords": [
+      "Terminus Day Zero ม็อดไทย",
+      "Terminus Day Zero ม็อดภาษาไทย",
+      "Terminus Day Zero แปลไทย",
+      "เทอร์มินัส วันที่ศูนย์ ม็อดไทย",
+      "MaTaReaL ม็อดไทย"
+    ],
+    "nexusModUrl": "https://www.nexusmods.com/terminusdayzero/mods/2",
+    "media": {
+      "header": "/mods/terminus-day-zero/header.webp",
+      "cover": "/mods/terminus-day-zero/cover.webp",
+      "ogImage": "/mods/terminus-day-zero/og-share.jpg",
+      "gallery": [
+        {
+          "src": "/mods/terminus-day-zero/cover.webp",
+          "alt": "ภาพปกม็อดภาษาไทย Terminus: Day Zero",
+          "caption": "ภาพปกม็อดภาษาไทย Terminus: Day Zero (เทอร์มินัส วันที่ศูนย์)",
+          "tag": "Cover"
+        },
+        {
+          "src": "/mods/terminus-day-zero/gallery-01.webp",
+          "alt": "หน้าเมนูหลักภาษาไทย Terminus: Day Zero",
+          "caption": "หน้าเมนูหลักพร้อมโลโก้ภาษาไทย เทอร์มินัส วันที่ศูนย์ และป้ายตอนต่อไป",
+          "tag": "Main Menu"
+        },
+        {
+          "src": "/mods/terminus-day-zero/gallery-02.webp",
+          "alt": "หน้าตั้งค่าภาษาไทย Terminus: Day Zero",
+          "caption": "หน้าตั้งค่าภาษาไทย ฟอนต์สยองขวัญชัดเจนไม่ซ้อนทับ",
+          "tag": "UI"
+        },
+        {
+          "src": "/mods/terminus-day-zero/gallery-03.webp",
+          "alt": "โน้ตของแม่แปลภาษาไทย Terminus: Day Zero",
+          "caption": "ภาพโน้ตลายมือแม่แปลไทยทับบนกระดาษเดิมอย่างเนียนตา",
+          "tag": "Artwork"
+        },
+        {
+          "src": "/mods/terminus-day-zero/gallery-04.webp",
+          "alt": "แผนที่บ้านน้าแปลภาษาไทย Terminus: Day Zero",
+          "caption": "ภาพวาดสีเทียนแผนที่บ้านน้าแปลภาษาไทยครบทุกจุด",
+          "tag": "Artwork"
+        },
+        {
+          "src": "/mods/terminus-day-zero/gallery-05.webp",
+          "alt": "ป้ายชื่อของในแมพแปลภาษาไทย Terminus: Day Zero",
+          "caption": "ป้ายชื่อสิ่งของในแมพแปลภาษาไทยครบทุกชิ้น",
+          "tag": "Gameplay"
+        },
+        {
+          "src": "/mods/terminus-day-zero/gallery-06.webp",
+          "alt": "บทสนทนาและเสียงโทรศัพท์ภาษาไทย Terminus: Day Zero",
+          "caption": "บทสนทนาเดซี่และเอฟเฟกต์เสียงโทรศัพท์ในเกม",
+          "tag": "Gameplay"
+        },
+        {
+          "src": "/mods/terminus-day-zero/gallery-07.webp",
+          "alt": "ซับไตเติลสายเรียกเข้าจากพ่อภาษาไทย Terminus: Day Zero",
+          "caption": "ซับไตเติลสายเรียกเข้าจากพ่อ ภาษาไทยลื่นไหลเป็นธรรมชาติ",
+          "tag": "Gameplay"
+        },
+        {
+          "src": "/mods/terminus-day-zero/gallery-08.webp",
+          "alt": "หน้าจอหมดสติภาษาไทย Terminus: Day Zero",
+          "caption": "หน้าจอเมื่อเดซี่หมดสติพร้อมฟอนต์สยองขวัญเฉพาะตัว",
+          "tag": "Gameplay"
+        }
+      ]
+    },
+    "specs": {
+      "version": "v1.0",
+      "aiModel": "Gemini 4 Neon",
+      "fontUsed": "KRR KanFroy + FC Crayon + Mali + IBM Plex Sans Thai",
+      "translatedLines": "201 ข้อความ (100%) + ภาพวาด โน้ต และป้ายในแมพ 25 ภาพ",
+      "coveragePercent": 100,
+      "engine": "Unity 6 (Mono + Doorstop)",
+      "fileSize": "19.93 MB",
+      "releasedAt": "1 ธ.ค. 2026",
+      "updatedAt": "1 ธ.ค. 2026",
+      "supportedGamePlatform": "Steam (PC)"
+    },
+    "stores": [
+      {
+        "platform": "steam",
+        "label": "Steam (PC)",
+        "url": "https://store.steampowered.com/app/4416390/Terminus_Day_Zero/",
+        "steamAppId": 4416390
+      }
+    ],
+    "files": [
+      {
+        "id": "tdz-thaimod-v1-0",
+        "fileName": "TDZ_ThaiMod_v1.0.zip",
+        "label": "ม็อดแปลภาษาไทย 100% (v1.0)",
+        "version": "v1.0",
+        "size": "19.93 MB",
+        "uploadedAt": "1 ธ.ค. 2026",
+        "sha256": "6f6d5d0dfdb14aeedbd6dfede0fb6ea1cc6fcc169f375195fc91dc3852e711ef",
+        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/terminus-day-zero-v1.0/TDZ_ThaiMod_v1.0.zip",
+        "backupUrl": "https://drive.google.com/file/d/1QS5Xn7QFUTat2hq1t505-g2YW88nI37h/view?usp=sharing",
+        "backupHost": "Google Drive",
+        "primaryHost": "GitHub Releases",
+        "installNote": "แตกไฟล์ ZIP แล้วเปิดโฟลเดอร์ TDZ_ThaiMod จากนั้นนำ winhttp.dll, doorstop_config.ini และโฟลเดอร์ ThaiMod ไปวางในโฟลเดอร์หลักของเกม (หน้าเดียวกับ DayZero.exe)"
+      }
+    ]
+  },
+  {
+    "slug": "moving-out-2",
+    "gameTitle": "Moving Out 2",
+    "thaiTitle": "ขนย้าย วายป่วง 2 ม็อดภาษาไทย",
+    "shortDescription": "ม็อดภาษาไทย 100% สำหรับ Moving Out 2 แปลครบ 2,629 ข้อความ รวมเมนู ภารกิจ บทสนทนาและซับไตเติลเสียงพากย์ พร้อมโลโก้ไทยและฟอนต์ Mitr | Steam / Xbox Game Pass",
+    "overview": "ม็อดแปลภาษาไทยฉบับสมบูรณ์สำหรับ Moving Out 2 แปลครบ 2,629 ข้อความ ครอบคลุมเมนูหลัก การตั้งค่า โหมดช่วยเหลือ ภารกิจ บทสนทนา ซับไตเติลเสียงพากย์ หน้าโหลด และข้อตกลงการใช้งาน พร้อมโลโก้เกมภาษาไทยและฟอนต์ Mitr ที่ปรับแก้สระลอย วรรณยุกต์ซ้อน และระบบตัดคำอัตโนมัติ",
+    "features": [
+      "แปลครบ 2,629 ข้อความ (100%): ข้อความหลัก 2,091 รายการ และซับไตเติลเสียงพากย์ 538 บรรทัด",
+      "ครอบคลุมเมนูหลัก การตั้งค่า โหมดช่วยเหลือ ภารกิจ บทสนทนา คำบรรยายเสียงพากย์ ประวัติพนักงานขนย้าย หน้าโหลด และข้อตกลงการใช้งาน",
+      "ออกแบบโลโก้เกมภาษาไทย “ขนย้าย วายป่วง 2” สำหรับแสดงในเกม",
+      "ใช้ฟอนต์ Mitr พร้อมแก้สระลอย วรรณยุกต์ซ้อน และตัดคำอัตโนมัติ",
+      "ทำงานผ่านปลั๊กอินเสริม ไม่แก้ไขไฟล์หลักของเกม และเล่นออนไลน์ได้ตามปกติ"
+    ],
+    "installSteps": [
+      "ดาวน์โหลดและแตกไฟล์ MO2_ThaiMod_v1.0.zip แล้วเปิดโฟลเดอร์ MovingOut2_ThaiMod",
+      "เปิดโฟลเดอร์หลักของเกม: Steam เลือก จัดการ → เปิดหาไฟล์ภายในเครื่อง; Xbox Game Pass เลือก จัดการ → ไฟล์ → เรียกดู แล้วเข้าโฟลเดอร์ Content",
+      "คัดลอก winhttp.dll, doorstop_config.ini, .doorstop_version, โฟลเดอร์ dotnet และ BepInEx ไปวางในโฟลเดอร์เดียวกับ MovingOut2.exe",
+      "เปิดเกมและตั้งค่าภาษาเป็น English เพื่อแสดงภาษาไทย (การเปิดครั้งแรกอาจใช้เวลา 15–30 วินาทีเพื่อสร้างแคช)"
+    ],
+    "installPathExample": "Steam\\steamapps\\common\\Moving Out 2\\ หรือ C:\\XboxGames\\Moving Out 2\\Content\\",
+    "uninstallNote": "ลบ winhttp.dll, doorstop_config.ini, .doorstop_version, โฟลเดอร์ dotnet และ BepInEx ออกจากโฟลเดอร์หลักของเกม",
+    "credits": [
+      { "role": "Thai Localization & Modding", "name": "MaTaReaL" },
+      { "role": "AI Translation Model", "name": "Gemini 4 Neon" },
+      { "role": "Thai Font", "name": "Mitr (SIL Open Font License 1.1)" }
+    ],
+    "genres": ["ปาร์ตี้", "แอ็กชัน", "จำลองสถานการณ์", "ผจญภัย"],
+    "releasedOrder": "2026-11-28",
+    "tags": ["แปลภาษาไทย 100%", "2,629 ข้อความ", "ฟอนต์ Mitr", "Unity IL2CPP", "Steam / Xbox Game Pass (PC)"],
+    "seoKeywords": [
+      "Moving Out 2 ม็อดไทย",
+      "Moving Out 2 ม็อดภาษาไทย",
+      "Moving Out 2 แปลไทย",
+      "ขนย้าย วายป่วง 2 ม็อดไทย",
+      "MaTaReaL ม็อดไทย"
+    ],
+    "nexusModUrl": "https://www.nexusmods.com/mods/1?game_id=11278",
+    "media": {
+      "header": "/mods/moving-out-2/header.webp",
+      "cover": "/mods/moving-out-2/cover.webp",
+      "ogImage": "/mods/moving-out-2/og-share.jpg",
+      "gallery": [
+        { "src": "/mods/moving-out-2/cover.webp", "alt": "ภาพปกม็อดภาษาไทย Moving Out 2", "caption": "ภาพปกม็อดภาษาไทย Moving Out 2", "tag": "Cover" },
+        { "src": "/mods/moving-out-2/gallery-01.webp", "alt": "ตัวอย่างเกม Moving Out 2 ภาษาไทย 1", "caption": "ตัวอย่างม็อดภาษาไทยในเกม", "tag": "Gameplay" },
+        { "src": "/mods/moving-out-2/gallery-02.webp", "alt": "ตัวอย่างเกม Moving Out 2 ภาษาไทย 2", "caption": "ตัวอย่างม็อดภาษาไทยในเกม", "tag": "Gameplay" },
+        { "src": "/mods/moving-out-2/gallery-03.webp", "alt": "ตัวอย่างเกม Moving Out 2 ภาษาไทย 3", "caption": "ตัวอย่างม็อดภาษาไทยในเกม", "tag": "Gameplay" },
+        { "src": "/mods/moving-out-2/gallery-04.webp", "alt": "ตัวอย่างเกม Moving Out 2 ภาษาไทย 4", "caption": "ตัวอย่างม็อดภาษาไทยในเกม", "tag": "Gameplay" },
+        { "src": "/mods/moving-out-2/gallery-05.webp", "alt": "ตัวอย่างเกม Moving Out 2 ภาษาไทย 5", "caption": "ตัวอย่างม็อดภาษาไทยในเกม", "tag": "Gameplay" }
+      ]
+    },
+    "specs": {
+      "version": "v1.0",
+      "aiModel": "Gemini 4 Neon",
+      "fontUsed": "Mitr",
+      "translatedLines": "2,629 ข้อความ (100%) — ข้อความหลัก 2,091 + ซับไตเติล 538",
+      "coveragePercent": 100,
+      "engine": "Unity (IL2CPP + BepInEx)",
+      "fileSize": "34.94 MB",
+      "releasedAt": "28 พ.ย. 2026",
+      "updatedAt": "28 พ.ย. 2026",
+      "supportedGamePlatform": "Steam / Xbox Game Pass (PC)"
+    },
+    "stores": [
+      { "platform": "steam", "label": "Steam (PC)", "url": "https://store.steampowered.com/app/1641700/Moving_Out_2/", "steamAppId": 1641700 },
+      { "platform": "xbox", "label": "Xbox / Game Pass (PC)", "url": "https://www.xbox.com/th-TH/games/store/moving-out-2/9p88k6nqw12h" }
+    ],
+    "files": [
+      {
+        "id": "moving-out-2-thai-v1-0",
+        "fileName": "MO2_ThaiMod_v1.0.zip",
+        "label": "ม็อดแปลภาษาไทย 100% (v1.0)",
+        "version": "v1.0",
+        "size": "34.94 MB",
+        "uploadedAt": "28 พ.ย. 2026",
+        "sha256": "348a5151a5529348a98ad505f1ebcdaf2399da92a4400752dc2395666be8f781",
+        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/moving-out-2-v1.0/MO2_ThaiMod_v1.0.zip",
+        "backupUrl": "https://drive.google.com/file/d/1wiiDA2e-uJR7m1cWCAKwz5nTfzKjpBmH/view?usp=sharing",
+        "backupHost": "Google Drive",
+        "primaryHost": "GitHub Releases",
+        "installNote": "แตกไฟล์ ZIP แล้วนำ winhttp.dll, doorstop_config.ini, .doorstop_version และโฟลเดอร์ dotnet กับ BepInEx ไปวางในโฟลเดอร์หลักของเกม"
+      }
+    ]
+  },
+  {
     "slug": "doom-the-dark-ages-revelations",
     "gameTitle": "DOOM: The Dark Ages — DLC: Revelations",
     "thaiTitle": "DOOM: The Dark Ages — DLC: Revelations ม็อดภาษาไทย (DLC_Only)",

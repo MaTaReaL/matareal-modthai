@@ -99,6 +99,53 @@ function makeSingleFolderMergeGuide(
 }
 
 export const INSTALL_GUIDES: Record<string, ModInstallGuide> = {
+  "moving-out-2": {
+    zipSourceHint: "แตกไฟล์ ZIP แล้วเปิดโฟลเดอร์ MovingOut2_ThaiMod/",
+    platforms: [
+      {
+        platformLabel: "Steam (PC)",
+        howToOpen: "คลิกขวาที่เกมใน Steam → จัดการ → เปิดหาไฟล์ภายในเครื่อง",
+        rootFolderHint: "โฟลเดอร์หลักของเกม — ตำแหน่งเดียวกับ MovingOut2.exe",
+        dragSummary: "2 โฟลเดอร์ + 3 ไฟล์",
+        dragItems: [
+          { name: "dotnet/", type: "dir" },
+          { name: "BepInEx/", type: "dir" },
+          { name: "winhttp.dll", type: "file" },
+          { name: "doorstop_config.ini", type: "file" },
+          { name: ".doorstop_version", type: "file" }
+        ],
+        tree: [
+          { name: "MovingOut2.exe", type: "file", role: "anchor", badge: "จุดสังเกต" },
+          { name: "dotnet/", type: "dir", role: "mod", badge: "ติดตั้งที่นี่" },
+          { name: "BepInEx/", type: "dir", role: "mod", badge: "ติดตั้งที่นี่" },
+          { name: "winhttp.dll", type: "file", role: "mod", badge: "ติดตั้งที่นี่" },
+          { name: "doorstop_config.ini", type: "file", role: "mod", badge: "ติดตั้งที่นี่" },
+          { name: ".doorstop_version", type: "file", role: "mod", badge: "ติดตั้งที่นี่" }
+        ]
+      },
+      {
+        platformLabel: "Xbox / Game Pass (PC)",
+        howToOpen: "เปิดแอป Xbox → จุดสามจุด (...) → จัดการ → ไฟล์ → เรียกดู → เข้าโฟลเดอร์ Content",
+        rootFolderHint: "โฟลเดอร์ Content — ตำแหน่งเดียวกับ MovingOut2.exe",
+        dragSummary: "2 โฟลเดอร์ + 3 ไฟล์",
+        dragItems: [
+          { name: "dotnet/", type: "dir" },
+          { name: "BepInEx/", type: "dir" },
+          { name: "winhttp.dll", type: "file" },
+          { name: "doorstop_config.ini", type: "file" },
+          { name: ".doorstop_version", type: "file" }
+        ],
+        tree: [
+          { name: "MovingOut2.exe", type: "file", role: "anchor", badge: "จุดสังเกต" },
+          { name: "dotnet/", type: "dir", role: "mod", badge: "ติดตั้งที่นี่" },
+          { name: "BepInEx/", type: "dir", role: "mod", badge: "ติดตั้งที่นี่" },
+          { name: "winhttp.dll", type: "file", role: "mod", badge: "ติดตั้งที่นี่" },
+          { name: "doorstop_config.ini", type: "file", role: "mod", badge: "ติดตั้งที่นี่" },
+          { name: ".doorstop_version", type: "file", role: "mod", badge: "ติดตั้งที่นี่" }
+        ]
+      }
+    ]
+  },
   "sea-of-solitude": {
     zipSourceHint: "แตกไฟล์ ZIP แล้วเปิดโฟลเดอร์ SOS_ThaiMod/",
     platforms: [
@@ -498,4 +545,5 @@ export const INSTALL_GUIDES: Record<string, ModInstallGuide> = {
       },
     ],
   },
+  "terminus-day-zero": makeFtfGuide("TDZ_ThaiMod", "DayZero.exe", "DayZero_Data/"),
 };
