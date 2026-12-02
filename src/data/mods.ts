@@ -9,6 +9,191 @@ import type { ModEntry } from "./types";
  */
 export const MODS: ModEntry[] = [
   {
+    "slug": "high-on-life-2",
+    "gameTitle": "High On Life 2",
+    "thaiTitle": "High On Life 2 ม็อดภาษาไทย",
+    "shortDescription": "High On Life 2 - ม็อดภาษาไทย 100% แปลครบ 52,618 ข้อความ | รองรับ : Steam / Xbox Game Pass",
+    "overview": "ม็อดแปลภาษาไทยฉบับสมบูรณ์สำหรับเกม High On Life 2 ครอบคลุมเนื้อหาทั้งหมด 52,618 ข้อความ (100%) ทั้งเมนู UI, หน้าตั้งค่า, กระเป๋า, อาวุธ/สกิล/อัปเกรด, เควสต์, ซับไตเติลบทพูดทั้งเกม 42,541 ข้อความ และซับพากย์ล้อหนังโรง RedLetterMedia 1,548 ข้อความ ออกแบบสำนวนตลกร้าย 18+ ให้เป็นธรรมชาติตรงโทนเกมจริงแบบซับภาพยนตร์โดยไม่ใช้คำว่า กู/มึง ทับศัพท์ชื่อตัวละครและปืนพูดได้ พร้อมแปลชื่อท่าและอัปเกรดให้สนุกกวนเข้าบรรยากาศเกม ใช้ฟอนต์ไทย 3 สไตล์ ได้แก่ Chakra Petch สำหรับ UI และหัวข้อ, Mitr สำหรับซับไตเติลอ่านสบายตา และ ZF #2ndPixelus สำหรับหน้าจอ Retro/Arcade พร้อมตัดคำไทยอัตโนมัติ แก้ไขระยะห่างตัวอักษรในหน้าเมนูหลัก (LetterSpacing) ให้ชิดสวยงามเท่ากันทุกปุ่ม และติดตั้งผ่านระบบ ~mods แบบไม่ทับไฟล์ต้นฉบับของตัวเกม",
+    "features": [
+      "แปลครบ 100% รวม 52,618 ข้อความ: ซับบทพูดทั้งเกม 42,541 ข้อความ, เมนู UI/ไอเทม/อาวุธ/สกิล/เควสต์/หัวข้อเครดิต 8,529 ข้อความ และซับพากย์ล้อหนังโรง RedLetterMedia 1,548 ข้อความ",
+      "สำนวนภาษาไทย 18+ ตลกร้ายเป็นธรรมชาติตรงอารมณ์ต้นฉบับ (ไม่ใช้คำว่า กู/มึง) ทับศัพท์ชื่อตัวละครและปืนพูดได้ พร้อมแปลชื่อท่าและอัปเกรดให้สนุกกวนได้อารมณ์เกม",
+      "คัดสรรฟอนต์ไทย 3 สไตล์: Chakra Petch (UI/หัวข้อ), Mitr (ซับไตเติล) และ ZF #2ndPixelus (จอ Retro/Arcade) สระไม่ลอย 100% พร้อมตัดคำไทยอัตโนมัติแบบปลอดภัยทุกแท็ก",
+      "แก้ไขระยะห่างตัวอักษรเมนูหลัก (LetterSpacing) ใน Blueprint เมนูทั้ง 5 ไฟล์ ให้คำไทยทุกปุ่มชิดสวยงามเท่ากัน พร้อมแทรกเครดิตภาษาไทยช่วงต้น End Credits",
+      "ติดตั้งง่ายแบบลากวางผ่านระบบ ~mods ครบชุด 3 ไฟล์ UE5 IoStore (.pak/.utoc/.ucas) ไม่แก้ไขไฟล์ต้นฉบับ รองรับทั้ง Steam และ Xbox Game Pass (PC)"
+    ],
+    "installSteps": [
+      "ดาวน์โหลดและแตกไฟล์ HOL2_ThaiMod_v1.0.zip แล้วเปิดเข้าไปในโฟลเดอร์ HighOnLife2_ThaiMod",
+      "เปิดโฟลเดอร์ Paks ของตัวเกม — Steam: HighOnLife2\\Content\\Paks\\ | Xbox Game Pass: Content\\HighOnLife2\\Content\\Paks\\",
+      "นำโฟลเดอร์ ~mods ที่อยู่ข้างในไปวางลงในโฟลเดอร์ Paks ของตัวเกม (ตรวจสอบว่ามีครบ 3 ไฟล์ .pak, .utoc, .ucas)",
+      "เข้าเกมด้วยภาษา English ค่าเริ่มต้น ตัวเกมจะแสดงผลภาษาไทยทันที"
+    ],
+    "installPathExample": "HighOnLife2\\Content\\Paks\\ หรือ Content\\HighOnLife2\\Content\\Paks\\",
+    "uninstallNote": "ห้ามลบทั้งโฟลเดอร์ ~mods หากมีม็อดอื่นอยู่ ให้ลบเฉพาะ 3 ไฟล์ ได้แก่ pakchunk99-HighOnLife2Thai_P.pak, pakchunk99-HighOnLife2Thai_P.utoc และ pakchunk99-HighOnLife2Thai_P.ucas ในโฟลเดอร์ ~mods\\",
+    "credits": [
+      {
+        "role": "Thai Localization & Font Integration",
+        "name": "MaTaReaL"
+      },
+      {
+        "role": "AI Translation Model",
+        "name": "Gemini 4 Neon / Hydrogen"
+      },
+      {
+        "role": "Thai Fonts",
+        "name": "Chakra Petch (SIL OFL 1.1), Mitr (SIL OFL 1.1), ZF #2ndPixelus"
+      }
+    ],
+    "genres": [
+      "แอ็กชัน",
+      "ผจญภัย",
+      "ชูตเตอร์",
+      "ตลก"
+    ],
+    "critics": {
+      "metacriticSlug": "high-on-life-2",
+      "metacriticScore": 73,
+      "metacriticUrl": "https://www.metacritic.com/game/high-on-life-2/",
+      "openCriticScore": 73,
+      "openCriticTier": "Fair"
+    },
+    "releasedOrder": "2026-12-03",
+    "estimatedPriceThb": 669,
+    "tags": [
+      "แปลภาษาไทย 100%",
+      "52,618 ข้อความ",
+      "ฟอนต์จักรเพชร + มิตร",
+      "Unreal Engine 5",
+      "Steam",
+      "Xbox Game Pass"
+    ],
+    "seoKeywords": [
+      "High On Life 2 ม็อดไทย",
+      "High On Life 2 ม็อดภาษาไทย",
+      "High On Life 2 แปลไทย",
+      "High On Life 2 ซับไทย",
+      "MaTaReaL ม็อดไทย"
+    ],
+    "nexusModUrl": "https://www.nexusmods.com/highonlife2/mods/28",
+    "media": {
+      "header": "/mods/high-on-life-2/header.webp",
+      "cover": "/mods/high-on-life-2/cover.webp",
+      "ogImage": "/mods/high-on-life-2/og-share.jpg",
+      "gallery": [
+        {
+          "src": "/mods/high-on-life-2/cover.webp",
+          "alt": "ภาพปกม็อดภาษาไทย High On Life 2",
+          "caption": "ภาพปกม็อดภาษาไทย High On Life 2",
+          "tag": "Cover"
+        },
+        {
+          "src": "/mods/high-on-life-2/shot-01.webp",
+          "alt": "หน้าเมนูหยุดชั่วคราวภาษาไทย High On Life 2",
+          "caption": "หน้าเมนูหยุดชั่วคราว Suit-O แปลไทยครบทุกแท็บ ระบบ ช่องเก็บของ และของสะสม",
+          "tag": "Pause Menu"
+        },
+        {
+          "src": "/mods/high-on-life-2/shot-02.webp",
+          "alt": "หน้าตั้งค่าการช่วยการเข้าถึงภาษาไทย High On Life 2",
+          "caption": "หน้าตั้งค่าภาษาไทยด้วยฟอนต์ Chakra Petch อ่านคมชัด",
+          "tag": "Settings"
+        },
+        {
+          "src": "/mods/high-on-life-2/shot-03.webp",
+          "alt": "ฉากสู้บอสพร้อมซับไตเติลภาษาไทย High On Life 2",
+          "caption": "ฉากสู้บอสโครไกเกอร์พร้อมซับไตเติลฟอนต์ Mitr อ่านชัดสะใจตรงโทนเกม",
+          "tag": "Combat"
+        },
+        {
+          "src": "/mods/high-on-life-2/shot-04.webp",
+          "alt": "คำแนะนำปุ่มควบคุมและซับไตเติลภาษาไทย High On Life 2",
+          "caption": "หน้าต่างคำแนะนำปุ่มควบคุมพร้อมไอคอนปุ่มครบถ้วนและซับไตเติลของกัส",
+          "tag": "Tutorial"
+        },
+        {
+          "src": "/mods/high-on-life-2/shot-05.webp",
+          "alt": "ฉากรายการทอล์กโชว์พร้อมซับภาษาไทย High On Life 2",
+          "caption": "ซับไตเติลบทสนทนาในรายการทอล์กโชว์ สำนวนธรรมชาติอ่านลื่น",
+          "tag": "Dialogue"
+        },
+        {
+          "src": "/mods/high-on-life-2/shot-06.webp",
+          "alt": "บทสนทนากับสวีซี่ภาษาไทย High On Life 2",
+          "caption": "บทสนทนาสุดกวนของปืนพูดได้สวีซี่และฝูงชนเอเลี่ยน",
+          "tag": "Subtitles"
+        },
+        {
+          "src": "/mods/high-on-life-2/shot-07.webp",
+          "alt": "ฉากคฤหาสน์พร้อมซับไตเติลภาษาไทย High On Life 2",
+          "caption": "บรรยากาศภารกิจในคฤหาสน์พร้อมซับไตเติลภาษาไทยครบถ้วน",
+          "tag": "Gameplay"
+        }
+      ]
+    },
+    "specs": {
+      "version": "v1.0",
+      "aiModel": "Gemini 4 Neon / Hydrogen",
+      "fontUsed": "Chakra Petch + Mitr + ZF #2ndPixelus",
+      "translatedLines": "52,618 ข้อความ (100%)",
+      "coveragePercent": 100,
+      "engine": "Unreal Engine 5.5 (IoStore ~mods)",
+      "fileSize": "5.69 MB",
+      "releasedAt": "3 ธ.ค. 2026",
+      "updatedAt": "3 ธ.ค. 2026",
+      "supportedGamePlatform": "Steam / Xbox Game Pass (PC)"
+    },
+    "stores": [
+      {
+        "platform": "steam",
+        "label": "Steam (PC)",
+        "url": "https://store.steampowered.com/app/2069250/High_On_Life_2/",
+        "steamAppId": 2069250
+      },
+      {
+        "platform": "xbox",
+        "label": "Xbox / Game Pass (PC)",
+        "url": "https://www.xbox.com/th-TH/games/store/high-on-life-2/9NF6XPSBTTGB"
+      }
+    ],
+    "files": [
+      {
+        "id": "hol2-thaimod-v1-0",
+        "fileName": "HOL2_ThaiMod_v1.0.zip",
+        "label": "ม็อดแปลภาษาไทย 100% (v1.0)",
+        "version": "v1.0",
+        "size": "5.69 MB",
+        "uploadedAt": "3 ธ.ค. 2026",
+        "sha256": "c201ecb295abff55ffb926884a5d9b0dedc103d2b364be2244f522485202a21d",
+        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/high-on-life-2-v1.0/HOL2_ThaiMod_v1.0.zip",
+        "primaryHost": "GitHub Releases",
+        "backupUrl": "https://drive.google.com/open?id=1SQBaVTFWR5Fw6Ts4v03kPuyyaYhwuwZj",
+        "backupHost": "Google Drive",
+        "installNote": "เปิดโฟลเดอร์ HighOnLife2_ThaiMod แล้วนำโฟลเดอร์ ~mods ไปวางลงในโฟลเดอร์ HighOnLife2\\Content\\Paks ของตัวเกมได้ทันที"
+      }
+    ],
+    "fallbackSteam": {
+      "name": "High On Life 2",
+      "releaseDate": "13 ก.พ. 2026",
+      "developers": ["Squanch Games, Inc."],
+      "publishers": ["Squanch Games, Inc."],
+      "genres": ["แอ็กชัน", "ผจญภัย"],
+      "shortDescription": "ภาคต่อเกมชูตเตอร์ไซไฟตลกร้ายสุดปั่นจาก Squanch Games กลับมาพร้อมปืนพูดได้แก๊งใหม่ สเก็ตบอร์ดสุดซิ่ง และแผนสมคบคิดบริษัทยาเอเลี่ยนที่กำลังจะนำมนุษย์ไปอัดเม็ดขายทั่วกาแล็กซี",
+      "minimumSpecs": [
+        { "label": "ระบบปฏิบัติการ", "value": "Windows 10 64-bit" },
+        { "label": "โปรเซสเซอร์", "value": "Intel Core i7-8700K / AMD Ryzen 5 1600X" },
+        { "label": "หน่วยความจำ", "value": "แรม 8 GB" },
+        { "label": "กราฟิกส์", "value": "NVIDIA GeForce GTX 1060 6 GB / AMD Radeon RX 5600 XT 6 GB" },
+        { "label": "พื้นที่จัดเก็บข้อมูล", "value": "พื้นที่ว่าง 115 GB (SSD)" }
+      ],
+      "recommendedSpecs": [
+        { "label": "ระบบปฏิบัติการ", "value": "Windows 10 64-bit" },
+        { "label": "โปรเซสเซอร์", "value": "Intel Core i7-13700KF" },
+        { "label": "หน่วยความจำ", "value": "แรม 32 GB" },
+        { "label": "กราฟิกส์", "value": "NVIDIA GeForce RTX 4080 16 GB" },
+        { "label": "พื้นที่จัดเก็บข้อมูล", "value": "พื้นที่ว่าง 115 GB (SSD)" }
+      ]
+    }
+  },
+  {
     "slug": "small-spaces",
     "gameTitle": "Small Spaces",
     "thaiTitle": "Small Spaces ม็อดภาษาไทย (พื้นที่เล็กๆ)",

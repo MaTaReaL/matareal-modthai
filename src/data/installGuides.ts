@@ -576,4 +576,45 @@ export const INSTALL_GUIDES: Record<string, ModInstallGuide> = {
     "SmallSpaces.exe",
     false
   ),
+  "high-on-life-2": {
+    zipSourceHint: "แตกไฟล์ ZIP → เปิดโฟลเดอร์ HighOnLife2_ThaiMod/ (ข้าม README.txt และ OFL_FONT_LICENSE.txt)",
+    platforms: [
+      {
+        platformLabel: "Steam (PC)",
+        howToOpen: "คลิกขวาที่เกมใน Steam → จัดการ → เปิดหาไฟล์ภายในเครื่อง → เข้าโฟลเดอร์ HighOnLife2\\Content\\Paks",
+        rootFolderHint: "โฟลเดอร์ Paks/ — ตำแหน่งเดียวกับไฟล์ pakchunk0-Windows.pak",
+        dragSummary: "1 โฟลเดอร์ (~mods)",
+        dragItems: [{ name: "~mods/", type: "dir" }],
+        tree: [
+          { name: "pakchunk0-Windows.pak", type: "file", role: "anchor", badge: "จุดสังเกต" },
+          { name: "global.utoc", type: "file", role: "anchor", note: "ไฟล์ต้นฉบับของเกม" },
+          {
+            name: "~mods/",
+            type: "dir",
+            role: "mod",
+            badge: "ติดตั้งที่นี่",
+            note: "ข้างในมีครบ 3 ไฟล์ (.pak, .utoc, .ucas)",
+          },
+        ],
+      },
+      {
+        platformLabel: "Xbox / Game Pass (PC)",
+        howToOpen: "เปิดแอป Xbox → จุดสามจุด (...) → จัดการ → ไฟล์ → เรียกดู → เข้าโฟลเดอร์ Content\\HighOnLife2\\Content\\Paks",
+        rootFolderHint: "โฟลเดอร์ Paks/ — ตำแหน่งเดียวกับไฟล์ pakchunk0-WinGDK.pak",
+        dragSummary: "1 โฟลเดอร์ (~mods)",
+        dragItems: [{ name: "~mods/", type: "dir" }],
+        tree: [
+          { name: "pakchunk0-WinGDK.pak", type: "file", role: "anchor", badge: "จุดสังเกต" },
+          { name: "global.utoc", type: "file", role: "anchor", note: "ไฟล์ต้นฉบับของเกม" },
+          {
+            name: "~mods/",
+            type: "dir",
+            role: "mod",
+            badge: "ติดตั้งที่นี่",
+            note: "ข้างในมีครบ 3 ไฟล์ (.pak, .utoc, .ucas)",
+          },
+        ],
+      },
+    ],
+  },
 };
