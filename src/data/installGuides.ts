@@ -507,19 +507,53 @@ export const INSTALL_GUIDES: Record<string, ModInstallGuide> = {
   },
 
   "doom-the-dark-ages-revelations": {
-    zipSourceHint: "ห้ามแตกไฟล์ ZIP — นำไฟล์ DOOM_TheDarkAges_Revelations_ThaiMod_v1.0.zip ไปวางในโฟลเดอร์ mods/ ทั้งไฟล์ (ต้องลง Atlan Mod Loader v10+ ก่อน)",
+    zipSourceHint: "ไฟล์หลัก (Drag & Drop): แตกไฟล์ ZIP → เลือกโฟลเดอร์ base/ (ข้าม README_TH.txt) | หากใช้ Atlan ให้โหลดไฟล์เสริมแล้ววางทั้ง ZIP ใน mods/",
     platforms: [
       {
-        platformLabel: "Steam (PC) — ผ่าน Atlan Mod Loader",
-        howToOpen: "คลิกขวาที่เกมใน Steam → จัดการ (Manage) → เปิดหาไฟล์ภายในเครื่อง (Browse local files) แล้วเปิดโฟลเดอร์ mods/",
-        rootFolderHint: "โฟลเดอร์หลักของเกม — วาง AtlanModLoader.exe คู่กับ DOOMTheDarkAges.exe และวาง ZIP ม็อดใน mods/",
+        platformLabel: "Steam (PC) — Drag & Drop",
+        howToOpen: "คลิกขวาที่เกมใน Steam → จัดการ (Manage) → เปิดหาไฟล์ภายในเครื่อง (Browse local files)",
+        rootFolderHint: "โฟลเดอร์หลักของเกม — ตำแหน่งเดียวกับ DOOMTheDarkAges.exe",
+        dragSummary: "1 โฟลเดอร์",
+        dragItems: [{ name: "base/", type: "dir" }],
+        tree: [
+          { name: "DOOMTheDarkAges.exe", type: "file", role: "anchor", badge: "จุดสังเกต" },
+          {
+            name: "base/",
+            type: "dir",
+            role: "mod",
+            badge: "วางทับ / รวมที่นี่",
+            note: "วางรวมกับโฟลเดอร์เดิมและยืนยันการแทนที่ไฟล์",
+          },
+        ],
+      },
+      {
+        platformLabel: "Xbox / Game Pass (PC) — Drag & Drop",
+        howToOpen: "เปิดแอป Xbox → จุดสามจุด (...) → จัดการ → ไฟล์ → เรียกดู → เข้าโฟลเดอร์ DOOM- The Ages\\Content",
+        rootFolderHint: "โฟลเดอร์ Content/ — ตำแหน่งเดียวกับ DOOMTheDarkAges.exe",
+        dragSummary: "1 โฟลเดอร์",
+        dragItems: [{ name: "base/", type: "dir" }],
+        tree: [
+          { name: "DOOMTheDarkAges.exe", type: "file", role: "anchor", badge: "จุดสังเกต" },
+          {
+            name: "base/",
+            type: "dir",
+            role: "mod",
+            badge: "วางทับ / รวมที่นี่",
+            note: "วางรวมกับโฟลเดอร์เดิมและยืนยันการแทนที่ไฟล์",
+          },
+        ],
+      },
+      {
+        platformLabel: "Steam (PC) — ตัวเลือกเสริม Atlan Mod Loader",
+        howToOpen: "ติดตั้ง Atlan Mod Loader (v10+) ลงในโฟลเดอร์เกม แล้วเปิดโฟลเดอร์ mods/",
+        rootFolderHint: "โฟลเดอร์หลักของเกม — วางไฟล์ ZIP เวอร์ชัน Atlan (ห้ามแตกไฟล์) ไว้ใน mods/",
         dragSummary: "1 ไฟล์ ZIP (ห้ามแตกไฟล์)",
-        dragItems: [{ name: "DOOM_TheDarkAges_Revelations_ThaiMod_v1.0.zip", type: "file" }],
+        dragItems: [{ name: "DOOM_TheDarkAges_Revelations_ThaiMod_Atlan_v1.0.zip", type: "file" }],
         tree: [
           { name: "DOOMTheDarkAges.exe", type: "file", role: "anchor", badge: "จุดสังเกต" },
           { name: "AtlanModLoader.exe", type: "file", role: "anchor", badge: "ติดตั้งก่อน" },
           {
-            name: "mods/DOOM_TheDarkAges_Revelations_ThaiMod_v1.0.zip",
+            name: "mods/DOOM_TheDarkAges_Revelations_ThaiMod_Atlan_v1.0.zip",
             type: "file",
             role: "mod",
             badge: "วางทั้งไฟล์ ZIP ที่นี่",

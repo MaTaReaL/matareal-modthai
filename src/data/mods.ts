@@ -594,22 +594,23 @@ export const MODS: ModEntry[] = [
     "slug": "doom-the-dark-ages-revelations",
     "gameTitle": "DOOM: The Dark Ages — DLC: Revelations",
     "thaiTitle": "DOOM: The Dark Ages — DLC: Revelations ม็อดภาษาไทย (DLC_Only)",
-    "shortDescription": "DOOM: The Dark Ages - DLC: Revelations ม็อดภาษาไทย 100% แปลครบ 8,804 บรรทัด (ติดตั้งผ่าน Atlan Mod Loader) | รองรับ : Steam (PC)",
-    "overview": "ม็อดแปลภาษาไทยฉบับสมบูรณ์สำหรับเนื้อหาเสริม DLC: Revelations ของเกม DOOM: The Dark Ages (เฉพาะเนื้อหา DLC และ UI หน้า DLC — ไม่จำเป็นต้องลงม็อดตัวเกมหลัก) แปลครบ 100% ทั้ง 8,804 บรรทัดด้วยสำนวนดาร์กแฟนตาซียุคกลางย้อนยุค (ข้า/เจ้า/ท่าน/ฝ่าบาท) ครอบคลุมเนื้อเรื่อง ซับไตเติลพร้อมแท็กชื่อผู้พูดสีทองชัดเจน บันทึกตำรา (Codex) ชื่อด่านและภารกิจทั้งหมด อาวุธใหม่รวมถึงหอกโซ่ (Chain Spear) รูนโล่ อัญมณี โบราณวัตถุ เมนูตั้งค่าทุกหมวด ปุ่มควบคุม และ UI ทั้งหมดที่ใช้งานใน DLC พร้อมระบบฟอนต์เวกเตอร์ Slug GPU Font คู่ (Chakra Petch + IBM Plex Sans Thai) จัดวางสระและวรรณยุกต์ไทย PUA 4 ชั้นคมชัดไม่ซ้อนทับ แพ็กเกจมาตรฐาน Atlan Mod Loader วางไฟล์ ZIP ลงโฟลเดอร์ mods ได้ทันที ใช้งานร่วมกับม็อดอื่นได้และไม่พังเมื่อเกมอัปเดต",
+    "shortDescription": "DOOM: The Dark Ages - DLC: Revelations ม็อดภาษาไทย 100% แปลครบ 8,804 บรรทัด (Drag & Drop + ตัวเลือกเสริม Atlan) | รองรับ : Steam / Xbox Game Pass (PC)",
+    "overview": "ม็อดแปลภาษาไทยฉบับสมบูรณ์สำหรับเนื้อหาเสริม DLC: Revelations ของเกม DOOM: The Dark Ages (เฉพาะเนื้อหา DLC และ UI หน้า DLC — ไม่จำเป็นต้องลงม็อดตัวเกมหลัก) แปลครบ 100% ทั้ง 8,804 บรรทัดด้วยสำนวนดาร์กแฟนตาซียุคกลางย้อนยุค (ข้า/เจ้า/ท่าน/ฝ่าบาท) ครอบคลุมเนื้อเรื่อง ซับไตเติลพร้อมแท็กชื่อผู้พูดสีทองชัดเจน บันทึกตำรา (Codex) ชื่อด่านและภารกิจทั้งหมด อาวุธใหม่รวมถึงหอกโซ่ (Chain Spear) รูนโล่ อัญมณี โบราณวัตถุ เมนูตั้งค่าทุกหมวด ปุ่มควบคุม และ UI ทั้งหมดที่ใช้งานใน DLC พร้อมระบบฟอนต์เวกเตอร์ Slug GPU Font คู่ (Chakra Petch + IBM Plex Sans Thai) จัดวางสระและวรรณยุกต์ไทย PUA 4 ชั้นคมชัดไม่ซ้อนทับ ไฟล์หลักเป็น Pure Drag & Drop ลากโฟลเดอร์ base วางทับเล่นได้ทันทีไม่ต้องลง Mod Loader และมีไฟล์เสริมเวอร์ชัน Atlan Mod Loader ให้เลือกสำหรับผู้ที่ลงร่วมกับม็อดอื่น",
     "features": [
       "แปลครบเนื้อหา DLC: Revelations เมนูตั้งค่า คลังแสง Codex และ UI ที่ใช้ร่วมกันใน DLC ทั้งหมด 8,804 บรรทัด (ซับไตเติลสไตล์โบราณย้อนยุค ข้า/เจ้า พร้อมแท็กชื่อ [ผู้พูด] แยกสีชัดเจน)",
       "ใช้งานเดี่ยวได้ทันที (DLC_Only Standalone) ไม่ต้องติดตั้งม็อดภาษาไทยตัวเกมหลัก ไม่แก้เนื้อหาแคมเปญหลัก คงชื่อเฉพาะ Ripatorium 3.0 และเนื้อหาใน Slaughter Mode เป็นภาษาอังกฤษ",
-      "แพ็กเกจมาตรฐาน Atlan Mod Loader แค่วางไฟล์ ZIP ลงในโฟลเดอร์ mods โดยไม่ต้องแตกไฟล์ ใช้งานร่วมกับม็อดอื่นของเกมได้อย่างปลอดภัยและไม่พังเมื่อเกมอัปเดตแพตช์ใหม่",
+      "ไฟล์หลัก Pure Drag & Drop ลากโฟลเดอร์ base วางทับเล่นได้เลย ไม่ต้องลง AtlanModLoader ไม่แตะ DOOMTheDarkAges.exe รองรับทั้ง Steam และ Xbox Game Pass",
+      "มีไฟล์เสริมเวอร์ชัน Atlan Mod Loader (Optional) วางทั้งไฟล์ ZIP ลงโฟลเดอร์ mods สำหรับผู้ที่ลงร่วมกับม็อดอื่นและต้องการรองรับการอัปเดตเกมในอนาคต",
       "ระบบฟอนต์เวกเตอร์ Slug GPU Font คู่คุณภาพสูง: Chakra Petch (หัวข้อและ HUD) + IBM Plex Sans Thai (บันทึกตำราและซับไตเติลขยายอ่านง่าย) พร้อมแก้สระ แอ/แ และสระวรรณยุกต์ 4 ชั้นสมบูรณ์",
       "เพิ่มเครดิตภาษาไทย โดย MaTaReaL ในหน้า Credits ของ DLC อย่างกลมกลืน"
     ],
     "installSteps": [
-      "ติดตั้ง Atlan Mod Loader (v10 ขึ้นไป) จาก GitHub ของ FlavorfulGecko5 ลงในโฟลเดอร์หลักของเกม (ให้ AtlanModLoader.exe วางคู่กับ DOOMTheDarkAges.exe)",
-      "นำไฟล์ DOOM_TheDarkAges_Revelations_ThaiMod_v1.0.zip (ห้ามแตกไฟล์) ไปวางไว้ในโฟลเดอร์ mods ภายในโฟลเดอร์หลักของเกม",
-      "ดับเบิลคลิกเปิด AtlanModLoader.exe (หรือจัดการผ่าน AtlanModManager.exe) เพื่อโหลดม็อดและเข้าเกม (ตั้งค่าภาษาในเกมเป็น English)"
+      "ดาวน์โหลดและแตกไฟล์ DOOM_TheDarkAges_Revelations_ThaiMod_v1.0.zip ออกมาก่อน จะได้โฟลเดอร์ชื่อ base",
+      "เปิดโฟลเดอร์หลักของตัวเกม (Steam: จัดการ → เปิดหาไฟล์ในเครื่อง | Xbox Game Pass: จัดการ → ไฟล์ → เรียกดู → เข้าโฟลเดอร์ DOOM- The Ages\\Content)",
+      "ลากโฟลเดอร์ base ที่แตกออกมาไปวางทับลงในหน้าโฟลเดอร์หลักของเกมได้ทันที (ยืนยันการรวม/แทนที่ไฟล์) แล้วเข้าเกมโดยตั้งค่าภาษาเป็น English (หากใช้ Atlan Mod Loader ให้โหลดไฟล์เสริมเวอร์ชัน Atlan แล้ววางทั้งไฟล์ ZIP ลงโฟลเดอร์ mods แทน)"
     ],
-    "installPathExample": "SteamLibrary\\steamapps\\common\\DOOMTheDarkAges\\mods\\DOOM_TheDarkAges_Revelations_ThaiMod_v1.0.zip",
-    "uninstallNote": "ลบไฟล์ DOOM_TheDarkAges_Revelations_ThaiMod_v1.0.zip ออกจากโฟลเดอร์ mods แล้วรัน AtlanModLoader.exe อีกครั้งเพื่อให้ระบบล้างและคืนค่าเดิมอัตโนมัติ",
+    "installPathExample": "SteamLibrary\\steamapps\\common\\DOOMTheDarkAges\\ | XboxGames\\DOOM- The Ages\\Content\\",
+    "uninstallNote": "แบบ Drag & Drop: ลบโฟลเดอร์ base\\modarchives แล้วกด Verify integrity ใน Steam หรือซ่อมแซมไฟล์ในแอป Xbox เพื่อคืนไฟล์ต้นฉบับ | แบบ Atlan: ลบไฟล์ ZIP ออกจากโฟลเดอร์ mods แล้วรัน AtlanModLoader.exe อีกครั้ง",
     "credits": [
       {
         "role": "Thai Localization & Font Engineering",
@@ -645,10 +646,11 @@ export const MODS: ModEntry[] = [
     "estimatedPriceThb": 660,
     "tags": [
       "แปลภาษาไทย 100% (DLC_Only)",
-      "Atlan Mod Loader",
+      "Pure Drag & Drop",
+      "Atlan Mod Loader (Optional)",
       "Slug GPU Font",
       "id Tech 8",
-      "Steam"
+      "Steam / Xbox Game Pass"
     ],
     "seoKeywords": [
       "DOOM The Dark Ages Revelations ม็อดไทย",
@@ -717,10 +719,10 @@ export const MODS: ModEntry[] = [
       "translatedLines": "8,804 บรรทัด (DLC_Only 100%)",
       "coveragePercent": 100,
       "engine": "id Tech 8",
-      "fileSize": "9.32 MB",
+      "fileSize": "5.28 MB",
       "releasedAt": "28 พ.ย. 2026",
       "updatedAt": "2 ธ.ค. 2026",
-      "supportedGamePlatform": "Steam (PC) — ผ่าน Atlan Mod Loader"
+      "supportedGamePlatform": "Steam / Xbox Game Pass (PC)"
     },
     "stores": [
       {
@@ -744,16 +746,31 @@ export const MODS: ModEntry[] = [
       {
         "id": "doom-revelations-v1-0",
         "fileName": "DOOM_TheDarkAges_Revelations_ThaiMod_v1.0.zip",
-        "label": "ม็อดภาษาไทย 100% — เฉพาะ DLC: Revelations (Atlan Mod Loader)",
+        "label": "ม็อดภาษาไทย 100% — เฉพาะ DLC: Revelations (Drag & Drop)",
+        "version": "v1.0",
+        "size": "5.28 MB",
+        "uploadedAt": "2 ธ.ค. 2026",
+        "sha256": "64896bef664ad2c5dc74163a2be699d0e8a0ec5b36f49d6138270510afe8028d",
+        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/doom-dark-ages-revelations-v1.0/DOOM_TheDarkAges_Revelations_ThaiMod_v1.0.zip",
+        "primaryHost": "GitHub Releases",
+        "installNote": "แตกไฟล์ ZIP แล้วลากโฟลเดอร์ base ไปวางทับในโฟลเดอร์หลักของเกมได้ทันที ไม่ต้องลง Atlan (ตั้งค่าภาษาในเกมเป็น English)",
+        "backupUrl": "https://drive.google.com/file/d/1ZxmFzU2hx3z8m9sBVplnjqORS0sskztH/view?usp=sharing",
+        "backupHost": "Google Drive"
+      },
+      {
+        "id": "doom-revelations-atlan-v1-0",
+        "fileName": "DOOM_TheDarkAges_Revelations_ThaiMod_Atlan_v1.0.zip",
+        "label": "ม็อดภาษาไทย 100% — เวอร์ชัน Atlan Mod Loader (สำหรับผู้ลงร่วมกับม็อดอื่น)",
         "version": "v1.0",
         "size": "9.32 MB",
         "uploadedAt": "2 ธ.ค. 2026",
         "sha256": "1c295449551ebae61029518d055986639e198c10ac5b93acc06a3109c012c3bf",
-        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/doom-dark-ages-revelations-v1.0/DOOM_TheDarkAges_Revelations_ThaiMod_v1.0.zip",
+        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/doom-dark-ages-revelations-v1.0/DOOM_TheDarkAges_Revelations_ThaiMod_Atlan_v1.0.zip",
         "primaryHost": "GitHub Releases",
-        "installNote": "วางไฟล์ ZIP นี้ลงในโฟลเดอร์ mods ของเกมโดยไม่ต้องแตกไฟล์ แล้วรัน AtlanModLoader.exe (ติดตั้ง Atlan Mod Loader v10+ ก่อนใช้งาน)",
-        "backupUrl": "https://drive.google.com/file/d/1ZxmFzU2hx3z8m9sBVplnjqORS0sskztH/view?usp=sharing",
-        "backupHost": "Google Drive"
+        "installNote": "วางทั้งไฟล์ ZIP (ห้ามแตกไฟล์) ลงในโฟลเดอร์ mods ของเกม แล้วเปิด AtlanModLoader.exe (ต้องติดตั้ง Atlan Mod Loader v10+ ก่อน — รองรับ Steam)",
+        "backupUrl": "https://drive.google.com/file/d/1nl_Xl1AgzSvmvfzLCHvBIrVwctG7xLPG/view?usp=sharing",
+        "backupHost": "Google Drive",
+        "optional": true
       }
     ],
     "fallbackSteam": {
