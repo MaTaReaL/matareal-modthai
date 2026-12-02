@@ -182,7 +182,7 @@ export const MODS: ModEntry[] = [
       "ติดตั้งผ่านระบบ ~mods แบบไม่ทับไฟล์ต้นฉบับของเกม รองรับทั้ง Steam และ Xbox Game Pass (PC) รวมถึงโหมด Co-op ตามปกติ"
     ],
     "installSteps": [
-      "ดาวน์โหลดและแตกไฟล์ Hela_ThaiMod_v1.0.zip แล้วเปิดเข้าไปในโฟลเดอร์ Hela_ThaiMod",
+      "ดาวน์โหลดและแตกไฟล์ Hela_ThaiMod_v1.0.1.zip แล้วเปิดเข้าไปในโฟลเดอร์ Hela_ThaiMod",
       "เปิดโฟลเดอร์หลักของเกม: Steam เลือก จัดการ → เปิดหาไฟล์ภายในเครื่อง; Xbox Game Pass เลือก จัดการ → ไฟล์ → เรียกดู แล้วเข้าโฟลเดอร์ Content",
       "ลากโฟลเดอร์ Hela ที่อยู่ข้างในไปวางรวมในโฟลเดอร์หลักของเกม (กดวางทับหากระบบถาม)",
       "เข้าเกมและตั้งค่าภาษาเป็น English ตัวเกมจะแสดงผลภาษาไทยทันที"
@@ -228,11 +228,47 @@ export const MODS: ModEntry[] = [
       "Hela ม็อดไทย",
       "Hela ม็อดภาษาไทย",
       "Hela แปลไทย",
+      "Hela ภาษาไทย",
+      "Hela Thai Mod",
       "Hela of Mice and Magic ม็อดไทย",
+      "Hela: of Mice & Magic แปลไทย",
+      "Hela of Mice and Magic ภาษาไทย",
+      "เฮลา ม็อดไทย",
       "เฮลา หนูและเวทมนตร์ ม็อดไทย",
+      "วิธีลงม็อดไทย Hela",
+      "Hela Game Pass ม็อดไทย",
+      "Hela Xbox Game Pass แปลไทย",
+      "Hela Co-op ม็อดไทย",
+      "เกมหนู Hela แปลไทย",
       "MaTaReaL ม็อดไทย"
     ],
+    "seoTitle": "Hela: of Mice & Magic ม็อดไทย แปลไทย 100% (v1.0) โหลดฟรี",
+    "seoDescription": "ดาวน์โหลดฟรี ม็อดภาษาไทย Hela: of Mice & Magic (เฮลา) แปลไทย 100% ครบ 3,723 ข้อความ + โลโก้ไทย ฟอนต์สวยสระไม่ลอย รองรับ Steam และ Xbox Game Pass (PC) พร้อมวิธีลง",
+    "faqs": [
+      {
+        "question": "เกม Hela: of Mice & Magic มีภาษาไทยไหม?",
+        "answer": "ตัวเกมหลัก Hela: of Mice & Magic ยังไม่มีภาษาไทยอย่างเป็นทางการจากผู้พัฒนา แต่สามารถดาวน์โหลดและติดตั้งม็อดภาษาไทยโดย MaTaReaL ได้ฟรี 100% ซึ่งแปลครบทั้งเกม 3,723 ข้อความ พร้อมโลโก้ภาษาไทยและฟอนต์ไทยสระไม่ลอย"
+      },
+      {
+        "question": "วิธีลงม็อดภาษาไทย Hela: of Mice & Magic บน Steam และ Xbox Game Pass (PC) ทำอย่างไร?",
+        "answer": "ดาวน์โหลดไฟล์ Hela_ThaiMod_v1.0.1.zip แล้วแตกไฟล์ จากนั้นเปิดเข้าไปในโฟลเดอร์ Hela_ThaiMod แล้วลากโฟลเดอร์ Hela ไปวางรวมในโฟลเดอร์หลักของเกม (สำหรับ Steam คือหน้าเดียวกับ Hela.exe ส่วน Xbox Game Pass ให้วางในโฟลเดอร์ Content) เข้าเกมและตั้งภาษาเป็น English ก็จะแสดงภาษาไทยทันที"
+      },
+      {
+        "question": "ลงม็อดไทย Hela แล้วเล่นออนไลน์ Co-op กับเพื่อนได้ไหม?",
+        "answer": "เล่นออนไลน์ Co-op ได้ตามปกติสูงสุด 4 คน ม็อดภาษาไทยทำงานผ่านระบบ ~mods ฝั่งเครื่องผู้เล่นเท่านั้น ไม่แก้ไขระบบออนไลน์และไม่กระทบเซฟเกม เพื่อนในห้องไม่จำเป็นต้องลงม็อดเหมือนกันก็สามารถจอยห้องเล่นด้วยกันได้"
+      },
+      {
+        "question": "ม็อดไทย Hela แปลครบทั้งเกมไหม และใช้ฟอนต์อะไร?",
+        "answer": "แปลครบ 100% ทั้งหมด 3,723 ข้อความ ครอบคลุมเนื้อเรื่องหลัก บทสนทนาแม่มดและผู้พิทักษ์พิธีกรรม เควสต์ จดหมาย เครื่องราง ยาวิเศษ คู่มือภาคสนาม เมนูทั้งหมด และปุ่มควบคุม ใช้ฟอนต์ Maitree (ไมตรี) คู่กับ Mali (มะลิ) อ่านง่าย สระไม่ลอย พร้อมโลโก้ภาษาไทย “เฮลา”"
+      },
+      {
+        "question": "ม็อดภาษาไทย Hela ปลอดภัยและถอนการติดตั้งคืนค่าเดิมได้ไหม?",
+        "answer": "ปลอดภัย 100% ไม่มีการเขียนทับไฟล์ต้นฉบับของเกม และสามารถถอนการติดตั้งคืนค่าเดิมได้ทุกเมื่อ เพียงลบ 3 ไฟล์ ได้แก่ pakchunk99-HelaThai_P.pak, pakchunk99-HelaThai_P.utoc และ pakchunk99-HelaThai_P.ucas ในโฟลเดอร์ Hela\\Content\\Paks\\~mods\\"
+      }
+    ],
     "nexusModUrl": "https://www.nexusmods.com/games/11339/mods/3",
+    "featured": true,
+    "trending": true,
     "media": {
       "header": "/mods/hela/header.webp",
       "cover": "/mods/hela/cover.webp",
@@ -277,15 +313,15 @@ export const MODS: ModEntry[] = [
       ]
     },
     "specs": {
-      "version": "v1.0",
+      "version": "v1.0.1",
       "aiModel": "Gemini 4 Neon",
       "fontUsed": "Maitree + Mali",
       "translatedLines": "3,723 ข้อความ (100%)",
       "coveragePercent": 100,
       "engine": "Unreal Engine 5 (IoStore ~mods)",
-      "fileSize": "1.04 MB",
+      "fileSize": "3.05 MB",
       "releasedAt": "1 ธ.ค. 2026",
-      "updatedAt": "1 ธ.ค. 2026",
+      "updatedAt": "2 ธ.ค. 2026",
       "supportedGamePlatform": "Steam / Xbox Game Pass (PC)"
     },
     "stores": [
@@ -303,15 +339,15 @@ export const MODS: ModEntry[] = [
     ],
     "files": [
       {
-        "id": "hela-thaimod-v1-0",
-        "fileName": "Hela_ThaiMod_v1.0.zip",
-        "label": "ม็อดแปลภาษาไทย 100% (v1.0)",
-        "version": "v1.0",
-        "size": "1.04 MB",
-        "uploadedAt": "1 ธ.ค. 2026",
-        "sha256": "42ea5850d8eeca9f03a2596f42a01845e53b91cdd09e2fa903fac745ae9bf021",
-        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/hela-v1.0/Hela_ThaiMod_v1.0.zip",
-        "backupUrl": "https://drive.google.com/open?id=1duS_WKoCw9KfRlZ1c3p6dhOIe6wH56E0",
+        "id": "hela-thaimod-v1-0-1",
+        "fileName": "Hela_ThaiMod_v1.0.1.zip",
+        "label": "ม็อดแปลภาษาไทย 100% (v1.0.1 — แก้ฟอนต์หน้าโหลด)",
+        "version": "v1.0.1",
+        "size": "3.05 MB",
+        "uploadedAt": "2 ธ.ค. 2026",
+        "sha256": "a3b4aa1820f9ea355682e334c25794f7271027466117829b08bdb7a066202b01",
+        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/hela-v1.0.1/Hela_ThaiMod_v1.0.1.zip",
+        "backupUrl": "https://drive.google.com/open?id=1embcF0yUDxHxYEySjEoKjlQz0VPKWsB5",
         "backupHost": "Google Drive",
         "primaryHost": "GitHub Releases",
         "installNote": "แตกไฟล์ ZIP แล้วเปิดโฟลเดอร์ Hela_ThaiMod จากนั้นลากโฟลเดอร์ Hela ไปวางรวมในโฟลเดอร์หลักของเกม (Steam: หน้าแรกของเกม | Xbox: โฟลเดอร์ Content)"

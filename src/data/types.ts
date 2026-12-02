@@ -140,6 +140,12 @@ export interface ModEntry {
   estimatedPriceThb?: number;
   tags: string[];
   seoKeywords: string[];
+  /** Optional SEO title override (without site suffix) */
+  seoTitle?: string;
+  /** Optional SEO meta description override (~150-160 chars) */
+  seoDescription?: string;
+  /** Optional visible + JSON-LD FAQ items tailored to high-intent search queries */
+  faqs?: { question: string; answer: string }[];
   media: ModMedia;
   specs: ModSpecs;
   stores: StoreLink[];
