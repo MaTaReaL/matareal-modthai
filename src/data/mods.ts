@@ -36,7 +36,7 @@ export const MODS: ModEntry[] = [
       },
       {
         "role": "AI Translation Model",
-        "name": "Gemini 4 Neon + Gemini 4 Hydrogen"
+        "name": "Gemini 4 Neon / Hydrogen"
       },
       {
         "role": "Thai Fonts",
@@ -111,7 +111,7 @@ export const MODS: ModEntry[] = [
     },
     "specs": {
       "version": "v1.0",
-      "aiModel": "Gemini 4 Neon + Gemini 4 Hydrogen",
+      "aiModel": "Gemini 4 Neon / Hydrogen",
       "fontUsed": "Mitr + Mali",
       "translatedLines": "2,337 ข้อความ (100%)",
       "coveragePercent": 100,
