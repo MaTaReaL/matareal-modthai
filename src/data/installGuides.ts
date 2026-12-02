@@ -552,4 +552,10 @@ export const INSTALL_GUIDES: Record<string, ModInstallGuide> = {
     "Hela.exe",
     true
   ),
+  "small-spaces": makeSingleFolderMergeGuide(
+    "SmallSpaces",
+    "แตกไฟล์ ZIP → เปิดโฟลเดอร์ SmallSpaces_ThaiMod/ (ข้าม README.txt และ OFL_FONT_LICENSE.txt)",
+    "SmallSpaces.exe",
+    false
+  ),
 };

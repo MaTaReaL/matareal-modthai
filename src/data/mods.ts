@@ -9,6 +9,166 @@ import type { ModEntry } from "./types";
  */
 export const MODS: ModEntry[] = [
   {
+    "slug": "small-spaces",
+    "gameTitle": "Small Spaces",
+    "thaiTitle": "Small Spaces ม็อดภาษาไทย (พื้นที่เล็กๆ)",
+    "shortDescription": "Small Spaces (พื้นที่เล็กๆ) - ม็อดภาษาไทย 100% แปลครบ 2,337 ข้อความ + โลโก้ไทย | รองรับ : Steam",
+    "overview": "ม็อดแปลภาษาไทยฉบับสมบูรณ์สำหรับเกม Small Spaces (พื้นที่เล็กๆ) ออกแบบและขัดเกลาสำนวนให้เป็นธรรมชาติ อ่านสบายตา และเข้ากับบรรยากาศอบอุ่นของเกมตกแต่งภายใน แปลครบทั้งหมด 2,337 รายการ (100%) ครอบคลุมเมนูหลัก ตั้งค่า ปุ่มควบคุม ชื่อเฟอร์นิเจอร์และของแต่งบ้าน 1,223 รายการ เรื่องราวผู้อยู่อาศัยทุกเมือง โหมดสร้างสรรค์ และด่านโหมดแกะกล่อง 30 ด่านพร้อมระดับความยาก ใช้ฟอนต์ไทย Mitr ครบ 3 น้ำหนักคู่กับฟอนต์ลายมือ Mali พร้อมออกแบบโลโก้ภาษาไทย “พื้นที่เล็กๆ” สไตล์เดียวกับต้นฉบับ และติดตั้งผ่านระบบ ~mods โดยไม่แก้ไขไฟล์ต้นฉบับของเกม",
+    "features": [
+      "แปลครบ 100% ทั้งหมด 2,337 รายการ: เมนูหลัก, ตั้งค่า, ปุ่มควบคุม/คอนโทรลเลอร์, เฟอร์นิเจอร์และของแต่งบ้าน 1,223 รายการ, เรื่องราวผู้อยู่อาศัยทุกเมือง, โหมดสร้างสรรค์ และด่านโหมดแกะกล่อง 30 ด่านพร้อมระดับความยาก",
+      "สำนวนภาษาไทยอบอุ่นเป็นธรรมชาติ อ่านสบายตา เข้ากับบรรยากาศเกมตกแต่งภายในและชีวิตเมือง",
+      "ออกแบบโลโก้เกมภาษาไทย “พื้นที่เล็กๆ” สไตล์เดียวกับต้นฉบับ ทั้งบนหน้าเมนูหลักและหน้าเปิดเกม",
+      "ฟอนต์ไทยอ่านง่าย สระไม่ลอย 100%: ใช้ฟอนต์ Mitr ครบ 3 น้ำหนัก (Regular / Medium / SemiBold) สำหรับ UI หลัก คู่กับฟอนต์ลายมือ Mali สำหรับตัวหนังสือข้างกล่อง",
+      "ติดตั้งแบบลากวางผ่านระบบ ~mods (UE5 IoStore ครบ 3 ไฟล์) ไม่เขียนทับไฟล์ต้นฉบับของเกม"
+    ],
+    "installSteps": [
+      "ดาวน์โหลดและแตกไฟล์ SmallSpaces_ThaiMod_v1.0.zip แล้วเปิดเข้าไปในโฟลเดอร์ SmallSpaces_ThaiMod",
+      "เปิดโฟลเดอร์หลักของเกมใน Steam: คลิกขวาที่เกม → จัดการ → เปิดหาไฟล์ภายในเครื่อง",
+      "นำโฟลเดอร์ SmallSpaces ที่อยู่ข้างในไปวางรวมในโฟลเดอร์หลักของเกม (หน้าเดียวกับ SmallSpaces.exe)",
+      "กดยืนยันรวมโฟลเดอร์แล้วเปิดเกมเล่นภาษาไทยได้ทันที"
+    ],
+    "installPathExample": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Small Spaces\\",
+    "uninstallNote": "ห้ามลบทั้งโฟลเดอร์ ~mods หากมีม็อดอื่นอยู่ ให้ลบเฉพาะ 3 ไฟล์ ได้แก่ pakchunk99-SmallSpacesThai_P.pak, pakchunk99-SmallSpacesThai_P.utoc และ pakchunk99-SmallSpacesThai_P.ucas ในโฟลเดอร์ SmallSpaces\\Content\\Paks\\~mods\\",
+    "credits": [
+      {
+        "role": "Thai Localization, Font & Logo",
+        "name": "MaTaReaL"
+      },
+      {
+        "role": "AI Translation Model",
+        "name": "Gemini 4 Neon + Gemini 4 Hydrogen"
+      },
+      {
+        "role": "Thai Fonts",
+        "name": "Mitr (SIL OFL 1.1), Mali (SIL OFL 1.1)"
+      }
+    ],
+    "genres": [
+      "แคชชวล",
+      "จำลองสถานการณ์",
+      "อินดี้"
+    ],
+    "releasedOrder": "2026-12-02",
+    "estimatedPriceThb": 275,
+    "tags": [
+      "แปลภาษาไทย 100%",
+      "2,337 ข้อความ",
+      "โลโก้ไทย",
+      "ฟอนต์มิตร + มะลิ",
+      "Unreal Engine 5",
+      "Steam"
+    ],
+    "seoKeywords": [
+      "Small Spaces ม็อดไทย",
+      "Small Spaces ม็อดภาษาไทย",
+      "Small Spaces แปลไทย",
+      "พื้นที่เล็กๆ ม็อดไทย",
+      "MaTaReaL ม็อดไทย"
+    ],
+    "nexusModUrl": "https://www.nexusmods.com/mods/1?game_id=11352",
+    "media": {
+      "header": "/mods/small-spaces/header.webp",
+      "cover": "/mods/small-spaces/cover.webp",
+      "ogImage": "/mods/small-spaces/og-share.jpg",
+      "gallery": [
+        {
+          "src": "/mods/small-spaces/cover.webp",
+          "alt": "ภาพปกม็อดภาษาไทย Small Spaces (พื้นที่เล็กๆ)",
+          "caption": "ภาพปกม็อดภาษาไทย Small Spaces (พื้นที่เล็กๆ)",
+          "tag": "Cover"
+        },
+        {
+          "src": "/mods/small-spaces/screen-01.webp",
+          "alt": "หน้าเมนูหลักภาษาไทย Small Spaces พร้อมโลโก้ พื้นที่เล็กๆ",
+          "caption": "หน้าเมนูหลักพร้อมโลโก้ภาษาไทย พื้นที่เล็กๆ และเมนูภาษาไทยครบถ้วน",
+          "tag": "Main Menu"
+        },
+        {
+          "src": "/mods/small-spaces/screen-02.webp",
+          "alt": "หน้าตั้งค่าการควบคุมภาษาไทย Small Spaces",
+          "caption": "หน้าตั้งค่าและการควบคุมภาษาไทยอ่านสบายตาด้วยฟอนต์มิตร",
+          "tag": "Settings"
+        },
+        {
+          "src": "/mods/small-spaces/screen-03.webp",
+          "alt": "หน้าเลือกธีมเมืองภาษาไทย Small Spaces",
+          "caption": "หน้าเลือกธีมเมืองต่างๆ นิวยอร์ก เบอร์ลิน โตเกียว ออฟกริด และซานฟรานซิสโก",
+          "tag": "Themes"
+        },
+        {
+          "src": "/mods/small-spaces/screen-04.webp",
+          "alt": "หน้าเรื่องราวผู้อยู่อาศัยภาษาไทย Small Spaces",
+          "caption": "หน้าแนะนำห้องและเรื่องราวผู้อยู่อาศัยแปลไทยสละสลวยเป็นธรรมชาติ",
+          "tag": "Story"
+        },
+        {
+          "src": "/mods/small-spaces/screen-05.webp",
+          "alt": "โหมดแกะกล่องภาษาไทยในเกม Small Spaces",
+          "caption": "โหมดแกะกล่องพร้อมรายการเฟอร์นิเจอร์และของแต่งบ้านภาษาไทย",
+          "tag": "Gameplay"
+        }
+      ]
+    },
+    "specs": {
+      "version": "v1.0",
+      "aiModel": "Gemini 4 Neon + Gemini 4 Hydrogen",
+      "fontUsed": "Mitr + Mali",
+      "translatedLines": "2,337 ข้อความ (100%)",
+      "coveragePercent": 100,
+      "engine": "Unreal Engine 5 (IoStore ~mods)",
+      "fileSize": "2.21 MB",
+      "releasedAt": "2 ธ.ค. 2026",
+      "updatedAt": "2 ธ.ค. 2026",
+      "supportedGamePlatform": "Steam (PC)"
+    },
+    "stores": [
+      {
+        "platform": "steam",
+        "label": "Steam (PC)",
+        "url": "https://store.steampowered.com/app/3151380/Small_Spaces/",
+        "steamAppId": 3151380
+      }
+    ],
+    "files": [
+      {
+        "id": "small-spaces-thaimod-v1-0",
+        "fileName": "SmallSpaces_ThaiMod_v1.0.zip",
+        "label": "ม็อดแปลภาษาไทย 100% (v1.0)",
+        "version": "v1.0",
+        "size": "2.21 MB",
+        "uploadedAt": "2 ธ.ค. 2026",
+        "sha256": "416dbcea51df1557c75b334b53b06fd659a3ea7d717fd9e4deb00665210a8607",
+        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/small-spaces-v1.0/SmallSpaces_ThaiMod_v1.0.zip",
+        "backupUrl": "https://drive.google.com/open?id=1DO5PBZdsshyYJ3kKdOAi1A1ZBH6b5_JZ",
+        "backupHost": "Google Drive",
+        "primaryHost": "GitHub Releases",
+        "installNote": "เปิดเข้าไปในโฟลเดอร์ SmallSpaces_ThaiMod แล้วนำโฟลเดอร์ SmallSpaces ไปวางลงในโฟลเดอร์หลักของเกม (หน้าเดียวกับ SmallSpaces.exe) ได้ทันที"
+      }
+    ],
+    "fallbackSteam": {
+      "name": "Small Spaces",
+      "releaseDate": "27 พ.ค. 2025",
+      "developers": ["smilestone games"],
+      "publishers": ["Pretty Soon"],
+      "genres": ["แคชชวล", "จำลองสถานการณ์", "เล่นระหว่างพัฒนา"],
+      "shortDescription": "เกมตกแต่งภายในสุดผ่อนคลายที่ชวนคุณเนรมิตอพาร์ตเมนต์ขนาดกะทัดรัดในโตเกียว เบอร์ลิน นิวยอร์ก และซานฟรานซิสโก ให้กลายเป็นพื้นที่แสนอบอุ่น พร้อมโหมดสร้างสรรค์และโหมดแกะกล่อง",
+      "minimumSpecs": [
+        { "label": "ระบบปฏิบัติการ", "value": "Windows 10 64-bit" },
+        { "label": "โปรเซสเซอร์", "value": "Intel Core i3-8100 / AMD Ryzen 3" },
+        { "label": "หน่วยความจำ", "value": "แรม 8 GB" },
+        { "label": "กราฟิกส์", "value": "NVIDIA GeForce GTX 1080 / AMD Radeon RX Vega 64" },
+        { "label": "พื้นที่จัดเก็บข้อมูล", "value": "พื้นที่ว่าง 10 GB" }
+      ],
+      "recommendedSpecs": [
+        { "label": "ระบบปฏิบัติการ", "value": "Windows 10 64-bit" },
+        { "label": "โปรเซสเซอร์", "value": "Intel Core i5-8600 / AMD Ryzen 5 3600" },
+        { "label": "หน่วยความจำ", "value": "แรม 16 GB" },
+        { "label": "กราฟิกส์", "value": "NVIDIA GeForce RTX 2060 / AMD Radeon RX 5600" },
+        { "label": "พื้นที่จัดเก็บข้อมูล", "value": "พื้นที่ว่าง 10 GB" }
+      ]
+    }
+  },
+  {
     "slug": "hela",
     "gameTitle": "Hela: of Mice & Magic",
     "thaiTitle": "Hela: of Mice & Magic ม็อดภาษาไทย (เฮลา: หนูและเวทมนตร์)",
