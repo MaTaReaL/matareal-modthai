@@ -23,12 +23,12 @@ export const MODS: ModEntry[] = [
     ],
     "installSteps": [
       "ดาวน์โหลดและแตกไฟล์ HOL2_ThaiMod_v1.0.zip แล้วเปิดเข้าไปในโฟลเดอร์ HighOnLife2_ThaiMod",
-      "เปิดโฟลเดอร์ Paks ของตัวเกม — Steam: HighOnLife2\\Content\\Paks\\ | Xbox Game Pass: Content\\HighOnLife2\\Content\\Paks\\",
-      "นำโฟลเดอร์ ~mods ที่อยู่ข้างในไปวางลงในโฟลเดอร์ Paks ของตัวเกม (ตรวจสอบว่ามีครบ 3 ไฟล์ .pak, .utoc, .ucas)",
+      "เปิดโฟลเดอร์หลักของเกม — Steam: จัดการ → เปิดหาไฟล์ภายในเครื่อง | Xbox Game Pass: จัดการ → ไฟล์ → เรียกดู แล้วเข้าโฟลเดอร์ Content",
+      "นำโฟลเดอร์ HighOnLife2 ที่อยู่ข้างในไปวางรวมลงในโฟลเดอร์หลักของเกม (หน้าเดียวกับไฟล์ HighOnLife2.exe) แล้วกดยืนยันรวมโฟลเดอร์",
       "เข้าเกมด้วยภาษา English ค่าเริ่มต้น ตัวเกมจะแสดงผลภาษาไทยทันที"
     ],
-    "installPathExample": "HighOnLife2\\Content\\Paks\\ หรือ Content\\HighOnLife2\\Content\\Paks\\",
-    "uninstallNote": "ห้ามลบทั้งโฟลเดอร์ ~mods หากมีม็อดอื่นอยู่ ให้ลบเฉพาะ 3 ไฟล์ ได้แก่ pakchunk99-HighOnLife2Thai_P.pak, pakchunk99-HighOnLife2Thai_P.utoc และ pakchunk99-HighOnLife2Thai_P.ucas ในโฟลเดอร์ ~mods\\",
+    "installPathExample": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\High On Life 2\\ หรือ C:\\XboxGames\\High On Life 2\\Content\\",
+    "uninstallNote": "ห้ามลบทั้งโฟลเดอร์ ~mods หากมีม็อดอื่นอยู่ ให้ลบเฉพาะ 3 ไฟล์ ได้แก่ pakchunk99-HighOnLife2Thai_P.pak, pakchunk99-HighOnLife2Thai_P.utoc และ pakchunk99-HighOnLife2Thai_P.ucas ในโฟลเดอร์ HighOnLife2\\Content\\Paks\\~mods\\",
     "credits": [
       {
         "role": "Thai Localization & Font Integration",
@@ -162,12 +162,12 @@ export const MODS: ModEntry[] = [
         "version": "v1.0",
         "size": "5.69 MB",
         "uploadedAt": "3 ธ.ค. 2026",
-        "sha256": "c201ecb295abff55ffb926884a5d9b0dedc103d2b364be2244f522485202a21d",
+        "sha256": "2f01526e10f2bac7796c41a7747a8719608fb74d2c8bd8f528620df5a038b770",
         "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/high-on-life-2-v1.0/HOL2_ThaiMod_v1.0.zip",
         "primaryHost": "GitHub Releases",
         "backupUrl": "https://drive.google.com/open?id=1SQBaVTFWR5Fw6Ts4v03kPuyyaYhwuwZj",
         "backupHost": "Google Drive",
-        "installNote": "เปิดโฟลเดอร์ HighOnLife2_ThaiMod แล้วนำโฟลเดอร์ ~mods ไปวางลงในโฟลเดอร์ HighOnLife2\\Content\\Paks ของตัวเกมได้ทันที"
+        "installNote": "เปิดเข้าไปในโฟลเดอร์ HighOnLife2_ThaiMod แล้วนำโฟลเดอร์ HighOnLife2 ไปวางรวมลงในโฟลเดอร์หลักของเกม (หน้าเดียวกับ HighOnLife2.exe) ได้ทันที"
       }
     ],
     "fallbackSteam": {
