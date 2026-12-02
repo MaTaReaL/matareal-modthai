@@ -507,39 +507,23 @@ export const INSTALL_GUIDES: Record<string, ModInstallGuide> = {
   },
 
   "doom-the-dark-ages-revelations": {
-    zipSourceHint: "แตกไฟล์ ZIP → เลือกโฟลเดอร์ base/ (ข้าม README_TH.txt)",
+    zipSourceHint: "ห้ามแตกไฟล์ ZIP — นำไฟล์ DOOM_TheDarkAges_Revelations_ThaiMod_v1.0.zip ไปวางในโฟลเดอร์ mods/ ทั้งไฟล์ (ต้องลง Atlan Mod Loader v10+ ก่อน)",
     platforms: [
       {
-        platformLabel: "Steam (PC)",
-        howToOpen: "คลิกขวาที่เกมใน Steam → จัดการ (Manage) → เปิดหาไฟล์ภายในเครื่อง (Browse local files)",
-        rootFolderHint: "โฟลเดอร์หลักของเกม — ตำแหน่งเดียวกับ DOOMTheDarkAges.exe",
-        dragSummary: "1 โฟลเดอร์",
-        dragItems: [{ name: "base/", type: "dir" }],
+        platformLabel: "Steam (PC) — ผ่าน Atlan Mod Loader",
+        howToOpen: "คลิกขวาที่เกมใน Steam → จัดการ (Manage) → เปิดหาไฟล์ภายในเครื่อง (Browse local files) แล้วเปิดโฟลเดอร์ mods/",
+        rootFolderHint: "โฟลเดอร์หลักของเกม — วาง AtlanModLoader.exe คู่กับ DOOMTheDarkAges.exe และวาง ZIP ม็อดใน mods/",
+        dragSummary: "1 ไฟล์ ZIP (ห้ามแตกไฟล์)",
+        dragItems: [{ name: "DOOM_TheDarkAges_Revelations_ThaiMod_v1.0.zip", type: "file" }],
         tree: [
           { name: "DOOMTheDarkAges.exe", type: "file", role: "anchor", badge: "จุดสังเกต" },
+          { name: "AtlanModLoader.exe", type: "file", role: "anchor", badge: "ติดตั้งก่อน" },
           {
-            name: "base/",
-            type: "dir",
+            name: "mods/DOOM_TheDarkAges_Revelations_ThaiMod_v1.0.zip",
+            type: "file",
             role: "mod",
-            badge: "วางทับ / รวมที่นี่",
-            note: "วางรวมกับโฟลเดอร์เดิมและยืนยันการแทนที่ไฟล์",
-          },
-        ],
-      },
-      {
-        platformLabel: "Xbox / Game Pass (PC)",
-        howToOpen: "เปิดแอป Xbox → จุดสามจุด (...) → จัดการ → ไฟล์ → เรียกดู → เข้าโฟลเดอร์ DOOM- The Ages\\Content",
-        rootFolderHint: "โฟลเดอร์ Content/ — ตำแหน่งเดียวกับ DOOMTheDarkAges.exe",
-        dragSummary: "1 โฟลเดอร์",
-        dragItems: [{ name: "base/", type: "dir" }],
-        tree: [
-          { name: "DOOMTheDarkAges.exe", type: "file", role: "anchor", badge: "จุดสังเกต" },
-          {
-            name: "base/",
-            type: "dir",
-            role: "mod",
-            badge: "วางทับ / รวมที่นี่",
-            note: "วางรวมกับโฟลเดอร์เดิมและยืนยันการแทนที่ไฟล์",
+            badge: "วางทั้งไฟล์ ZIP ที่นี่",
+            note: "ห้ามแตกไฟล์ แล้วเปิด AtlanModLoader.exe เพื่อโหลดม็อด",
           },
         ],
       },
