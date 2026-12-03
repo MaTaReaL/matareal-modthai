@@ -44,6 +44,8 @@ type TabId = "description" | "files" | "images" | "bugs";
 interface ModDetailClientProps {
   mod: ModEntry;
   seriesMods?: ModEntry[];
+  relatedMods?: ModEntry[];
+  faqItems?: { question: string; answer: string }[];
   initialDownloads: number;
   initialBugs: BugReportItem[];
   steamData: LiveSteamData | null;
@@ -120,6 +122,8 @@ async function prepareBugImage(file: File): Promise<{ uploadFile: File; previewD
 export function ModDetailClient({
   mod,
   seriesMods = [],
+  relatedMods = [],
+  faqItems = [],
   initialDownloads,
   initialBugs,
   steamData,
@@ -174,7 +178,10 @@ export function ModDetailClient({
           setDownloads(data.downloads);
         }
         showToast(`เริ่มดาวน์โหลด ${data.fileName}`);
-        window.open(data.url, "_blank", "noopener,noreferrer");
+        const opened = window.open(data.url, "_blank", "noopener,noreferrer");
+        if (!opened) {
+          window.location.assign(data.url);
+        }
       } else {
         showToast("ไม่สามารถดาวน์โหลดได้ในขณะนี้");
       }
@@ -388,8 +395,9 @@ export function ModDetailClient({
             {primaryFile.backupUrl ? (
               <button
                 type="button"
+                disabled={downloading}
                 onClick={() => handleDownload(primaryFile.id, "backup")}
-                className="w-full py-2.5 px-3 rounded-xl text-xs font-semibold bg-white/[0.05] hover:bg-white/[0.1] border border-white/12 text-white inline-flex items-center justify-center gap-2 transition cursor-pointer"
+                className="w-full py-2.5 px-3 rounded-xl text-xs font-semibold bg-white/[0.05] hover:bg-white/[0.1] border border-white/12 text-white inline-flex items-center justify-center gap-2 transition cursor-pointer disabled:opacity-60"
               >
                 <HostLogo host={primaryFile.backupHost || "Google Drive"} className="w-4 h-4 shrink-0" />
                 <span>ลิงก์สำรอง ({primaryFile.backupHost || "Google Drive"})</span>
@@ -438,7 +446,7 @@ export function ModDetailClient({
                 <article className="glass-panel rounded-2xl p-4 sm:p-6 space-y-5 sm:space-y-6">
                   <div className="space-y-2">
                     <h2 className="font-display text-base font-bold text-white">
-                      รายละเอียดม็อด
+                      รายละเอียดม็อดภาษาไทย {mod.gameTitle}
                     </h2>
                     <p className="text-sm text-[#cbc5d0] leading-relaxed">
                       {mod.overview}
@@ -464,7 +472,7 @@ export function ModDetailClient({
 
                   <div className="space-y-3">
                     <h2 className="font-display text-sm font-bold text-white">
-                      วิธีติดตั้ง
+                      วิธีติดตั้งม็อดไทย {mod.gameTitle}
                     </h2>
                     <ol className="space-y-2.5 text-sm text-[#cbc5d0] list-decimal pl-5 marker:text-[#ff77a9] marker:font-semibold">
                       {mod.installSteps.map((step, idx) => (
@@ -505,6 +513,32 @@ export function ModDetailClient({
 
                 {/* Live Steam Data + Multi-Platform Stores + PC Specs */}
                 <SteamStorePanel stores={mod.stores} steamData={steamData} />
+
+                {/* Visible FAQ Section (Matches FAQPage JSON-LD 100% for Google SEO) */}
+                {faqItems.length > 0 && (
+                  <section className="glass-panel rounded-2xl p-4 sm:p-6 space-y-3">
+                    <h2 className="font-display text-sm sm:text-base font-bold text-white">
+                      คำถามที่พบบ่อยเกี่ยวกับม็อดไทย {mod.gameTitle}
+                    </h2>
+                    <div className="space-y-2">
+                      {faqItems.map((faq, idx) => (
+                        <details
+                          key={idx}
+                          open={idx === 0}
+                          className="group rounded-xl bg-white/[0.03] border border-white/[0.08] px-3.5 py-2.5"
+                        >
+                          <summary className="cursor-pointer list-none flex items-center justify-between gap-3 text-xs sm:text-sm font-semibold text-white">
+                            <span>{faq.question}</span>
+                            <ChevronDown className="w-4 h-4 text-[#ff77a9] shrink-0 transition-transform group-open:rotate-180" />
+                          </summary>
+                          <p className="mt-2 pt-2 border-t border-white/[0.06] text-xs sm:text-sm text-[#cbc5d0] leading-relaxed">
+                            {renderHighlightedPaths(faq.answer)}
+                          </p>
+                        </details>
+                      ))}
+                    </div>
+                  </section>
+                )}
 
                 {/* Related Games in the Same Series / Set */}
                 {mod.series && seriesMods.length > 1 && (
@@ -560,6 +594,42 @@ export function ModDetailClient({
                           </Link>
                         );
                       })}
+                    </div>
+                  </section>
+                )}
+
+                {/* Related Thai Mods Internal Links (Strengthens Site Crawl & Internal PageRank) */}
+                {relatedMods.length > 0 && (
+                  <section className="glass-panel rounded-2xl p-4 sm:p-5 space-y-3">
+                    <h2 className="font-display text-sm sm:text-base font-bold text-white">
+                      ม็อดภาษาไทยอื่นๆ ที่น่าสนใจ
+                    </h2>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      {relatedMods.map((item) => (
+                        <Link
+                          key={item.slug}
+                          href={`/mods/${item.slug}`}
+                          className="rounded-xl p-2.5 border bg-white/[0.03] hover:bg-white/[0.07] border-white/[0.08] hover:border-[#ff4d8d]/40 flex items-center gap-3 transition"
+                        >
+                          <div className="relative w-20 aspect-video rounded-lg overflow-hidden bg-black shrink-0 border border-white/10">
+                            <Image
+                              src={item.media.cover}
+                              alt={`${item.gameTitle} ม็อดภาษาไทย`}
+                              fill
+                              sizes="80px"
+                              className="object-cover"
+                            />
+                          </div>
+                          <div className="min-w-0 flex-1">
+                            <div className="text-xs font-semibold text-white truncate">
+                              {item.gameTitle} ม็อดไทย
+                            </div>
+                            <div className="text-[11px] text-[#9c94a6] truncate">
+                              {item.specs.translatedLines} · {item.specs.supportedGamePlatform}
+                            </div>
+                          </div>
+                        </Link>
+                      ))}
                     </div>
                   </section>
                 )}
@@ -1063,8 +1133,9 @@ export function ModDetailClient({
                   {primaryFile.backupUrl && (
                     <button
                       type="button"
+                      disabled={downloading}
                       onClick={() => handleDownload(primaryFile.id, "backup")}
-                      className="w-full py-2 px-3 rounded-xl text-xs font-semibold bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-[#cbc5d0] hover:text-white inline-flex items-center justify-center gap-2 transition cursor-pointer"
+                      className="w-full py-2 px-3 rounded-xl text-xs font-semibold bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-[#cbc5d0] hover:text-white inline-flex items-center justify-center gap-2 transition cursor-pointer disabled:opacity-60"
                     >
                       <HostLogo host={primaryFile.backupHost || "Google Drive"} className="w-3.5 h-3.5 shrink-0" />
                       <span>ลิงก์สำรอง ({primaryFile.backupHost || "Google Drive"})</span>
@@ -1138,43 +1209,127 @@ export function ModDetailClient({
               )}
             </div>
 
-            {/* Formal Specs Table (Required fields with Real Brand Logos) */}
-            <dl className="relative z-10 pt-3 lg:pt-4 border-t border-white/[0.08] divide-y divide-white/[0.06] text-xs">
-              <div className="py-2.5 flex items-start justify-between gap-3">
-                <dt className="text-[#8a8293] shrink-0">เวอร์ชัน</dt>
-                <dd className="text-right font-semibold text-white">{mod.specs.version}</dd>
-              </div>
-              <div className="py-2.5 flex items-start justify-between gap-3">
-                <dt className="text-[#8a8293] shrink-0">AI Model</dt>
-                <dd className="text-right font-semibold text-[#ff77a9] inline-flex items-center justify-end gap-1.5">
-                  <AiModelLogos model={mod.specs.aiModel} className="w-3.5 h-3.5" />
-                  <span>{mod.specs.aiModel}</span>
-                </dd>
-              </div>
-              <div className="py-2.5 flex items-start justify-between gap-3">
-                <dt className="text-[#8a8293] shrink-0">ข้อความที่แปล</dt>
-                <dd className="text-right font-semibold text-white">{mod.specs.translatedLines}</dd>
-              </div>
-              <div className="py-2.5 flex items-start justify-between gap-3">
-                <dt className="text-[#8a8293] shrink-0">ฟอนต์ที่ใช้</dt>
-                <dd className="text-right font-semibold text-white">{mod.specs.fontUsed}</dd>
-              </div>
-              <div className="py-2.5 flex items-start justify-between gap-3">
-                <dt className="text-[#8a8293] shrink-0">เอนจิน</dt>
-                <dd className="text-right font-semibold text-white inline-flex items-center justify-end gap-1.5">
-                  <EngineLogo engine={mod.specs.engine} className="w-3.5 h-3.5" />
-                  <span>{mod.specs.engine}</span>
-                </dd>
-              </div>
-              <div className="py-2.5 flex items-start justify-between gap-3">
-                <dt className="text-[#8a8293] shrink-0">ขนาดไฟล์</dt>
-                <dd className="text-right font-semibold text-white">{mod.specs.fileSize}</dd>
-              </div>
-              <div className="py-2.5 flex items-start justify-between gap-3">
-                <dt className="text-[#8a8293] shrink-0">อัปเดตล่าสุด</dt>
-                <dd className="text-right font-semibold text-white">{mod.specs.updatedAt}</dd>
-              </div>
-            </dl>
+            {/* Formal Specs Table (Required fields with Real Brand Logos — Permanent Clean Multi-Line Standard) */}
+            {(() => {
+              const splitParen = (raw: string): { primary: string; detail: string | null } => {
+                const m = raw.trim().match(/^(.+?)\s*\(([^)]+)\)$/);
+                if (m) return { primary: m[1].trim(), detail: m[2].trim() };
+                return { primary: raw.trim(), detail: null };
+              };
+              const splitAiModel = (raw: string): { primary: string; detail: string | null } => {
+                const idx = raw.indexOf(" + ");
+                if (idx !== -1) {
+                  return {
+                    primary: raw.slice(0, idx).trim(),
+                    detail: `+ ${raw.slice(idx + 3).trim()}`,
+                  };
+                }
+                return splitParen(raw);
+              };
+              const aiSpec = splitAiModel(mod.specs.aiModel);
+              const engineSpec = splitParen(mod.specs.engine);
+              const fontSpec = splitParen(mod.specs.fontUsed);
+              const sizeParts = mod.specs.fileSize.includes(" / ")
+                ? mod.specs.fileSize.split(" / ").map((s) => s.trim())
+                : null;
+
+              return (
+                <dl className="relative z-10 pt-3 lg:pt-4 border-t border-white/[0.08] divide-y divide-white/[0.06] text-xs">
+                  <div className="py-2.5 flex items-baseline justify-between gap-4">
+                    <dt className="text-[#8a8293] shrink-0 whitespace-nowrap">เวอร์ชัน</dt>
+                    <dd className="text-right font-semibold text-white whitespace-nowrap">
+                      {mod.specs.version}
+                    </dd>
+                  </div>
+
+                  <div className="py-2.5 flex items-start justify-between gap-4">
+                    <dt className="text-[#8a8293] shrink-0 whitespace-nowrap pt-[1px]">AI Model</dt>
+                    <dd className="min-w-0 flex flex-col items-end text-right leading-snug">
+                      <span className="font-semibold text-[#ff77a9] [text-wrap:balance]">
+                        <span className="inline-flex items-center align-[-2px] mr-1.5 shrink-0 empty:hidden">
+                          <AiModelLogos model={mod.specs.aiModel} className="w-3.5 h-3.5" />
+                        </span>
+                        {aiSpec.primary}
+                      </span>
+                      {aiSpec.detail && (
+                        <span className="mt-0.5 text-[11px] font-medium text-[#ff9ec2]/80 [text-wrap:balance]">
+                          {aiSpec.detail}
+                        </span>
+                      )}
+                    </dd>
+                  </div>
+
+                  <div className="py-2.5 flex items-start justify-between gap-4">
+                    <dt className="text-[#8a8293] shrink-0 whitespace-nowrap pt-[1px]">ข้อความที่แปล</dt>
+                    <dd className="min-w-0 text-right font-semibold text-white leading-snug [text-wrap:balance]">
+                      {mod.specs.translatedLines}
+                    </dd>
+                  </div>
+
+                  <div className="py-2.5 flex items-start justify-between gap-4">
+                    <dt className="text-[#8a8293] shrink-0 whitespace-nowrap pt-[1px]">ฟอนต์ที่ใช้</dt>
+                    <dd className="min-w-0 flex flex-col items-end text-right leading-snug">
+                      <span className="font-semibold text-white [text-wrap:balance]">
+                        {fontSpec.primary}
+                      </span>
+                      {fontSpec.detail && (
+                        <span className="mt-0.5 text-[11px] font-medium text-[#9e95a9] [text-wrap:balance]">
+                          {fontSpec.detail}
+                        </span>
+                      )}
+                    </dd>
+                  </div>
+
+                  <div className="py-2.5 flex items-start justify-between gap-4">
+                    <dt className="text-[#8a8293] shrink-0 whitespace-nowrap pt-[1px]">เอนจิน</dt>
+                    <dd className="min-w-0 flex flex-col items-end text-right leading-snug">
+                      <span className="font-semibold text-white [text-wrap:balance]">
+                        <span className="inline-flex items-center align-[-2px] mr-1.5 shrink-0 empty:hidden">
+                          <EngineLogo engine={mod.specs.engine} className="w-3.5 h-3.5" />
+                        </span>
+                        {engineSpec.primary}
+                      </span>
+                      {engineSpec.detail && (
+                        <span className="mt-0.5 text-[11px] font-medium text-[#9e95a9] [text-wrap:balance]">
+                          {engineSpec.detail}
+                        </span>
+                      )}
+                    </dd>
+                  </div>
+
+                  <div className="py-2.5 flex items-start justify-between gap-4">
+                    <dt className="text-[#8a8293] shrink-0 whitespace-nowrap pt-[1px]">ขนาดไฟล์</dt>
+                    <dd className="min-w-0 flex flex-col items-end text-right leading-snug">
+                      {sizeParts ? (
+                        sizeParts.map((part, i) => (
+                          <span
+                            key={part}
+                            className={
+                              i === 0
+                                ? "font-semibold text-white whitespace-nowrap"
+                                : "mt-0.5 text-[11px] font-medium text-[#c5becd] whitespace-nowrap"
+                            }
+                          >
+                            {part}
+                          </span>
+                        ))
+                      ) : (
+                        <span className="font-semibold text-white whitespace-nowrap">
+                          {mod.specs.fileSize}
+                        </span>
+                      )}
+                    </dd>
+                  </div>
+
+                  <div className="py-2.5 flex items-baseline justify-between gap-4">
+                    <dt className="text-[#8a8293] shrink-0 whitespace-nowrap">อัปเดตล่าสุด</dt>
+                    <dd className="text-right font-semibold text-white whitespace-nowrap">
+                      {mod.specs.updatedAt}
+                    </dd>
+                  </div>
+                </dl>
+              );
+            })()}
 
             {/* Author & Nexus Link */}
             <div className="relative z-10 pt-4 border-t border-white/[0.08] flex items-center justify-between gap-3">
