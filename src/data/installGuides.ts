@@ -620,4 +620,31 @@ export const INSTALL_GUIDES: Record<string, ModInstallGuide> = {
       },
     ],
   },
+  "tales-beyond-the-tomb-pineville-night-stalker": {
+    zipSourceHint: "แตกไฟล์ ZIP แล้วเปิดเข้าไปในโฟลเดอร์ TBTT_Pineville_ThaiMod/ (ข้าม README.txt และ OFL_FONT_LICENSE.txt)",
+    platforms: [
+      {
+        platformLabel: "Steam (PC)",
+        howToOpen: "คลิกขวาที่เกมใน Steam → จัดการ (Manage) → เปิดหาไฟล์ภายในเครื่อง (Browse local files)",
+        rootFolderHint: "โฟลเดอร์หลักของเกม — ตำแหน่งเดียวกับ Tales Beyond The Tomb - Pineville Night Stalker.exe",
+        dragSummary: "2 โฟลเดอร์ + 3 ไฟล์",
+        dragItems: [
+          { name: "BepInEx/", type: "dir" },
+          { name: "dotnet/", type: "dir" },
+          { name: "winhttp.dll", type: "file" },
+          { name: "doorstop_config.ini", type: "file" },
+          { name: ".doorstop_version", type: "file" },
+        ],
+        tree: [
+          { name: "Tales Beyond The Tomb - Pineville Night Stalker.exe", type: "file", role: "anchor", badge: "จุดสังเกต" },
+          { name: "Tales Beyond The Tomb - Pineville Night Stalker_Data/", type: "dir", role: "anchor", note: "โฟลเดอร์ต้นฉบับของเกม (ไม่ถูกแก้ไข)" },
+          { name: "BepInEx/", type: "dir", role: "mod", badge: "ติดตั้งที่นี่" },
+          { name: "dotnet/", type: "dir", role: "mod", badge: "ติดตั้งที่นี่" },
+          { name: "winhttp.dll", type: "file", role: "mod", badge: "ติดตั้งที่นี่" },
+          { name: "doorstop_config.ini", type: "file", role: "mod", badge: "ติดตั้งที่นี่" },
+          { name: ".doorstop_version", type: "file", role: "mod", badge: "ติดตั้งที่นี่" },
+        ],
+      },
+    ],
+  },
 };

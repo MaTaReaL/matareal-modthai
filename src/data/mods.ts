@@ -9,6 +9,225 @@ import type { ModEntry } from "./types";
  */
 export const MODS: ModEntry[] = [
   {
+    "slug": "tales-beyond-the-tomb-pineville-night-stalker",
+    "gameTitle": "Tales Beyond The Tomb - Pineville Night Stalker",
+    "thaiTitle": "Tales Beyond The Tomb - Pineville Night Stalker ม็อดภาษาไทย (เรื่องเล่าจากหลุมศพ : สโตกเกอร์ แห่ง ไพน์วิลล์)",
+    "shortDescription": "Tales Beyond The Tomb - Pineville Night Stalker (เรื่องเล่าจากหลุมศพ : สโตกเกอร์ แห่ง ไพน์วิลล์) - ม็อดภาษาไทย 100% แปลครบ 792 ข้อความ + โลโก้ไทย | รองรับ : Steam",
+    "overview": "ม็อดแปลภาษาไทยฉบับสมบูรณ์สำหรับเกมสยองขวัญ Tales Beyond The Tomb - Pineville Night Stalker (เรื่องเล่าจากหลุมศพ : สโตกเกอร์ แห่ง ไพน์วิลล์) ตอนแรกของซีรีส์สยองขวัญที่หยิบยกคดีจริงสุดหลอนมาถ่ายทอด แปลภาษาไทยครบ 100% จำนวน 792 ข้อความ ครอบคลุมบทเล่าเรื่องเปิด-ปิดฉาก, บทสนทนาและตัวเลือกทุกด่าน, จดหมาย-บันทึก, เมนูหลัก, หน้าตั้งค่า, ไอเทม และเอนด์เครดิต พร้อมตรวจทานบริบทและเพศตัวละครทุกฉาก ใช้ฟอนต์ Niramit Bold (Static SDFAA + PUA) ที่ปรับสัดส่วนและระยะห่างบรรทัดให้พอดี สระบน-ล่างตรงตำแหน่งไม่สระลอย ไม่ทับซ้อนกัน เปลี่ยนโลโก้เกมและแผนผังปุ่มควบคุมเป็นภาษาไทยเต็มรูปแบบ พร้อมแก้แอนิเมชันพิมพ์ข้อความให้แสดงภาษาไทยตั้งแต่ตัวแรกและปรับจังหวะการอ่านให้พอดีทุกฉาก ทำงานผ่าน BepInEx 6 (IL2CPP) แบบ Runtime โดยไม่แก้ไขไฟล์ต้นฉบับ data.unity3d ของตัวเกม",
+    "features": [
+      "แปลภาษาไทยครบ 100% จำนวน 792 ข้อความ: บทเล่าเรื่อง บทสนทนาตัวเลือก จดหมาย-บันทึก เมนูหลัก หน้าตั้งค่า ไอเทม และเอนด์เครดิต ตรวจทานบริบทและเพศตัวละครครบทุกด่าน",
+      "โลโก้เกมภาษาไทย 'เรื่องเล่าจากหลุมศพ : สโตกเกอร์ แห่ง ไพน์วิลล์' พร้อมผังปุ่มควบคุมภาษาไทยในเกม",
+      "ฟอนต์ Niramit Bold (Static SDFAA + PUA) คมชัดทั้งระบบ TMP และ Legacy UI สระไม่ลอย ไม่ทับซ้อนบรรทัด พร้อมตัดคำภาษาไทยอัตโนมัติ",
+      "ปรับปรุงแอนิเมชันพิมพ์ข้อความทีละตัวให้พิมพ์เป็นภาษาไทยตั้งแต่ตัวแรก แก้บัคปุ่มข้ามข้อความเด้งอัตโนมัติ และเพิ่มเวลาค้างข้อความแจ้งเตือนให้อ่านทันทุกประโยค",
+      "ทำงานแบบ Runtime ผ่าน BepInEx 6 (IL2CPP) ไม่แก้ไขไฟล์ต้นฉบับ data.unity3d (4.35 GB) ปลอดภัยและถอนการติดตั้งได้ 100%"
+    ],
+    "installSteps": [
+      "ดาวน์โหลดและแตกไฟล์ TBTT_PinevilleNightStalker_ThaiMod_v1.0.zip แล้วเปิดเข้าไปในโฟลเดอร์ TBTT_Pineville_ThaiMod",
+      "เปิดโฟลเดอร์หลักของเกม (Steam: คลิกขวาเกม → จัดการ → เปิดหาไฟล์ภายในเครื่อง)",
+      "คัดลอกไฟล์และโฟลเดอร์ทั้งหมดข้างใน TBTT_Pineville_ThaiMod (BepInEx, dotnet, winhttp.dll, doorstop_config.ini, .doorstop_version) ไปวางลงในโฟลเดอร์หลักของเกม",
+      "เข้าเกมตามปกติได้เลย (การเปิดเกมครั้งแรกหลังลงม็อด BepInEx จะใช้เวลาสร้างแคชประมาณ 10-20 วินาที จากนั้นรอบต่อไปจะเข้าได้ทันที)"
+    ],
+    "installPathExample": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Tales Beyond The Tomb - Pineville Night Stalker\\",
+    "uninstallNote": "ลบโฟลเดอร์ BepInEx, โฟลเดอร์ dotnet และไฟล์ winhttp.dll, doorstop_config.ini, .doorstop_version ออกจากโฟลเดอร์หลักของเกม ตัวเกมจะกลับเป็นต้นฉบับ 100%",
+    "credits": [
+      {
+        "role": "Thai Localization, Testing & Logo Design",
+        "name": "MaTaReaL"
+      },
+      {
+        "role": "AI Translation Model",
+        "name": "Gemini 4 Neon / Hydrogen"
+      },
+      {
+        "role": "Thai Font",
+        "name": "Niramit Bold (Cadson Demak — SIL OFL 1.1)"
+      },
+      {
+        "role": "Runtime Mod Loader",
+        "name": "BepInEx 6 (IL2CPP) & Unity Doorstop"
+      }
+    ],
+    "genres": [
+      "สยองขวัญ",
+      "อินดี้",
+      "ผจญภัย",
+      "ระทึกขวัญ",
+      "เนื้อเรื่อง"
+    ],
+    "series": {
+      "id": "tales-beyond-the-tomb",
+      "name": "Tales Beyond The Tomb",
+      "thaiName": "เรื่องเล่าจากหลุมศพ",
+      "order": 1,
+      "badgeLabel": "EP1",
+      "description": "ซีรีส์สยองขวัญแนวเอาตัวรอดที่หยิบยกคดีและเรื่องจริงสุดหลอนมาถ่ายทอด"
+    },
+    "releasedOrder": "2026-12-03",
+    "estimatedPriceThb": 0,
+    "tags": [
+      "แปลภาษาไทย 100%",
+      "792 ข้อความ",
+      "โลโก้ภาษาไทย",
+      "Unity IL2CPP",
+      "BepInEx 6",
+      "เล่นฟรี",
+      "Steam"
+    ],
+    "seoKeywords": [
+      "Tales Beyond The Tomb Pineville Night Stalker ม็อดไทย",
+      "Tales Beyond The Tomb ม็อดภาษาไทย",
+      "Pineville Night Stalker แปลไทย",
+      "เรื่องเล่าจากหลุมศพ สโตกเกอร์ แห่ง ไพน์วิลล์ ม็อดไทย",
+      "MaTaReaL ม็อดไทย"
+    ],
+    "nexusModUrl": "https://www.nexusmods.com/mods/1?game_id=11370",
+    "media": {
+      "header": "/mods/tales-beyond-the-tomb-pineville-night-stalker/header.webp",
+      "cover": "/mods/tales-beyond-the-tomb-pineville-night-stalker/cover.webp",
+      "ogImage": "/mods/tales-beyond-the-tomb-pineville-night-stalker/og-share.jpg",
+      "gallery": [
+        {
+          "src": "/mods/tales-beyond-the-tomb-pineville-night-stalker/cover.webp",
+          "alt": "ภาพปกม็อดภาษาไทย Tales Beyond The Tomb - Pineville Night Stalker",
+          "caption": "ภาพปกม็อดภาษาไทย Tales Beyond The Tomb - Pineville Night Stalker (เรื่องเล่าจากหลุมศพ : สโตกเกอร์ แห่ง ไพน์วิลล์)",
+          "tag": "Cover"
+        },
+        {
+          "src": "/mods/tales-beyond-the-tomb-pineville-night-stalker/gallery_02.webp",
+          "alt": "หน้าเมนูหลักภาษาไทยพร้อมโลโก้ไทย เรื่องเล่าจากหลุมศพ",
+          "caption": "หน้าเมนูหลักพร้อมโลโก้ภาษาไทย เรื่องเล่าจากหลุมศพ : สโตกเกอร์ แห่ง ไพน์วิลล์",
+          "tag": "Main Menu"
+        },
+        {
+          "src": "/mods/tales-beyond-the-tomb-pineville-night-stalker/gallery_03.webp",
+          "alt": "บทสนทนาภาษาไทยกับเลนนี่ในฉากบ้านไพน์วิลล์",
+          "caption": "บทสนทนาและตัวเลือกภาษาไทยคมชัด สัดส่วนพอดีไม่ทับซ้อนบรรทัด",
+          "tag": "Dialogue"
+        },
+        {
+          "src": "/mods/tales-beyond-the-tomb-pineville-night-stalker/gallery_04.webp",
+          "alt": "หน้าตั้งค่าภาษาไทย Tales Beyond The Tomb - Pineville Night Stalker",
+          "caption": "หน้าตั้งค่าระบบและไมโครโฟนแปลภาษาไทยครบทุกเมนู",
+          "tag": "Settings"
+        },
+        {
+          "src": "/mods/tales-beyond-the-tomb-pineville-night-stalker/gallery_05.webp",
+          "alt": "หน้าจอวันที่เปิดฉากภาษาไทย",
+          "caption": "หน้าจอแสดงวันที่และเวลาเปิดฉากภาษาไทยสะอาดคมชัด",
+          "tag": "Intro"
+        },
+        {
+          "src": "/mods/tales-beyond-the-tomb-pineville-night-stalker/gallery_06.webp",
+          "alt": "ข้อความความคิดตัวละครในออฟฟิศตอนดึก",
+          "caption": "ซับข้อความความคิดตัวละครระหว่างสำรวจในฉากออฟฟิศ",
+          "tag": "Gameplay"
+        },
+        {
+          "src": "/mods/tales-beyond-the-tomb-pineville-night-stalker/gallery_07.webp",
+          "alt": "ข้อความโต้ตอบวัตถุภาษาไทยในเกม",
+          "caption": "การแสดงผลข้อความโต้ตอบวัตถุภาษาไทยในเกมจริง",
+          "tag": "Gameplay"
+        }
+      ]
+    },
+    "specs": {
+      "version": "v1.0",
+      "aiModel": "Gemini 4 Neon / Hydrogen",
+      "fontUsed": "Niramit Bold (Static SDFAA + PUA)",
+      "translatedLines": "792 ข้อความ (100%)",
+      "coveragePercent": 100,
+      "engine": "Unity 2023.1 (IL2CPP + BepInEx 6)",
+      "fileSize": "32.90 MB",
+      "releasedAt": "3 ธ.ค. 2026",
+      "updatedAt": "3 ธ.ค. 2026",
+      "supportedGamePlatform": "Steam (PC)"
+    },
+    "stores": [
+      {
+        "platform": "steam",
+        "label": "Steam (PC — เล่นฟรี)",
+        "url": "https://store.steampowered.com/app/3288180/Tales_Beyond_The_Tomb__Pineville_Night_Stalker/",
+        "steamAppId": 3288180
+      }
+    ],
+    "files": [
+      {
+        "id": "tbtt-pineville-thaimod-v1-0",
+        "fileName": "TBTT_PinevilleNightStalker_ThaiMod_v1.0.zip",
+        "label": "Steam PC (v1.0)",
+        "version": "v1.0",
+        "size": "32.90 MB",
+        "uploadedAt": "3 ธ.ค. 2026",
+        "sha256": "ae35c37f08364b3aa4668c4be834c0da0f55e78079f53d52fb5c2d84c1f052d7",
+        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/tbtt-pineville-night-stalker-v1.0/TBTT_PinevilleNightStalker_ThaiMod_v1.0.zip",
+        "primaryHost": "GitHub Releases",
+        "backupUrl": "https://drive.google.com/open?id=1azJdp1ZRcSaoufKTeVqLhc2XJxF0fux0",
+        "backupHost": "Google Drive",
+        "installNote": "เปิดเข้าไปในโฟลเดอร์ TBTT_Pineville_ThaiMod แล้วลากไฟล์และโฟลเดอร์ทั้งหมดข้างในไปวางลงในโฟลเดอร์หลักของเกมได้เลย"
+      }
+    ],
+    "fallbackSteam": {
+      "name": "Tales Beyond The Tomb - Pineville Night Stalker",
+      "releaseDate": "20 พ.ย. 2024",
+      "developers": [
+        "616 GAMES"
+      ],
+      "publishers": [
+        "616 GAMES"
+      ],
+      "genres": [
+        "สยองขวัญ",
+        "อินดี้",
+        "ผจญภัย"
+      ],
+      "shortDescription": "หลังการเสียชีวิตอย่างกะทันหันของแม่ เมแกนได้รับข้อความเรื่องมรดกปริศนาที่เมืองไพน์วิลล์ เธอออกเดินทางพร้อมเลนนี่เพื่อนร่วมงาน ทว่าการเดินทางที่ควรจะเรียบง่ายกลับกลายเป็นฝันร้ายที่เต็มไปด้วยอันตรายและการหลอกลวง",
+      "minimumSpecs": [
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 8 64-bit ขึ้นไป"
+        },
+        {
+          "label": "โปรเซสเซอร์",
+          "value": "AMD Ryzen 5 4500 / Intel Core i3"
+        },
+        {
+          "label": "หน่วยความจำ",
+          "value": "แรม 8 GB"
+        },
+        {
+          "label": "กราฟิกส์",
+          "value": "NVIDIA GeForce RTX 2060"
+        },
+        {
+          "label": "พื้นที่จัดเก็บข้อมูล",
+          "value": "พื้นที่ว่าง 13 GB"
+        }
+      ],
+      "recommendedSpecs": [
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 10 64-bit"
+        },
+        {
+          "label": "โปรเซสเซอร์",
+          "value": "AMD Ryzen 7 5700 / Intel Core i5"
+        },
+        {
+          "label": "หน่วยความจำ",
+          "value": "แรม 12 GB"
+        },
+        {
+          "label": "กราฟิกส์",
+          "value": "NVIDIA GeForce RTX 3060"
+        },
+        {
+          "label": "พื้นที่จัดเก็บข้อมูล",
+          "value": "พื้นที่ว่าง 13 GB"
+        }
+      ]
+    }
+  },
+  {
     "slug": "dome-keeper",
     "gameTitle": "Dome Keeper",
     "thaiTitle": "Dome Keeper ม็อดภาษาไทย (โดมคีปเปอร์)",
