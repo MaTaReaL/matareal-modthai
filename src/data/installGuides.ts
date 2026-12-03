@@ -582,4 +582,42 @@ export const INSTALL_GUIDES: Record<string, ModInstallGuide> = {
     "HighOnLife2.exe",
     true
   ),
+  "dome-keeper": {
+    zipSourceHint: "เลือกดาวน์โหลดไฟล์ให้ตรงแพลตฟอร์ม: Steam/GOG/Epic ใช้ไฟล์ ZIP วางตรงใน mods/ (ไม่ต้องแตกไฟล์) | Xbox Game Pass แตกไฟล์แล้วเปิดโฟลเดอร์ DomeKeeper_Xbox_ThaiMod/",
+    platforms: [
+      {
+        platformLabel: "Steam / GOG / Epic (PC)",
+        howToOpen: "Steam: คลิกขวาเกม → จัดการ → เปิดหาไฟล์ภายในเครื่อง (GOG / Epic: เปิดโฟลเดอร์ติดตั้งเกม)",
+        rootFolderHint: "โฟลเดอร์หลักของเกม — วางไฟล์ ZIP ทั้งไฟล์ลงในโฟลเดอร์ mods/ (ไม่ต้องแตกไฟล์)",
+        dragSummary: "1 ไฟล์ ZIP (ไม่ต้องแตกไฟล์)",
+        dragItems: [{ name: "DK_PC_Steam_GOG_ThaiMod_v1.0.zip", type: "file" }],
+        tree: [
+          { name: "DomeKeeper.exe", type: "file", role: "anchor", badge: "จุดสังเกต" },
+          {
+            name: "mods/DK_PC_Steam_GOG_ThaiMod_v1.0.zip",
+            type: "file",
+            role: "mod",
+            badge: "วางทั้งไฟล์ ZIP ที่นี่",
+            note: "วางไฟล์ ZIP ในโฟลเดอร์ mods/ โดยไม่ต้องแตกไฟล์ แล้วเข้าเกมไปที่ Options → Game → Languages → เลือก ภาษาไทย",
+          },
+        ],
+      },
+      {
+        platformLabel: "Xbox Game Pass (PC)",
+        howToOpen: "แอป Xbox: จัดการ → ไฟล์ → เรียกดู",
+        rootFolderHint: "แตกไฟล์ ZIP แล้วเปิดเข้าไปในโฟลเดอร์ DomeKeeper_Xbox_ThaiMod/ เพื่อคัดลอกโฟลเดอร์ Content/ มาวางทับ",
+        dragSummary: "1 โฟลเดอร์ (Content/)",
+        dragItems: [{ name: "Content/", type: "dir" }],
+        tree: [
+          {
+            name: "Content/",
+            type: "dir",
+            role: "mod",
+            badge: "วางทับ / รวมที่นี่",
+            note: "แนะนำให้สำรอง boot.hvp และ data.hvp เดิมก่อนวางทับ แล้วเข้าเกมไปที่ Options → Game → Languages → เลือก ภาษาไทย",
+          },
+        ],
+      },
+    ],
+  },
 };

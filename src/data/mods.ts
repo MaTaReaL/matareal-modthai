@@ -9,6 +9,232 @@ import type { ModEntry } from "./types";
  */
 export const MODS: ModEntry[] = [
   {
+    "slug": "dome-keeper",
+    "gameTitle": "Dome Keeper",
+    "thaiTitle": "Dome Keeper ม็อดภาษาไทย (โดมคีปเปอร์)",
+    "shortDescription": "Dome Keeper (โดมคีปเปอร์) - ม็อดภาษาไทย 100% แปลครบ 2,168 ข้อความ + โลโก้ไทย | รองรับ : Steam / GOG / Epic / Xbox Game Pass",
+    "overview": "ม็อดแปลภาษาไทยฉบับสมบูรณ์สำหรับเกม Dome Keeper (โดมคีปเปอร์) แปลครบ 100% จำนวน 2,168 รายการ ครอบคลุมเมนูหลัก, หน้าตั้งค่า, ชุดอุปกรณ์ (Loadout), โดมทั้ง 4 แบบ, ผู้พิทักษ์ทั้ง 4 สาย, อัปเกรดและอุปกรณ์เสริมทั้งหมด, ภารกิจกิลด์, โหมดล่าเรลิก, โหมดเกียรติยศ และโหมดปะทะ ใช้ฟอนต์ Aksaramatee ที่ติดมากับตัวเกมร่วมกับระบบเรนเดอร์ HarfBuzz ของ Godot 4.3 สระและวรรณยุกต์ตรงตำแหน่งสวยงาม พร้อมปรับแต่งโลโก้ภาษาไทย 'โดม คีปเปอร์' ทั้งหน้าเมนูหลักและหน้าสรุปผล หลังติดตั้งให้เข้าเมนู Options → Game → Languages แล้วเลือก 'ภาษาไทย'",
+    "features": [
+      "แปลครบ 100% จำนวน 2,168 รายการ: เมนูหลัก, หน้าตั้งค่า, ชุดอุปกรณ์, โดมทั้ง 4 แบบ, ผู้พิทักษ์ทั้ง 4 สาย, อัปเกรดทั้งหมด และโหมดการเล่นทุกโหมด",
+      "ปลดล็อกเมนูภาษาไทยอย่างเป็นทางการในเกม สามารถสลับภาษาไทยและอังกฤษได้ตลอดเวลาผ่าน Options → Game → Languages",
+      "ใช้ฟอนต์ Aksaramatee ในตัวเกมร่วมกับ HarfBuzz ของ Godot 4.3 สระและวรรณยุกต์ตรงเป๊ะ ไม่ลอยไม่ซ้อน",
+      "โลโก้เกมภาษาไทย 'โดม คีปเปอร์' สไตล์โครเมียมทองอำพันเข้ากับต้นฉบับ ทั้งหน้า Title Screen และหน้าสรุปผล",
+      "รองรับครบทุกแพลตฟอร์ม PC: Steam / GOG / Epic Games (ไฟล์เดียววางใน mods/ ไม่ทับไฟล์เกม) และ Xbox Game Pass (PC)"
+    ],
+    "installSteps": [
+      "สำหรับ Steam / GOG / Epic: ดาวน์โหลด DK_PC_Steam_GOG_ThaiMod_v1.0.zip (ไม่ต้องแตกไฟล์) แล้วนำไปวางในโฟลเดอร์ mods ของตัวเกม",
+      "สำหรับ Xbox Game Pass: แตกไฟล์ DK_XboxGamePass_ThaiMod_v1.0.zip สำรอง boot.hvp และ data.hvp เดิมไว้ก่อน แล้วลากโฟลเดอร์ Content จาก DomeKeeper_Xbox_ThaiMod มาวางทับโฟลเดอร์หลักของเกม",
+      "เปิดเกม → เข้า Options → Game → Languages → เลือก 'ภาษาไทย' (ตัวเกมไม่ได้ตั้งภาษาไทยเป็นค่าเริ่มต้นอัตโนมัติ)"
+    ],
+    "installPathExample": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Dome Keeper\\mods\\ หรือ C:\\XboxGames\\Dome Keeper\\",
+    "uninstallNote": "Steam / GOG / Epic: ลบไฟล์ DK_PC_Steam_GOG_ThaiMod_v1.0.zip ออกจากโฟลเดอร์ mods | Xbox Game Pass: นำ boot.hvp และ data.hvp ที่สำรองไว้กลับมาวางทับ หรือกด Verify and Repair ในแอป Xbox",
+    "credits": [
+      {
+        "role": "Thai Localization & Logo Design",
+        "name": "MaTaReaL"
+      },
+      {
+        "role": "AI Translation Model",
+        "name": "Gemini 4 Neon"
+      },
+      {
+        "role": "Thai Font",
+        "name": "Aksaramatee (Built-in Game Font)"
+      }
+    ],
+    "genres": [
+      "อินดี้",
+      "แอ็กชัน",
+      "โร้กไลค์",
+      "ขุดแร่",
+      "ป้องกันฐาน"
+    ],
+    "critics": {
+      "metacriticSlug": "dome-keeper",
+      "metacriticScore": 76,
+      "metacriticUrl": "https://www.metacritic.com/game/dome-keeper/",
+      "openCriticScore": 78,
+      "openCriticTier": "Strong",
+      "openCriticUrl": "https://opencritic.com/game/13726/dome-keeper"
+    },
+    "releasedOrder": "2026-12-03",
+    "estimatedPriceThb": 369,
+    "tags": [
+      "แปลภาษาไทย 100%",
+      "2,168 ข้อความ",
+      "โลโก้ภาษาไทย",
+      "Godot 4.3",
+      "Steam",
+      "Xbox Game Pass"
+    ],
+    "seoKeywords": [
+      "Dome Keeper ม็อดไทย",
+      "Dome Keeper ม็อดภาษาไทย",
+      "Dome Keeper แปลไทย",
+      "โดมคีปเปอร์ ม็อดไทย",
+      "MaTaReaL ม็อดไทย"
+    ],
+    "nexusModUrl": "https://www.nexusmods.com/domekeeper/mods/3",
+    "media": {
+      "header": "/mods/dome-keeper/header.webp",
+      "cover": "/mods/dome-keeper/cover.webp",
+      "ogImage": "/mods/dome-keeper/og-share.jpg",
+      "gallery": [
+        {
+          "src": "/mods/dome-keeper/cover.webp",
+          "alt": "ภาพปกม็อดภาษาไทย Dome Keeper",
+          "caption": "ภาพปกม็อดภาษาไทย Dome Keeper (โดมคีปเปอร์)",
+          "tag": "Cover"
+        },
+        {
+          "src": "/mods/dome-keeper/gallery_02.webp",
+          "alt": "หน้าเมนูหลักภาษาไทย Dome Keeper",
+          "caption": "หน้าเมนูหลักพร้อมโลโก้ภาษาไทย โดม คีปเปอร์",
+          "tag": "Main Menu"
+        },
+        {
+          "src": "/mods/dome-keeper/gallery_03.webp",
+          "alt": "หน้าตั้งค่าภาษาไทย Dome Keeper",
+          "caption": "หน้าตั้งค่าและการเลือกภาษาไทยในเกม",
+          "tag": "Settings"
+        },
+        {
+          "src": "/mods/dome-keeper/gallery_04.webp",
+          "alt": "หน้าตั้งค่าการควบคุมภาษาไทย Dome Keeper",
+          "caption": "หน้าตั้งค่าการควบคุมภาษาไทยอ่านคมชัด",
+          "tag": "Controls"
+        },
+        {
+          "src": "/mods/dome-keeper/gallery_05.webp",
+          "alt": "เมนูหยุดชั่วคราวภาษาไทย Dome Keeper",
+          "caption": "เมนูหยุดชั่วคราวภาษาไทยครบทุกปุ่ม",
+          "tag": "Pause Menu"
+        },
+        {
+          "src": "/mods/dome-keeper/gallery_06.webp",
+          "alt": "ภาพเกมเพลย์ภาษาไทย Dome Keeper",
+          "caption": "การแสดงผลข้อความแนะนำภาษาไทยระหว่างเล่นจริง",
+          "tag": "Gameplay"
+        }
+      ]
+    },
+    "specs": {
+      "version": "v1.0",
+      "aiModel": "Gemini 4 Neon",
+      "fontUsed": "Aksaramatee",
+      "translatedLines": "2,168 ข้อความ (100%)",
+      "coveragePercent": 100,
+      "engine": "Godot 4.3 (ModLoader / Seaven HVP)",
+      "fileSize": "2.97 MB (PC) / 573.92 MB (Xbox)",
+      "releasedAt": "3 ธ.ค. 2026",
+      "updatedAt": "3 ธ.ค. 2026",
+      "supportedGamePlatform": "Steam / GOG / Epic / Xbox Game Pass (PC)"
+    },
+    "stores": [
+      {
+        "platform": "steam",
+        "label": "Steam (PC)",
+        "url": "https://store.steampowered.com/app/1637320/Dome_Keeper/",
+        "steamAppId": 1637320
+      },
+      {
+        "platform": "xbox",
+        "label": "Xbox / Game Pass (PC)",
+        "url": "https://www.xbox.com/th-TH/games/store/dome-keeper/9P8XKV2D5DZ5"
+      }
+    ],
+    "files": [
+      {
+        "id": "dk-pc-thaimod-v1-0",
+        "fileName": "DK_PC_Steam_GOG_ThaiMod_v1.0.zip",
+        "label": "Steam / GOG / Epic (v1.0)",
+        "version": "v1.0",
+        "size": "2.97 MB",
+        "uploadedAt": "3 ธ.ค. 2026",
+        "sha256": "144e99cca3fb346b4b392669db2ff0ea0bd36dc3cd4bff91806385eb8a170a42",
+        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/dome-keeper-v1.0/DK_PC_Steam_GOG_ThaiMod_v1.0.zip",
+        "primaryHost": "GitHub Releases",
+        "backupUrl": "https://drive.google.com/open?id=1gl4DdN3-3rsmTuevFNf-bsIKnFxjx4YC",
+        "backupHost": "Google Drive",
+        "installNote": "วางไฟล์ ZIP นี้ในโฟลเดอร์ mods ของตัวเกมได้เลย (ไม่ต้องแตกไฟล์) จากนั้นเข้า Options → Game → Languages เพื่อเลือก 'ภาษาไทย'"
+      },
+      {
+        "id": "dk-xbox-thaimod-v1-0",
+        "fileName": "DK_XboxGamePass_ThaiMod_v1.0.zip",
+        "label": "Xbox Game Pass PC (v1.0)",
+        "version": "v1.0",
+        "size": "573.92 MB",
+        "uploadedAt": "3 ธ.ค. 2026",
+        "sha256": "9d6ba5f1a5b62499708503df7d91fb541f47d56edfb5639d2ed19ea9a2b50af3",
+        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/dome-keeper-v1.0/DK_XboxGamePass_ThaiMod_v1.0.zip",
+        "primaryHost": "GitHub Releases",
+        "backupUrl": "https://drive.google.com/open?id=1IqoBZ7t7J8j-4FNXGGRLWbgVaDbQ1B2O",
+        "backupHost": "Google Drive",
+        "installNote": "แตกไฟล์แล้วลากโฟลเดอร์ Content จากใน DomeKeeper_Xbox_ThaiMod ไปวางทับในโฟลเดอร์หลักของเกม (สำรองไฟล์เดิมก่อน) จากนั้นเข้า Options → Game → Languages เพื่อเลือก 'ภาษาไทย'"
+      }
+    ],
+    "fallbackSteam": {
+      "name": "Dome Keeper",
+      "releaseDate": "27 ก.ย. 2022",
+      "developers": [
+        "Bippinbits"
+      ],
+      "publishers": [
+        "Raw Fury"
+      ],
+      "genres": [
+        "อินดี้",
+        "แอ็กชัน",
+        "ผจญภัย"
+      ],
+      "shortDescription": "ขุดเจาะใต้พิภพต่างดาวเพื่อสะสมทรัพยากรล้ำค่า แล้วรีบกลับขึ้นมารับมือคลื่นมอนสเตอร์ที่บุกโจมตีโดมของคุณในเกมแอ็กชันโร้กไลค์สุดเข้มข้น",
+      "minimumSpecs": [
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 7 64-bit ขึ้นไป"
+        },
+        {
+          "label": "โปรเซสเซอร์",
+          "value": "2.5 GHz Dual Core"
+        },
+        {
+          "label": "หน่วยความจำ",
+          "value": "แรม 4 GB"
+        },
+        {
+          "label": "กราฟิกส์",
+          "value": "รองรับ OpenGL 3.3"
+        },
+        {
+          "label": "พื้นที่จัดเก็บข้อมูล",
+          "value": "พื้นที่ว่าง 1 GB"
+        }
+      ],
+      "recommendedSpecs": [
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 10 64-bit"
+        },
+        {
+          "label": "โปรเซสเซอร์",
+          "value": "3.0 GHz Quad Core"
+        },
+        {
+          "label": "หน่วยความจำ",
+          "value": "แรม 8 GB"
+        },
+        {
+          "label": "กราฟิกส์",
+          "value": "รองรับ OpenGL 3.3"
+        },
+        {
+          "label": "พื้นที่จัดเก็บข้อมูล",
+          "value": "พื้นที่ว่าง 1 GB"
+        }
+      ]
+    }
+  },
+  {
     "slug": "high-on-life-2",
     "gameTitle": "High On Life 2",
     "thaiTitle": "High On Life 2 ม็อดภาษาไทย",
@@ -173,23 +399,60 @@ export const MODS: ModEntry[] = [
     "fallbackSteam": {
       "name": "High On Life 2",
       "releaseDate": "13 ก.พ. 2026",
-      "developers": ["Squanch Games, Inc."],
-      "publishers": ["Squanch Games, Inc."],
-      "genres": ["แอ็กชัน", "ผจญภัย"],
+      "developers": [
+        "Squanch Games, Inc."
+      ],
+      "publishers": [
+        "Squanch Games, Inc."
+      ],
+      "genres": [
+        "แอ็กชัน",
+        "ผจญภัย"
+      ],
       "shortDescription": "ภาคต่อเกมชูตเตอร์ไซไฟตลกร้ายสุดปั่นจาก Squanch Games กลับมาพร้อมปืนพูดได้แก๊งใหม่ สเก็ตบอร์ดสุดซิ่ง และแผนสมคบคิดบริษัทยาเอเลี่ยนที่กำลังจะนำมนุษย์ไปอัดเม็ดขายทั่วกาแล็กซี",
       "minimumSpecs": [
-        { "label": "ระบบปฏิบัติการ", "value": "Windows 10 64-bit" },
-        { "label": "โปรเซสเซอร์", "value": "Intel Core i7-8700K / AMD Ryzen 5 1600X" },
-        { "label": "หน่วยความจำ", "value": "แรม 8 GB" },
-        { "label": "กราฟิกส์", "value": "NVIDIA GeForce GTX 1060 6 GB / AMD Radeon RX 5600 XT 6 GB" },
-        { "label": "พื้นที่จัดเก็บข้อมูล", "value": "พื้นที่ว่าง 115 GB (SSD)" }
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 10 64-bit"
+        },
+        {
+          "label": "โปรเซสเซอร์",
+          "value": "Intel Core i7-8700K / AMD Ryzen 5 1600X"
+        },
+        {
+          "label": "หน่วยความจำ",
+          "value": "แรม 8 GB"
+        },
+        {
+          "label": "กราฟิกส์",
+          "value": "NVIDIA GeForce GTX 1060 6 GB / AMD Radeon RX 5600 XT 6 GB"
+        },
+        {
+          "label": "พื้นที่จัดเก็บข้อมูล",
+          "value": "พื้นที่ว่าง 115 GB (SSD)"
+        }
       ],
       "recommendedSpecs": [
-        { "label": "ระบบปฏิบัติการ", "value": "Windows 10 64-bit" },
-        { "label": "โปรเซสเซอร์", "value": "Intel Core i7-13700KF" },
-        { "label": "หน่วยความจำ", "value": "แรม 32 GB" },
-        { "label": "กราฟิกส์", "value": "NVIDIA GeForce RTX 4080 16 GB" },
-        { "label": "พื้นที่จัดเก็บข้อมูล", "value": "พื้นที่ว่าง 115 GB (SSD)" }
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 10 64-bit"
+        },
+        {
+          "label": "โปรเซสเซอร์",
+          "value": "Intel Core i7-13700KF"
+        },
+        {
+          "label": "หน่วยความจำ",
+          "value": "แรม 32 GB"
+        },
+        {
+          "label": "กราฟิกส์",
+          "value": "NVIDIA GeForce RTX 4080 16 GB"
+        },
+        {
+          "label": "พื้นที่จัดเก็บข้อมูล",
+          "value": "พื้นที่ว่าง 115 GB (SSD)"
+        }
       ]
     }
   },
@@ -333,23 +596,61 @@ export const MODS: ModEntry[] = [
     "fallbackSteam": {
       "name": "Small Spaces",
       "releaseDate": "27 พ.ค. 2025",
-      "developers": ["smilestone games"],
-      "publishers": ["Pretty Soon"],
-      "genres": ["แคชชวล", "จำลองสถานการณ์", "เล่นระหว่างพัฒนา"],
+      "developers": [
+        "smilestone games"
+      ],
+      "publishers": [
+        "Pretty Soon"
+      ],
+      "genres": [
+        "แคชชวล",
+        "จำลองสถานการณ์",
+        "เล่นระหว่างพัฒนา"
+      ],
       "shortDescription": "เกมตกแต่งภายในสุดผ่อนคลายที่ชวนคุณเนรมิตอพาร์ตเมนต์ขนาดกะทัดรัดในโตเกียว เบอร์ลิน นิวยอร์ก และซานฟรานซิสโก ให้กลายเป็นพื้นที่แสนอบอุ่น พร้อมโหมดสร้างสรรค์และโหมดแกะกล่อง",
       "minimumSpecs": [
-        { "label": "ระบบปฏิบัติการ", "value": "Windows 10 64-bit" },
-        { "label": "โปรเซสเซอร์", "value": "Intel Core i3-8100 / AMD Ryzen 3" },
-        { "label": "หน่วยความจำ", "value": "แรม 8 GB" },
-        { "label": "กราฟิกส์", "value": "NVIDIA GeForce GTX 1080 / AMD Radeon RX Vega 64" },
-        { "label": "พื้นที่จัดเก็บข้อมูล", "value": "พื้นที่ว่าง 10 GB" }
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 10 64-bit"
+        },
+        {
+          "label": "โปรเซสเซอร์",
+          "value": "Intel Core i3-8100 / AMD Ryzen 3"
+        },
+        {
+          "label": "หน่วยความจำ",
+          "value": "แรม 8 GB"
+        },
+        {
+          "label": "กราฟิกส์",
+          "value": "NVIDIA GeForce GTX 1080 / AMD Radeon RX Vega 64"
+        },
+        {
+          "label": "พื้นที่จัดเก็บข้อมูล",
+          "value": "พื้นที่ว่าง 10 GB"
+        }
       ],
       "recommendedSpecs": [
-        { "label": "ระบบปฏิบัติการ", "value": "Windows 10 64-bit" },
-        { "label": "โปรเซสเซอร์", "value": "Intel Core i5-8600 / AMD Ryzen 5 3600" },
-        { "label": "หน่วยความจำ", "value": "แรม 16 GB" },
-        { "label": "กราฟิกส์", "value": "NVIDIA GeForce RTX 2060 / AMD Radeon RX 5600" },
-        { "label": "พื้นที่จัดเก็บข้อมูล", "value": "พื้นที่ว่าง 10 GB" }
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 10 64-bit"
+        },
+        {
+          "label": "โปรเซสเซอร์",
+          "value": "Intel Core i5-8600 / AMD Ryzen 5 3600"
+        },
+        {
+          "label": "หน่วยความจำ",
+          "value": "แรม 16 GB"
+        },
+        {
+          "label": "กราฟิกส์",
+          "value": "NVIDIA GeForce RTX 2060 / AMD Radeon RX 5600"
+        },
+        {
+          "label": "พื้นที่จัดเก็บข้อมูล",
+          "value": "พื้นที่ว่าง 10 GB"
+        }
       ]
     }
   },
@@ -541,23 +842,64 @@ export const MODS: ModEntry[] = [
     "fallbackSteam": {
       "name": "Hela: of Mice & Magic",
       "releaseDate": "1 ธ.ค. 2026",
-      "developers": ["Windup"],
-      "publishers": ["Knights Peak", "Boltray Games (China)", "Shochiku"],
-      "genres": ["แอ็คชัน", "ผจญภัย", "แคชชวล", "อินดี้"],
+      "developers": [
+        "Windup"
+      ],
+      "publishers": [
+        "Knights Peak",
+        "Boltray Games (China)",
+        "Shochiku"
+      ],
+      "genres": [
+        "แอ็คชัน",
+        "ผจญภัย",
+        "แคชชวล",
+        "อินดี้"
+      ],
       "shortDescription": "สวมบทหนูน้อยผู้กล้าหาญคู่หูของแม่มด ออกสำรวจดินแดนสวีเดนตอนเหนืออันแสนอบอุ่น แก้ปริศนา ปรุงยาวิเศษ และช่วยฟื้นฟูธรรมชาติในโหมดเล่นเดี่ยวหรือ Co-op สูงสุด 4 คน",
       "minimumSpecs": [
-        { "label": "ระบบปฏิบัติการ", "value": "Windows 10 64-bit" },
-        { "label": "โปรเซสเซอร์", "value": "Intel Core i5-8600K / AMD Ryzen 5 2600" },
-        { "label": "หน่วยความจำ", "value": "แรม 16 GB" },
-        { "label": "กราฟิกส์", "value": "NVIDIA GeForce GTX 1060 6GB / AMD Radeon RX 580 8GB" },
-        { "label": "พื้นที่จัดเก็บข้อมูล", "value": "พื้นที่ว่าง 15 GB" }
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 10 64-bit"
+        },
+        {
+          "label": "โปรเซสเซอร์",
+          "value": "Intel Core i5-8600K / AMD Ryzen 5 2600"
+        },
+        {
+          "label": "หน่วยความจำ",
+          "value": "แรม 16 GB"
+        },
+        {
+          "label": "กราฟิกส์",
+          "value": "NVIDIA GeForce GTX 1060 6GB / AMD Radeon RX 580 8GB"
+        },
+        {
+          "label": "พื้นที่จัดเก็บข้อมูล",
+          "value": "พื้นที่ว่าง 15 GB"
+        }
       ],
       "recommendedSpecs": [
-        { "label": "ระบบปฏิบัติการ", "value": "Windows 11 64-bit" },
-        { "label": "โปรเซสเซอร์", "value": "Intel Core i7-12700K / AMD Ryzen 7 7800X3D" },
-        { "label": "หน่วยความจำ", "value": "แรม 16 GB" },
-        { "label": "กราฟิกส์", "value": "NVIDIA GeForce RTX 3070 / AMD Radeon RX 6700 XT" },
-        { "label": "พื้นที่จัดเก็บข้อมูล", "value": "พื้นที่ว่าง 15 GB" }
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 11 64-bit"
+        },
+        {
+          "label": "โปรเซสเซอร์",
+          "value": "Intel Core i7-12700K / AMD Ryzen 7 7800X3D"
+        },
+        {
+          "label": "หน่วยความจำ",
+          "value": "แรม 16 GB"
+        },
+        {
+          "label": "กราฟิกส์",
+          "value": "NVIDIA GeForce RTX 3070 / AMD Radeon RX 6700 XT"
+        },
+        {
+          "label": "พื้นที่จัดเก็บข้อมูล",
+          "value": "พื้นที่ว่าง 15 GB"
+        }
       ]
     }
   },
@@ -739,11 +1081,25 @@ export const MODS: ModEntry[] = [
     "installPathExample": "Steam\\steamapps\\common\\Moving Out 2\\ หรือ C:\\XboxGames\\Moving Out 2\\Content\\",
     "uninstallNote": "ลบ winhttp.dll, doorstop_config.ini, .doorstop_version, โฟลเดอร์ dotnet และ BepInEx ออกจากโฟลเดอร์หลักของเกม",
     "credits": [
-      { "role": "Thai Localization & Modding", "name": "MaTaReaL" },
-      { "role": "AI Translation Model", "name": "Gemini 4 Neon" },
-      { "role": "Thai Font", "name": "Mitr (SIL Open Font License 1.1)" }
+      {
+        "role": "Thai Localization & Modding",
+        "name": "MaTaReaL"
+      },
+      {
+        "role": "AI Translation Model",
+        "name": "Gemini 4 Neon"
+      },
+      {
+        "role": "Thai Font",
+        "name": "Mitr (SIL Open Font License 1.1)"
+      }
     ],
-    "genres": ["ปาร์ตี้", "แอ็กชัน", "จำลองสถานการณ์", "ผจญภัย"],
+    "genres": [
+      "ปาร์ตี้",
+      "แอ็กชัน",
+      "จำลองสถานการณ์",
+      "ผจญภัย"
+    ],
     "critics": {
       "metacriticSlug": "moving-out-2",
       "metacriticScore": 80,
@@ -754,7 +1110,13 @@ export const MODS: ModEntry[] = [
     },
     "releasedOrder": "2026-11-28",
     "estimatedPriceThb": 900,
-    "tags": ["แปลภาษาไทย 100%", "2,629 ข้อความ", "ฟอนต์ Mitr", "Unity IL2CPP", "Steam / Xbox Game Pass (PC)"],
+    "tags": [
+      "แปลภาษาไทย 100%",
+      "2,629 ข้อความ",
+      "ฟอนต์ Mitr",
+      "Unity IL2CPP",
+      "Steam / Xbox Game Pass (PC)"
+    ],
     "seoKeywords": [
       "Moving Out 2 ม็อดไทย",
       "Moving Out 2 ม็อดภาษาไทย",
@@ -768,12 +1130,42 @@ export const MODS: ModEntry[] = [
       "cover": "/mods/moving-out-2/cover.webp",
       "ogImage": "/mods/moving-out-2/og-share.jpg",
       "gallery": [
-        { "src": "/mods/moving-out-2/cover.webp", "alt": "ภาพปกม็อดภาษาไทย Moving Out 2", "caption": "ภาพปกม็อดภาษาไทย Moving Out 2", "tag": "Cover" },
-        { "src": "/mods/moving-out-2/gallery-01.webp", "alt": "ตัวอย่างเกม Moving Out 2 ภาษาไทย 1", "caption": "ตัวอย่างม็อดภาษาไทยในเกม", "tag": "Gameplay" },
-        { "src": "/mods/moving-out-2/gallery-02.webp", "alt": "ตัวอย่างเกม Moving Out 2 ภาษาไทย 2", "caption": "ตัวอย่างม็อดภาษาไทยในเกม", "tag": "Gameplay" },
-        { "src": "/mods/moving-out-2/gallery-03.webp", "alt": "ตัวอย่างเกม Moving Out 2 ภาษาไทย 3", "caption": "ตัวอย่างม็อดภาษาไทยในเกม", "tag": "Gameplay" },
-        { "src": "/mods/moving-out-2/gallery-04.webp", "alt": "ตัวอย่างเกม Moving Out 2 ภาษาไทย 4", "caption": "ตัวอย่างม็อดภาษาไทยในเกม", "tag": "Gameplay" },
-        { "src": "/mods/moving-out-2/gallery-05.webp", "alt": "ตัวอย่างเกม Moving Out 2 ภาษาไทย 5", "caption": "ตัวอย่างม็อดภาษาไทยในเกม", "tag": "Gameplay" }
+        {
+          "src": "/mods/moving-out-2/cover.webp",
+          "alt": "ภาพปกม็อดภาษาไทย Moving Out 2",
+          "caption": "ภาพปกม็อดภาษาไทย Moving Out 2",
+          "tag": "Cover"
+        },
+        {
+          "src": "/mods/moving-out-2/gallery-01.webp",
+          "alt": "ตัวอย่างเกม Moving Out 2 ภาษาไทย 1",
+          "caption": "ตัวอย่างม็อดภาษาไทยในเกม",
+          "tag": "Gameplay"
+        },
+        {
+          "src": "/mods/moving-out-2/gallery-02.webp",
+          "alt": "ตัวอย่างเกม Moving Out 2 ภาษาไทย 2",
+          "caption": "ตัวอย่างม็อดภาษาไทยในเกม",
+          "tag": "Gameplay"
+        },
+        {
+          "src": "/mods/moving-out-2/gallery-03.webp",
+          "alt": "ตัวอย่างเกม Moving Out 2 ภาษาไทย 3",
+          "caption": "ตัวอย่างม็อดภาษาไทยในเกม",
+          "tag": "Gameplay"
+        },
+        {
+          "src": "/mods/moving-out-2/gallery-04.webp",
+          "alt": "ตัวอย่างเกม Moving Out 2 ภาษาไทย 4",
+          "caption": "ตัวอย่างม็อดภาษาไทยในเกม",
+          "tag": "Gameplay"
+        },
+        {
+          "src": "/mods/moving-out-2/gallery-05.webp",
+          "alt": "ตัวอย่างเกม Moving Out 2 ภาษาไทย 5",
+          "caption": "ตัวอย่างม็อดภาษาไทยในเกม",
+          "tag": "Gameplay"
+        }
       ]
     },
     "specs": {
@@ -789,10 +1181,27 @@ export const MODS: ModEntry[] = [
       "supportedGamePlatform": "Steam / Xbox Game Pass (PC)"
     },
     "stores": [
-      { "platform": "steam", "label": "Steam (PC)", "url": "https://store.steampowered.com/app/1641700/Moving_Out_2/", "steamAppId": 1641700 },
-      { "platform": "xbox", "label": "Xbox / Game Pass (PC)", "url": "https://www.xbox.com/th-TH/games/store/moving-out-2/9p88k6nqw12h" },
-      { "platform": "playstation", "label": "PlayStation Store (PS5 / PS4)", "url": "https://store.playstation.com/en-th/product/EP4064-PPSA07433_00-MOVINGOUT2000000" },
-      { "platform": "nintendo", "label": "Nintendo Switch", "url": "https://www.nintendo.com/us/store/products/moving-out-2-switch/" }
+      {
+        "platform": "steam",
+        "label": "Steam (PC)",
+        "url": "https://store.steampowered.com/app/1641700/Moving_Out_2/",
+        "steamAppId": 1641700
+      },
+      {
+        "platform": "xbox",
+        "label": "Xbox / Game Pass (PC)",
+        "url": "https://www.xbox.com/th-TH/games/store/moving-out-2/9p88k6nqw12h"
+      },
+      {
+        "platform": "playstation",
+        "label": "PlayStation Store (PS5 / PS4)",
+        "url": "https://store.playstation.com/en-th/product/EP4064-PPSA07433_00-MOVINGOUT2000000"
+      },
+      {
+        "platform": "nintendo",
+        "label": "Nintendo Switch",
+        "url": "https://www.nintendo.com/us/store/products/moving-out-2-switch/"
+      }
     ],
     "files": [
       {
