@@ -92,22 +92,6 @@ export function MediaStage({
                   <span>ขยายเต็มจอ</span>
                 </button>
               </div>
-
-              <figcaption className="px-4 sm:px-5 py-3 bg-[#0d0a11]/90 border-t border-white/[0.07] flex flex-wrap items-center justify-between gap-2 text-xs">
-                <div className="flex items-center gap-2 min-w-0">
-                  {img.tag && (
-                    <span className="shrink-0 px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#ff4d8d]/18 text-[#ff9ec2] border border-[#ff4d8d]/35">
-                      {img.tag}
-                    </span>
-                  )}
-                  <span className="text-[#e3dee8] font-medium leading-snug">
-                    {img.caption}
-                  </span>
-                </div>
-                <span className="shrink-0 font-mono text-[11px] text-[#8a8293]">
-                  {idx + 1} / {images.length}
-                </span>
-              </figcaption>
             </figure>
           ))}
         </div>
@@ -146,7 +130,6 @@ export function MediaStage({
                   className="object-cover"
                   priority={safeIndex === 0}
                 />
-                <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/80 to-transparent" />
               </motion.div>
             </AnimatePresence>
 
@@ -180,10 +163,7 @@ export function MediaStage({
               <Maximize2 className="w-3.5 h-3.5" />
             </button>
 
-            <div className="absolute bottom-2.5 left-2.5 right-2.5 sm:bottom-3 sm:left-3.5 sm:right-3.5 flex items-center justify-between gap-2 pointer-events-none">
-              <span className="text-[11px] sm:text-xs text-white/95 truncate px-2.5 py-0.5 rounded-md bg-black/70 border border-white/10">
-                {current.caption}
-              </span>
+            <div className="absolute bottom-2.5 right-2.5 sm:bottom-3 sm:right-3.5 flex items-center justify-end pointer-events-none">
               <span className="shrink-0 font-mono text-[11px] px-2 py-0.5 rounded-md bg-black/75 border border-white/10 text-white/95">
                 {safeIndex + 1}/{images.length}
               </span>
@@ -286,10 +266,9 @@ export function MediaStage({
 
             <div
               onClick={(e) => e.stopPropagation()}
-              className="mt-3 flex items-center gap-3 px-4 py-1.5 rounded-full bg-white/10 text-xs text-white/90"
+              className="mt-3 flex items-center px-3.5 py-1 rounded-full bg-white/10 text-xs text-white/90"
             >
-              <span>{current.caption}</span>
-              <span className="font-mono opacity-75">
+              <span className="font-mono opacity-85">
                 {safeIndex + 1}/{images.length}
               </span>
             </div>
