@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Anuphan, IBM_Plex_Sans_Thai, Plus_Jakarta_Sans } from "next/font/google";
+import { IBM_Plex_Sans_Thai, Plus_Jakarta_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import { SITE_CONFIG } from "@/data/site";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -14,9 +15,12 @@ const ibmThai = IBM_Plex_Sans_Thai({
   display: "swap",
 });
 
-const anuphan = Anuphan({
-  subsets: ["thai", "latin"],
-  weight: ["500", "600", "700"],
+const anuphan = localFont({
+  src: [
+    { path: "./fonts/Anuphan-500.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/Anuphan-600.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/Anuphan-700.woff2", weight: "700", style: "normal" },
+  ],
   variable: "--font-anuphan",
   display: "swap",
 });
