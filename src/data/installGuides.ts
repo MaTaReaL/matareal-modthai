@@ -647,4 +647,33 @@ export const INSTALL_GUIDES: Record<string, ModInstallGuide> = {
       },
     ],
   },
+  "return-to-ash": {
+    zipSourceHint: "แตกไฟล์ ZIP แล้วเปิดเข้าไปในโฟลเดอร์ ReturnToAsh_ThaiMod/ (ข้าม README.txt และ OFL_FONT_LICENSE.txt)",
+    platforms: [
+      {
+        platformLabel: "Steam (PC)",
+        howToOpen: "คลิกขวาที่เกมใน Steam → จัดการ (Manage) → เปิดหาไฟล์ภายในเครื่อง (Browse local files)",
+        rootFolderHint: "โฟลเดอร์หลักของเกม — ตำแหน่งเดียวกับ returntoash.exe",
+        dragSummary: "1 โฟลเดอร์ (game/)",
+        dragItems: [{ name: "game/", type: "dir" }],
+        tree: [
+          { name: "returntoash.exe", type: "file", role: "anchor", badge: "จุดสังเกต" },
+          { name: "renpy/", type: "dir", role: "anchor", note: "โฟลเดอร์ระบบ Ren'Py ของเกม" },
+          { name: "game/", type: "dir", role: "mod", badge: "วางทับ / รวมที่นี่", note: "วางรวมกับ game/ เดิม (ไม่ทับ archive.rpa)" },
+        ],
+      },
+      {
+        platformLabel: "Epic Games (PC)",
+        howToOpen: "คลิกจุดสามจุด (...) ข้างชื่อเกมใน Epic Games → Manage → กดไอคอนโฟลเดอร์ Installation",
+        rootFolderHint: "โฟลเดอร์หลักของเกม — ตำแหน่งเดียวกับ returntoash.exe",
+        dragSummary: "1 โฟลเดอร์ (game/)",
+        dragItems: [{ name: "game/", type: "dir" }],
+        tree: [
+          { name: "returntoash.exe", type: "file", role: "anchor", badge: "จุดสังเกต" },
+          { name: "renpy/", type: "dir", role: "anchor", note: "โฟลเดอร์ระบบ Ren'Py ของเกม" },
+          { name: "game/", type: "dir", role: "mod", badge: "วางทับ / รวมที่นี่", note: "วางรวมกับ game/ เดิม (ไม่ทับ archive.rpa)" },
+        ],
+      },
+    ],
+  },
 };

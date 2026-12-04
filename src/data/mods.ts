@@ -9,6 +9,205 @@ import type { ModEntry } from "./types";
  */
 export const MODS: ModEntry[] = [
   {
+    "slug": "return-to-ash",
+    "gameTitle": "Return to Ash",
+    "thaiTitle": "Return to Ash ม็อดภาษาไทย (คืนสู่ เถ้าธุลี)",
+    "shortDescription": "Return to Ash (คืนสู่ เถ้าธุลี) - ม็อดภาษาไทย 100% แปลครบ 4,160 ข้อความ + โลโก้ไทย | รองรับ : Steam / Epic Games",
+    "overview": "ม็อดแปลภาษาไทยฉบับสมบูรณ์ 100% สำหรับเกม Return to Ash (คืนสู่ เถ้าธุลี) นิยายภาพแนวจิตวิทยาในโลกหลังความตายสุดซาบซึ้งจาก Serenity Forge แปลภาษาไทยครบทั้งเกมจำนวน 4,160 รายการ ครอบคลุมเนื้อเรื่องทุกเส้นทาง (แอช, สการ์เล็ต, เซลาดอน, ความตาย/มอฟ, รูจ), ฉากจบทั้งหมด, เมนูหลัก, หน้าตั้งค่า, ข้อมูลตัวละคร, เนื้อหาเสริม, บันทึกจากผู้พัฒนา, มินิเกมไพ่มรณะ และเอนด์เครดิต พร้อมคุมสรรพนามและเพศตัวละครแม่นยำตามต้นฉบับ ใช้ฟอนต์ Mitr (Regular / Medium / SemiBold) คู่กับระบบเรนเดอร์ HarfBuzz แท้ของ Ren'Py 8.4.1 สระและวรรณยุกต์ตรงตำแหน่งไม่สระลอย ไม่ทับซ้อน พร้อมตัดคำภาษาไทยอัตโนมัติ เปลี่ยนโลโก้เกมภาษาไทย 'คืนสู่ เถ้าธุลี' และเพิ่มตัวเลือก 'ภาษาไทย' ในเมนู Language โดยไม่แก้ไขไฟล์ archive.rpa เดิมของตัวเกม",
+    "features": [
+      "แปลภาษาไทยครบ 100% จำนวน 4,160 รายการ: เนื้อเรื่องและตัวเลือกทุกเส้นทาง, ฉากจบทั้งหมด, เมนูหลัก, ข้อมูลตัวละคร, บันทึกผู้พัฒนา, มินิเกมไพ่มรณะ และเอนด์เครดิต",
+      "โลโก้เกมภาษาไทย 'คืนสู่ เถ้าธุลี' พร้อมตราประทับ MaTaReaL ในหน้าเมนูหลักและช่วงต้นเอนด์เครดิต",
+      "ฟอนต์ Mitr (Regular / Medium / SemiBold) ทำงานร่วมกับ HarfBuzz แท้ของ Ren'Py 8.4.1 สระ-วรรณยุกต์ตรงตำแหน่ง ตัดคำไทยอัตโนมัติ และปรับตำแหน่งสัญลักษณ์ ▷ ท้ายประโยคให้ตรงกลางบรรทัด",
+      "ปลดล็อกเมนู 'ภาษาไทย' ในหน้าตั้งค่า Options → Language สามารถสลับภาษาไทยและอังกฤษได้ตลอดเวลา",
+      "ติดตั้งแบบ Zero Overwrite ไม่แก้ไขไฟล์หลัก archive.rpa ของเกม รองรับทั้ง Steam และ Epic Games (PC)"
+    ],
+    "installSteps": [
+      "ดาวน์โหลดและแตกไฟล์ ReturnToAsh_ThaiMod_v1.0.zip แล้วเปิดเข้าไปในโฟลเดอร์ ReturnToAsh_ThaiMod/",
+      "เปิดโฟลเดอร์หลักของเกม Return to Ash (ตำแหน่งเดียวกับไฟล์ returntoash.exe)",
+      "คัดลอกโฟลเดอร์ game/ ข้างใน ReturnToAsh_ThaiMod/ ไปวางทับลงในโฟลเดอร์หลักของเกมแล้วกด Merge / วางรวมกัน",
+      "เข้าเกมได้เลย (หากยังแสดงภาษาอังกฤษ ให้เข้า Options → Language → เลือก 'ภาษาไทย')"
+    ],
+    "installPathExample": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Return to Ash\\ หรือ C:\\Program Files\\Epic Games\\ReturnToAsh\\",
+    "uninstallNote": "เข้าไปในโฟลเดอร์ game/ ของตัวเกม แล้วลบไฟล์ zz_thai_mod.rpy (และ zz_thai_mod.rpyc ถ้ามี) รวมถึงลบโฟลเดอร์ game/tl/thai/ ออก ตัวเกมจะกลับเป็นต้นฉบับ 100%",
+    "credits": [
+      {
+        "role": "Thai Localization, Testing & Packaging",
+        "name": "MaTaReaL"
+      },
+      {
+        "role": "AI Translation Model",
+        "name": "Gemini 4 Neon / Hydrogen"
+      },
+      {
+        "role": "Thai Font",
+        "name": "Mitr (Cadson Demak — SIL OFL 1.1)"
+      }
+    ],
+    "genres": [
+      "นิยายภาพ",
+      "อินดี้",
+      "ผจญภัย",
+      "เนื้อเรื่อง",
+      "จิตวิทยา"
+    ],
+    "releasedOrder": "2026-12-04",
+    "estimatedPriceThb": 195,
+    "tags": [
+      "แปลภาษาไทย 100%",
+      "4,160 ข้อความ",
+      "โลโก้ภาษาไทย",
+      "Ren'Py 8.4.1",
+      "Steam",
+      "Epic Games"
+    ],
+    "seoKeywords": [
+      "Return to Ash ม็อดไทย",
+      "Return to Ash ม็อดภาษาไทย",
+      "Return to Ash แปลไทย",
+      "คืนสู่ เถ้าธุลี ม็อดไทย",
+      "MaTaReaL ม็อดไทย"
+    ],
+    "nexusModUrl": "",
+    "media": {
+      "header": "/mods/return-to-ash/header.webp",
+      "cover": "/mods/return-to-ash/cover.webp",
+      "ogImage": "/mods/return-to-ash/og-share.jpg",
+      "gallery": [
+        {
+          "src": "/mods/return-to-ash/cover.webp",
+          "alt": "ภาพปกม็อดภาษาไทย Return to Ash (คืนสู่ เถ้าธุลี)",
+          "caption": "ภาพปกม็อดภาษาไทย Return to Ash (คืนสู่ เถ้าธุลี)",
+          "tag": "Cover"
+        },
+        {
+          "src": "/mods/return-to-ash/gallery_02.webp",
+          "alt": "บทบรรยายเปิดเรื่องภาษาไทยในโหมด NVL พร้อมสัญลักษณ์ ▷ ตรงบรรทัด",
+          "caption": "บทบรรยายเปิดเรื่องภาษาไทย สระ-วรรณยุกต์คมชัดและตัดคำอัตโนมัติ",
+          "tag": "Intro"
+        },
+        {
+          "src": "/mods/return-to-ash/gallery_03.webp",
+          "alt": "บทพูดแอชในห้องพักผู้ป่วยภาษาไทย",
+          "caption": "กล่องบทสนทนาตัวละครแอช ฟอนต์ Mitr อ่านสบายตา",
+          "tag": "Dialogue"
+        },
+        {
+          "src": "/mods/return-to-ash/gallery_04.webp",
+          "alt": "ฉากพบหญิงสาวมาดเนี้ยบที่โถงทางเดินโรงพยาบาล",
+          "caption": "บทสนทนาตัวละครที่โถงทางเดินโรงพยาบาลในโลกหลังความตาย",
+          "tag": "Dialogue"
+        },
+        {
+          "src": "/mods/return-to-ash/gallery_05.webp",
+          "alt": "หน้าตัวเลือกบทสนทนาภาษาไทย Return to Ash",
+          "caption": "ตัวเลือกบทสนทนาและการแสดงผลปุ่มลัดด้านข้างภาษาไทยครบถ้วน",
+          "tag": "Choices"
+        }
+      ]
+    },
+    "specs": {
+      "version": "v1.0",
+      "aiModel": "Gemini 4 Neon / Hydrogen",
+      "fontUsed": "Mitr Regular / Medium / SemiBold (HarfBuzz)",
+      "translatedLines": "4,160 ข้อความ (100%)",
+      "coveragePercent": 100,
+      "engine": "Ren'Py 8.4.1 (Python 3.12)",
+      "fileSize": "0.61 MB",
+      "releasedAt": "4 ธ.ค. 2026",
+      "updatedAt": "4 ธ.ค. 2026",
+      "supportedGamePlatform": "Steam / Epic Games (PC)"
+    },
+    "stores": [
+      {
+        "platform": "steam",
+        "label": "Steam (PC)",
+        "url": "https://store.steampowered.com/app/3445830/Return_to_Ash/",
+        "steamAppId": 3445830
+      },
+      {
+        "platform": "epic",
+        "label": "Epic Games Store (PC)",
+        "url": "https://store.epicgames.com/p/return-to-ash"
+      }
+    ],
+    "files": [
+      {
+        "id": "return-to-ash-thaimod-v1-0",
+        "fileName": "ReturnToAsh_ThaiMod_v1.0.zip",
+        "label": "Steam / Epic Games PC (v1.0)",
+        "version": "v1.0",
+        "size": "0.61 MB",
+        "uploadedAt": "4 ธ.ค. 2026",
+        "sha256": "ff79992d22e7a40c38b41be19f957c14b027813f33e2cfb487b7b3a8d5e5480e",
+        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/return-to-ash-v1.0/ReturnToAsh_ThaiMod_v1.0.zip",
+        "primaryHost": "GitHub Releases",
+        "backupUrl": "https://drive.google.com/open?id=1CtnOQBwNLDcFzOpyhpPkfhduW5EINMij",
+        "backupHost": "Google Drive",
+        "installNote": "เปิดเข้าไปในโฟลเดอร์ ReturnToAsh_ThaiMod/ แล้วนำโฟลเดอร์ game/ ไปวางทับรวมในโฟลเดอร์หลักของเกมได้เลย"
+      }
+    ],
+    "fallbackSteam": {
+      "name": "Return to Ash",
+      "releaseDate": "10 ก.ค. 2025",
+      "developers": [
+        "Serenity Forge"
+      ],
+      "publishers": [
+        "Serenity Forge"
+      ],
+      "genres": [
+        "ผจญภัย",
+        "อินดี้",
+        "นิยายภาพ"
+      ],
+      "shortDescription": "เมื่อแอชตื่นขึ้นมาในห้องผู้ป่วยที่ว่างเปล่าไร้ความเจ็บปวดหลังต่อสู้กับโรคร้ายมานานเจ็ดปี เธอกลับพบว่าตัวเองติดอยู่ในโลกหลังความตายสีขาวอันเงียบสงัด และต้องเผชิญหน้ากับดวงวิญญาณดวงอื่นรวมถึงบททดสอบของความตาย",
+      "minimumSpecs": [
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 7 64-bit ขึ้นไป"
+        },
+        {
+          "label": "โปรเซสเซอร์",
+          "value": "1.8 GHz Dual-Core CPU"
+        },
+        {
+          "label": "หน่วยความจำ",
+          "value": "แรม 4 GB"
+        },
+        {
+          "label": "กราฟิกส์",
+          "value": "Integrated Graphics"
+        },
+        {
+          "label": "พื้นที่จัดเก็บข้อมูล",
+          "value": "พื้นที่ว่าง 4 GB"
+        }
+      ],
+      "recommendedSpecs": [
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 10 / 11 64-bit"
+        },
+        {
+          "label": "โปรเซสเซอร์",
+          "value": "Dual-Core 2.0 GHz ขึ้นไป"
+        },
+        {
+          "label": "หน่วยความจำ",
+          "value": "แรม 4 GB"
+        },
+        {
+          "label": "กราฟิกส์",
+          "value": "Integrated Graphics"
+        },
+        {
+          "label": "พื้นที่จัดเก็บข้อมูล",
+          "value": "พื้นที่ว่าง 4 GB"
+        }
+      ]
+    }
+  },
+  {
     "slug": "tales-beyond-the-tomb-pineville-night-stalker",
     "gameTitle": "Tales Beyond The Tomb - Pineville Night Stalker",
     "thaiTitle": "Tales Beyond The Tomb - Pineville Night Stalker ม็อดภาษาไทย (เรื่องเล่าจากหลุมศพ : สโตกเกอร์ แห่ง ไพน์วิลล์)",
