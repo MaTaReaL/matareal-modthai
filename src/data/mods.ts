@@ -67,7 +67,7 @@ export const MODS: ModEntry[] = [
       "คืนสู่ เถ้าธุลี ม็อดไทย",
       "MaTaReaL ม็อดไทย"
     ],
-    "nexusModUrl": "",
+    "nexusModUrl": "https://www.nexusmods.com/mods/1?game_id=11377",
     "media": {
       "header": "/mods/return-to-ash/header.webp",
       "cover": "/mods/return-to-ash/cover.webp",

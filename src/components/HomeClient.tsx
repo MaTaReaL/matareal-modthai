@@ -119,7 +119,36 @@ function buildHeroSlides(
     slides.push({ mod, badgeLabel, badgeType });
   };
 
-  // 1. Games currently on Steam Sale (highest discount first)
+  // 1. Latest Releases first (strictly sorted by releasedOrder DESC; mods.ts order as tie-breaker)
+  const byLatest = [...mods].sort((a, b) =>
+    (b.releasedOrder || "").localeCompare(a.releasedOrder || "")
+  );
+  byLatest.slice(0, 2).forEach((m) => pushUnique(m, "ม็อดล่าสุด", "latest"));
+
+  // 2. Most Popular (highest combined web + Nexus downloads & Steam popularity)
+  const byPop = [...mods].sort(
+    (a, b) =>
+      getPopularityScore(b, downloadCounts, steamMap[b.slug]) -
+      getPopularityScore(a, downloadCounts, steamMap[a.slug])
+  );
+  pushUnique(byPop.find((m) => !seen.has(m.slug)), "ม็อดยอดนิยม", "popular");
+
+  // 3. Trending now (recent momentum: live downloads + Steam reviews + recent release boost)
+  const recentSlugs = new Set(byLatest.slice(0, 6).map((m) => m.slug));
+  const byTrending = [...mods].sort((a, b) => {
+    const trendScore = (m: ModEntry) => {
+      const st = steamMap[m.slug];
+      const dl = (downloadCounts[m.slug] || 0) * 4 + (m.nexusDownloads || 0);
+      const rev = Math.log10((st?.steamReview?.reviewCount || 0) + 1) * 10;
+      const recency = recentSlugs.has(m.slug) ? 25 : 0;
+      const flag = m.trending ? 12 : 0;
+      return dl + rev + recency + flag;
+    };
+    return trendScore(b) - trendScore(a);
+  });
+  pushUnique(byTrending.find((m) => !seen.has(m.slug)), "กำลังเป็นกระแส", "trending");
+
+  // 4. Games currently on Steam Sale (highest discount first — up to 2 slots)
   const onSale = mods
     .filter((m) => (steamMap[m.slug]?.price?.discountPercent || 0) > 0)
     .sort(
@@ -127,27 +156,21 @@ function buildHeroSlides(
         (steamMap[b.slug]?.price?.discountPercent || 0) -
         (steamMap[a.slug]?.price?.discountPercent || 0)
     );
-  onSale.slice(0, 2).forEach((m) => {
+  for (const m of onSale) {
+    if (slides.length >= 6) break;
     const pct = steamMap[m.slug]?.price?.discountPercent || 0;
     pushUnique(m, `เกมลดราคา -${pct}%`, "sale");
-  });
-
-  // 2. Most Popular
-  const byPop = [...mods].sort(
-    (a, b) =>
-      getPopularityScore(b, downloadCounts, steamMap[b.slug]) -
-      getPopularityScore(a, downloadCounts, steamMap[a.slug])
-  );
-  if (byPop[0]) {
-    pushUnique(byPop[0], "ม็อดยอดนิยม", "popular");
   }
 
-  // 3. Trending
-  mods.filter((m) => m.trending).forEach((m) => pushUnique(m, "กำลังเป็นกระแส", "trending"));
-
-  // 4. Featured / Latest Releases
-  mods.filter((m) => m.featured).forEach((m) => pushUnique(m, "ม็อดล่าสุด", "latest"));
-  mods.forEach((m) => pushUnique(m, "ม็อดล่าสุด", "latest"));
+  // 5. Fill any remaining slots up to 6 with next Popular / Latest releases
+  for (const m of byPop) {
+    if (slides.length >= 6) break;
+    pushUnique(m, "ม็อดยอดนิยม", "popular");
+  }
+  for (const m of byLatest) {
+    if (slides.length >= 6) break;
+    pushUnique(m, "ม็อดล่าสุด", "latest");
+  }
 
   return slides.slice(0, 6);
 }
