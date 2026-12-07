@@ -647,6 +647,29 @@ export const INSTALL_GUIDES: Record<string, ModInstallGuide> = {
       },
     ],
   },
+  "scrutinized": {
+    zipSourceHint: "แตกไฟล์ ZIP แล้วเปิดเข้าไปในโฟลเดอร์ Scrutinized_ThaiMod/ (ข้าม README.txt และ OFL_FONT_LICENSE.txt)",
+    platforms: [
+      {
+        platformLabel: "Steam (PC)",
+        howToOpen: "คลิกขวาที่เกมใน Steam → จัดการ (Manage) → เปิดหาไฟล์ภายในเครื่อง (Browse local files)",
+        rootFolderHint: "โฟลเดอร์หลักของเกม — ตำแหน่งเดียวกับ Scrutinized.exe",
+        dragSummary: "1 โฟลเดอร์ + 2 ไฟล์",
+        dragItems: [
+          { name: "ThaiMod/", type: "dir" },
+          { name: "winhttp.dll", type: "file" },
+          { name: "doorstop_config.ini", type: "file" },
+        ],
+        tree: [
+          { name: "Scrutinized.exe", type: "file", role: "anchor", badge: "จุดสังเกต" },
+          { name: "Scrutinized_Data/", type: "dir", role: "anchor", note: "โฟลเดอร์ต้นฉบับของเกม (ไม่ถูกแก้ไข)" },
+          { name: "ThaiMod/", type: "dir", role: "mod", badge: "ติดตั้งที่นี่" },
+          { name: "winhttp.dll", type: "file", role: "mod", badge: "ติดตั้งที่นี่" },
+          { name: "doorstop_config.ini", type: "file", role: "mod", badge: "ติดตั้งที่นี่" },
+        ],
+      },
+    ],
+  },
   "return-to-ash": {
     zipSourceHint: "แตกไฟล์ ZIP แล้วเปิดเข้าไปในโฟลเดอร์ ReturnToAsh_ThaiMod/ (ข้าม README.txt และ OFL_FONT_LICENSE.txt)",
     platforms: [
@@ -676,4 +699,43 @@ export const INSTALL_GUIDES: Record<string, ModInstallGuide> = {
       },
     ],
   },
+  "doki-doki-literature-club": {
+    zipSourceHint: "แตกไฟล์ DDLC_Original_ThaiMod_v1.0.zip (ข้าม README.txt และ OFL_FONT_LICENSE.txt)",
+    platforms: [
+      {
+        platformLabel: "Steam (PC)",
+        howToOpen: "คลิกขวาที่เกมใน Steam → จัดการ (Manage) → เปิดหาไฟล์ภายในเครื่อง (Browse local files)",
+        rootFolderHint: "โฟลเดอร์หลักของเกม — ตำแหน่งเดียวกับ DDLC.exe",
+        dragSummary: "1 โฟลเดอร์ (game/)",
+        dragItems: [{ name: "game/", type: "dir" }],
+        tree: [
+          { name: "DDLC.exe", type: "file", role: "anchor", badge: "จุดสังเกต" },
+          { name: "renpy/", type: "dir", role: "anchor", note: "โฟลเดอร์ระบบ Ren'Py ของเกม" },
+          { name: "game/", type: "dir", role: "mod", badge: "วางทับ / รวมที่นี่", note: "วางรวมกับ game/ เดิม (ไม่ทับ scripts.rpa)" },
+        ],
+      },
+    ],
+  },
+  "doki-doki-literature-club-plus": {
+    zipSourceHint: "แตกไฟล์ DDLC_Plus_Epic_ThaiMod_v1.0.zip (ข้าม README.txt และ OFL_FONT_LICENSE.txt)",
+    platforms: [
+      {
+        platformLabel: "Epic Games (PC)",
+        howToOpen: "คลิกจุดสามจุด (...) ข้างชื่อเกมใน Epic Games → Manage → กดไอคอนโฟลเดอร์ Installation",
+        rootFolderHint: "โฟลเดอร์หลักของเกม — ตำแหน่งเดียวกับ DDLC.exe",
+        dragSummary: "1 โฟลเดอร์ (game/)",
+        dragItems: [{ name: "game/", type: "dir" }],
+        tree: [
+          { name: "DDLC.exe", type: "file", role: "anchor", badge: "จุดสังเกต" },
+          { name: "renpy/", type: "dir", role: "anchor", note: "โฟลเดอร์ระบบ Ren'Py ของเกม" },
+          { name: "game/", type: "dir", role: "mod", badge: "วางทับ / รวมที่นี่", note: "วางรวมกับ game/ เดิม (ไม่ทับ archive.rpa)" },
+        ],
+      },
+    ],
+  },
+  "terrors-to-unveil-intrusion": makeFtfGuide(
+    "TTU_Ep1_ThaiMod",
+    "Terrors to Unveil - Intrusion.exe",
+    "Terrors to Unveil - Intrusion_Data/"
+  ),
 };

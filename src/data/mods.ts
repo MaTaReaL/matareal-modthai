@@ -9,6 +9,796 @@ import type { ModEntry } from "./types";
  */
 export const MODS: ModEntry[] = [
   {
+    "slug": "terrors-to-unveil-intrusion",
+    "gameTitle": "Terrors to Unveil - Intrusion",
+    "thaiTitle": "Terrors to Unveil - Intrusion ม็อดภาษาไทย (เผยปมสยอง : ผู้บุกรุกมรณะ)",
+    "shortDescription": "Terrors to Unveil - Intrusion (เผยปมสยอง : ผู้บุกรุกมรณะ) - ม็อดภาษาไทย 100% แปลครบ 247 ข้อความ พร้อมโลโก้ไทยและฟอนต์ Sarabun + ตัวเสริมตั้งค่าและหยุดเกม ESC | รองรับ : Steam",
+    "overview": "ม็อดแปลภาษาไทยฉบับสมบูรณ์ 100% สำหรับเกมสยองขวัญจิตวิทยา Terrors to Unveil - Intrusion (เผยปมสยอง : ผู้บุกรุกมรณะ) แปลครบทุกซีน 247 ข้อความ ครอบคลุมบทนำ แชทมือถือกับเจค มินิมาร์ท คุณคาร์ลา ฉากหนีผู้บุกรุก และบทสรุปตอนจบด้วยสำนวนไทยที่เป็นธรรมชาติ พร้อมโลโก้ไทยในเกมและฟอนต์มีหัว Sarabun จัดวางสระ-วรรณยุกต์ตรงตามอักขรวิธีไทย ติดตั้งแบบไม่ทับไฟล์เกม และมีม็อดเสริมปลดล็อกปุ่มตั้งค่า + เมนูหยุดเกม ESC (สลับจอ 16:9 / 21:9 และกลับหน้าเมนูหลัก) ให้โหลดใช้คู่กันในแท็บไฟล์",
+    "features": [
+      "แปลภาษาไทยครบ 100% (247 ข้อความ) ครอบคลุมบทนำ, แชทมือถือ, มินิมาร์ท, บทสนทนาเพื่อนบ้าน, ฉากไล่ล่า และฉากจบ",
+      "โลโก้เกมภาษาไทย 'เผยปมสยอง : ผู้บุกรุกมรณะ' และป้ายชื่อตอนหน้าเมนูหลักครบทุกตอน (ผู้บุกรุกมรณะ / วันหยุดที่ไม่ได้พัก / ร่องรอยสุดท้าย)",
+      "ใช้ฟอนต์มีหัว Sarabun พร้อมระบบ PUA จัดตำแหน่งสระ-วรรณยุกต์ตรงแนวอักขรวิธีไทยทั้ง Legacy UI และ TextMeshPro",
+      "ทำงานแบบ Non-Overwriting ผ่าน Unity Doorstop + Harmony ไม่แก้ไฟล์ต้นฉบับเกมและถอนการติดตั้งได้สะอาด",
+      "มีไฟล์เสริม Settings & ESC Pause Fix (ปลดล็อกปุ่มตั้งค่าบนเมนูหลัก + เมนู ESC หยุดเกม/กลับหน้าหลัก + สลับจอ 16:9 / 21:9) ให้ใช้งานคู่กันในแท็บไฟล์"
+    ],
+    "installSteps": [
+      "ดาวน์โหลดและแตกไฟล์ TTU_Ep1_ThaiMod_v1.0.zip จะพบโฟลเดอร์ TTU_Ep1_ThaiMod",
+      "เปิดเข้าไปในโฟลเดอร์ TTU_Ep1_ThaiMod แล้วนำไฟล์ winhttp.dll, doorstop_config.ini และโฟลเดอร์ ThaiMod ไปวางในโฟลเดอร์หลักของตัวเกม",
+      "เข้าเกมเล่นเป็นภาษาไทยได้ทันที (หากต้องการปลดล็อกปุ่มตั้งค่าและเมนูหยุดเกม ESC ให้โหลดไฟล์เสริม Settings & ESC Fix ในแท็บไฟล์มาวางทับในโฟลเดอร์เดียวกันได้ทันที)"
+    ],
+    "installPathExample": "Steam\\steamapps\\common\\Terrors to Unveil - Intrusion\\",
+    "uninstallNote": "ลบไฟล์ winhttp.dll, doorstop_config.ini และโฟลเดอร์ ThaiMod ออกจากโฟลเดอร์หลักของเกม ตัวเกมจะกลับเป็นต้นฉบับ 100%",
+    "credits": [
+      {
+        "role": "Thai Localization & Modding",
+        "name": "MaTaReaL"
+      },
+      {
+        "role": "AI Translation Model",
+        "name": "Gemini 4 Neon / Hydrogen"
+      },
+      {
+        "role": "Thai Fonts",
+        "name": "Sarabun (SIL Open Font License 1.1)"
+      }
+    ],
+    "genres": [
+      "สยองขวัญ",
+      "จิตวิทยา",
+      "อินดี้",
+      "ผจญภัย"
+    ],
+    "series": {
+      "id": "terrors-to-unveil",
+      "name": "Terrors to Unveil",
+      "thaiName": "เผยปมสยอง (ซีรีส์สยองขวัญจิตวิทยา)",
+      "description": "ซีรีส์สยองขวัญจิตวิทยาแบบตอนสั้นจาก Psycho ถ่ายทอดค่ำคืนธรรมดาที่พลิกผันเป็นฝันร้าย",
+      "order": 1,
+      "badgeLabel": "EP.1"
+    },
+    "releasedOrder": "2026-12-07",
+    "estimatedPriceThb": 0,
+    "tags": [
+      "แปลภาษาไทย 100%",
+      "Terrors to Unveil",
+      "โลโก้ไทยในเกม",
+      "ฟอนต์ Sarabun",
+      "Steam PC"
+    ],
+    "seoKeywords": [
+      "Terrors to Unveil Intrusion ม็อดไทย",
+      "Terrors to Unveil Intrusion ม็อดภาษาไทย",
+      "Terrors to Unveil แปลไทย",
+      "เผยปมสยอง ผู้บุกรุกมรณะ ม็อดไทย",
+      "MaTaReaL ม็อดไทย"
+    ],
+    "nexusModUrl": "https://www.nexusmods.com/mods/1?game_id=11443",
+    "media": {
+      "header": "/mods/terrors-to-unveil-intrusion/header.webp",
+      "cover": "/mods/terrors-to-unveil-intrusion/cover.webp",
+      "ogImage": "/mods/terrors-to-unveil-intrusion/og-share.jpg",
+      "gallery": [
+        {
+          "src": "/mods/terrors-to-unveil-intrusion/cover.webp",
+          "alt": "ภาพปกม็อดภาษาไทย Terrors to Unveil - Intrusion (เผยปมสยอง : ผู้บุกรุกมรณะ)",
+          "caption": "ภาพปกม็อดภาษาไทย Terrors to Unveil - Intrusion (เผยปมสยอง : ผู้บุกรุกมรณะ)",
+          "tag": "Cover"
+        }
+      ]
+    },
+    "specs": {
+      "version": "v1.0",
+      "aiModel": "Gemini 4 Neon / Hydrogen",
+      "fontUsed": "Sarabun",
+      "translatedLines": "247 ข้อความ (100%)",
+      "coveragePercent": 100,
+      "engine": "Unity 6 (Mono + Doorstop)",
+      "fileSize": "1.23 MB",
+      "releasedAt": "7 ธ.ค. 2026",
+      "updatedAt": "7 ธ.ค. 2026",
+      "supportedGamePlatform": "Steam (PC)"
+    },
+    "stores": [
+      {
+        "platform": "steam",
+        "label": "Steam (PC)",
+        "url": "https://store.steampowered.com/app/3716700/",
+        "steamAppId": 3716700
+      }
+    ],
+    "files": [
+      {
+        "id": "ttu-ep1-thai-v1-0",
+        "fileName": "TTU_Ep1_ThaiMod_v1.0.zip",
+        "label": "ม็อดแปลภาษาไทย 100% (EP.1)",
+        "version": "v1.0",
+        "size": "1.23 MB",
+        "uploadedAt": "7 ธ.ค. 2026",
+        "sha256": "2cbdb3a56bac2e80624a4c82ed76254dcff7b77c539a680c21731dbfacaf2a74",
+        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/ttu-ep1-v1.0/TTU_Ep1_ThaiMod_v1.0.zip",
+        "primaryHost": "GitHub Releases",
+        "installNote": "แตกไฟล์แล้วเปิดเข้าโฟลเดอร์ TTU_Ep1_ThaiMod นำ winhttp.dll, doorstop_config.ini และโฟลเดอร์ ThaiMod ไปวางในโฟลเดอร์หลักของเกม",
+        "backupUrl": "https://drive.google.com/file/d/1a422nTb1gaAiQC9zUnke9Vht2OKm5OWb/view?usp=sharing",
+        "backupHost": "Google Drive"
+      },
+      {
+        "id": "ttu-ep1-settings-esc-v1-0",
+        "fileName": "TTU_Ep1_SettingsEscFix_v1.0.zip",
+        "label": "ม็อดเสริม (ไม่บังคับ) — ปลดล็อกตั้งค่า & เมนูหยุดเกม ESC (16:9 / 21:9)",
+        "optional": true,
+        "version": "v1.0",
+        "size": "753 KB",
+        "uploadedAt": "7 ธ.ค. 2026",
+        "sha256": "3768d1bccf3fedb81132b4534ff2befbfcd7bf92eabf44c93a5c8283467a63b8",
+        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/ttu-ep1-v1.0/TTU_Ep1_SettingsEscFix_v1.0.zip",
+        "primaryHost": "GitHub Releases",
+        "installNote": "ม็อดเสริมปลดล็อกปุ่มตั้งค่าบนหน้าเมนูหลัก + เพิ่มเมนูหยุดเกม ESC เพื่อกลับหน้าหลักและสลับจอ 16:9 / 21:9 (วางทับร่วมกับม็อดไทยได้ทันที)",
+        "backupUrl": "https://drive.google.com/file/d/1YKS1uSVIe3BPJWofeUZRbpfwgY7XJ-4v/view?usp=sharing",
+        "backupHost": "Google Drive"
+      }
+    ],
+    "fallbackSteam": {
+      "name": "Terrors to Unveil - Intrusion",
+      "releaseDate": "22 พ.ค. 2025",
+      "developers": [
+        "Psycho"
+      ],
+      "publishers": [
+        "Psycho"
+      ],
+      "genres": [
+        "ผจญภัย",
+        "แคชชวล",
+        "อินดี้",
+        "เล่นฟรี"
+      ],
+      "shortDescription": "เดวิด ฮอปสเตอร์ นักเรียนมัธยมวัย 15 ปี ที่ต้องอยู่บ้านคนเดียวช่วงสุดสัปดาห์ระหว่างที่พ่อแม่ไปต่างจังหวัด ทุกอย่างดูเหมือนปกติ... จนกระทั่งค่ำคืนนั้นเริ่มผิดเพี้ยนไป",
+      "minimumSpecs": [
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 10 64-bit"
+        },
+        {
+          "label": "โปรเซสเซอร์",
+          "value": "Intel Core i5-2300 | AMD FX-6350"
+        },
+        {
+          "label": "หน่วยความจำ",
+          "value": "แรม 8 GB"
+        },
+        {
+          "label": "กราฟิกส์",
+          "value": "NVIDIA GeForce GTX 650 Ti 2 GB | AMD Radeon R7 360 2 GB"
+        },
+        {
+          "label": "DirectX",
+          "value": "เวอร์ชัน 11"
+        },
+        {
+          "label": "พื้นที่จัดเก็บข้อมูล",
+          "value": "พื้นที่ว่างที่พร้อมใช้งาน 4 GB"
+        }
+      ],
+      "recommendedSpecs": [
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 10 64-bit"
+        },
+        {
+          "label": "โปรเซสเซอร์",
+          "value": "Intel Core i5 / Ryzen 5 ขึ้นไป"
+        },
+        {
+          "label": "หน่วยความจำ",
+          "value": "แรม 16 GB"
+        },
+        {
+          "label": "กราฟิกส์",
+          "value": "NVIDIA GTX 1060 6GB or AMD Radeon RX 580 8GB"
+        },
+        {
+          "label": "DirectX",
+          "value": "เวอร์ชัน 11"
+        },
+        {
+          "label": "พื้นที่จัดเก็บข้อมูล",
+          "value": "พื้นที่ว่างที่พร้อมใช้งาน 4 GB"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "doki-doki-literature-club-plus",
+    "gameTitle": "Doki Doki Literature Club Plus!",
+    "thaiTitle": "Doki Doki Literature Club Plus! ม็อดภาษาไทย (ชมรมวรรณกรรมตึกตัก! พลัส)",
+    "shortDescription": "Doki Doki Literature Club Plus! (ชมรมวรรณกรรมตึกตัก! พลัส) - ม็อดภาษาไทย 100% แปลครบ 16,719 รายการ + เดสก์ท็อปและเมล | รองรับ : Epic Games",
+    "overview": "ม็อดแปลภาษาไทยฉบับสมบูรณ์ 100% สำหรับเกม Doki Doki Literature Club Plus! (ชมรมวรรณกรรมตึกตัก! พลัส) เวอร์ชัน Epic Games (Ren'Py 8.3.4) แปลภาษาไทยครบทั้งเกมจำนวน 16,719 รายการ จากต้นฉบับภาษาญี่ปุ่นเพื่อรักษาคาแร็กเตอร์และระดับความสนิทสนมของ ซาโยริ, นัตสึกิ, ยูริ และโมนิก้า ได้แม่นยำ ครอบคลุมเนื้อเรื่องหลักทุกองก์, Side Stories ทั้ง 6 ตอน (+ ตอนลับ), เมลในเดสก์ท็อปจำลอง, หน้าไฟล์ตัวละคร, แกลเลอรี, เพลงประกอบ, เคล็ดลับบทกวี และเมนูตั้งค่าทั้งหมด ใช้ฟอนต์ FC Lamoon Bold คู่กับฟอนต์ลายมือเฉพาะตัวทั้ง 4 ตัวละครและปลดล็อกการพิมพ์ตั้งชื่อตัวเอกเป็นภาษาไทย พร้อมระบบเรนเดอร์ HarfBuzz และแก้บั๊กสระ-วรรณยุกต์แยกตัวอัตโนมัติ ติดตั้งแบบ Zero Overwrite ไม่ทับไฟล์หลักของเกม",
+    "features": [
+      "แปลภาษาไทยครบ 100% จำนวน 16,719 รายการ — เนื้อเรื่องหลักทุกองก์, Side Stories ทั้ง 6 ตอน, เมลลับเดสก์ท็อปจำลอง, บทกวี และระบบเกมทั้งหมด",
+      "รองรับฟอนต์ลายมือภาษาไทยแยกตามคาแร็กเตอร์ทั้ง 4 สาว — ซาโยริ (Itim), นัตสึกิ (Mali), ยูริ (Charm), โมนิก้า (Playpen Sans Thai) และฟอนต์สยองขวัญช่วงท้ายเกม",
+      "พิมพ์ตั้งชื่อตัวเอกเป็นภาษาไทยได้ทันที พร้อมปลดล็อกตัวเลือก 'ภาษาไทย' ในเมนูตั้งค่าและตั้งค่าเริ่มต้นเป็นภาษาไทยอัตโนมัติ",
+      "ออกแบบโลโก้เกมภาษาไทย 'ชมรมวรรณกรรมตึกตัก! พลัส +' ทั้งบนปกเมนู, เดสก์ท็อปจำลอง และหน้าลันเชอร์ พร้อมตราประทับ MaTaReaL",
+      "แก้ปัญหา ANGLE2 บน Epic Games ได้ง่าย: หากเมาส์ครึ่งบนกดไม่ติด ให้เปิดตรงผ่าน DDLC.exe หรือกด Shift+G แล้วเปลี่ยนเป็น OpenGL ก่อน 1 ครั้ง"
+    ],
+    "installSteps": [
+      "ดาวน์โหลดและแตกไฟล์ DDLC_Plus_Epic_ThaiMod_v1.0.zip",
+      "เปิดโฟลเดอร์หลักของเกม Doki Doki Literature Club Plus! บน Epic Games (ตำแหน่งเดียวกับไฟล์ DDLC.exe)",
+      "คัดลอกโฟลเดอร์ game/ จากไฟล์ที่แตกออกมา ไปวางรวมกับโฟลเดอร์ game/ เดิมของตัวเกม",
+      "เข้าเกมผ่าน DDLC.exe เพื่อเล่นทันที หรือสลับตัวเรนเดอร์เป็น OpenGL 1 ครั้ง (Shift+G) หากต้องการเปิดเล่นผ่าน Epic Games Launcher"
+    ],
+    "installPathExample": "C:\\Program Files\\Epic Games\\DokiDokiLiteratureClubPlus\\",
+    "uninstallNote": "เข้าไปในโฟลเดอร์ game/ ของตัวเกม แล้วลบโฟลเดอร์ game/tl/thai/, game/fonts_th/, ไฟล์ game/zz_thai_activate.rpy (รวม .rpyc ถ้ามี) และรูปโลโก้ใน game/gui/ และ game/images/ ออก ตัวเกมจะกลับเป็นต้นฉบับ 100%",
+    "credits": [
+      {
+        "role": "Thai Localization, Font Shaping & Packaging",
+        "name": "MaTaReaL"
+      },
+      {
+        "role": "AI Translation Model",
+        "name": "Gemini 4 Hydrogen"
+      },
+      {
+        "role": "Thai Fonts",
+        "name": "FC Lamoon Bold, Playpen Sans Thai, Itim, Mali, Charm, KRR KanFroy, KC Nightmare & Chakra Petch"
+      }
+    ],
+    "genres": [
+      "นิยายภาพ",
+      "อินดี้",
+      "จิตวิทยา",
+      "สยองขวัญ",
+      "เนื้อเรื่อง"
+    ],
+    "series": {
+      "id": "doki-doki-literature-club",
+      "name": "Doki Doki Literature Club",
+      "thaiName": "ชมรมวรรณกรรมตึกตัก!",
+      "order": 2,
+      "badgeLabel": "Plus!",
+      "description": "วิชวลโนเวลแนวจิตวิทยาสยองขวัญในชมรมวรรณกรรมสุดป่วนจาก Team Salvato"
+    },
+    "critics": {
+      "metacriticSlug": "doki-doki-literature-club-plus",
+      "metacriticScore": 85,
+      "metacriticUrl": "https://www.metacritic.com/game/doki-doki-literature-club-plus/",
+      "openCriticScore": 87,
+      "openCriticTier": "Mighty",
+      "openCriticUrl": "https://opencritic.com/game/11608/doki-doki-literature-club-plus-"
+    },
+    "releasedOrder": "2026-12-07",
+    "estimatedPriceThb": 355,
+    "tags": [
+      "แปลภาษาไทย 100%",
+      "16,719 รายการ",
+      "ฟอนต์ลายมือ 4 ตัวละคร",
+      "โลโก้ภาษาไทย",
+      "Ren'Py 8.3.4",
+      "Epic Games"
+    ],
+    "seoKeywords": [
+      "Doki Doki Literature Club Plus ม็อดไทย",
+      "Doki Doki Literature Club Plus ม็อดภาษาไทย",
+      "DDLC Plus แปลไทย",
+      "ชมรมวรรณกรรมตึกตัก พลัส ม็อดไทย",
+      "MaTaReaL ม็อดไทย"
+    ],
+    "nexusModUrl": "https://www.nexusmods.com/dokidokiliteratureclubplus/mods/8",
+    "media": {
+      "header": "/mods/doki-doki-literature-club-plus/header.webp",
+      "cover": "/mods/doki-doki-literature-club-plus/cover.webp",
+      "ogImage": "/mods/doki-doki-literature-club-plus/og-share.jpg",
+      "gallery": [
+        {
+          "src": "/mods/doki-doki-literature-club-plus/cover.webp",
+          "alt": "ภาพปกม็อดภาษาไทย Doki Doki Literature Club Plus! (ชมรมวรรณกรรมตึกตัก! พลัส)",
+          "caption": "ภาพปกม็อดภาษาไทย Doki Doki Literature Club Plus! (ชมรมวรรณกรรมตึกตัก! พลัส)",
+          "tag": "Cover"
+        }
+      ]
+    },
+    "specs": {
+      "version": "v1.0",
+      "aiModel": "Gemini 4 Hydrogen",
+      "fontUsed": "FC Lamoon Bold + ฟอนต์ลายมือ 4 ตัวละคร + Chakra Petch",
+      "translatedLines": "16,719 รายการ (100%)",
+      "coveragePercent": 100,
+      "engine": "Ren'Py 8.3.4 (HarfBuzz OpenType)",
+      "fileSize": "2.18 MB",
+      "releasedAt": "7 ธ.ค. 2026",
+      "updatedAt": "7 ธ.ค. 2026",
+      "supportedGamePlatform": "Epic Games (PC)"
+    },
+    "stores": [
+      {
+        "platform": "steam",
+        "label": "Steam (PC)",
+        "url": "https://store.steampowered.com/app/1388880/Doki_Doki_Literature_Club_Plus/",
+        "steamAppId": 1388880
+      },
+      {
+        "platform": "epic",
+        "label": "Epic Games Store (PC)",
+        "url": "https://store.epicgames.com/p/doki-doki-literature-club-plus"
+      }
+    ],
+    "files": [
+      {
+        "id": "ddlc-plus-epic-v1-0",
+        "fileName": "DDLC_Plus_Epic_ThaiMod_v1.0.zip",
+        "label": "Epic Games PC (v1.0)",
+        "version": "v1.0",
+        "size": "2.18 MB",
+        "uploadedAt": "7 ธ.ค. 2026",
+        "sha256": "0ECC3C98D4DABD42D8A59C9E90D8E65DF062076E1B531704DDB3026484E80328",
+        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/ddlc-plus-epic-v1.0/DDLC_Plus_Epic_ThaiMod_v1.0.zip",
+        "primaryHost": "GitHub Releases",
+        "backupUrl": "https://drive.google.com/open?id=17lFh9Nc-fyI5nQ1qhTR8_BCpt-Pm_Jkm",
+        "backupHost": "Google Drive",
+        "installNote": "แตกไฟล์ ZIP แล้วนำโฟลเดอร์ game/ ไปวางรวมลงในโฟลเดอร์หลักของเกมที่มีไฟล์ DDLC.exe ได้เลย",
+        "knownNotice": "รองรับเฉพาะเวอร์ชัน Epic Games (Ren'Py 8.3.4) ในขณะนี้ — เวอร์ชัน Steam (Unity รุ่นเก่า) พักการพัฒนาชั่วคราวระหว่างรอผู้พัฒนาย้ายมาใช้ Ren'Py เหมือน Epic; หากเปิดผ่าน Epic แล้วเมาส์ครึ่งบนกดตั้งค่าไม่ได้ ให้เปิดตรงผ่าน DDLC.exe หรือกด Shift+G เปลี่ยนเป็น OpenGL ก่อน 1 ครั้ง"
+      }
+    ],
+    "fallbackSteam": {
+      "name": "Doki Doki Literature Club Plus!",
+      "releaseDate": "30 มิ.ย. 2021",
+      "developers": [
+        "Team Salvato"
+      ],
+      "publishers": [
+        "Serenity Forge"
+      ],
+      "genres": [
+        "นิยายภาพ",
+        "อินดี้",
+        "จิตวิทยา"
+      ],
+      "shortDescription": "ยินดีต้อนรับสู่ชมรมวรรณกรรมอีกครั้งในฉบับ Plus! ที่มาพร้อมภาพคมชัดระดับ HD, เนื้อเรื่องเสริม Side Stories ใหม่ 6 ตอนเกี่ยวกับมิตรภาพของสมาชิกชมรม, เพลงประกอบเพิ่มเติม และเดสก์ท็อปจำลองแสนลึกลับ",
+      "minimumSpecs": [
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 7 64-bit ขึ้นไป"
+        },
+        {
+          "label": "โปรเซสเซอร์",
+          "value": "1.8 GHz Dual-Core CPU"
+        },
+        {
+          "label": "หน่วยความจำ",
+          "value": "แรม 4 GB"
+        },
+        {
+          "label": "กราฟิกส์",
+          "value": "Integrated Graphics"
+        },
+        {
+          "label": "พื้นที่จัดเก็บข้อมูล",
+          "value": "พื้นที่ว่าง 3 GB"
+        }
+      ],
+      "recommendedSpecs": [
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 10 / 11 64-bit"
+        },
+        {
+          "label": "โปรเซสเซอร์",
+          "value": "1.8 GHz Dual-Core CPU ขึ้นไป"
+        },
+        {
+          "label": "หน่วยความจำ",
+          "value": "แรม 4 GB"
+        },
+        {
+          "label": "กราฟิกส์",
+          "value": "Integrated Graphics"
+        },
+        {
+          "label": "พื้นที่จัดเก็บข้อมูล",
+          "value": "พื้นที่ว่าง 3 GB"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "doki-doki-literature-club",
+    "gameTitle": "Doki Doki Literature Club!",
+    "thaiTitle": "Doki Doki Literature Club! ม็อดภาษาไทย (ชมรมวรรณกรรมตึกตัก!)",
+    "shortDescription": "Doki Doki Literature Club! (ชมรมวรรณกรรมตึกตัก!) - ม็อดภาษาไทย 100% แปลครบ 12,270 รายการ + โลโก้ไทย | รองรับ : Steam",
+    "overview": "ม็อดแปลภาษาไทยฉบับสมบูรณ์ 100% สำหรับเกม Doki Doki Literature Club! (ชมรมวรรณกรรมตึกตัก!) ภาคหลักดั้งเดิม (Steam / Ren'Py 6.99) แปลภาษาไทยครบทั้งเกมจำนวน 12,270 รายการ จากต้นฉบับภาษาญี่ปุ่นเพื่อคงคาแร็กเตอร์ น้ำเสียง และเอกลักษณ์การพูดคุยของ ซาโยริ, นัตสึกิ, ยูริ และโมนิก้า อย่างเที่ยงตรง ครอบคลุมเนื้อเรื่องหลักทุกองก์, เกมแต่งบทกวี, อีสเตอร์เอ็กไฟล์ตัวละคร, ข้อความลับ และหน้าเมนูตั้งค่าทั้งหมด แก้ปัญหาสระลอย-วรรณยุกต์ซ้อนของ Ren'Py รุ่นเก่าด้วยฟอนต์ PUA ที่จัดตำแหน่งสระ-วรรณยุกต์โดยเฉพาะ พร้อมฟอนต์ลายมือแยก 4 ตัวละคร รองรับการพิมพ์ตั้งชื่อตัวเอกเป็นภาษาไทยเต็มรูปแบบ และไม่แก้ไขไฟล์ scripts.rpa เดิมของตัวเกม",
+    "features": [
+      "แปลภาษาไทยครบ 100% จำนวน 12,270 รายการ — เนื้อเรื่องหลักทุกองก์, เกมแต่งบทกวี, ข้อความเตือนเข้าเกม, อีสเตอร์เอ็ก และระบบเกมทั้งหมด",
+      "แก้ปัญหาสระลอย-วรรณยุกต์ซ้อนใน Ren'Py 6.99 ด้วยชุดฟอนต์ FC Lamoon Bold (PUA ปรับจูนสระตรงตำแหน่ง) อ่านสบายตาทุกบรรทัด",
+      "รองรับฟอนต์ลายมือภาษาไทยแยกตามคาแร็กเตอร์ทั้ง 4 สาว — ซาโยริ (Itim), นัตสึกิ (Mali), ยูริ (Charm), โมนิก้า (Playpen Sans Thai) และฟอนต์สยองขวัญช่วงท้ายเกม",
+      "รองรับการพิมพ์ตั้งชื่อตัวเอกเป็นภาษาไทยผ่านระบบ Input Hook ของ Ren'Py พร้อมโลโก้เกมภาษาไทย 'ชมรมวรรณกรรมตึกตัก!' และตราประทับ MaTaReaL",
+      "ติดตั้งแบบ Zero Overwrite ไม่ทับไฟล์ scripts.rpa เดิมของตัวเกม"
+    ],
+    "installSteps": [
+      "ดาวน์โหลดและแตกไฟล์ DDLC_Original_ThaiMod_v1.0.zip",
+      "เปิดโฟลเดอร์หลักของเกม Doki Doki Literature Club! ใน Steam (ตำแหน่งเดียวกับไฟล์ DDLC.exe)",
+      "คัดลอกโฟลเดอร์ game/ จากไฟล์ที่แตกออกมา ไปวางรวมกับโฟลเดอร์ game/ เดิมของตัวเกม",
+      "เปิดเล่นเกมผ่าน Steam หรือ DDLC.exe เป็นภาษาไทยได้ทันที"
+    ],
+    "installPathExample": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Doki Doki Literature Club\\",
+    "uninstallNote": "เข้าไปในโฟลเดอร์ game/ ของตัวเกม แล้วลบโฟลเดอร์ game/tl/thai/, game/fonts_th/, ไฟล์ game/zz_thai_activate.rpy (รวม .rpyc ถ้ามี) และรูปโลโก้ใน game/gui/ ออก ตัวเกมจะกลับเป็นต้นฉบับ 100%",
+    "credits": [
+      {
+        "role": "Thai Localization, PUA Font Shaping & Packaging",
+        "name": "MaTaReaL"
+      },
+      {
+        "role": "AI Translation Model",
+        "name": "Gemini 4 Hydrogen"
+      },
+      {
+        "role": "Thai Fonts",
+        "name": "FC Lamoon Bold, Playpen Sans Thai, Itim, Mali, Charm, KRR KanFroy, KC Nightmare & Chakra Petch"
+      }
+    ],
+    "genres": [
+      "นิยายภาพ",
+      "อินดี้",
+      "จิตวิทยา",
+      "สยองขวัญ"
+    ],
+    "series": {
+      "id": "doki-doki-literature-club",
+      "name": "Doki Doki Literature Club",
+      "thaiName": "ชมรมวรรณกรรมตึกตัก!",
+      "order": 1,
+      "badgeLabel": "ภาคหลัก",
+      "description": "วิชวลโนเวลแนวจิตวิทยาสยองขวัญในชมรมวรรณกรรมสุดป่วนจาก Team Salvato"
+    },
+    "critics": {
+      "metacriticSlug": "doki-doki-literature-club",
+      "metacriticScore": 78,
+      "metacriticUrl": "https://www.metacritic.com/game/doki-doki-literature-club/"
+    },
+    "releasedOrder": "2026-12-07",
+    "estimatedPriceThb": 0,
+    "tags": [
+      "แปลภาษาไทย 100%",
+      "12,270 รายการ",
+      "ฟอนต์ PUA ตรงสระ",
+      "โลโก้ภาษาไทย",
+      "Ren'Py 6.99",
+      "Steam"
+    ],
+    "seoKeywords": [
+      "Doki Doki Literature Club ม็อดไทย",
+      "Doki Doki Literature Club ม็อดภาษาไทย",
+      "DDLC แปลไทย",
+      "ชมรมวรรณกรรมตึกตัก ม็อดไทย",
+      "MaTaReaL ม็อดไทย"
+    ],
+    "nexusModUrl": "https://www.nexusmods.com/dokidokiliteratureclub/mods/43",
+    "media": {
+      "header": "/mods/doki-doki-literature-club/header.webp",
+      "cover": "/mods/doki-doki-literature-club/cover.webp",
+      "ogImage": "/mods/doki-doki-literature-club/og-share.jpg",
+      "gallery": [
+        {
+          "src": "/mods/doki-doki-literature-club/cover.webp",
+          "alt": "ภาพปกม็อดภาษาไทย Doki Doki Literature Club! (ชมรมวรรณกรรมตึกตัก!)",
+          "caption": "ภาพปกม็อดภาษาไทย Doki Doki Literature Club! (ชมรมวรรณกรรมตึกตัก!)",
+          "tag": "Cover"
+        }
+      ]
+    },
+    "specs": {
+      "version": "v1.0",
+      "aiModel": "Gemini 4 Hydrogen",
+      "fontUsed": "FC Lamoon Bold (PUA) + ฟอนต์ลายมือ 4 ตัวละคร + Chakra Petch",
+      "translatedLines": "12,270 รายการ (100%)",
+      "coveragePercent": 100,
+      "engine": "Ren'Py 6.99.12.4 (Python 2)",
+      "fileSize": "1.70 MB",
+      "releasedAt": "7 ธ.ค. 2026",
+      "updatedAt": "7 ธ.ค. 2026",
+      "supportedGamePlatform": "Steam (PC)"
+    },
+    "stores": [
+      {
+        "platform": "steam",
+        "label": "Steam (PC)",
+        "url": "https://store.steampowered.com/app/698780/Doki_Doki_Literature_Club/",
+        "steamAppId": 698780
+      }
+    ],
+    "files": [
+      {
+        "id": "ddlc-original-v1-0",
+        "fileName": "DDLC_Original_ThaiMod_v1.0.zip",
+        "label": "Steam / PC Original (v1.0)",
+        "version": "v1.0",
+        "size": "1.70 MB",
+        "uploadedAt": "7 ธ.ค. 2026",
+        "sha256": "C8BA7FCF9A42C739E28DCD42CF809B494B350D16CC7133F1BA605EF94B4D2696",
+        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/ddlc-original-v1.0/DDLC_Original_ThaiMod_v1.0.zip",
+        "primaryHost": "GitHub Releases",
+        "backupUrl": "https://drive.google.com/open?id=1BC9APK5WUp1aYRIEEMqTJPrJbIox9GYD",
+        "backupHost": "Google Drive",
+        "installNote": "แตกไฟล์ ZIP แล้วนำโฟลเดอร์ game/ ไปวางรวมลงในโฟลเดอร์หลักของเกมที่มีไฟล์ DDLC.exe ได้เลย (รองรับพิมพ์ตั้งชื่อตัวเอกเป็นภาษาไทย)"
+      }
+    ],
+    "fallbackSteam": {
+      "name": "Doki Doki Literature Club!",
+      "releaseDate": "6 ต.ค. 2017",
+      "developers": [
+        "Team Salvato"
+      ],
+      "publishers": [
+        "Team Salvato"
+      ],
+      "genres": [
+        "นิยายภาพ",
+        "อินดี้",
+        "จิตวิทยา"
+      ],
+      "shortDescription": "ชมรมวรรณกรรมตึกตัก! วิชวลโนเวลสุดหักมุมจาก Team Salvato เมื่อตัวเอกยอมเข้าร่วมชมรมวรรณกรรมของเพื่อนสมัยเด็ก และได้พบกับสมาชิกสาวทั้งสี่คนท่ามกลางบทกวีและความลับอันน่าขนลุก",
+      "minimumSpecs": [
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 7"
+        },
+        {
+          "label": "โปรเซสเซอร์",
+          "value": "1.8GHz Dual-Core CPU"
+        },
+        {
+          "label": "หน่วยความจำ",
+          "value": "แรม 4 GB"
+        },
+        {
+          "label": "กราฟิกส์",
+          "value": "Integrated Graphics"
+        },
+        {
+          "label": "พื้นที่จัดเก็บข้อมูล",
+          "value": "พื้นที่ว่าง 350 MB"
+        }
+      ],
+      "recommendedSpecs": [
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 10 / 11 64-bit"
+        },
+        {
+          "label": "โปรเซสเซอร์",
+          "value": "1.8GHz Dual-Core CPU ขึ้นไป"
+        },
+        {
+          "label": "หน่วยความจำ",
+          "value": "แรม 4 GB"
+        },
+        {
+          "label": "กราฟิกส์",
+          "value": "Integrated Graphics"
+        },
+        {
+          "label": "พื้นที่จัดเก็บข้อมูล",
+          "value": "พื้นที่ว่าง 350 MB"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "scrutinized",
+    "gameTitle": "Scrutinized",
+    "thaiTitle": "Scrutinized ม็อดภาษาไทย (สครูติไนซ์)",
+    "shortDescription": "Scrutinized (สครูติไนซ์) - ม็อดภาษาไทย 100% แปลครบ 8,068 ข้อความ + โลโก้ไทย | รองรับ : Steam",
+    "overview": "ม็อดแปลภาษาไทยฉบับสมบูรณ์ 100% สำหรับเกมสืบสวนสยองขวัญ Scrutinized (สครูติไนซ์) จาก Reflect Studios แปลภาษาไทยครบทั้งเกมจำนวน 8,068 รายการ (121,705 คำ) ครอบคลุมเมนูหลัก, หน้าตั้งค่า, คู่มือการเล่นในเกม, ซับไตเติลบทนำและฉากจบ, อีเมล, แฟ้มคดีผู้ต้องสงสัย 201 เคส, รายงานตำรวจ, แชทมือถือ, โพสต์โซเชียล, ประวัติค้นหา, ใบเสร็จร้านค้า รวมถึงภาพเอกสารรายงานและบัตรประจำตัวประชาชนภาษาไทย คงชื่อ-นามสกุลผู้ต้องสงสัยและชื่อระบบหลักเป็นภาษาอังกฤษเพื่อให้พิมพ์ค้นหาในฐานข้อมูล DMV / Police Records / Social Spy ได้สะดวก ใช้ฟอนต์ IBM Plex Sans Thai (PUA ปรับจูนสระ-วรรณยุกต์ตรงตำแหน่ง) พร้อมตัดคำไทยอัตโนมัติ เปลี่ยนโลโก้เกมภาษาไทย 'สครูติไนซ์' และทำงานแบบ Runtime Injection ผ่าน Unity Doorstop + Harmony โดยไม่แก้ไขไฟล์ต้นฉบับของเกม",
+    "features": [
+      "แปลภาษาไทยครบ 100% จำนวน 8,068 รายการ (121,705 คำ): เมนู, คู่มือวิธีเล่น, ซับไตเติลอินโทร/ฉากจบ, แฟ้มคดี 201 เคส, รายงานตำรวจ, แชทมือถือ, โพสต์โซเชียล, ประวัติค้นหา และใบเสร็จ",
+      "เปลี่ยนข้อความบนภาพกระดาษรายงานบุคคลต้องสงสัย, รายงานตำรวจ และบัตรประจำตัวประชาชนเป็นภาษาไทยคมชัด",
+      "โลโก้เกมภาษาไทย 'สครูติไนซ์' ในหน้าเมนูหลักและเอนด์เครดิต พร้อมตราประทับ MaTaReaL",
+      "ฟอนต์ IBM Plex Sans Thai (PUA ปรับจูนเฉพาะทาง) สระบน-ล่างตรงตำแหน่งไม่สระลอย พร้อมตัดคำไทยอัตโนมัติ",
+      "คงชื่อ-นามสกุลผู้ต้องสงสัยและคำค้นหลักเป็นอังกฤษเพื่อค้นหาใน DMV / Police Records / Social Spy ได้แม่นยำ และติดตั้งแบบ Runtime ไม่ทับไฟล์เกม (รองรับเวอร์ชันล่าสุด)"
+    ],
+    "installSteps": [
+      "ดาวน์โหลดและแตกไฟล์ SCRUT_ThaiMod_v1.0.zip แล้วเปิดเข้าไปในโฟลเดอร์ Scrutinized_ThaiMod/",
+      "เปิดโฟลเดอร์หลักของเกม Scrutinized (ตำแหน่งเดียวกับไฟล์ Scrutinized.exe)",
+      "คัดลอกไฟล์และโฟลเดอร์ทั้งหมดข้างใน Scrutinized_ThaiMod/ (winhttp.dll, doorstop_config.ini และโฟลเดอร์ ThaiMod/) ไปวางลงในโฟลเดอร์หลักของเกม",
+      "เปิดเล่นเกมผ่าน Steam ได้ทันที"
+    ],
+    "installPathExample": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Scrutinized\\",
+    "uninstallNote": "ลบไฟล์ winhttp.dll, doorstop_config.ini และโฟลเดอร์ ThaiMod ออกจากโฟลเดอร์หลักของเกม ตัวเกมจะกลับเป็นต้นฉบับ 100%",
+    "credits": [
+      {
+        "role": "Thai Localization, Programming & Packaging",
+        "name": "MaTaReaL"
+      },
+      {
+        "role": "AI Translation Model",
+        "name": "Gemini 4 Neon / Hydrogen"
+      },
+      {
+        "role": "Thai Font",
+        "name": "IBM Plex Sans Thai (SIL OFL 1.1)"
+      },
+      {
+        "role": "Runtime Hook Libraries",
+        "name": "Unity Doorstop (LGPL-2.1) & Harmony (MIT)"
+      }
+    ],
+    "genres": [
+      "สืบสวน",
+      "สยองขวัญ",
+      "จำลองสถานการณ์",
+      "อินดี้"
+    ],
+    "critics": {
+      "metacriticSlug": "scrutinized",
+      "metacriticUrl": "https://www.metacritic.com/game/scrutinized/"
+    },
+    "releasedOrder": "2026-12-06",
+    "estimatedPriceThb": 220,
+    "tags": [
+      "แปลภาษาไทย 100%",
+      "8,068 ข้อความ",
+      "โลโก้ภาษาไทย",
+      "Unity Mono",
+      "Steam"
+    ],
+    "seoKeywords": [
+      "Scrutinized ม็อดไทย",
+      "Scrutinized ม็อดภาษาไทย",
+      "Scrutinized แปลไทย",
+      "สครูติไนซ์ ม็อดไทย",
+      "MaTaReaL ม็อดไทย"
+    ],
+    "nexusModUrl": "https://www.nexusmods.com/scrutinized/mods/2",
+    "media": {
+      "header": "/mods/scrutinized/header.webp",
+      "cover": "/mods/scrutinized/cover.webp",
+      "ogImage": "/mods/scrutinized/og-share.jpg",
+      "gallery": [
+        {
+          "src": "/mods/scrutinized/cover.webp",
+          "alt": "ภาพปกม็อดภาษาไทย Scrutinized (สครูติไนซ์)",
+          "caption": "ภาพปกม็อดภาษาไทย Scrutinized (สครูติไนซ์)",
+          "tag": "Cover"
+        },
+        {
+          "src": "/mods/scrutinized/gallery_02.webp",
+          "alt": "หน้าเมนูหลักพร้อมโลโก้ภาษาไทย สครูติไนซ์ และตราประทับ MaTaReaL",
+          "caption": "หน้าเมนูหลักพร้อมโลโก้ภาษาไทย สครูติไนซ์",
+          "tag": "Main Menu"
+        },
+        {
+          "src": "/mods/scrutinized/gallery_03.webp",
+          "alt": "หน้าตั้งค่าเมนูเกม การแสดงผล และกราฟิกภาษาไทย",
+          "caption": "หน้าตั้งค่าภาษาไทยครบทุกหัวข้อ",
+          "tag": "Settings"
+        },
+        {
+          "src": "/mods/scrutinized/gallery_04.webp",
+          "alt": "ฉากเปิดเรื่องพร้อมคำบรรยายไทยและปุ่มกดข้าม",
+          "caption": "ฉากเปิดเรื่องพร้อมคำบรรยายไทยคมชัด",
+          "tag": "Intro"
+        },
+        {
+          "src": "/mods/scrutinized/gallery_05.webp",
+          "alt": "คำบรรยายความคิดตัวเอกลูน่าในห้องทำงาน",
+          "caption": "คำบรรยายในฉากห้องทำงาน",
+          "tag": "Gameplay"
+        },
+        {
+          "src": "/mods/scrutinized/gallery_06.webp",
+          "alt": "หน้าจอคอมพิวเตอร์สืบสวน พร้อมเอกสารรายงานบุคคลต้องสงสัยและอีเมลภาษาไทย",
+          "caption": "หน้าจอคอมพิวเตอร์สืบสวนคดีภาษาไทยเต็มรูปแบบ",
+          "tag": "Gameplay"
+        },
+        {
+          "src": "/mods/scrutinized/gallery_07.webp",
+          "alt": "หน้าต่างฐานข้อมูล DMV, บัตรประจำตัวประชาชน และรายการใบเสร็จภาษาไทย",
+          "caption": "ฐานข้อมูล DMV บัตรประจำตัวประชาชน และใบเสร็จภาษาไทย",
+          "tag": "Database"
+        },
+        {
+          "src": "/mods/scrutinized/gallery_08.webp",
+          "alt": "หน้าต่าง Social Spy, ประวัติค้นหา และรายการอัปเกรดภาษาไทย",
+          "caption": "Social Spy และรายการสินค้าใบเสร็จภาษาไทย",
+          "tag": "Gameplay"
+        }
+      ]
+    },
+    "specs": {
+      "version": "v1.0",
+      "aiModel": "Gemini 4 Neon / Hydrogen",
+      "fontUsed": "IBM Plex Sans Thai (PUA + ZWSP)",
+      "translatedLines": "8,068 ข้อความ (100%)",
+      "coveragePercent": 100,
+      "engine": "Unity 2019.4.7f1 (Mono)",
+      "fileSize": "1.70 MB",
+      "releasedAt": "6 ธ.ค. 2026",
+      "updatedAt": "6 ธ.ค. 2026",
+      "supportedGamePlatform": "Steam (PC)"
+    },
+    "stores": [
+      {
+        "platform": "steam",
+        "label": "Steam (PC)",
+        "url": "https://store.steampowered.com/app/1384770/Scrutinized/",
+        "steamAppId": 1384770
+      }
+    ],
+    "files": [
+      {
+        "id": "scrutinized-thaimod-v1-0",
+        "fileName": "SCRUT_ThaiMod_v1.0.zip",
+        "label": "Steam PC (v1.0)",
+        "version": "v1.0",
+        "size": "1.70 MB",
+        "uploadedAt": "6 ธ.ค. 2026",
+        "sha256": "36b11b1ee81ab6392b0f037b025f0d560d2299097856fdf6c42f9de0756cee6f",
+        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/scrutinized-v1.0/SCRUT_ThaiMod_v1.0.zip",
+        "primaryHost": "GitHub Releases",
+        "backupUrl": "https://drive.google.com/open?id=1cTEOu4XAZbKHcevH6qCX95mskym6UhAj",
+        "backupHost": "Google Drive",
+        "installNote": "เปิดเข้าไปในโฟลเดอร์ Scrutinized_ThaiMod/ แล้วนำไฟล์ทั้งหมดข้างในไปวางลงในโฟลเดอร์หลักของเกม (ที่มีไฟล์ Scrutinized.exe) ได้เลย"
+      }
+    ],
+    "fallbackSteam": {
+      "name": "Scrutinized",
+      "releaseDate": "5 ส.ค. 2020",
+      "developers": [
+        "Reflect Studios"
+      ],
+      "publishers": [
+        "Reflect Studios"
+      ],
+      "genres": [
+        "อินดี้",
+        "จำลองสถานการณ์"
+      ],
+      "shortDescription": "รับบทลูน่า นักวิเคราะห์คดีที่ต้องสืบค้นเบาะแสผู้ต้องสงสัยจากรายงาน ฐานข้อมูลตำรวจ โซเชียลมีเดีย และแชทมือถือในยามค่ำคืน พร้อมเอาชีวิตรอดจากฆาตกรที่ลอบเข้ามาในบ้าน",
+      "minimumSpecs": [
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 7 / 10 64-bit"
+        },
+        {
+          "label": "โปรเซสเซอร์",
+          "value": "2.4 GHz Quad-Core CPU"
+        },
+        {
+          "label": "หน่วยความจำ",
+          "value": "แรม 4 GB"
+        },
+        {
+          "label": "กราฟิกส์",
+          "value": "NVIDIA GTX 970 / เทียบเท่า 4 GB"
+        },
+        {
+          "label": "พื้นที่จัดเก็บข้อมูล",
+          "value": "พื้นที่ว่าง 4 GB"
+        }
+      ],
+      "recommendedSpecs": [
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 10 / 11 64-bit"
+        },
+        {
+          "label": "โปรเซสเซอร์",
+          "value": "Intel Core i5 / i7 3.0 GHz ขึ้นไป"
+        },
+        {
+          "label": "หน่วยความจำ",
+          "value": "แรม 8 GB"
+        },
+        {
+          "label": "กราฟิกส์",
+          "value": "NVIDIA GTX 1060 ขึ้นไป"
+        },
+        {
+          "label": "พื้นที่จัดเก็บข้อมูล",
+          "value": "พื้นที่ว่าง 4 GB"
+        }
+      ]
+    }
+  },
+  {
     "slug": "return-to-ash",
     "gameTitle": "Return to Ash",
     "thaiTitle": "Return to Ash ม็อดภาษาไทย (คืนสู่ เถ้าธุลี)",
@@ -4163,10 +4953,10 @@ export const MODS: ModEntry[] = [
     "slug": "farm-and-feast",
     "gameTitle": "Farm & Feast",
     "thaiTitle": "Farm & Feast ม็อดภาษาไทย (ฟาร์ม & ฟีสต์)",
-    "shortDescription": "ม็อดแปลภาษาไทยสมบูรณ์ 100% (1,833 รายการ) สำหรับเกม Farm & Feast (Patch 0.2.2) สกุลเงินบาท (฿) ฟอนต์ Mitr และโลโก้ภาษาไทย | Steam",
-    "overview": "ม็อดแปลภาษาไทยฉบับสมบูรณ์สำหรับ Farm & Feast (รองรับ Patch 0.2.2) แปลและเกลาสำนวนภาษาไทยครบ 100% ครอบคลุมวัตถุดิบ เครื่องเทศ เมนูอาหาร เมล็ดพันธุ์ อุปกรณ์ร้าน ภารกิจ และรีวิวลูกค้า พร้อมเปลี่ยนสกุลเงินเป็นบาท (฿) ทั้งเกม โลโก้เกมภาษาไทย “ฟาร์ม & ฟีสต์” รองรับการพิมพ์ตั้งชื่อร้านภาษาไทย ฟอนต์ Mitr อ่านสบายตา และทำงานผ่าน BepInEx 6 แบบไม่ทับไฟล์เดิมของเกมแม้แต่ไฟล์เดียว",
+    "shortDescription": "Farm & Feast (ฟาร์ม & ฟีสต์) - ม็อดภาษาไทย 100% แปลครบ 1,833 รายการ + 36 ภาพ | รองรับ : Steam",
+    "overview": "ม็อดแปลภาษาไทยฉบับสมบูรณ์สำหรับ Farm & Feast (รองรับ Patch 0.2.3) แปลและเกลาสำนวนภาษาไทยครบ 100% ครอบคลุมวัตถุดิบ เครื่องเทศ เมนูอาหาร เมล็ดพันธุ์ อุปกรณ์ร้าน ภารกิจ และรีวิวลูกค้า พร้อมเปลี่ยนสกุลเงินเป็นบาท (฿) ทั้งเกม โลโก้เกมภาษาไทย “ฟาร์ม & ฟีสต์” รองรับการพิมพ์ตั้งชื่อร้านภาษาไทย ฟอนต์ Mitr อ่านสบายตา และทำงานผ่าน BepInEx 6 แบบไม่ทับไฟล์เดิมของเกมแม้แต่ไฟล์เดียว",
     "features": [
-      "แปลและเกลาสำนวนภาษาไทยครบ 100% (1,833 รายการ) รองรับตัวเกม Patch 0.2.2 ครบถ้วน",
+      "แปลและเกลาสำนวนภาษาไทยครบ 100% (1,833 รายการ) รองรับตัวเกม Patch 0.2.3 ครบถ้วน",
       "แปลภาพป้าย ปุ่ม วัตถุ 3D ฉลากวัตถุดิบ และซองเมล็ดพันธุ์เป็นภาษาไทยรวม 36 ภาพ",
       "เปลี่ยนสกุลเงินจาก $ เป็นเงินบาท (฿) ทั้งเกม ครอบคลุมราคา ภารกิจ ป้ายจ้างพนักงาน ไอคอน HUD และแอนิเมชันเหรียญ 3 มิติ",
       "โลโก้เกมภาษาไทย “ฟาร์ม & ฟีสต์” พร้อมรองรับการพิมพ์ตั้งชื่อร้านอาหารภาษาไทยทั้งในเมนูและป้ายหน้าร้านจริง",
@@ -4187,7 +4977,7 @@ export const MODS: ModEntry[] = [
       },
       {
         "role": "AI Translation Model",
-        "name": "Gemini 4 Hydrogen"
+        "name": "Gemini 4 Neon / Hydrogen"
       },
       {
         "role": "Thai Font",
@@ -4281,14 +5071,14 @@ export const MODS: ModEntry[] = [
     },
     "specs": {
       "version": "v1.2",
-      "aiModel": "Gemini 4 Hydrogen",
+      "aiModel": "Gemini 4 Neon / Hydrogen",
       "fontUsed": "Mitr (แก้สระ/วรรณยุกต์ PUA)",
       "translatedLines": "1,833 รายการ (100%)",
       "coveragePercent": 100,
       "engine": "Unity 6 (IL2CPP)",
       "fileSize": "35.6 MB",
       "releasedAt": "19 พ.ย. 2026",
-      "updatedAt": "22 พ.ย. 2026",
+      "updatedAt": "6 ธ.ค. 2026",
       "supportedGamePlatform": "Steam (PC)"
     },
     "stores": [
@@ -4303,14 +5093,14 @@ export const MODS: ModEntry[] = [
       {
         "id": "farm-and-feast-v1-2",
         "fileName": "FarmAndFeast_TH_v1.2.zip",
-        "label": "Farm & Feast ThaiMod v1.2 (Patch 0.2.2)",
+        "label": "Farm & Feast ThaiMod v1.2 (Patch 0.2.3)",
         "version": "v1.2",
         "size": "35.62 MB",
-        "uploadedAt": "22 พ.ย. 2026",
-        "sha256": "6617767003b370c3ac07541067d548190434f3b1393bcc163e69ef97ed2225ea",
+        "uploadedAt": "6 ธ.ค. 2026",
+        "sha256": "d43ee19a59ff7a728ac1bcde7b976685c18416aba0470ab490654b504fe8186a",
         "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/farm-and-feast-v1.2/FarmAndFeast_TH_v1.2.zip",
         "primaryHost": "GitHub Releases",
-        "installNote": "นำไฟล์ทั้งหมดในโฟลเดอร์ Mod_Files ไปวางในโฟลเดอร์หลักของเกมที่มีไฟล์ Farm & Feast.exe (รองรับ Patch 0.2.2)",
+        "installNote": "นำไฟล์ทั้งหมดในโฟลเดอร์ Mod_Files ไปวางในโฟลเดอร์หลักของเกมที่มีไฟล์ Farm & Feast.exe (รองรับ Patch 0.2.3)",
         "backupUrl": "https://drive.google.com/file/d/1b8AvVHZ3nbTkF__JYVHFo-nqFDMkV0SQ/view?usp=sharing",
         "backupHost": "Google Drive"
       }
