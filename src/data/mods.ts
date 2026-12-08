@@ -148,6 +148,13 @@ export const MODS: ModEntry[] = [
       "updatedAt": "8 ธ.ค. 2026",
       "supportedGamePlatform": "Steam (PC)"
     },
+    "latestUpdate": {
+      "version": "v1.1",
+      "previousVersion": "v1.0",
+      "dateIso": "2026-12-08",
+      "dateLabel": "8 ธ.ค. 2026",
+      "summary": "กระชับซับคัตซีนให้อ่านทัน ปรับชื่อกระบวนท่า/ศัพท์หน่วย และช่องไฟฟอนต์"
+    },
     "stores": [
       {
         "platform": "steam",
@@ -2258,6 +2265,13 @@ export const MODS: ModEntry[] = [
       "releasedAt": "1 ธ.ค. 2026",
       "updatedAt": "2 ธ.ค. 2026",
       "supportedGamePlatform": "Steam / Xbox Game Pass (PC)"
+    },
+    "latestUpdate": {
+      "version": "v1.0.1",
+      "previousVersion": "v1.0",
+      "dateIso": "2026-12-02",
+      "dateLabel": "2 ธ.ค. 2026",
+      "summary": "แก้ฟอนต์ภาษาไทยหน้าโหลดเกมให้แสดงผลสมบูรณ์ครบถ้วน"
     },
     "stores": [
       {
@@ -5321,6 +5335,13 @@ export const MODS: ModEntry[] = [
       "releasedAt": "19 พ.ย. 2026",
       "updatedAt": "6 ธ.ค. 2026",
       "supportedGamePlatform": "Steam (PC)"
+    },
+    "latestUpdate": {
+      "version": "v1.2",
+      "previousVersion": "v1.1",
+      "dateIso": "2026-12-06",
+      "dateLabel": "6 ธ.ค. 2026",
+      "summary": "อัปเดตรองรับตัวเกม Patch 0.2.3 ครบทุกข้อความและ UI ใหม่"
     },
     "stores": [
       {

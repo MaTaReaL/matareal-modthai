@@ -4,14 +4,18 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Search, ExternalLink, MessageSquarePlus } from "lucide-react";
+import { Search, ExternalLink, MessageSquarePlus, Snowflake } from "lucide-react";
 import { SITE_CONFIG } from "@/data/site";
 import { NexusModsLogo, ThaiFlagIcon } from "./BrandIcons";
 import { SearchModal } from "./SearchModal";
+import { UpdateBell } from "./UpdateBell";
+import { FestiveLogoAccent, FestiveNavLights } from "./FestiveDecor";
+import { useSiteTheme } from "./ThemeProvider";
 
 export function Navbar() {
   const [searchOpen, setSearchOpen] = useState(false);
   const pathname = usePathname();
+  const { theme, snowEnabled, toggleSnow } = useSiteTheme();
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -43,19 +47,22 @@ export function Navbar() {
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-[#070609]/92 md:backdrop-blur-md">
-        <div className="max-w-[1260px] mx-auto px-3 sm:px-6 h-14 sm:h-15 flex items-center justify-between gap-2 sm:gap-3">
+        <div className="max-w-[1480px] mx-auto px-3 sm:px-6 h-14 sm:h-15 flex items-center justify-between gap-2 sm:gap-3">
           {/* Brand Logo (Crimson Gold Seal B) + Thai Flag + Free */}
           <div className="flex items-center gap-2.5 sm:gap-4 min-w-0">
             <Link href="/" className="flex items-center gap-2 sm:gap-2.5 group min-w-0">
-              <div className="relative w-8 h-8 sm:w-9 sm:h-9 rounded-full overflow-hidden ring-1 ring-[#ff4d8d]/50 group-hover:ring-[#ff4d8d] transition-all duration-300 shrink-0">
-                <Image
-                  src={SITE_CONFIG.logoPath}
-                  alt="MaTaReaL ม็อดไทย"
-                  fill
-                  sizes="36px"
-                  className="object-cover"
-                  priority
-                />
+              <div className="relative w-8 h-8 sm:w-9 sm:h-9 shrink-0">
+                <div className="relative w-full h-full rounded-full overflow-hidden ring-1 ring-[#ff4d8d]/50 group-hover:ring-[#ff4d8d] transition-all duration-300">
+                  <Image
+                    src={SITE_CONFIG.logoPath}
+                    alt="MaTaReaL ม็อดไทย"
+                    fill
+                    sizes="36px"
+                    className="object-cover"
+                    priority
+                  />
+                </div>
+                <FestiveLogoAccent />
               </div>
               <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
                 <span className="font-display font-bold text-sm sm:text-base tracking-tight text-white truncate">
@@ -96,8 +103,26 @@ export function Navbar() {
             </kbd>
           </button>
 
-          {/* Right Actions: Mobile/iPad Compact Touch Targets + SINGLE Top-Right Nexus Mods Button */}
+          {/* Right Actions: Update Bell, Visitor Snow Toggle (Festive only), Search & Nexus */}
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <UpdateBell />
+
+            {theme.isFestive && (
+              <button
+                type="button"
+                onClick={toggleSnow}
+                aria-label={snowEnabled ? "ปิดเอฟเฟกต์หิมะตก" : "เปิดเอฟเฟกต์หิมะตก"}
+                title={snowEnabled ? "ปิดหิมะตก" : "เปิดหิมะตก"}
+                className={`w-9 h-9 rounded-xl border flex items-center justify-center transition cursor-pointer ${
+                  snowEnabled
+                    ? "bg-sky-400/12 border-sky-300/35 text-sky-200 hover:bg-sky-400/20"
+                    : "bg-white/[0.04] border-white/10 text-[#8a8293] hover:text-white"
+                }`}
+              >
+                <Snowflake className="w-4 h-4" />
+              </button>
+            )}
+
             <Link
               href="/requests"
               aria-label="เสนอม็อดไทย"
@@ -136,6 +161,7 @@ export function Navbar() {
             </a>
           </div>
         </div>
+        <FestiveNavLights />
       </header>
 
       <SearchModal open={searchOpen} onClose={() => setSearchOpen(false)} />

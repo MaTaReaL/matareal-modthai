@@ -1,9 +1,12 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useSiteTheme } from "./ThemeProvider";
 
 export function AmbientBackdrop() {
   const cursorRef = useRef<HTMLDivElement>(null);
+  const { theme } = useSiteTheme();
+  const isFestive = theme.isFestive;
 
   useEffect(() => {
     const el = cursorRef.current;
@@ -99,24 +102,27 @@ export function AmbientBackdrop() {
       <div
         className="aurora-orb-1 absolute -top-56 left-1/2 -translate-x-1/2 md:translate-x-0 md:left-[12%] w-[560px] md:w-[980px] h-[420px] md:h-[640px] rounded-full"
         style={{
-          background:
-            "radial-gradient(ellipse at center, rgba(255,77,141,0.22) 0%, rgba(217,30,54,0.11) 34%, transparent 70%)",
+          background: isFestive
+            ? "radial-gradient(ellipse at center, rgba(245,196,105,0.18) 0%, rgba(217,30,54,0.12) 36%, transparent 70%)"
+            : "radial-gradient(ellipse at center, rgba(255,77,141,0.22) 0%, rgba(217,30,54,0.11) 34%, transparent 70%)",
         }}
       />
 
       <div
         className="aurora-orb-2 hidden sm:block absolute top-[18%] -right-48 w-[760px] h-[760px] rounded-full"
         style={{
-          background:
-            "radial-gradient(circle, rgba(217,30,54,0.16) 0%, rgba(255,119,169,0.08) 38%, transparent 68%)",
+          background: isFestive
+            ? "radial-gradient(circle, rgba(125,211,252,0.13) 0%, rgba(16,185,129,0.06) 38%, transparent 68%)"
+            : "radial-gradient(circle, rgba(217,30,54,0.16) 0%, rgba(255,119,169,0.08) 38%, transparent 68%)",
         }}
       />
 
       <div
         className="aurora-orb-3 hidden lg:block absolute -bottom-56 -left-40 w-[780px] h-[640px] rounded-full"
         style={{
-          background:
-            "radial-gradient(ellipse at center, rgba(255,77,141,0.14) 0%, rgba(217,30,54,0.06) 40%, transparent 70%)",
+          background: isFestive
+            ? "radial-gradient(ellipse at center, rgba(217,30,54,0.13) 0%, rgba(245,196,105,0.06) 40%, transparent 70%)"
+            : "radial-gradient(ellipse at center, rgba(255,77,141,0.14) 0%, rgba(217,30,54,0.06) 40%, transparent 70%)",
         }}
       />
 

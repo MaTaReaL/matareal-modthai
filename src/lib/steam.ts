@@ -114,6 +114,12 @@ interface BrowseItemResponse {
   appid?: number;
   name?: string;
   is_free?: boolean;
+  assets?: {
+    asset_url_format?: string;
+    header?: string;
+    main_capsule?: string;
+    small_capsule?: string;
+  };
   best_purchase_option?: {
     final_price_in_cents?: string | number;
     original_price_in_cents?: string | number;
@@ -336,6 +342,64 @@ async function fetchSteamRecentReview(appId: number): Promise<SteamReviewInfo | 
   }
 }
 
+export function extractSteamAppId(input: string): number | null {
+  const urlMatch = input.match(/(?:store\.steampowered\.com|steamcommunity\.com)\/app\/(\d+)/i);
+  if (urlMatch) return Number(urlMatch[1]);
+  if (/^\d{3,9}$/.test(input.trim())) return Number(input.trim());
+  return null;
+}
+
+export function buildSteamAssetUrl(
+  assetUrlFormat?: string,
+  filename?: string
+): string | undefined {
+  if (!assetUrlFormat || !filename) return undefined;
+  const rel = assetUrlFormat.includes("${FILENAME}")
+    ? assetUrlFormat.replace("${FILENAME}", filename)
+    : `${assetUrlFormat.replace(/\/$/, "")}/${filename}`;
+  return `https://shared.akamai.steamstatic.com/store_item_assets/${rel.replace(/^\/+/, "")}`;
+}
+
+export async function fetchSteamAssetsMap(
+  appIds: number[]
+): Promise<Map<number, { headerImage?: string; name?: string }>> {
+  const map = new Map<number, { headerImage?: string; name?: string }>();
+  const uniqueIds = Array.from(new Set(appIds.filter((id) => Number.isInteger(id) && id > 0)));
+  if (uniqueIds.length === 0) return map;
+
+  const browseInput = encodeURIComponent(
+    JSON.stringify({
+      ids: uniqueIds.map((appid) => ({ appid })),
+      context: { language: "thai", country_code: "TH" },
+      data_request: { include_assets: true, include_basic_info: true },
+    })
+  );
+  const browseUrl = `https://api.steampowered.com/IStoreBrowseService/GetItems/v1/?input_json=${browseInput}`;
+  try {
+    const res = await fetch(browseUrl, {
+      headers: {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+        "Accept-Language": "th-TH,th;q=0.9,en;q=0.8",
+      },
+      next: { revalidate: 900 },
+    });
+    if (!res.ok) return map;
+    const json = await res.json();
+    const items = (json?.response?.store_items || []) as BrowseItemResponse[];
+    for (const item of items) {
+      if (typeof item.appid !== "number") continue;
+      const headerImage = buildSteamAssetUrl(
+        item.assets?.asset_url_format,
+        item.assets?.header || item.assets?.main_capsule || item.assets?.small_capsule
+      );
+      map.set(item.appid, { headerImage, name: item.name });
+    }
+  } catch {
+    // Best-effort asset lookup
+  }
+  return map;
+}
+
 /**
  * Super-fast batch fetcher for the Home catalog: pulls live price, active discount,
  * discount end date, and Steam all-time reviews for ALL mods in ONE single Steam API call!
@@ -475,7 +539,7 @@ export async function fetchLiveSteamData(
     JSON.stringify({
       ids: [{ appid: appId }],
       context: { language: "thai", country_code: "TH" },
-      data_request: { include_reviews: true },
+      data_request: { include_reviews: true, include_assets: true },
     })
   );
   const browseUrl = `https://api.steampowered.com/IStoreBrowseService/GetItems/v1/?input_json=${browseInput}`;
@@ -576,10 +640,15 @@ export async function fetchLiveSteamData(
     const releaseObj = detData?.release_date as { date?: string } | undefined;
     const genresArr = detData?.genres as { description: string }[] | undefined;
 
+    const browseHeaderImage = buildSteamAssetUrl(
+      browseItem?.assets?.asset_url_format,
+      browseItem?.assets?.header || browseItem?.assets?.main_capsule
+    );
+
     return {
       appId,
-      name: (detData?.name as string) || fallback?.name || `Steam App ${appId}`,
-      headerImage: detData?.header_image as string | undefined,
+      name: (detData?.name as string) || browseItem?.name || fallback?.name || `Steam App ${appId}`,
+      headerImage: (detData?.header_image as string | undefined) || browseHeaderImage,
       releaseDate: releaseObj?.date || fallback?.releaseDate || "-",
       developers:
         Array.isArray(detData?.developers) && (detData.developers as string[]).length

@@ -38,7 +38,11 @@ export async function POST(
   const targetUrl =
     mirror === "backup" && file.backupUrl ? file.backupUrl : file.primaryUrl;
 
-  const { count, counted } = await recordDownload(slug, getClientIp(req));
+  const { count, counted } = await recordDownload(
+    slug,
+    getClientIp(req),
+    `${file.id}:${mirror}`
+  );
 
   return NextResponse.json({
     ok: true,
@@ -60,11 +64,12 @@ export async function GET(
     return NextResponse.json({ error: "Mod not found" }, { status: 404 });
   }
 
+  const fileId = req.nextUrl.searchParams.get("fileId");
   const mirror = req.nextUrl.searchParams.get("mirror") === "backup" ? "backup" : "primary";
-  const file = mod.files[0];
+  const file = (fileId && mod.files.find((f) => f.id === fileId)) || mod.files[0];
   const targetUrl =
     mirror === "backup" && file.backupUrl ? file.backupUrl : file.primaryUrl;
 
-  await recordDownload(slug, getClientIp(req));
+  await recordDownload(slug, getClientIp(req), `${file.id}:${mirror}`);
   return NextResponse.redirect(targetUrl, 302);
 }

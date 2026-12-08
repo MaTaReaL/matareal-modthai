@@ -1,12 +1,19 @@
 import fs from "fs/promises";
 import path from "path";
-import type { BugReportItem, ModRequestItem, ModRequestStatus } from "@/data/types";
+import type {
+  BugReportItem,
+  ModRequestItem,
+  ModRequestStatus,
+  SiteThemeSettings,
+} from "@/data/types";
+import { DEFAULT_THEME_SETTINGS, sanitizeThemeSettings } from "@/lib/theme";
 
 interface LocalStoreSchema {
   downloads: Record<string, number>;
   bugs: Record<string, BugReportItem[]>;
   requests: ModRequestItem[];
   visits: number;
+  theme?: SiteThemeSettings;
 }
 
 export interface SiteStats {
@@ -62,6 +69,7 @@ async function readLocalStore(): Promise<LocalStoreSchema> {
       bugs: parsed.bugs || {},
       requests: parsed.requests || [],
       visits: parsed.visits || 0,
+      theme: parsed.theme ? sanitizeThemeSettings(parsed.theme) : undefined,
     };
   } catch {
     return { downloads: {}, bugs: {}, requests: [], visits: 0 };
@@ -208,12 +216,14 @@ export async function recordPresence(
 
 export async function recordDownload(
   slug: string,
-  clientIp: string
+  clientIp: string,
+  scope = "default"
 ): Promise<{ count: number; counted: boolean }> {
-  const debounceKey = `dl_rl:${slug}:${clientIp}`;
+  const safeScope = scope.replace(/[^a-zA-Z0-9:_-]/g, "").slice(0, 64) || "default";
+  const debounceKey = `dl_rl:${slug}:${safeScope}:${clientIp}`;
 
   if (hasUpstash()) {
-    const lock = await upstashCmd<string | null>(["SET", debounceKey, "1", "EX", 300, "NX"]);
+    const lock = await upstashCmd<string | null>(["SET", debounceKey, "1", "EX", 30, "NX"]);
     if (lock === "OK") {
       const nextCount = await upstashCmd<number>(["INCR", `dl:${slug}`]);
       return { count: Number(nextCount) || 1, counted: true };
@@ -227,7 +237,7 @@ export async function recordDownload(
   const store = await readLocalStore();
   const current = store.downloads[slug] || 0;
 
-  if (now - lastHit < 10_000) {
+  if (now - lastHit < 30_000) {
     return { count: current, counted: false };
   }
 
@@ -389,35 +399,127 @@ export async function addModRequest(
   return { ok: true };
 }
 
+export async function recordRequestSubmitter(
+  submitterTag: string,
+  netTag: string
+): Promise<{ usrCount: number; netCount: number }> {
+  const usrKey = `req_sub:usr:${submitterTag}`;
+  const netKey = `req_sub:net:${netTag}`;
+
+  if (hasUpstash()) {
+    const [usrRaw, netRaw] = await Promise.all([
+      upstashCmd<number>(["INCR", usrKey]),
+      upstashCmd<number>(["INCR", netKey]),
+    ]);
+    const usrCount = Number(usrRaw) || 1;
+    const netCount = Number(netRaw) || 1;
+    if (usrCount === 1) await upstashCmd(["EXPIRE", usrKey, 86400 * 365]);
+    if (netCount === 1) await upstashCmd(["EXPIRE", netKey, 86400 * 365]);
+    return { usrCount, netCount };
+  }
+
+  const usrCount = (RATE_LIMIT_MAP.get(usrKey) || 0) + 1;
+  const netCount = (RATE_LIMIT_MAP.get(netKey) || 0) + 1;
+  RATE_LIMIT_MAP.set(usrKey, usrCount);
+  RATE_LIMIT_MAP.set(netKey, netCount);
+  return { usrCount, netCount };
+}
+
+export async function getVotedRequestIds(
+  requestIds: string[],
+  visitorId?: string,
+  clientIp?: string
+): Promise<string[]> {
+  if (requestIds.length === 0) return [];
+  const safeVid = visitorId?.trim();
+  const safeIp = clientIp?.trim();
+
+  if (hasUpstash()) {
+    const keys: string[] = [];
+    const keyOwners: string[] = [];
+    for (const id of requestIds) {
+      if (safeVid) {
+        keys.push(`req_vote:vid:${id}:${safeVid}`);
+        keyOwners.push(id);
+      }
+      if (safeIp) {
+        keys.push(`req_vote:${id}:${safeIp}`);
+        keyOwners.push(id);
+      }
+    }
+    if (keys.length === 0) return [];
+    const values = await upstashCmd<(string | null)[]>(["MGET", ...keys]);
+    if (!Array.isArray(values)) return [];
+    const voted = new Set<string>();
+    values.forEach((val, idx) => {
+      if (val) voted.add(keyOwners[idx]);
+    });
+    return Array.from(voted);
+  }
+
+  const voted: string[] = [];
+  for (const id of requestIds) {
+    if (
+      (safeVid && RATE_LIMIT_MAP.has(`req_vote:vid:${id}:${safeVid}`)) ||
+      (safeIp && RATE_LIMIT_MAP.has(`req_vote:${id}:${safeIp}`))
+    ) {
+      voted.push(id);
+    }
+  }
+  return voted;
+}
+
 export async function voteModRequest(
   requestId: string,
-  clientIp: string
-): Promise<{ ok: boolean; item?: ModRequestItem; error?: string }> {
-  const voteKey = `req_vote:${requestId}:${clientIp}`;
+  clientIp: string,
+  visitorId?: string
+): Promise<{ ok: boolean; item?: ModRequestItem; error?: string; alreadyVoted?: boolean }> {
+  const ipKey = `req_vote:${requestId}:${clientIp}`;
+  const vidKey = visitorId ? `req_vote:vid:${requestId}:${visitorId}` : null;
+
   if (hasUpstash()) {
-    const lock = await upstashCmd<string | null>(["SET", voteKey, "1", "EX", 86400 * 30, "NX"]);
-    if (lock !== "OK") {
-      return { ok: false, error: "คุณโหวตเกมนี้ไปแล้วครับ" };
+    const checkKeys = vidKey ? [vidKey, ipKey] : [ipKey];
+    const existing = await upstashCmd<(string | null)[]>(["MGET", ...checkKeys]);
+    if (Array.isArray(existing) && existing.some(Boolean)) {
+      return { ok: false, alreadyVoted: true, error: "คุณโหวตเกมนี้ไปแล้วครับ" };
     }
   } else {
-    if (RATE_LIMIT_MAP.has(voteKey)) {
-      return { ok: false, error: "คุณโหวตเกมนี้ไปแล้วครับ" };
+    if ((vidKey && RATE_LIMIT_MAP.has(vidKey)) || RATE_LIMIT_MAP.has(ipKey)) {
+      return { ok: false, alreadyVoted: true, error: "คุณโหวตเกมนี้ไปแล้วครับ" };
     }
-    RATE_LIMIT_MAP.set(voteKey, Date.now());
   }
 
   const list = await getModRequests();
   const idx = list.findIndex((r) => r.id === requestId);
   if (idx === -1) return { ok: false, error: "ไม่พบรายการที่เลือก" };
 
-  list[idx] = { ...list[idx], votes: (list[idx].votes || 1) + 1 };
+  list[idx] = { ...list[idx], votes: (list[idx].votes ?? 0) + 1 };
   await saveModRequests(list);
+
+  if (hasUpstash()) {
+    const writes: Promise<unknown>[] = [
+      upstashCmd(["SET", ipKey, "1", "EX", 86400 * 30]),
+    ];
+    if (vidKey) {
+      writes.push(upstashCmd(["SET", vidKey, "1", "EX", 86400 * 365]));
+    }
+    await Promise.all(writes);
+  } else {
+    RATE_LIMIT_MAP.set(ipKey, Date.now());
+    if (vidKey) RATE_LIMIT_MAP.set(vidKey, Date.now());
+  }
+
   return { ok: true, item: list[idx] };
 }
 
 export async function updateModRequestAdmin(
   requestId: string,
-  patch: { status: ModRequestStatus; adminReason?: string; modSlug?: string }
+  patch: {
+    status: ModRequestStatus;
+    adminReason?: string;
+    modSlug?: string;
+    externalModUrl?: string;
+  }
 ): Promise<ModRequestItem | null> {
   const list = await getModRequests();
   const idx = list.findIndex((r) => r.id === requestId);
@@ -426,8 +528,18 @@ export async function updateModRequestAdmin(
   list[idx] = {
     ...list[idx],
     status: patch.status,
-    adminReason: patch.adminReason !== undefined ? patch.adminReason.trim().slice(0, 300) : list[idx].adminReason,
-    modSlug: patch.modSlug !== undefined ? patch.modSlug.trim().slice(0, 120) : list[idx].modSlug,
+    adminReason:
+      patch.adminReason !== undefined
+        ? patch.adminReason.trim().slice(0, 300)
+        : list[idx].adminReason,
+    modSlug:
+      patch.modSlug !== undefined
+        ? patch.modSlug.trim().slice(0, 120)
+        : list[idx].modSlug,
+    externalModUrl:
+      patch.externalModUrl !== undefined
+        ? patch.externalModUrl.trim().slice(0, 400)
+        : list[idx].externalModUrl,
   };
   await saveModRequests(list);
   return list[idx];
@@ -439,4 +551,42 @@ export async function deleteModRequestAdmin(requestId: string): Promise<boolean>
   if (filtered.length === list.length) return false;
   await saveModRequests(filtered);
   return true;
+}
+
+/* ==================== SEASONAL THEME SETTINGS ==================== */
+
+export async function getSiteThemeSettings(): Promise<SiteThemeSettings> {
+  if (hasUpstash()) {
+    const raw = await upstashCmd<string>(["GET", "site:theme_settings"]);
+    if (!raw) return DEFAULT_THEME_SETTINGS;
+    try {
+      const parsed = JSON.parse(raw) as Partial<SiteThemeSettings>;
+      return sanitizeThemeSettings(parsed);
+    } catch {
+      return DEFAULT_THEME_SETTINGS;
+    }
+  }
+  const store = await readLocalStore();
+  return store.theme ? sanitizeThemeSettings(store.theme) : DEFAULT_THEME_SETTINGS;
+}
+
+export async function setSiteThemeSettings(
+  patch: Partial<SiteThemeSettings>
+): Promise<SiteThemeSettings> {
+  const current = await getSiteThemeSettings();
+  const next = sanitizeThemeSettings({
+    ...current,
+    ...patch,
+    updatedAt: new Date().toISOString(),
+  });
+
+  if (hasUpstash()) {
+    await upstashCmd(["SET", "site:theme_settings", JSON.stringify(next)]);
+    return next;
+  }
+
+  const store = await readLocalStore();
+  store.theme = next;
+  await writeLocalStore(store);
+  return next;
 }

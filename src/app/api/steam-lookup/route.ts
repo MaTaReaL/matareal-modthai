@@ -1,5 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
-import { fetchLiveSteamData } from "@/lib/steam";
+import {
+  extractSteamAppId,
+  fetchLiveSteamData,
+  fetchSteamAssetsMap,
+} from "@/lib/steam";
 
 export const dynamic = "force-dynamic";
 
@@ -12,21 +16,14 @@ export interface SteamLookupResult {
   releaseDate?: string;
 }
 
-function extractAppId(input: string): number | null {
-  const urlMatch = input.match(/store\.steampowered\.com\/app\/(\d+)/i);
-  if (urlMatch) return Number(urlMatch[1]);
-  if (/^\d{3,9}$/.test(input.trim())) return Number(input.trim());
-  return null;
-}
-
 export async function GET(req: NextRequest) {
-  const q = (req.nextUrl.searchParams.get("q") || "").trim().slice(0, 200);
+  const q = (req.nextUrl.searchParams.get("q") || "").trim().slice(0, 240);
   if (q.length < 2) {
     return NextResponse.json({ results: [] });
   }
 
   // Case 1: Direct Steam Store URL or App ID
-  const directAppId = extractAppId(q);
+  const directAppId = extractSteamAppId(q);
   if (directAppId) {
     const data = await fetchLiveSteamData(directAppId);
     if (!data) {
@@ -70,7 +67,10 @@ export async function GET(req: NextRequest) {
       }[];
     };
 
-    const results: SteamLookupResult[] = (json.items || []).slice(0, 6).map((item) => {
+    const items = (json.items || []).slice(0, 6);
+    const assetsMap = await fetchSteamAssetsMap(items.map((item) => item.id));
+
+    const results: SteamLookupResult[] = items.map((item) => {
       const priceVal =
         item.price && typeof item.price.final === "number"
           ? item.price.final === 0
@@ -81,10 +81,15 @@ export async function GET(req: NextRequest) {
               })}`
           : undefined;
 
+      const resolvedAsset = assetsMap.get(item.id);
+
       return {
         appId: item.id,
         name: item.name,
-        headerImage: `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${item.id}/header.jpg`,
+        headerImage:
+          resolvedAsset?.headerImage ||
+          item.tiny_image ||
+          `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${item.id}/header.jpg`,
         steamUrl: `https://store.steampowered.com/app/${item.id}/`,
         priceLabel: priceVal,
       };

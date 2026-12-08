@@ -7,6 +7,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowDownWideNarrow,
   ArrowRight,
+  Banknote,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
@@ -21,6 +22,7 @@ import {
   Layers,
   List,
   MessageSquarePlus,
+  RefreshCw,
   RotateCcw,
   Search,
   SlidersHorizontal,
@@ -34,7 +36,9 @@ import {
 import type { FilterablePlatform, ModEntry } from "@/data/types";
 import type { LiveSteamData } from "@/lib/steam";
 import type { SiteStats } from "@/lib/store";
+import { getModUpdateInfo, type ResolvedModUpdate } from "@/lib/updates";
 import { SITE_CONFIG } from "@/data/site";
+import { FestiveHolidayRibbon } from "./FestiveDecor";
 import {
   MetacriticLogo,
   NexusModsLogo,
@@ -207,6 +211,10 @@ export function HomeClient({
   const [selectedGenre, setSelectedGenre] = useState<string>("all");
   const [selectedPlatform, setSelectedPlatform] = useState<PlatformFilter>("all");
   const [onlyOnSale, setOnlyOnSale] = useState(false);
+  const [onlyUpdated, setOnlyUpdated] = useState(false);
+  const [priceMin, setPriceMin] = useState(0);
+  const [priceMax, setPriceMax] = useState<number | null>(null);
+  const [activePriceThumb, setActivePriceThumb] = useState<"min" | "max">("max");
   const [searchQuery, setSearchQuery] = useState("");
 
   // Real-time visitor presence & site visits heartbeat (every 45s)
@@ -316,6 +324,37 @@ export function HomeClient({
     [mods, steamMap]
   );
 
+  const updateInfoMap = useMemo(() => {
+    const map: Record<string, ResolvedModUpdate | null> = {};
+    for (const m of mods) {
+      map[m.slug] = getModUpdateInfo(m);
+    }
+    return map;
+  }, [mods]);
+
+  const updatedModCount = useMemo(
+    () => mods.filter((m) => Boolean(updateInfoMap[m.slug])).length,
+    [mods, updateInfoMap]
+  );
+
+  const priceMaxBound = useMemo(() => {
+    let maxVal = 0;
+    for (const m of mods) {
+      const p = getEffectivePriceThb(m, steamMap[m.slug]);
+      if (Number.isFinite(p) && p > maxVal) maxVal = p;
+    }
+    return Math.max(100, Math.ceil(maxVal));
+  }, [mods, steamMap]);
+
+  const freeGameCount = useMemo(
+    () => mods.filter((m) => getEffectivePriceThb(m, steamMap[m.slug]) === 0).length,
+    [mods, steamMap]
+  );
+
+  const effectivePriceMax =
+    priceMax === null ? priceMaxBound : Math.max(priceMin, Math.min(priceMax, priceMaxBound));
+  const isPriceFiltered = priceMin > 0 || effectivePriceMax < priceMaxBound;
+
   // Filtered + Sorted list
   const filteredMods = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -338,6 +377,22 @@ export function HomeClient({
       if (onlyOnSale) {
         if ((steamMap[m.slug]?.price?.discountPercent || 0) <= 0) return false;
       }
+      if (onlyUpdated) {
+        if (!updateInfoMap[m.slug]) return false;
+      }
+      if (isPriceFiltered) {
+        const p = getEffectivePriceThb(m, steamMap[m.slug]);
+        if (!Number.isFinite(p)) return false;
+        if (priceMin === effectivePriceMax) {
+          if (priceMin === 0) {
+            if (p !== 0) return false;
+          } else if (Math.round(p) !== priceMin && Math.abs(p - priceMin) >= 0.01) {
+            return false;
+          }
+        } else if (p < priceMin || p > effectivePriceMax) {
+          return false;
+        }
+      }
       if (q) {
         const hit =
           m.gameTitle.toLowerCase().includes(q) ||
@@ -351,6 +406,13 @@ export function HomeClient({
       }
       return true;
     });
+
+    // When filtering by updated mods on default sort, surface newest update date first
+    if (onlyUpdated && sortMode === "latest") {
+      return [...list].sort((a, b) =>
+        (updateInfoMap[b.slug]?.dateIso || "").localeCompare(updateInfoMap[a.slug]?.dateIso || "")
+      );
+    }
 
     // If user selected a specific series and is on default sort, order naturally by installment/episode order!
     if (selectedSeries !== "all" && selectedSeries !== "standalone" && sortMode === "latest") {
@@ -405,6 +467,11 @@ export function HomeClient({
     selectedGenre,
     selectedPlatform,
     onlyOnSale,
+    onlyUpdated,
+    updateInfoMap,
+    isPriceFiltered,
+    priceMin,
+    effectivePriceMax,
     sortMode,
     downloadCounts,
     steamMap,
@@ -470,18 +537,27 @@ export function HomeClient({
     (selectedSeries !== "all" ? 1 : 0) +
     (selectedGenre !== "all" ? 1 : 0) +
     (selectedPlatform !== "all" ? 1 : 0) +
-    (onlyOnSale ? 1 : 0);
+    (onlyOnSale ? 1 : 0) +
+    (onlyUpdated ? 1 : 0) +
+    (isPriceFiltered ? 1 : 0);
 
   const hasActiveFilter =
     activeFilterCount > 0 ||
     searchQuery.trim().length > 0 ||
     sortMode !== "latest";
 
+  const resetPriceFilter = () => {
+    setPriceMin(0);
+    setPriceMax(null);
+  };
+
   const resetFilters = () => {
     setSelectedSeries("all");
     setSelectedGenre("all");
     setSelectedPlatform("all");
     setOnlyOnSale(false);
+    setOnlyUpdated(false);
+    resetPriceFilter();
     setSearchQuery("");
     setSortMode("latest");
   };
@@ -489,6 +565,7 @@ export function HomeClient({
   const currentMod = currentSlide?.mod;
   const currentSteam = currentMod ? steamMap[currentMod.slug] : null;
   const currentDownloads = currentMod ? downloadCounts[currentMod.slug] || 0 : 0;
+  const currentUpdate = currentMod ? updateInfoMap[currentMod.slug] : null;
 
   const renderCard = (mod: ModEntry, compact = false) => {
     const count = downloadCounts[mod.slug] || 0;
@@ -497,12 +574,13 @@ export function HomeClient({
     const mcScore = st?.metacritic?.score ?? mod.critics?.metacriticScore;
     const ocScore = st?.openCritic?.score ?? mod.critics?.openCriticScore;
     const price = st?.price;
+    const updateInfo = updateInfoMap[mod.slug];
 
     return (
       <Link
         key={mod.slug}
         href={`/mods/${mod.slug}`}
-        className="glass-panel spot-card rounded-2xl overflow-hidden group lg:hover:-translate-y-1 flex flex-col"
+        className="glass-panel spot-card festive-frost-card rounded-2xl overflow-hidden group lg:hover:-translate-y-1 flex flex-col"
       >
         {/* Exact 16:9 Cover */}
         <div className="relative aspect-video w-full overflow-hidden bg-black">
@@ -538,6 +616,28 @@ export function HomeClient({
             </div>
           )}
         </div>
+
+        {/* Style B: Full-Width Mod Update Ribbon Beneath Cover (Zero Cover Overlap) */}
+        {updateInfo && (updateInfo.isActiveBadge || onlyUpdated) && (
+          <div
+            className={`relative z-10 ${
+              compact ? "px-3 py-1" : "px-3.5 py-1.5"
+            } bg-gradient-to-r from-[#ff4d8d]/22 via-amber-400/14 to-[#d91e36]/18 border-y border-[#ff4d8d]/35 flex items-center justify-between gap-2 text-[11px]`}
+          >
+            <span className="inline-flex items-center gap-1.5 min-w-0">
+              <RefreshCw className="w-3 h-3 text-amber-200 shrink-0" />
+              <span className="font-bold text-amber-200 shrink-0">
+                อัปเดต {updateInfo.version}
+              </span>
+              {!compact && (
+                <span className="text-[#f0e9f5]/90 truncate">· {updateInfo.summary}</span>
+              )}
+            </span>
+            <span className="text-[10px] font-medium text-white/75 shrink-0 tabular-nums">
+              {updateInfo.shortDateLabel}
+            </span>
+          </div>
+        )}
 
         <div className={`relative z-10 ${compact ? "p-3" : "p-4"} flex-1 flex flex-col justify-between gap-2.5`}>
           <div className="space-y-1.5">
@@ -630,12 +730,13 @@ export function HomeClient({
     const mcScore = st?.metacritic?.score ?? mod.critics?.metacriticScore;
     const ocScore = st?.openCritic?.score ?? mod.critics?.openCriticScore;
     const price = st?.price;
+    const updateInfo = updateInfoMap[mod.slug];
 
     return (
       <Link
         key={mod.slug}
         href={`/mods/${mod.slug}`}
-        className="glass-panel spot-card rounded-2xl p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center gap-3.5 sm:gap-5 group"
+        className="glass-panel spot-card festive-frost-card rounded-2xl p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center gap-3.5 sm:gap-5 group"
       >
         {/* Left Thumbnail */}
         <div className="relative w-full sm:w-52 md:w-60 aspect-video rounded-xl overflow-hidden bg-black shrink-0 border border-white/10">
@@ -658,6 +759,12 @@ export function HomeClient({
         {/* Center Info */}
         <div className="relative z-10 flex-1 min-w-0 space-y-1.5">
           <div className="flex flex-wrap items-center gap-2">
+            {updateInfo && (updateInfo.isActiveBadge || onlyUpdated) && (
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-400/18 text-amber-200 border border-amber-300/40">
+                <RefreshCw className="w-2.5 h-2.5" />
+                อัปเดต {updateInfo.version} · {updateInfo.shortDateLabel}
+              </span>
+            )}
             {mod.series && (
               <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#ff4d8d]/18 text-[#ff9ec2] border border-[#ff4d8d]/35">
                 <Layers className="w-2.5 h-2.5" />
@@ -751,7 +858,7 @@ export function HomeClient({
   };
 
   return (
-    <div className="max-w-[1260px] mx-auto px-3.5 sm:px-6 pt-5 sm:pt-7 pb-12 sm:pb-14 space-y-7 sm:space-y-10">
+    <div className="max-w-[1480px] mx-auto px-3.5 sm:px-6 pt-5 sm:pt-7 pb-12 sm:pb-14 space-y-7 sm:space-y-10">
       {/* CLEAN FORMAL HEADER WITH THAI FLAG + CLEAR "ฟรี" SIGNAL */}
       <section className="space-y-4 sm:space-y-5 pb-5 sm:pb-6 border-b border-white/[0.08]">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3.5 sm:gap-4">
@@ -779,6 +886,9 @@ export function HomeClient({
             <ArrowRight className="w-3.5 h-3.5 text-[#ff77a9]" />
           </Link>
         </div>
+
+        {/* MINIMALIST SEASONAL HOLIDAY RIBBON (Visible only when festive theme is active) */}
+        <FestiveHolidayRibbon />
 
         {/* REAL-TIME SITE STATS STRIP */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3">
@@ -935,6 +1045,18 @@ export function HomeClient({
                   {currentMod.gameTitle}
                 </h2>
 
+                {currentUpdate?.isActiveBadge && (
+                  <div className="rounded-xl px-3 py-2 bg-gradient-to-r from-[#ff4d8d]/15 to-amber-400/12 border border-[#ff4d8d]/35 flex items-start gap-2 text-[11px]">
+                    <RefreshCw className="w-3.5 h-3.5 text-amber-200 shrink-0 mt-0.5" />
+                    <div className="min-w-0 leading-relaxed">
+                      <span className="font-bold text-amber-200">
+                        อัปเดต {currentUpdate.version} ({currentUpdate.shortDateLabel}):
+                      </span>{" "}
+                      <span className="text-[#ebe5f2]">{currentUpdate.summary}</span>
+                    </div>
+                  </div>
+                )}
+
                 {(currentSteam?.price || currentSteam?.steamReview) && (
                   <div className="rounded-xl p-3 bg-white/[0.035] border border-white/[0.08] space-y-2">
                     {currentSteam.price && (
@@ -1043,7 +1165,7 @@ export function HomeClient({
       <section className="space-y-4">
         {/* Clean Single-Line Title + Controls Bar (Never wraps title or count badge!) */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5 shrink-0">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 shrink-0">
             <ThaiFlagIcon className="w-5 h-3.5 shrink-0" />
             <h2 className="font-display text-base sm:text-lg font-bold text-white whitespace-nowrap">
               รายการม็อดภาษาไทย
@@ -1053,6 +1175,20 @@ export function HomeClient({
                 ? `${mods.length} เกม`
                 : `${filteredMods.length} / ${mods.length}`}
             </span>
+            {updatedModCount > 0 && (
+              <button
+                type="button"
+                onClick={() => setOnlyUpdated((v) => !v)}
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold border transition cursor-pointer whitespace-nowrap shrink-0 ${
+                  onlyUpdated
+                    ? "bg-amber-400/22 border-amber-300/60 text-amber-100"
+                    : "bg-amber-400/10 border-amber-300/30 text-amber-200/95 hover:bg-amber-400/18"
+                }`}
+              >
+                <RefreshCw className="w-3 h-3" />
+                <span>อัปเดตล่าสุด ({updatedModCount})</span>
+              </button>
+            )}
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
@@ -1151,7 +1287,7 @@ export function HomeClient({
               <SlidersHorizontal className="w-3.5 h-3.5 text-[#ff77a9] shrink-0" />
               <span className="text-xs font-bold text-white whitespace-nowrap">ตัวกรอง</span>
               <span className="text-[11px] text-[#8a8293] hidden sm:inline whitespace-nowrap">
-                ซีรีส์ · แพลตฟอร์ม · แนวเกม
+                ซีรีส์ · แพลตฟอร์ม · ราคา · แนวเกม
               </span>
               {activeFilterCount > 0 && (
                 <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[#ff4d8d]/25 text-[#ff9ec2] border border-[#ff4d8d]/45 whitespace-nowrap">
@@ -1214,6 +1350,36 @@ export function HomeClient({
                   className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-semibold bg-emerald-500/20 border border-emerald-400/45 text-emerald-200 cursor-pointer whitespace-nowrap"
                 >
                   <span>กำลังลดราคา</span>
+                  <X className="w-2.5 h-2.5" />
+                </button>
+              )}
+              {!filtersOpen && onlyUpdated && (
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setOnlyUpdated(false);
+                  }}
+                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-semibold bg-amber-400/20 border border-amber-300/45 text-amber-100 cursor-pointer whitespace-nowrap"
+                >
+                  <span>อัปเดตล่าสุด</span>
+                  <X className="w-2.5 h-2.5" />
+                </button>
+              )}
+              {!filtersOpen && isPriceFiltered && (
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    resetPriceFilter();
+                  }}
+                  className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-[#ff4d8d]/20 border border-[#ff4d8d]/45 text-white cursor-pointer whitespace-nowrap"
+                >
+                  <span>
+                    {priceMin === effectivePriceMax
+                      ? `ราคา: ${priceMin === 0 ? "ฟรี" : `฿${priceMin.toLocaleString("en-US")}`}`
+                      : `ราคา: ${priceMin === 0 ? "ฟรี" : `฿${priceMin.toLocaleString("en-US")}`}–฿${effectivePriceMax.toLocaleString("en-US")}`}
+                  </span>
                   <X className="w-2.5 h-2.5" />
                 </button>
               )}
@@ -1341,9 +1507,210 @@ export function HomeClient({
                         <span>กำลังลดราคา ({onSaleCount})</span>
                       </button>
                     )}
+
+                    {updatedModCount > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => setOnlyUpdated((v) => !v)}
+                        className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border transition cursor-pointer inline-flex items-center gap-1.5 ${
+                          onlyUpdated
+                            ? "bg-amber-400/25 border-amber-300/60 text-amber-100"
+                            : "bg-amber-400/8 border-amber-300/30 text-amber-200/90 hover:bg-amber-400/18"
+                        }`}
+                      >
+                        <RefreshCw className="w-3 h-3" />
+                        <span>อัปเดตล่าสุด ({updatedModCount})</span>
+                      </button>
+                    )}
                   </div>
 
-                  {/* Row 3: Genres (แนวเกม) */}
+                  {/* Row 3: Price Range Slider */}
+                  <div className="pt-3 border-t border-white/[0.06] space-y-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2.5">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="text-xs sm:text-sm font-bold text-[#e2dce8] inline-flex items-center gap-1.5 mr-1">
+                          <Banknote className="w-4 h-4 text-[#ff77a9]" />
+                          ราคาเกม:
+                        </span>
+
+                        {/* Quick Presets */}
+                        <button
+                          type="button"
+                          onClick={resetPriceFilter}
+                          className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer ${
+                            !isPriceFiltered
+                              ? "bg-white/12 border-white/25 text-white"
+                              : "bg-white/[0.03] border-white/[0.08] text-[#b4acc0] hover:text-white"
+                          }`}
+                        >
+                          ทุกราคา
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setPriceMin(0);
+                            setPriceMax(0);
+                          }}
+                          className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer ${
+                            priceMin === 0 && effectivePriceMax === 0
+                              ? "bg-emerald-500/25 border-emerald-400/55 text-emerald-200"
+                              : "bg-emerald-500/8 border-emerald-400/25 text-emerald-300/90 hover:bg-emerald-500/18"
+                          }`}
+                        >
+                          ฟรี ({freeGameCount})
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setPriceMin(0);
+                            setPriceMax(Math.min(200, priceMaxBound));
+                          }}
+                          className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer ${
+                            priceMin === 0 &&
+                            effectivePriceMax === Math.min(200, priceMaxBound)
+                              ? "bg-[#ff4d8d]/22 border-[#ff4d8d]/50 text-white"
+                              : "bg-white/[0.03] border-white/[0.08] text-[#cbc5d0] hover:text-white"
+                          }`}
+                        >
+                          ไม่เกิน ฿200
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setPriceMin(0);
+                            setPriceMax(Math.min(500, priceMaxBound));
+                          }}
+                          className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer ${
+                            priceMin === 0 &&
+                            effectivePriceMax === Math.min(500, priceMaxBound)
+                              ? "bg-[#ff4d8d]/22 border-[#ff4d8d]/50 text-white"
+                              : "bg-white/[0.03] border-white/[0.08] text-[#cbc5d0] hover:text-white"
+                          }`}
+                        >
+                          ไม่เกิน ฿500
+                        </button>
+                      </div>
+
+                      <div className="text-sm sm:text-base font-mono font-bold text-[#ff9ec2] tabular-nums">
+                        {priceMin === effectivePriceMax
+                          ? priceMin === 0
+                            ? "ฟรี (฿0)"
+                            : `฿${priceMin.toLocaleString("en-US")}`
+                          : `${priceMin === 0 ? "ฟรี (฿0)" : `฿${priceMin.toLocaleString("en-US")}`} — ฿${effectivePriceMax.toLocaleString("en-US")}`}
+                      </div>
+                    </div>
+
+                    <div className="flex flex-col md:flex-row md:items-center gap-4">
+                      <div className="flex-1 space-y-1.5">
+                        <div className="relative h-8 flex items-center select-none">
+                          <div className="w-full h-2 rounded-full bg-white/12 relative overflow-hidden">
+                            <div
+                              className="absolute top-0 bottom-0 rounded-full bg-gradient-to-r from-[#ff4d8d] to-[#d91e36]"
+                              style={{
+                                left: `${(priceMin / priceMaxBound) * 100}%`,
+                                width: `${Math.max(
+                                  0,
+                                  ((effectivePriceMax - priceMin) / priceMaxBound) * 100
+                                )}%`,
+                              }}
+                            />
+                          </div>
+                          <input
+                            type="range"
+                            aria-label="ราคาต่ำสุด"
+                            min={0}
+                            max={priceMaxBound}
+                            step={1}
+                            value={priceMin}
+                            onPointerDown={() => setActivePriceThumb("min")}
+                            onChange={(e) => {
+                              const val = Math.min(Number(e.target.value), effectivePriceMax);
+                              setPriceMin(val);
+                            }}
+                            className={`price-range-input absolute inset-0 w-full h-full ${
+                              (
+                                effectivePriceMax === 0
+                                  ? false
+                                  : priceMin === priceMaxBound
+                                    ? true
+                                    : activePriceThumb === "min"
+                              )
+                                ? "z-30"
+                                : "z-20"
+                            }`}
+                          />
+                          <input
+                            type="range"
+                            aria-label="ราคาสูงสุด"
+                            min={0}
+                            max={priceMaxBound}
+                            step={1}
+                            value={effectivePriceMax}
+                            onPointerDown={() => setActivePriceThumb("max")}
+                            onChange={(e) => {
+                              const val = Math.max(Number(e.target.value), priceMin);
+                              setPriceMax(val >= priceMaxBound ? null : val);
+                            }}
+                            className={`price-range-input absolute inset-0 w-full h-full ${
+                              (
+                                effectivePriceMax === 0
+                                  ? false
+                                  : priceMin === priceMaxBound
+                                    ? true
+                                    : activePriceThumb === "min"
+                              )
+                                ? "z-20"
+                                : "z-30"
+                            }`}
+                          />
+                        </div>
+                        <div className="flex items-center justify-between text-xs sm:text-[13px] font-mono font-semibold text-[#cbc5d0] px-0.5">
+                          <span>ฟรี (฿0)</span>
+                          <span>฿{Math.round(priceMaxBound / 2).toLocaleString("en-US")}</span>
+                          <span>฿{priceMaxBound.toLocaleString("en-US")} (สุด)</span>
+                        </div>
+                      </div>
+
+                      <div className="flex items-center gap-2 shrink-0">
+                        <label className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-[#141019] border border-white/15 focus-within:border-[#ff4d8d] text-sm">
+                          <span className="text-xs font-semibold text-[#cbc5d0]">ต่ำสุด</span>
+                          <span className="text-[#ff9ec2] font-mono font-bold">฿</span>
+                          <input
+                            type="number"
+                            min={0}
+                            max={effectivePriceMax}
+                            value={priceMin}
+                            onChange={(e) => {
+                              const raw = Number(e.target.value);
+                              if (!Number.isFinite(raw)) return;
+                              setPriceMin(Math.max(0, Math.min(raw, effectivePriceMax)));
+                            }}
+                            className="w-20 bg-transparent text-sm sm:text-base font-bold text-white font-mono outline-none tabular-nums"
+                          />
+                        </label>
+                        <span className="text-[#cbc5d0] text-sm font-bold">–</span>
+                        <label className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-[#141019] border border-white/15 focus-within:border-[#ff4d8d] text-sm">
+                          <span className="text-xs font-semibold text-[#cbc5d0]">สูงสุด</span>
+                          <span className="text-[#ff9ec2] font-mono font-bold">฿</span>
+                          <input
+                            type="number"
+                            min={priceMin}
+                            max={priceMaxBound}
+                            value={effectivePriceMax}
+                            onChange={(e) => {
+                              const raw = Number(e.target.value);
+                              if (!Number.isFinite(raw)) return;
+                              const clamped = Math.max(priceMin, Math.min(raw, priceMaxBound));
+                              setPriceMax(clamped >= priceMaxBound ? null : clamped);
+                            }}
+                            className="w-20 bg-transparent text-sm sm:text-base font-bold text-white font-mono outline-none tabular-nums"
+                          />
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Row 4: Genres (แนวเกม) */}
                   <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-white/[0.06]">
                     <span className="text-[11px] font-bold text-[#9c94a6] mr-1">แนวเกม:</span>
                     <button

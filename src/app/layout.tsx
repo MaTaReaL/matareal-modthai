@@ -6,6 +6,10 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { AmbientBackdrop } from "@/components/AmbientBackdrop";
 import { AdminBar } from "@/components/AdminBar";
+import { SiteThemeProvider } from "@/components/ThemeProvider";
+import { FestiveSnowfall } from "@/components/FestiveSnowfall";
+import { getSiteThemeSettings } from "@/lib/store";
+import { resolveThemeState } from "@/lib/theme";
 import "./globals.css";
 
 const ibmThai = IBM_Plex_Sans_Thai({
@@ -51,8 +55,9 @@ export const metadata: Metadata = {
     "MaTaReaL ModThai",
     "ม็อดภาษาไทย",
     "ม็อดแปลไทย Steam",
-    "Venus Vacation PRISM - DEAD OR ALIVE Xtreme ม็อดไทย",
-    "Venus Vacation PRISM ม็อดไทย",
+    "ม็อดภาษาไทย Xbox Game Pass",
+    "Hela: of Mice & Magic ม็อดไทย",
+    "Hela ม็อดภาษาไทย",
     "ดาวน์โหลดม็อดแปลภาษาไทย",
   ],
   authors: [{ name: SITE_CONFIG.authorName, url: SITE_CONFIG.nexusProfileUrl }],
@@ -106,22 +111,29 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const themeSettings = await getSiteThemeSettings();
+  const initialTheme = resolveThemeState(themeSettings);
+
   return (
     <html
       lang="th"
+      data-theme={initialTheme.activeTheme}
       className={`${ibmThai.variable} ${anuphan.variable} ${jakarta.variable} dark`}
     >
       <body className="min-h-screen flex flex-col text-white selection:bg-[#ff4d8d]/35 selection:text-white">
-        <AmbientBackdrop />
-        <AdminBar />
-        <Navbar />
-        <main className="flex-1 relative z-10">{children}</main>
-        <Footer />
+        <SiteThemeProvider initialResolved={initialTheme}>
+          <AmbientBackdrop />
+          <FestiveSnowfall />
+          <AdminBar />
+          <Navbar />
+          <main className="flex-1 relative z-10">{children}</main>
+          <Footer />
+        </SiteThemeProvider>
       </body>
     </html>
   );

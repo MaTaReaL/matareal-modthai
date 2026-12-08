@@ -45,7 +45,6 @@ interface ModDetailClientProps {
   mod: ModEntry;
   seriesMods?: ModEntry[];
   relatedMods?: ModEntry[];
-  faqItems?: { question: string; answer: string }[];
   initialDownloads: number;
   initialBugs: BugReportItem[];
   steamData: LiveSteamData | null;
@@ -123,7 +122,6 @@ export function ModDetailClient({
   mod,
   seriesMods = [],
   relatedMods = [],
-  faqItems = [],
   initialDownloads,
   initialBugs,
   steamData,
@@ -266,7 +264,7 @@ export function ModDetailClient({
   ];
 
   return (
-    <div className="max-w-[1260px] mx-auto px-3.5 sm:px-6 pt-3.5 sm:pt-5 pb-12 space-y-4 sm:space-y-6">
+    <div className="max-w-[1480px] mx-auto px-3.5 sm:px-6 pt-3.5 sm:pt-5 pb-12 space-y-4 sm:space-y-6">
       {/* Clean Tactile Back Button */}
       <div className="flex items-center justify-between gap-3">
         <Link
@@ -514,32 +512,6 @@ export function ModDetailClient({
                 {/* Live Steam Data + Multi-Platform Stores + PC Specs */}
                 <SteamStorePanel stores={mod.stores} steamData={steamData} />
 
-                {/* Visible FAQ Section (Matches FAQPage JSON-LD 100% for Google SEO) */}
-                {faqItems.length > 0 && (
-                  <section className="glass-panel rounded-2xl p-4 sm:p-6 space-y-3">
-                    <h2 className="font-display text-sm sm:text-base font-bold text-white">
-                      คำถามที่พบบ่อยเกี่ยวกับม็อดไทย {mod.gameTitle}
-                    </h2>
-                    <div className="space-y-2">
-                      {faqItems.map((faq, idx) => (
-                        <details
-                          key={idx}
-                          open={idx === 0}
-                          className="group rounded-xl bg-white/[0.03] border border-white/[0.08] px-3.5 py-2.5"
-                        >
-                          <summary className="cursor-pointer list-none flex items-center justify-between gap-3 text-xs sm:text-sm font-semibold text-white">
-                            <span>{faq.question}</span>
-                            <ChevronDown className="w-4 h-4 text-[#ff77a9] shrink-0 transition-transform group-open:rotate-180" />
-                          </summary>
-                          <p className="mt-2 pt-2 border-t border-white/[0.06] text-xs sm:text-sm text-[#cbc5d0] leading-relaxed">
-                            {renderHighlightedPaths(faq.answer)}
-                          </p>
-                        </details>
-                      ))}
-                    </div>
-                  </section>
-                )}
-
                 {/* Related Games in the Same Series / Set */}
                 {mod.series && seriesMods.length > 1 && (
                   <section className="glass-panel rounded-2xl p-4 sm:p-5 space-y-3.5">
@@ -598,7 +570,7 @@ export function ModDetailClient({
                   </section>
                 )}
 
-                {/* Related Thai Mods Internal Links (Strengthens Site Crawl & Internal PageRank) */}
+                {/* Related Thai Mods Internal Links */}
                 {relatedMods.length > 0 && (
                   <section className="glass-panel rounded-2xl p-4 sm:p-5 space-y-3">
                     <h2 className="font-display text-sm sm:text-base font-bold text-white">

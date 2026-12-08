@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getAllModSlugs } from "@/data/mods";
 import { isCurrentUserAdmin } from "@/lib/admin";
-import { getModRequests, getSiteStats } from "@/lib/store";
+import { getModRequests, getSiteStats, getSiteThemeSettings } from "@/lib/store";
 import { AdminLoginClient } from "@/components/AdminLoginClient";
 
 export const dynamic = "force-dynamic";
@@ -12,10 +12,11 @@ export const metadata: Metadata = {
 };
 
 export default async function AdminPage() {
-  const [isAdmin, stats, requests] = await Promise.all([
+  const [isAdmin, stats, requests, themeSettings] = await Promise.all([
     isCurrentUserAdmin(),
     getSiteStats(getAllModSlugs()),
     getModRequests(),
+    getSiteThemeSettings(),
   ]);
 
   const pendingRequestsCount = requests.filter((r) => r.status === "รอพิจารณา").length;
@@ -25,6 +26,7 @@ export default async function AdminPage() {
       initialIsAdmin={isAdmin}
       stats={stats}
       pendingRequestsCount={pendingRequestsCount}
+      initialThemeSettings={themeSettings}
     />
   );
 }

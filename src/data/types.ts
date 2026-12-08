@@ -115,6 +115,34 @@ export interface CriticMetadata {
   openCriticUrl?: string;
 }
 
+export interface ModUpdateNotice {
+  /** Updated mod version, e.g. "v1.1" */
+  version: string;
+  /** Previous version before this update, e.g. "v1.0" */
+  previousVersion?: string;
+  /** ISO date YYYY-MM-DD for accurate sorting and active-window calculation */
+  dateIso: string;
+  /** Short Thai display date, e.g. "8 ธ.ค. 2026" */
+  dateLabel: string;
+  /** Concise 1-line summary shown on the card ribbon and Navbar notification bell */
+  summary: string;
+  /** Days to highlight the update ribbon on cards (default: 21; 0 = keep indefinitely) */
+  highlightDays?: number;
+}
+
+export type SeasonalThemeMode = "auto" | "festive" | "normal";
+
+export type HolidayPhase = "xmas" | "countdown" | "newyear";
+
+export interface SiteThemeSettings {
+  mode: SeasonalThemeMode;
+  /** MM-DD inclusive start for auto festive mode (Bangkok time), default "12-01" */
+  autoStart: string;
+  /** MM-DD inclusive end for auto festive mode (Bangkok time), default "01-07" */
+  autoEnd: string;
+  updatedAt?: string;
+}
+
 export interface ModEntry {
   slug: string;
   gameTitle: string;
@@ -148,6 +176,8 @@ export interface ModEntry {
   faqs?: { question: string; answer: string }[];
   media: ModMedia;
   specs: ModSpecs;
+  /** Optional explicit mod update notice (also auto-detected if version > v1.0) */
+  latestUpdate?: ModUpdateNotice;
   stores: StoreLink[];
   files: ModFileEntry[];
   fallbackSteam?: FallbackSteamInfo;
@@ -171,7 +201,9 @@ export type ModRequestStatus =
   | "รอพิจารณา"
   | "กำลังทำ"
   | "ทำเสร็จแล้ว"
-  | "ทำไม่ได้";
+  | "มีคนทำแล้ว"
+  | "ทำไม่ได้"
+  | "ไม่มีเกม";
 
 export interface ModRequestItem {
   id: string;
@@ -186,5 +218,8 @@ export interface ModRequestItem {
   status: ModRequestStatus;
   adminReason?: string;
   modSlug?: string;
+  externalModUrl?: string;
   createdAt: string;
+  createdAtIso?: string;
+  submitterTag?: string;
 }

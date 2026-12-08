@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
+import { cookies, headers } from "next/headers";
 import { SITE_CONFIG } from "@/data/site";
 import { isCurrentUserAdmin } from "@/lib/admin";
-import { getModRequests } from "@/lib/store";
+import { getModRequests, getVotedRequestIds } from "@/lib/store";
+import {
+  getClientIpFromHeaders,
+  sanitizeVisitorId,
+  VISITOR_COOKIE_NAME,
+} from "@/lib/visitor";
 import { RequestBoardClient } from "@/components/RequestBoardClient";
 
 export const dynamic = "force-dynamic";
@@ -20,10 +26,30 @@ export const metadata: Metadata = {
 };
 
 export default async function RequestsPage() {
-  const [requests, isAdmin] = await Promise.all([
+  const [requests, isAdmin, cookieStore, hdrs] = await Promise.all([
     getModRequests(),
     isCurrentUserAdmin(),
+    cookies(),
+    headers(),
   ]);
 
-  return <RequestBoardClient initialRequests={requests} isAdmin={isAdmin} />;
+  const visitorId = sanitizeVisitorId(cookieStore.get(VISITOR_COOKIE_NAME)?.value);
+  const clientIp = getClientIpFromHeaders(hdrs);
+  const initialVotedIds = await getVotedRequestIds(
+    requests.map((r) => r.id),
+    visitorId,
+    clientIp
+  );
+
+  const safeRequests = isAdmin
+    ? requests
+    : requests.map(({ submitterTag: _hidden, ...rest }) => rest);
+
+  return (
+    <RequestBoardClient
+      initialRequests={safeRequests}
+      initialVotedIds={initialVotedIds}
+      isAdmin={isAdmin}
+    />
+  );
 }

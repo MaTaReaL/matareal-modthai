@@ -3,11 +3,23 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Crown, LogOut, MessageSquarePlus, ShieldCheck } from "lucide-react";
+import {
+  Crown,
+  LogOut,
+  MessageSquarePlus,
+  ShieldCheck,
+  Snowflake,
+  Sun,
+} from "lucide-react";
+import type { SeasonalThemeMode, SiteThemeSettings } from "@/data/types";
+import type { ResolvedThemeState } from "@/lib/theme";
+import { useSiteTheme } from "./ThemeProvider";
 
 export function AdminBar() {
   const [isAdmin, setIsAdmin] = useState(false);
+  const [savingTheme, setSavingTheme] = useState(false);
   const router = useRouter();
+  const { theme, applyServerTheme } = useSiteTheme();
 
   useEffect(() => {
     let active = true;
@@ -31,29 +43,73 @@ export function AdminBar() {
     window.location.reload();
   };
 
+  const handleQuickThemeToggle = async () => {
+    if (savingTheme) return;
+    const nextMode: SeasonalThemeMode = theme.isFestive ? "normal" : "festive";
+    setSavingTheme(true);
+    try {
+      const res = await fetch("/api/theme", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ mode: nextMode }),
+      });
+      if (!res.ok) return;
+      const data = (await res.json()) as {
+        settings: SiteThemeSettings;
+        resolved: ResolvedThemeState;
+      };
+      applyServerTheme(data.settings, data.resolved);
+      router.refresh();
+    } finally {
+      setSavingTheme(false);
+    }
+  };
+
   return (
     <div className="relative z-50 bg-gradient-to-r from-[#881337] via-[#be123c] to-[#9f1239] border-b border-amber-300/35 text-white">
-      <div className="max-w-[1260px] mx-auto px-4 sm:px-6 h-9 flex items-center justify-between gap-3 text-xs">
-        <div className="flex items-center gap-2 font-bold">
+      <div className="max-w-[1480px] mx-auto px-4 sm:px-6 h-9 flex items-center justify-between gap-3 text-xs">
+        <div className="flex items-center gap-2 font-bold min-w-0">
           <Crown className="w-3.5 h-3.5 text-amber-300 shrink-0" />
-          <span>โหมดแอดมิน (MaTaReaL)</span>
-          <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] bg-black/30 text-amber-200 border border-amber-300/30">
+          <span className="truncate">โหมดแอดมิน (MaTaReaL)</span>
+          <span className="hidden md:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] bg-black/30 text-amber-200 border border-amber-300/30 shrink-0">
             <ShieldCheck className="w-3 h-3" />
             มองเห็นเฉพาะคุณ
           </span>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <button
+            type="button"
+            disabled={savingTheme}
+            onClick={handleQuickThemeToggle}
+            title="คลิกสลับธีมหน้าเว็บทันทีระหว่างโหมดปกติและโหมดเทศกาลสิ้นปี"
+            className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-black/30 hover:bg-black/50 border border-amber-300/35 text-amber-100 font-semibold transition cursor-pointer disabled:opacity-60"
+          >
+            {theme.isFestive ? (
+              <Snowflake className="w-3 h-3 text-sky-200 shrink-0" />
+            ) : (
+              <Sun className="w-3 h-3 text-amber-200 shrink-0" />
+            )}
+            <span className="hidden sm:inline">
+              {savingTheme
+                ? "กำลังสลับ..."
+                : theme.isFestive
+                  ? "ธีมเทศกาล · สลับเป็นปกติ"
+                  : "ธีมปกติ · เปิดเทศกาล"}
+            </span>
+            <span className="sm:hidden">{theme.isFestive ? "เทศกาล" : "ปกติ"}</span>
+          </button>
+
           <Link
             href="/requests"
-            className="inline-flex items-center gap-1 hover:text-amber-200 font-semibold transition"
+            className="hidden sm:inline-flex items-center gap-1 hover:text-amber-200 font-semibold transition"
           >
             <MessageSquarePlus className="w-3.5 h-3.5" />
             จัดการคำขอเกม
           </Link>
           <Link
             href="/admin"
-            className="hidden sm:inline hover:text-amber-200 font-semibold transition"
+            className="hover:text-amber-200 font-semibold transition"
           >
             แผงแอดมิน
           </Link>
