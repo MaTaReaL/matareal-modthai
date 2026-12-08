@@ -444,6 +444,17 @@ html[data-theme="festive"] ::-webkit-scrollbar-thumb:hover {
   background: rgba(253, 230, 138, 0.58);
 }
 
+/* Give hanging physics fairy lights clean breathing room above page headings & back buttons */
+html[data-theme="festive"] main {
+  padding-top: 22px;
+}
+
+@media (min-width: 640px) {
+  html[data-theme="festive"] main {
+    padding-top: 26px;
+  }
+}
+
 /* Ultra-delicate frost hairline accent along top of glass cards when festive */
 html[data-theme="festive"] .festive-frost-card {
   border-color: rgba(253, 230, 138, 0.14);
