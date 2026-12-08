@@ -621,19 +621,19 @@ export function HomeClient({
         {updateInfo && (updateInfo.isActiveBadge || onlyUpdated) && (
           <div
             className={`relative z-10 ${
-              compact ? "px-3 py-1" : "px-3.5 py-1.5"
-            } bg-gradient-to-r from-[#ff4d8d]/22 via-amber-400/14 to-[#d91e36]/18 border-y border-[#ff4d8d]/35 flex items-center justify-between gap-2 text-[11px]`}
+              compact ? "px-3 py-1.5" : "px-3.5 py-2"
+            } bg-gradient-to-r from-[#ff4d8d]/22 via-amber-400/14 to-[#d91e36]/18 border-y border-[#ff4d8d]/35 flex items-center justify-between gap-2 text-[11px] leading-none`}
           >
             <span className="inline-flex items-center gap-1.5 min-w-0">
-              <RefreshCw className="w-3 h-3 text-amber-200 shrink-0" />
-              <span className="font-bold text-amber-200 shrink-0">
+              <RefreshCw className="w-3.5 h-3.5 text-amber-200 shrink-0 -translate-y-[0.5px] transition-transform duration-500 ease-out group-hover:rotate-180" />
+              <span className="font-bold text-amber-200 shrink-0 leading-none">
                 อัปเดต {updateInfo.version}
               </span>
               {!compact && (
-                <span className="text-[#f0e9f5]/90 truncate">· {updateInfo.summary}</span>
+                <span className="text-[#f0e9f5]/90 truncate leading-normal">· {updateInfo.summary}</span>
               )}
             </span>
-            <span className="text-[10px] font-medium text-white/75 shrink-0 tabular-nums">
+            <span className="text-[10px] font-medium text-white/75 shrink-0 tabular-nums leading-none">
               {updateInfo.shortDateLabel}
             </span>
           </div>
