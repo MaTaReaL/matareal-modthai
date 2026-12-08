@@ -22,7 +22,7 @@ export const MODS: ModEntry[] = [
       "โลโก้หน้าไตเติลภาษาไทย “ผ่าพิภพไททัน 3” และป้ายแจ้งเตือนฉากรบภาษาไทยครบชุด"
     ],
     "installSteps": [
-      "ดาวน์โหลดและแตกไฟล์ AOT3_Full_ThaiMod_v1.0.zip",
+      "ดาวน์โหลดและแตกไฟล์ AOT3_Full_ThaiMod_v1.1.zip",
       "นำโฟลเดอร์ asset และไฟล์ dinput8.dll ไปวางทับลงในโฟลเดอร์หลักของเกมที่มีไฟล์ AOT3.exe",
       "เข้าเกมไปที่ Option → Display Language แล้วเลือก “ภาษาไทย” ได้ทันที"
     ],
@@ -137,13 +137,13 @@ export const MODS: ModEntry[] = [
       ]
     },
     "specs": {
-      "version": "v1.0",
+      "version": "v1.1",
       "aiModel": "Gemini 4 Neon / Hydrogen",
       "fontUsed": "Kanit SDF",
       "translatedLines": "42,013 ประโยค (100%)",
       "coveragePercent": 100,
       "engine": "Katana Engine",
-      "fileSize": "23.0 MB",
+      "fileSize": "22.2 MB",
       "releasedAt": "8 ธ.ค. 2026",
       "updatedAt": "8 ธ.ค. 2026",
       "supportedGamePlatform": "Steam (PC)"
@@ -168,17 +168,17 @@ export const MODS: ModEntry[] = [
     ],
     "files": [
       {
-        "id": "aot3-v1-0",
-        "fileName": "AOT3_Full_ThaiMod_v1.0.zip",
+        "id": "aot3-v1-1",
+        "fileName": "AOT3_Full_ThaiMod_v1.1.zip",
         "label": "ม็อดแปลภาษาไทย 100% (Attack on Titan 3)",
-        "version": "v1.0",
-        "size": "23.0 MB",
+        "version": "v1.1",
+        "size": "22.2 MB",
         "uploadedAt": "8 ธ.ค. 2026",
-        "sha256": "352b070fa839536c1ce69776384c7cc95bff00625eb9abb728980ee6f704c591",
-        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/aot3-v1.0/AOT3_Full_ThaiMod_v1.0.zip",
+        "sha256": "61a67e98d16f37568f6dc6c7fc1825e783e99f03314c04ce871958e749f07f6d",
+        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/aot3-v1.1/AOT3_Full_ThaiMod_v1.1.zip",
         "primaryHost": "GitHub Releases",
-        "installNote": "แตกไฟล์ ZIP แล้วนำโฟลเดอร์ asset และไฟล์ dinput8.dll ไปวางทับในโฟลเดอร์เกมที่มี AOT3.exe จากนั้นเข้า Option → Display Language เลือกภาษาไทย",
-        "backupUrl": "https://drive.google.com/file/d/1SshYisK3GUJodxszVuDF7ddlfTZW43Yj/view?usp=sharing",
+        "installNote": "v1.1: กระชับซับคัตซีนให้อ่านทัน ปรับชื่อกระบวนท่า/ศัพท์หน่วย/บันทึก และช่องไฟฟอนต์ — แตกไฟล์นำ asset และ dinput8.dll วางทับในโฟลเดอร์เกมที่มี AOT3.exe",
+        "backupUrl": "https://drive.google.com/file/d/128g3_AiTR36mz3mmJeKAKNd4h1m5GgK4/view?usp=sharing",
         "backupHost": "Google Drive"
       }
     ],
