@@ -738,4 +738,25 @@ export const INSTALL_GUIDES: Record<string, ModInstallGuide> = {
     "Terrors to Unveil - Intrusion.exe",
     "Terrors to Unveil - Intrusion_Data/"
   ),
+  "aot3": {
+    zipSourceHint: "แตกไฟล์ AOT3_Full_ThaiMod_v1.0.zip (ข้าม README.txt และ OFL_FONT_LICENSE.txt)",
+    platforms: [
+      {
+        platformLabel: "Steam (PC)",
+        howToOpen: "คลิกขวาที่เกมใน Steam → จัดการ (Manage) → เปิดหาไฟล์ภายในเครื่อง (Browse local files)",
+        rootFolderHint: "โฟลเดอร์หลักของเกม — ตำแหน่งเดียวกับ AOT3.exe",
+        dragSummary: "1 โฟลเดอร์ + 1 ไฟล์",
+        dragItems: [
+          { name: "asset/", type: "dir" },
+          { name: "dinput8.dll", type: "file" },
+        ],
+        tree: [
+          { name: "AOT3.exe", type: "file", role: "anchor", badge: "จุดสังเกต" },
+          { name: "steaminput_setting/", type: "dir", role: "anchor", note: "โฟลเดอร์ต้นฉบับของเกม" },
+          { name: "asset/", type: "dir", role: "mod", badge: "วางรวม / ทับที่นี่", note: "วางรวมกับ asset/ เดิมของเกม" },
+          { name: "dinput8.dll", type: "file", role: "mod", badge: "ติดตั้งที่นี่", note: "ปลั๊กอินโหลดภาษาไทย" },
+        ],
+      },
+    ],
+  },
 };

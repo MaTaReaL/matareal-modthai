@@ -9,6 +9,247 @@ import type { ModEntry } from "./types";
  */
 export const MODS: ModEntry[] = [
   {
+    "slug": "aot3",
+    "gameTitle": "Attack on Titan 3",
+    "thaiTitle": "Attack on Titan 3 ม็อดภาษาไทย (ผ่าพิภพไททัน 3)",
+    "shortDescription": "Attack on Titan 3 (ผ่าพิภพไททัน 3) - ม็อดภาษาไทย 100% แปลครบ 42,013 ประโยค พร้อมโลโก้ไทยและฟอนต์ไทย | รองรับ : Steam",
+    "overview": "ม็อดแปลภาษาไทยฉบับสมบูรณ์ 100% สำหรับเกม Attack on Titan 3 (ผ่าพิภพไททัน 3) แปลตรงจากสคริปต์ภาษาญี่ปุ่นต้นฉบับครบ 42,013 ประโยคไม่ซ้ำ (726 ไฟล์ข้อความ) ด้วยสำนวนอนิเมะทางการ คงความเข้มข้นและเอกลักษณ์ตัวละครครบถ้วน พร้อมเพิ่มตัวเลือก “ภาษาไทย” แยกในหน้า Display Language โดยไม่ทับภาษาอังกฤษหรือญี่ปุ่นเดิม โลโก้หน้าไตเติลภาษาไทย “ผ่าพิภพไททัน 3” ป้ายแจ้งเตือนฉากรบภาษาไทย ฟอนต์ Kanit SDF คาลิเบรตสระ-วรรณยุกต์ตรงแกนไม่ลอย ตัดคำไทยระหว่างคำอัตโนมัติ และพิมพ์ตั้งชื่อตัวละครภาษาไทยจากคีย์บอร์ดได้ทันที",
+    "features": [
+      "แปลข้อความครบทั้งเกม 100% (42,013 ประโยคไม่ซ้ำ / 726 ไฟล์ข้อความ) แปลตรงจากต้นฉบับภาษาญี่ปุ่นด้วยสำนวนอนิเมะทางการ",
+      "เพิ่มตัวเลือก “ภาษาไทย” ในเมนู Display Language แยกต่างหาก (ใช้สล็อตภาษาอิตาลี ไม่ทับภาษาอังกฤษหรือญี่ปุ่นเดิม)",
+      "ฟอนต์ไทย Kanit SDF คาลิเบรตตำแหน่งสระและวรรณยุกต์ตรงแกน พร้อมระบบหลบหางตัวอักษรสูง (ป ฝ ฟ ฬ)",
+      "ระบบตัดคำไทยอัตโนมัติระหว่างคำไม่ฉีกกลางคำ และรองรับการพิมพ์ตั้งชื่อตัวละครเป็นภาษาไทยจากคีย์บอร์ด",
+      "โลโก้หน้าไตเติลภาษาไทย “ผ่าพิภพไททัน 3” และป้ายแจ้งเตือนฉากรบภาษาไทยครบชุด"
+    ],
+    "installSteps": [
+      "ดาวน์โหลดและแตกไฟล์ AOT3_Full_ThaiMod_v1.0.zip",
+      "นำโฟลเดอร์ asset และไฟล์ dinput8.dll ไปวางทับลงในโฟลเดอร์หลักของเกมที่มีไฟล์ AOT3.exe",
+      "เข้าเกมไปที่ Option → Display Language แล้วเลือก “ภาษาไทย” ได้ทันที"
+    ],
+    "installPathExample": "X:\\SteamLibrary\\steamapps\\common\\AOT3\\",
+    "uninstallNote": "ลบไฟล์ dinput8.dll, z_thai.arc และ 0xffe00001.fdata ออกจากโฟลเดอร์เกม แล้วกด Verify integrity of game files ใน Steam เพื่อคืนค่าไฟล์ต้นฉบับ",
+    "credits": [
+      {
+        "role": "Thai Localization & Modding",
+        "name": "MaTaReaL"
+      },
+      {
+        "role": "AI Translation Model",
+        "name": "Gemini 4 Neon / Hydrogen"
+      },
+      {
+        "role": "Thai Fonts",
+        "name": "Kanit, Chonburi, Maitree & IBM Plex Sans Thai (SIL OFL 1.1)"
+      }
+    ],
+    "genres": [
+      "แอ็คชัน",
+      "ผจญภัย",
+      "เนื้อเรื่อง"
+    ],
+    "critics": {
+      "metacriticSlug": "attack-on-titan-3",
+      "metacriticScore": 73,
+      "metacriticUrl": "https://www.metacritic.com/game/attack-on-titan-3/",
+      "openCriticScore": 78,
+      "openCriticTier": "Strong",
+      "openCriticUrl": "https://opencritic.com/game/20269/attack-on-titan-3"
+    },
+    "releasedOrder": "2026-12-08",
+    "estimatedPriceThb": 2100,
+    "tags": [
+      "แปลภาษาไทย 100%",
+      "Attack on Titan 3",
+      "โลโก้ไทยในเกม",
+      "Kanit SDF",
+      "Katana Engine",
+      "Steam PC"
+    ],
+    "seoKeywords": [
+      "Attack on Titan 3 ม็อดไทย",
+      "Attack on Titan 3 ม็อดภาษาไทย",
+      "Attack on Titan 3 แปลไทย",
+      "ผ่าพิภพไททัน 3 ม็อดไทย",
+      "AOT 3 ม็อดภาษาไทย",
+      "MaTaReaL ม็อดไทย"
+    ],
+    "nexusModUrl": "https://www.nexusmods.com/attackontitan3/mods/5",
+    "featured": true,
+    "media": {
+      "header": "/mods/aot3/header.webp",
+      "cover": "/mods/aot3/cover.webp",
+      "ogImage": "/mods/aot3/og-share.jpg",
+      "gallery": [
+        {
+          "src": "/mods/aot3/cover.webp",
+          "alt": "ภาพปกม็อดภาษาไทย Attack on Titan 3 (ผ่าพิภพไททัน 3)",
+          "caption": "ภาพปกม็อดภาษาไทย Attack on Titan 3 (ผ่าพิภพไททัน 3)",
+          "tag": "Cover"
+        },
+        {
+          "src": "/mods/aot3/gallery-01.webp",
+          "alt": "หน้าไตเติลเกม Attack on Titan 3 พร้อมโลโก้ภาษาไทย ผ่าพิภพไททัน 3",
+          "caption": "หน้าไตเติลเกมพร้อมโลโก้ภาษาไทย",
+          "tag": "Title"
+        },
+        {
+          "src": "/mods/aot3/gallery-02.webp",
+          "alt": "หน้าเมนูหลักภาษาไทยในเกม Attack on Titan 3",
+          "caption": "หน้าเมนูหลักภาษาไทย",
+          "tag": "Menu"
+        },
+        {
+          "src": "/mods/aot3/gallery-03.webp",
+          "alt": "คัตซีนและซับไตเติลภาษาไทยในเกม Attack on Titan 3",
+          "caption": "ซับไตเติลคัตซีนภาษาไทย",
+          "tag": "Cutscene"
+        },
+        {
+          "src": "/mods/aot3/gallery-04.webp",
+          "alt": "ฉากต่อสู้พร้อมบทสนทนาและข้อความแนะนำภาษาไทย",
+          "caption": "บทสนทนาและข้อความแนะนำฉากรบ",
+          "tag": "Combat"
+        },
+        {
+          "src": "/mods/aot3/gallery-05.webp",
+          "alt": "หน้าจอการใช้อุปกรณ์เคลื่อนย้ายสามมิติและ UI ภาษาไทย",
+          "caption": "UI อุปกรณ์เคลื่อนย้ายสามมิติภาษาไทย",
+          "tag": "Gameplay"
+        },
+        {
+          "src": "/mods/aot3/gallery-06.webp",
+          "alt": "หน้าตั้งค่าทั่วไปภาษาไทยในเกม Attack on Titan 3",
+          "caption": "หน้าตั้งค่าทั่วไปภาษาไทย",
+          "tag": "Settings"
+        },
+        {
+          "src": "/mods/aot3/gallery-07.webp",
+          "alt": "หน้าตั้งค่าการช่วยการเข้าถึงภาษาไทย",
+          "caption": "หน้าตั้งค่าการช่วยการเข้าถึง",
+          "tag": "Accessibility"
+        },
+        {
+          "src": "/mods/aot3/gallery-08.webp",
+          "alt": "หน้าจอกรอกชื่อตัวละครภาษาไทยจากคีย์บอร์ด",
+          "caption": "พิมพ์ตั้งชื่อตัวละครภาษาไทยได้ทันที",
+          "tag": "Character"
+        }
+      ]
+    },
+    "specs": {
+      "version": "v1.0",
+      "aiModel": "Gemini 4 Neon / Hydrogen",
+      "fontUsed": "Kanit SDF",
+      "translatedLines": "42,013 ประโยค (100%)",
+      "coveragePercent": 100,
+      "engine": "Katana Engine",
+      "fileSize": "23.0 MB",
+      "releasedAt": "8 ธ.ค. 2026",
+      "updatedAt": "8 ธ.ค. 2026",
+      "supportedGamePlatform": "Steam (PC)"
+    },
+    "stores": [
+      {
+        "platform": "steam",
+        "label": "Steam (PC)",
+        "url": "https://store.steampowered.com/app/2916700/Attack_on_Titan_3__AOT_3/",
+        "steamAppId": 2916700
+      },
+      {
+        "platform": "playstation",
+        "label": "PlayStation Store (PS5)",
+        "url": "https://store.playstation.com/en-th/search/attack%20on%20titan%203"
+      },
+      {
+        "platform": "nintendo",
+        "label": "Nintendo Switch 2",
+        "url": "https://www.nintendo.com/us/search/#q=Attack+on+Titan+3"
+      }
+    ],
+    "files": [
+      {
+        "id": "aot3-v1-0",
+        "fileName": "AOT3_Full_ThaiMod_v1.0.zip",
+        "label": "ม็อดแปลภาษาไทย 100% (Attack on Titan 3)",
+        "version": "v1.0",
+        "size": "23.0 MB",
+        "uploadedAt": "8 ธ.ค. 2026",
+        "sha256": "352b070fa839536c1ce69776384c7cc95bff00625eb9abb728980ee6f704c591",
+        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/aot3-v1.0/AOT3_Full_ThaiMod_v1.0.zip",
+        "primaryHost": "GitHub Releases",
+        "installNote": "แตกไฟล์ ZIP แล้วนำโฟลเดอร์ asset และไฟล์ dinput8.dll ไปวางทับในโฟลเดอร์เกมที่มี AOT3.exe จากนั้นเข้า Option → Display Language เลือกภาษาไทย",
+        "backupUrl": "https://drive.google.com/file/d/1SshYisK3GUJodxszVuDF7ddlfTZW43Yj/view?usp=sharing",
+        "backupHost": "Google Drive"
+      }
+    ],
+    "fallbackSteam": {
+      "name": "Attack on Titan 3 / A.O.T. 3",
+      "releaseDate": "9 ธ.ค. 2026",
+      "developers": [
+        "KOEI TECMO GAMES CO., LTD."
+      ],
+      "publishers": [
+        "KOEI TECMO GAMES CO., LTD."
+      ],
+      "genres": [
+        "แอ็คชัน"
+      ],
+      "shortDescription": "สานต่อเรื่องราวจากจุดเริ่มต้นสู่บทสรุปของมหาสงครามผ่าพิภพไททัน สัมผัสการต่อสู้ด้วยอุปกรณ์เคลื่อนย้ายสามมิติอันเร้าใจและการเผชิญหน้ากับพลังแห่งเก้าไททันอย่างเต็มรูปแบบ",
+      "minimumSpecs": [
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 11 64-bit"
+        },
+        {
+          "label": "โปรเซสเซอร์",
+          "value": "Intel Core i5-10600K | AMD Ryzen 5 2600"
+        },
+        {
+          "label": "หน่วยความจำ",
+          "value": "แรม 16 GB"
+        },
+        {
+          "label": "กราฟิกส์",
+          "value": "NVIDIA GeForce GTX 1660 SUPER 6GB | AMD Radeon RX 5700 XT 8GB"
+        },
+        {
+          "label": "DirectX",
+          "value": "เวอร์ชัน 12"
+        },
+        {
+          "label": "พื้นที่จัดเก็บข้อมูล",
+          "value": "พื้นที่ว่างที่พร้อมใช้งาน 125 GB (ต้องใช้ SSD)"
+        }
+      ],
+      "recommendedSpecs": [
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 11 64-bit"
+        },
+        {
+          "label": "โปรเซสเซอร์",
+          "value": "Intel Core i7-10700K | AMD Ryzen 7 5700X"
+        },
+        {
+          "label": "หน่วยความจำ",
+          "value": "แรม 16 GB"
+        },
+        {
+          "label": "กราฟิกส์",
+          "value": "NVIDIA GeForce RTX 3060 Ti 8GB | AMD Radeon RX 7700 XT 12GB"
+        },
+        {
+          "label": "DirectX",
+          "value": "เวอร์ชัน 12"
+        },
+        {
+          "label": "พื้นที่จัดเก็บข้อมูล",
+          "value": "พื้นที่ว่างที่พร้อมใช้งาน 125 GB (แนะนำ NVMe SSD)"
+        }
+      ]
+    }
+  },
+  {
     "slug": "terrors-to-unveil-intrusion",
     "gameTitle": "Terrors to Unveil - Intrusion",
     "thaiTitle": "Terrors to Unveil - Intrusion ม็อดภาษาไทย (เผยปมสยอง : ผู้บุกรุกมรณะ)",
