@@ -759,4 +759,9 @@ export const INSTALL_GUIDES: Record<string, ModInstallGuide> = {
       },
     ],
   },
+  "oboro-no-ichi": makeFtfGuide(
+    "OboroNoIchi_ThaiMod",
+    "Oboro No Ichi.exe",
+    "Oboro No Ichi_Data/"
+  ),
 };

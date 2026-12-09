@@ -9,6 +9,197 @@ import type { ModEntry } from "./types";
  */
 export const MODS: ModEntry[] = [
   {
+    "slug": "oboro-no-ichi",
+    "gameTitle": "Oboro no Ichi",
+    "thaiTitle": "Oboro no Ichi ม็อดภาษาไทย (โอโบโระ โนะ อิจิ)",
+    "shortDescription": "Oboro no Ichi (โอโบโระ โนะ อิจิ) - ม็อดภาษาไทย 100% แปลครบ 830 ข้อความ | รองรับ : Steam",
+    "overview": "ม็อดแปลภาษาไทยฉบับสมบูรณ์ 100% สำหรับเกม Oboro no Ichi (โอโบโระ โนะ อิจิ) เกมสร้างและบริหารตลาดวิญญาณญี่ปุ่นอันแสนอบอุ่น แปลครบทุกส่วน 830 ข้อความ (~10,861 คำ) ทั้ง UI เมนู, บทแนะนำ, เมนูอาหารญี่ปุ่น, สิ่งปลูกสร้าง, บทสนทนาวิญญาณลูกค้า 58 ประโยค, หนังสือหอสมุด 7 เล่ม, ประวัติวิญญาณ 14 เผ่า, เซียมซีโอมิคุจิ 50 ใบ และซับไตเติลฉากเปิดเกม เพิ่มสล็อต “ภาษาไทย” แท้ในเมนูตั้งค่า ใช้ฟอนต์นิรมิต (Niramit Regular & Bold) ปรับสระ-วรรณยุกต์ตรงแกนพร้อมระบบตัดคำไทยอัตโนมัติ และโลโก้หน้าเมนูภาษาไทย โอโบโระ โนะ อิจิ โดยไม่แตะไฟล์ต้นฉบับของเกม",
+    "features": [
+      "แปลข้อความครบทั้งเกม 100% (830 ข้อความ / ~10,861 คำ) ครบทั้ง UI, บทแนะนำ, อาหารญี่ปุ่น, อาคาร, บทสนทนา, หนังสือหอสมุด 7 เล่ม, ประวัติวิญญาณ 14 เผ่า, เซียมซี 50 ใบ และซับฉากเปิด",
+      "เพิ่มสล็อต “ภาษาไทย” แท้ในเกม สลับเป็นภาษาไทยอัตโนมัติเมื่อเปิดเกมครั้งแรก และสลับกลับภาษาอื่นได้ตลอดใน ตั้งค่า → ภาษา",
+      "ฟอนต์ไทย นิรมิต (Niramit Regular & Bold) คาลิเบรต PUA สระ-วรรณยุกต์ตรงแกนไม่ลอย พร้อมตัดคำไทยอัตโนมัติ (ZWSP) ไม่ฉีกคำกลางบรรทัด",
+      "โลโก้หน้าเมนูภาษาไทย “โอโบโระ โนะ อิจิ” สีทองเส้นบางเข้ากับดีไซน์ต้นฉบับ พร้อมคง – 朧 の 市 –",
+      "โหลดข้อมูลจากโฟลเดอร์แยกผ่าน Doorstop + Harmony ไม่แก้ไขไฟล์ต้นฉบับของเกม รองรับการอัปเดต Early Access และถอนการติดตั้งได้สะอาด"
+    ],
+    "installSteps": [
+      "ดาวน์โหลดและแตกไฟล์ ONI_ThaiMod_v1.0.zip",
+      "เปิดโฟลเดอร์ OboroNoIchi_ThaiMod แล้วคัดลอก winhttp.dll, doorstop_config.ini และโฟลเดอร์ ThaiMod ไปวางในโฟลเดอร์เกมที่มี Oboro No Ichi.exe",
+      "เปิดเกมตามปกติ ระบบจะสลับเป็นภาษาไทยให้อัตโนมัติ (เปลี่ยนกลับได้ใน ตั้งค่า → ภาษา)"
+    ],
+    "installPathExample": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Oboro No Ichi\\",
+    "uninstallNote": "ลบเฉพาะไฟล์ winhttp.dll, doorstop_config.ini และโฟลเดอร์ ThaiMod ออกจากโฟลเดอร์เกม (ไฟล์ต้นฉบับเกมไม่ถูกแก้ไขใดๆ)",
+    "credits": [
+      {
+        "role": "Thai Localization & Modding",
+        "name": "MaTaReaL"
+      },
+      {
+        "role": "AI Translation Model",
+        "name": "Gemini 4 Neon / Hydrogen"
+      },
+      {
+        "role": "Thai Fonts",
+        "name": "Niramit & Maitree โดย Cadson Demak (SIL OFL 1.1)"
+      },
+      {
+        "role": "Runtime Tools",
+        "name": "Unity Doorstop & Lib.Harmony (MIT License)"
+      }
+    ],
+    "genres": [
+      "แคชชวล",
+      "จำลองสถานการณ์",
+      "อินดี้"
+    ],
+    "releasedOrder": "2026-12-10",
+    "estimatedPriceThb": 239,
+    "tags": [
+      "แปลภาษาไทย 100%",
+      "Oboro no Ichi",
+      "โลโก้ไทยในเกม",
+      "Niramit",
+      "Unity 6 Mono",
+      "Steam PC"
+    ],
+    "seoKeywords": [
+      "Oboro no Ichi ม็อดไทย",
+      "Oboro no Ichi ม็อดภาษาไทย",
+      "Oboro no Ichi แปลไทย",
+      "โอโบโระ โนะ อิจิ ม็อดไทย",
+      "MaTaReaL ม็อดไทย"
+    ],
+    "nexusModUrl": "https://www.nexusmods.com/mods/1?game_id=11491",
+    "featured": true,
+    "media": {
+      "header": "/mods/oboro-no-ichi/header.webp",
+      "cover": "/mods/oboro-no-ichi/cover.webp",
+      "ogImage": "/mods/oboro-no-ichi/og-share.jpg",
+      "gallery": [
+        {
+          "src": "/mods/oboro-no-ichi/cover.webp",
+          "alt": "ภาพปกม็อดภาษาไทย Oboro no Ichi (โอโบโระ โนะ อิจิ)",
+          "caption": "ภาพปกม็อดภาษาไทย Oboro no Ichi (โอโบโระ โนะ อิจิ)",
+          "tag": "Cover"
+        },
+        {
+          "src": "/mods/oboro-no-ichi/gallery-01.webp",
+          "alt": "หน้าเมนูหลักภาษาไทยพร้อมโลโก้ โอโบโระ โนะ อิจิ",
+          "caption": "หน้าเมนูหลักพร้อมโลโก้ภาษาไทยและตรา MaTaReaL",
+          "tag": "Title"
+        },
+        {
+          "src": "/mods/oboro-no-ichi/gallery-02.webp",
+          "alt": "บทแนะนำและหน้าต่างการผลิตภาษาไทยในเกม Oboro no Ichi",
+          "caption": "บทแนะนำและระบบจัดการการผลิตภาษาไทย ตัดคำอัตโนมัติ",
+          "tag": "Gameplay"
+        },
+        {
+          "src": "/mods/oboro-no-ichi/gallery-03.webp",
+          "alt": "บรรยากาศตลาดวิญญาณยามค่ำคืนในเกม Oboro no Ichi",
+          "caption": "บรรยากาศตลาดวิญญาณยามค่ำคืน",
+          "tag": "Gameplay"
+        },
+        {
+          "src": "/mods/oboro-no-ichi/gallery-04.webp",
+          "alt": "หน้าสมุดวิญญาณภาษาไทย แสดงประวัติอาโอนิ",
+          "caption": "สมุดวิญญาณและเนื้อเรื่องภาษาไทยฉบับสมบูรณ์",
+          "tag": "Lore"
+        },
+        {
+          "src": "/mods/oboro-no-ichi/gallery-05.webp",
+          "alt": "หน้าตั้งค่าภาษาไทยครบทุกหัวข้อในเกม Oboro no Ichi",
+          "caption": "หน้าตั้งค่าภาษาไทยครบทุกตัวเลือก",
+          "tag": "Settings"
+        },
+        {
+          "src": "/mods/oboro-no-ichi/gallery-06.webp",
+          "alt": "หน้าข้อความจากผู้พัฒนาและแผนพัฒนาเกมภาษาไทย",
+          "caption": "หน้าข้อความจากผู้พัฒนาและแผนพัฒนาเกม",
+          "tag": "Extra"
+        }
+      ]
+    },
+    "specs": {
+      "version": "v1.0",
+      "aiModel": "Gemini 4 Neon / Hydrogen",
+      "fontUsed": "Niramit",
+      "translatedLines": "830 ข้อความ (100%)",
+      "coveragePercent": 100,
+      "engine": "Unity 6 Mono",
+      "fileSize": "1.00 MB",
+      "releasedAt": "10 ธ.ค. 2026",
+      "updatedAt": "10 ธ.ค. 2026",
+      "supportedGamePlatform": "Steam (PC)"
+    },
+    "stores": [
+      {
+        "platform": "steam",
+        "label": "Steam (PC)",
+        "url": "https://store.steampowered.com/app/4559930/Oboro_no_Ichi/",
+        "steamAppId": 4559930
+      }
+    ],
+    "files": [
+      {
+        "id": "oboro-no-ichi-v1-0",
+        "fileName": "ONI_ThaiMod_v1.0.zip",
+        "label": "ม็อดแปลภาษาไทย 100% (Oboro no Ichi)",
+        "version": "v1.0",
+        "size": "1.00 MB",
+        "uploadedAt": "10 ธ.ค. 2026",
+        "sha256": "e5737414d448fda5acbd1b31cb37b8f3480e242ac1cac08439ca5177d83c69b6",
+        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/oboro-no-ichi-v1.0/ONI_ThaiMod_v1.0.zip",
+        "primaryHost": "GitHub Releases",
+        "installNote": "แตกไฟล์เปิดโฟลเดอร์ OboroNoIchi_ThaiMod แล้วคัดลอก winhttp.dll, doorstop_config.ini และ ThaiMod ไปวางในโฟลเดอร์เกมที่มี Oboro No Ichi.exe",
+        "backupUrl": "https://drive.google.com/file/d/1tvCxiTGJI9wXOlo31BvAFaQzjL09wPMq/view?usp=sharing",
+        "backupHost": "Google Drive"
+      }
+    ],
+    "fallbackSteam": {
+      "name": "Oboro no Ichi",
+      "releaseDate": "9 พ.ย. 2026",
+      "developers": [
+        "TheLaba"
+      ],
+      "publishers": [
+        "TheLaba"
+      ],
+      "genres": [
+        "แคชชวล",
+        "อินดี้",
+        "จำลองสถานการณ์"
+      ],
+      "shortDescription": "สร้างและบริหารตลาดวิญญาณญี่ปุ่นกลางผืนป่าลึกใต้แสงโคมไฟ ต้อนรับเหล่าดวงวิญญาณพเนจรและช่วยพวกเขาคลายความทรงจำที่ยังค้างคา",
+      "minimumSpecs": [
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 10 (64-bit)"
+        },
+        {
+          "label": "โปรเซสเซอร์",
+          "value": "Intel Core i3-2100 หรือ AMD FX-6300"
+        },
+        {
+          "label": "หน่วยความจำ",
+          "value": "แรม 4 GB"
+        },
+        {
+          "label": "กราฟิกส์",
+          "value": "NVIDIA GeForce GTX 660 / AMD Radeon HD 7850 (2GB VRAM)"
+        },
+        {
+          "label": "DirectX",
+          "value": "เวอร์ชัน 11"
+        },
+        {
+          "label": "พื้นที่จัดเก็บข้อมูล",
+          "value": "พื้นที่ว่าง 5 GB"
+        }
+      ],
+      "recommendedSpecs": []
+    }
+  },
+  {
     "slug": "aot3",
     "gameTitle": "Attack on Titan 3",
     "thaiTitle": "Attack on Titan 3 ม็อดภาษาไทย (ผ่าพิภพไททัน 3)",
