@@ -9,6 +9,217 @@ import type { ModEntry } from "./types";
  */
 export const MODS: ModEntry[] = [
   {
+    "slug": "lego-party",
+    "gameTitle": "LEGO® Party!",
+    "thaiTitle": "LEGO® Party! ม็อดภาษาไทย",
+    "shortDescription": "LEGO® Party! - ม็อดภาษาไทย 100% แปลครบ 20,639 ข้อความ พร้อมฟอนต์มิตร PUA | รองรับ : Steam",
+    "overview": "ม็อดแปลภาษาไทยฉบับสมบูรณ์ 100% สำหรับเกม LEGO® Party! เกมปาร์ตี้ 4 ผู้เล่นสุดป่วนในธีมตัวต่อ LEGO® แปลครบทั้ง 21 ตารางข้อความ — 20,639 ข้อความจริง ทั้งบทพากย์พิธีกร เท็ด ทอล์กเกอร์ & เพจ เทิร์นเนอร์, ตัวละครในชาเลนจ์โซน, เมนู UI, ตั้งค่า, วิธีเล่น, มินิเกมกว่า 60 เกม, ความสำเร็จ และชิ้นส่วนมินิฟิก 3,382 ชิ้น เกลาสำนวนสไตล์รายการเกมโชว์สนุกสนาน ใช้ฟอนต์มิตร (Mitr SemiBold) ปรับแต่ง PUA สระ-วรรณยุกต์ตรงแกนไม่ลอย พร้อมระบบตัดคำภาษาไทยอัตโนมัติ (ZWSP) รองรับตัวเกมเวอร์ชัน v1.7.16",
+    "features": [
+      "แปลภาษาไทยครบ 100% ทั้ง 21 ตารางข้อความ (20,639 ข้อความจริง) ครอบคลุมบทพากย์พิธีกร, ชาเลนจ์โซน, มินิเกม, เมนู, วิธีเล่น และชิ้นส่วนมินิฟิก 3,382 ชิ้น",
+      "เกลาสำนวนพากย์ไทยสไตล์เกมโชว์สุดป่วนเป็นธรรมชาติ อ่านสนุก ทันมุกตลกของ เท็ด และ เพจ พร้อมระบบตัดคำภาษาไทยอัตโนมัติ (ZWSP)",
+      "ใช้ฟอนต์ไทย มิตร (Mitr SemiBold) คาลิเบรต PUA และปรับขอบดำ (Outline) ให้คมชัดเข้ากับธีม LEGO® สระ-วรรณยุกต์วางถูกตำแหน่ง 100%",
+      "แสดงผลภาษาไทยทันทีเมื่อตั้งค่าภาษาในเกมเป็น English — แนะนำเปิดคำบรรยาย (Subtitles) ในตั้งค่าเพื่ออ่านบทพากย์ครบทุกช็อต",
+      "รองรับการเล่นทั้งโหมดปาร์ตี้บนกระดาน, มินิเกมรัช, ล่าคะแนน, ห้องแต่งตัวมินิฟิก และโหมดออนไลน์"
+    ],
+    "installSteps": [
+      "ดาวน์โหลดและแตกไฟล์ LEGO_Party_ThaiMod_v1.0.zip",
+      "เปิดโฟลเดอร์ที่ติดตั้งเกม LEGO® Party! ใน Steam แล้วนำโฟลเดอร์ LEGO Party_Data ไปวางทับลงในโฟลเดอร์หลักของเกม (กดยืนยันวางทับ 2 ไฟล์)",
+      "เข้าเกมโดยตั้งค่าภาษาเป็น English ก็เล่นภาษาไทยได้ทันที"
+    ],
+    "installPathExample": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\LEGO Party\\",
+    "uninstallNote": "ใน Steam คลิกขวาที่เกม → คุณสมบัติ → ไฟล์ที่ติดตั้ง → กด ตรวจสอบความสมบูรณ์ของไฟล์เกม (Verify integrity of game files) หรือวางไฟล์ .bundle ต้นฉบับที่สำรองไว้กลับคืน",
+    "credits": [
+      {
+        "role": "Thai Localization & Modding",
+        "name": "MaTaReaL"
+      },
+      {
+        "role": "AI Translation Model",
+        "name": "Gemini 4 Neon / Hydrogen"
+      },
+      {
+        "role": "Thai Font",
+        "name": "Mitr (มิตร) โดย Cadson Demak — SIL OFL 1.1"
+      }
+    ],
+    "genres": [
+      "ปาร์ตี้",
+      "ครอบครัว",
+      "แคชชวล",
+      "แอ็กชัน"
+    ],
+    "releasedOrder": "2026-12-10",
+    "estimatedPriceThb": 749,
+    "critics": {
+      "metacriticSlug": "lego-party",
+      "metacriticScore": 82,
+      "metacriticUrl": "https://www.metacritic.com/game/lego-party/"
+    },
+    "tags": [
+      "แปลภาษาไทย 100%",
+      "LEGO Party",
+      "เกมปาร์ตี้",
+      "Mitr",
+      "Unity 6 IL2CPP",
+      "Steam PC"
+    ],
+    "seoKeywords": [
+      "LEGO Party ม็อดไทย",
+      "LEGO Party ม็อดภาษาไทย",
+      "LEGO Party แปลไทย",
+      "เลโก้ ปาร์ตี้ ม็อดไทย",
+      "MaTaReaL ม็อดไทย"
+    ],
+    "nexusModUrl": "https://www.nexusmods.com/mods/1?game_id=11495",
+    "featured": true,
+    "media": {
+      "header": "/mods/lego-party/header.webp",
+      "cover": "/mods/lego-party/cover.webp",
+      "ogImage": "/mods/lego-party/og-share.jpg",
+      "gallery": [
+        {
+          "src": "/mods/lego-party/cover.webp",
+          "alt": "ภาพปกม็อดภาษาไทย LEGO® Party!",
+          "caption": "ภาพปกม็อดภาษาไทย LEGO® Party!",
+          "tag": "Cover"
+        },
+        {
+          "src": "/mods/lego-party/gallery-01.webp",
+          "alt": "หน้าเมนูเข้าเกมภาษาไทย LEGO® Party!",
+          "caption": "หน้าเมนูหลักภาษาไทยพร้อมฟอนต์มิตรขอบดำคมชัด",
+          "tag": "Title"
+        },
+        {
+          "src": "/mods/lego-party/gallery-02.webp",
+          "alt": "หน้าตั้งค่าเสียงภาษาไทยในเกม LEGO® Party!",
+          "caption": "เมนูตั้งค่าภาษาไทยครบทุกหัวข้อและคำอธิบาย",
+          "tag": "Settings"
+        },
+        {
+          "src": "/mods/lego-party/gallery-03.webp",
+          "alt": "ห้องแต่งตัวมินิฟิกเกอร์ภาษาไทยในเกม LEGO® Party!",
+          "caption": "ห้องแต่งตัวและชื่อชิ้นส่วนมินิฟิกเกอร์ภาษาไทย",
+          "tag": "Wardrobe"
+        },
+        {
+          "src": "/mods/lego-party/gallery-04.webp",
+          "alt": "หน้าห้องล็อบบี้เตรียมตัวผู้เล่นในเกม LEGO® Party!",
+          "caption": "หน้าห้องเตรียมตัวผู้เล่นและการเพิ่มบอท CPU",
+          "tag": "Lobby"
+        },
+        {
+          "src": "/mods/lego-party/gallery-05.webp",
+          "alt": "คำบรรยายบทพากย์พิธีกร เท็ด ในเกม LEGO® Party!",
+          "caption": "คำบรรยายบทพากย์พิธีกร เท็ด สไตล์เกมโชว์",
+          "tag": "Dialogue"
+        },
+        {
+          "src": "/mods/lego-party/gallery-06.webp",
+          "alt": "มินิเกมและคำบรรยายพิธีกร เพจ ในเกม LEGO® Party!",
+          "caption": "UI มินิเกมและคำบรรยายพิธีกร เพจ ระหว่างแข่ง",
+          "tag": "Gameplay"
+        }
+      ]
+    },
+    "specs": {
+      "version": "v1.0",
+      "aiModel": "Gemini 4 Neon / Hydrogen",
+      "fontUsed": "Mitr",
+      "translatedLines": "20,639 ข้อความ (100%)",
+      "coveragePercent": 100,
+      "engine": "Unity 6 IL2CPP",
+      "fileSize": "21.38 MB",
+      "releasedAt": "10 ธ.ค. 2026",
+      "updatedAt": "10 ธ.ค. 2026",
+      "supportedGamePlatform": "Steam (PC)"
+    },
+    "stores": [
+      {
+        "platform": "steam",
+        "label": "Steam (PC)",
+        "url": "https://store.steampowered.com/app/1969370/LEGO_Party/",
+        "steamAppId": 1969370
+      }
+    ],
+    "files": [
+      {
+        "id": "lego-party-v1-0",
+        "fileName": "LEGO_Party_ThaiMod_v1.0.zip",
+        "label": "ม็อดแปลภาษาไทย 100% (LEGO® Party!)",
+        "version": "v1.0",
+        "size": "21.38 MB",
+        "uploadedAt": "10 ธ.ค. 2026",
+        "sha256": "8ec9a7d34ccbeb862cd81de1c94cd0162f4af3bcab36b22c54aa5f5176aa69fc",
+        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/lego-party-v1.0/LEGO_Party_ThaiMod_v1.0.zip",
+        "primaryHost": "GitHub Releases",
+        "installNote": "แตกไฟล์แล้วนำโฟลเดอร์ LEGO Party_Data ไปวางทับในโฟลเดอร์หลักของเกม (ตั้งภาษาในเกมเป็น English)",
+        "backupUrl": "https://drive.google.com/file/d/1T8Z-2K7piKfiXU3qikTW3nto61cTHl3Y/view?usp=sharing",
+        "backupHost": "Google Drive"
+      }
+    ],
+    "fallbackSteam": {
+      "name": "LEGO® Party!",
+      "releaseDate": "30 ก.ย. 2025",
+      "developers": [
+        "SMG Studio"
+      ],
+      "publishers": [
+        "Fictions"
+      ],
+      "genres": [
+        "ปาร์ตี้",
+        "ครอบครัว",
+        "แคชชวล",
+        "แอ็กชัน"
+      ],
+      "shortDescription": "LEGO® Party! เกมปาร์ตี้ 4 ผู้เล่นที่ฉีกทุกกฎเดิมๆ แข่งขันกับเพื่อนในชาเลนจ์โซนสุดฮาและมินิเกมกว่า 60 เกมจากธีม LEGO® สุดโปรดทั้งโจรสลัด, อวกาศ และ NINJAGO®",
+      "minimumSpecs": [
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 10 (64-bit)"
+        },
+        {
+          "label": "โปรเซสเซอร์",
+          "value": "Intel Core 2 Quad Q6600 หรือ AMD Phenom II X4 965"
+        },
+        {
+          "label": "หน่วยความจำ",
+          "value": "แรม 6 GB"
+        },
+        {
+          "label": "กราฟิกส์",
+          "value": "NVIDIA GeForce GT 1030 (2 GB) หรือ AMD Radeon R7 250 (2 GB)"
+        },
+        {
+          "label": "พื้นที่จัดเก็บข้อมูล",
+          "value": "พื้นที่ว่าง 10 GB"
+        }
+      ],
+      "recommendedSpecs": [
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 11 (64-bit)"
+        },
+        {
+          "label": "โปรเซสเซอร์",
+          "value": "Intel Core i5-2300 หรือ AMD FX-8350"
+        },
+        {
+          "label": "หน่วยความจำ",
+          "value": "แรม 8 GB"
+        },
+        {
+          "label": "กราฟิกส์",
+          "value": "NVIDIA GeForce GT 1030 (2 GB) หรือ AMD Radeon R7 250 (2 GB)"
+        },
+        {
+          "label": "พื้นที่จัดเก็บข้อมูล",
+          "value": "พื้นที่ว่าง 10 GB"
+        }
+      ]
+    }
+  },
+  {
     "slug": "oboro-no-ichi",
     "gameTitle": "Oboro no Ichi",
     "thaiTitle": "Oboro no Ichi ม็อดภาษาไทย (โอโบโระ โนะ อิจิ)",

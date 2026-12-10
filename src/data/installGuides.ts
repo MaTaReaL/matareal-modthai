@@ -764,4 +764,26 @@ export const INSTALL_GUIDES: Record<string, ModInstallGuide> = {
     "Oboro No Ichi.exe",
     "Oboro No Ichi_Data/"
   ),
+  "lego-party": {
+    zipSourceHint: "แตกไฟล์ LEGO_Party_ThaiMod_v1.0.zip — ข้าม README.txt และ OFL_FONT_LICENSE.txt",
+    platforms: [
+      {
+        platformLabel: "Steam (PC)",
+        howToOpen: "คลิกขวาที่เกมใน Steam → จัดการ (Manage) → เปิดหาไฟล์ภายในเครื่อง (Browse local files)",
+        rootFolderHint: "โฟลเดอร์หลักของเกม — ตำแหน่งเดียวกับ LEGO Party.exe",
+        dragSummary: "1 โฟลเดอร์ — LEGO Party_Data/",
+        dragItems: [{ name: "LEGO Party_Data/", type: "dir" }],
+        tree: [
+          { name: "LEGO Party.exe", type: "file", role: "anchor", badge: "จุดสังเกต" },
+          {
+            name: "LEGO Party_Data/",
+            type: "dir",
+            role: "mod",
+            badge: "วางทับ / รวมที่นี่",
+            note: "วางรวมและกดยืนยันวางทับ 2 ไฟล์ใน StreamingAssets/aa/StandaloneWindows64/",
+          },
+        ],
+      },
+    ],
+  },
 };
