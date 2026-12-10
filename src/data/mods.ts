@@ -661,7 +661,7 @@ export const MODS: ModEntry[] = [
       "โลโก้หน้าไตเติลภาษาไทย “ผ่าพิภพไททัน 3” และป้ายแจ้งเตือนฉากรบภาษาไทยครบชุด"
     ],
     "installSteps": [
-      "ดาวน์โหลดและแตกไฟล์ AOT3_Full_ThaiMod_v1.1.zip",
+      "ดาวน์โหลดและแตกไฟล์ AOT3_Full_ThaiMod_v1.2.zip",
       "นำโฟลเดอร์ asset และไฟล์ dinput8.dll ไปวางทับลงในโฟลเดอร์หลักของเกมที่มีไฟล์ AOT3.exe",
       "เข้าเกมไปที่ Option → Display Language แล้วเลือก “ภาษาไทย” ได้ทันที"
     ],
@@ -776,23 +776,23 @@ export const MODS: ModEntry[] = [
       ]
     },
     "specs": {
-      "version": "v1.1",
+      "version": "v1.2",
       "aiModel": "Gemini 4 Neon / Hydrogen",
       "fontUsed": "Kanit SDF",
       "translatedLines": "42,013 ประโยค (100%)",
       "coveragePercent": 100,
       "engine": "Katana Engine",
-      "fileSize": "22.2 MB",
+      "fileSize": "22.1 MB",
       "releasedAt": "8 ธ.ค. 2026",
-      "updatedAt": "8 ธ.ค. 2026",
+      "updatedAt": "10 ธ.ค. 2026",
       "supportedGamePlatform": "Steam (PC)"
     },
     "latestUpdate": {
-      "version": "v1.1",
-      "previousVersion": "v1.0",
-      "dateIso": "2026-12-08",
-      "dateLabel": "8 ธ.ค. 2026",
-      "summary": "กระชับซับคัตซีนให้อ่านทัน ปรับชื่อกระบวนท่า/ศัพท์หน่วย และช่องไฟฟอนต์"
+      "version": "v1.2",
+      "previousVersion": "v1.1",
+      "dateIso": "2026-12-10",
+      "dateLabel": "10 ธ.ค. 2026",
+      "summary": "แก้ไขคำลงท้าย คะ/ค่ะ/ครับ ผิดเพศครบทั้งเกม ปรับบทพูดเป็นกลางสไตล์ซับอนิเมะ"
     },
     "stores": [
       {
@@ -814,17 +814,17 @@ export const MODS: ModEntry[] = [
     ],
     "files": [
       {
-        "id": "aot3-v1-1",
-        "fileName": "AOT3_Full_ThaiMod_v1.1.zip",
+        "id": "aot3-v1-2",
+        "fileName": "AOT3_Full_ThaiMod_v1.2.zip",
         "label": "ม็อดแปลภาษาไทย 100% (Attack on Titan 3)",
-        "version": "v1.1",
-        "size": "22.2 MB",
-        "uploadedAt": "8 ธ.ค. 2026",
-        "sha256": "61a67e98d16f37568f6dc6c7fc1825e783e99f03314c04ce871958e749f07f6d",
-        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/aot3-v1.1/AOT3_Full_ThaiMod_v1.1.zip",
+        "version": "v1.2",
+        "size": "22.1 MB",
+        "uploadedAt": "10 ธ.ค. 2026",
+        "sha256": "f5cc7be5106a994e1415a38ef6616bc376760555727908c00835aac362181908",
+        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/aot3-v1.2/AOT3_Full_ThaiMod_v1.2.zip",
         "primaryHost": "GitHub Releases",
-        "installNote": "v1.1: กระชับซับคัตซีนให้อ่านทัน ปรับชื่อกระบวนท่า/ศัพท์หน่วย/บันทึก และช่องไฟฟอนต์ — แตกไฟล์นำ asset และ dinput8.dll วางทับในโฟลเดอร์เกมที่มี AOT3.exe",
-        "backupUrl": "https://drive.google.com/file/d/128g3_AiTR36mz3mmJeKAKNd4h1m5GgK4/view?usp=sharing",
+        "installNote": "v1.2: แก้ไขคำลงท้าย คะ/ค่ะ/ครับ ผิดเพศครบทั้งเกม ปรับบทพูดเป็นกลางสไตล์ซับอนิเมะ — แตกไฟล์นำ asset และ dinput8.dll วางทับในโฟลเดอร์เกมที่มี AOT3.exe",
+        "backupUrl": "https://drive.google.com/file/d/1nk7GuQP5KbudrqfwhqCxb0NaBoT_KauS/view?usp=sharing",
         "backupHost": "Google Drive"
       }
     ],
