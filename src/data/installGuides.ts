@@ -786,4 +786,27 @@ export const INSTALL_GUIDES: Record<string, ModInstallGuide> = {
       },
     ],
   },
+  "nobody-wants-to-die": {
+    zipSourceHint: "แตกไฟล์ NWTD_ThaiMod_v1.0.zip — ข้าม README.txt และ OFL_FONT_LICENSE.txt",
+    platforms: [
+      {
+        platformLabel: "Steam / Epic Games (PC)",
+        howToOpen: "คลิกขวาที่เกมใน Steam (จัดการ → เปิดหาไฟล์ภายในเครื่อง) หรือใน Epic Games (จุดสามจุด ... → จัดการ → โฟลเดอร์ติดตั้ง)",
+        rootFolderHint: "โฟลเดอร์หลักของเกม — ตำแหน่งเดียวกับ detnoir.exe",
+        dragSummary: "1 โฟลเดอร์ — detnoir/",
+        dragItems: [{ name: "detnoir/", type: "dir" }],
+        tree: [
+          { name: "detnoir.exe", type: "file", role: "anchor", badge: "จุดสังเกต" },
+          { name: "Engine/", type: "dir", role: "anchor", note: "โฟลเดอร์ต้นฉบับของเกม" },
+          {
+            name: "detnoir/",
+            type: "dir",
+            role: "mod",
+            badge: "วางรวม / ทับที่นี่",
+            note: "วางรวมกับ detnoir/ เดิมของเกม (ไฟล์ม็อด 3 ไฟล์จะไปอยู่ใน Content/Paks/~mods/)",
+          },
+        ],
+      },
+    ],
+  },
 };

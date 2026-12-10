@@ -9,6 +9,243 @@ import type { ModEntry } from "./types";
  */
 export const MODS: ModEntry[] = [
   {
+    "slug": "nobody-wants-to-die",
+    "gameTitle": "Nobody Wants To Die",
+    "thaiTitle": "Nobody Wants To Die ม็อดภาษาไทย (ไม่มีใครอยากตาย)",
+    "shortDescription": "Nobody Wants To Die (ไม่มีใครอยากตาย) - ม็อดภาษาไทย 100% แปลครบ 8,748 แถว | รองรับ : PC (Steam / Epic)",
+    "overview": "ม็อดแปลภาษาไทยฉบับสมบูรณ์ 100% สำหรับเกมสืบสวนไซเบอร์พังก์แนว Neo-Noir ปี ค.ศ. 2329 อย่าง Nobody Wants To Die (ไม่มีใครอยากตาย) แปลครบทุกข้อความในเกม 8,748 แถว ครอบคลุมหน้าเมนูหลัก, การตั้งค่า, บทสนทนาทั้งหมด, ตัวเลือกตัดสินใจ, ซับไตเติล, กระดานสืบสวน, เอกสาร/หนังสือพิมพ์ และคำอธิบายอุปกรณ์สืบสวน พร้อมโลโก้หลอดไฟนีออนภาษาไทยหน้าเมนูหลัก ใช้ฟอนต์ IBM Plex Sans Thai อ่านง่ายสบายตา และแก้ค่า LetterSpacing ใน UI เพื่อไม่ให้ตัวอักษรไทยแยกห่าง",
+    "features": [
+      "แปลภาษาไทยครบ 100% ทั้งเกม (8,748 แถว) ครอบคลุมเมนูหลัก, การตั้งค่า, บทสนทนา, ตัวเลือก, ซับไตเติล, กระดานสืบสวน และเอกสารในเกม",
+      "เกลาสำนวนแนว Neo-Noir 2329 ให้เป็นธรรมชาติ คุมคู่สรรพนามตัวละครและคำศัพท์เฉพาะ (ไอคอไรต์, แอมโบรเซีย, คลังความทรงจำ, เครื่องจำลองเหตุการณ์) ตรงกันทั้งเรื่อง",
+      "เปลี่ยนโลโก้หลอดไฟนีออนหน้าเมนูหลักเป็นภาษาไทย “ไม่มีใครอยากตาย” พร้อมตราประทับ MaTaReaL เข้าธีมต้นฉบับ",
+      "ใช้ฟอนต์ IBM Plex Sans Thai พร้อมแก้ปัญหา LetterSpacing ตัวอักษรแยกทั้ง 22 ไฟล์ UI และฝัง Glyph ตัดคำอัตโนมัติ (รองรับทั้ง 16:9 และ 21:9 Ultrawide)",
+      "แพ็กแบบ UE5.3 IoStore ครบ 3 ไฟล์คู่กัน (pak / utoc / ucas) วางใน ~mods ไม่ทับไฟล์ต้นฉบับเกม"
+    ],
+    "installSteps": [
+      "ดาวน์โหลดและแตกไฟล์ NWTD_ThaiMod_v1.0.zip",
+      "คัดลอกโฟลเดอร์ detnoir ไปวางรวมในโฟลเดอร์หลักของเกม (โฟลเดอร์เดียวกับที่มีไฟล์ detnoir.exe)",
+      "เข้าเกมแล้วตั้งค่าภาษาในเกมเป็น English เพื่อใช้งานภาษาไทย"
+    ],
+    "installPathExample": "X:\\Epic Games\\NobodyWantsToDie\\ หรือ Steam\\steamapps\\common\\Nobody Wants to Die\\",
+    "uninstallNote": "ลบเฉพาะไฟล์ม็อด 3 ไฟล์ (NobodyWantsToDie_TH_P.pak, NobodyWantsToDie_TH_P.utoc, NobodyWantsToDie_TH_P.ucas) ออกจาก detnoir\\Content\\Paks\\~mods\\",
+    "credits": [
+      {
+        "role": "Thai Localization & Modding",
+        "name": "MaTaReaL"
+      },
+      {
+        "role": "AI Translation Model",
+        "name": "Gemini 4 Neon / Hydrogen"
+      },
+      {
+        "role": "Thai Font",
+        "name": "IBM Plex Sans Thai (SIL OFL 1.1)"
+      }
+    ],
+    "genres": [
+      "ผจญภัย",
+      "สืบสวน",
+      "ไซไฟ",
+      "เนื้อเรื่อง"
+    ],
+    "releasedOrder": "2026-12-10",
+    "estimatedPriceThb": 593,
+    "critics": {
+      "metacriticSlug": "nobody-wants-to-die",
+      "metacriticScore": 75,
+      "metacriticUrl": "https://www.metacritic.com/game/nobody-wants-to-die/",
+      "openCriticScore": 77,
+      "openCriticTier": "Strong",
+      "openCriticUrl": "https://opencritic.com/game/17004/nobody-wants-to-die"
+    },
+    "tags": [
+      "แปลภาษาไทย 100%",
+      "โลโก้ไทยในเกม",
+      "Neo-Noir",
+      "IBM Plex Sans Thai",
+      "Unreal Engine 5.3",
+      "Steam / Epic"
+    ],
+    "seoKeywords": [
+      "Nobody Wants To Die ม็อดไทย",
+      "Nobody Wants To Die ม็อดภาษาไทย",
+      "Nobody Wants To Die แปลไทย",
+      "ไม่มีใครอยากตาย ม็อดไทย",
+      "MaTaReaL ม็อดไทย"
+    ],
+    "nexusModUrl": "https://www.nexusmods.com/nobodywantstodie/mods/20",
+    "featured": true,
+    "media": {
+      "header": "/mods/nobody-wants-to-die/header.webp",
+      "cover": "/mods/nobody-wants-to-die/cover.webp",
+      "ogImage": "/mods/nobody-wants-to-die/og-share.jpg",
+      "gallery": [
+        {
+          "src": "/mods/nobody-wants-to-die/cover.webp",
+          "alt": "ภาพปกม็อดภาษาไทย Nobody Wants To Die (ไม่มีใครอยากตาย)",
+          "caption": "ภาพปกม็อดภาษาไทย Nobody Wants To Die (ไม่มีใครอยากตาย)",
+          "tag": "Cover"
+        },
+        {
+          "src": "/mods/nobody-wants-to-die/gallery-01.webp",
+          "alt": "หน้าเมนูหลักและโลโก้นีออนภาษาไทย Nobody Wants To Die",
+          "caption": "หน้าเมนูหลักและโลโก้นีออนภาษาไทย ไม่มีใครอยากตาย",
+          "tag": "Title"
+        },
+        {
+          "src": "/mods/nobody-wants-to-die/gallery-02.webp",
+          "alt": "หน้าตั้งค่าภาษาไทย Nobody Wants To Die",
+          "caption": "หน้าตั้งค่ากราฟิกและการควบคุมภาษาไทยคมชัด",
+          "tag": "Settings"
+        },
+        {
+          "src": "/mods/nobody-wants-to-die/gallery-03.webp",
+          "alt": "ซับไตเติลบทสนทนาภาษาไทยในเกม Nobody Wants To Die",
+          "caption": "ซับไตเติลบทสนทนาภาษาไทยสไตล์ Neo-Noir",
+          "tag": "Dialogue"
+        },
+        {
+          "src": "/mods/nobody-wants-to-die/gallery-04.webp",
+          "alt": "ข่าวหนังสือพิมพ์และเอกสารภาษาไทยในเกม Nobody Wants To Die",
+          "caption": "หน้าเอกสารและข่าวหนังสือพิมพ์ภาษาไทยในเกม",
+          "tag": "Document"
+        },
+        {
+          "src": "/mods/nobody-wants-to-die/gallery-05.webp",
+          "alt": "ฉากเข้าสู่ไทม์สแควร์ภาษาไทยในเกม Nobody Wants To Die",
+          "caption": "ชื่อสถานที่และบรรยากาศเมืองนิวยอร์กปี 2329 ภาษาไทย",
+          "tag": "Gameplay"
+        },
+        {
+          "src": "/mods/nobody-wants-to-die/gallery-06.webp",
+          "alt": "ซับไตเติลฉากเปิดเกม Nobody Wants To Die",
+          "caption": "ซับไตเติลภาพยนตร์โฆษณาชวนเชื่อเปิดเกมภาษาไทย",
+          "tag": "Story"
+        }
+      ]
+    },
+    "specs": {
+      "version": "v1.0",
+      "aiModel": "Gemini 4 Neon / Hydrogen",
+      "fontUsed": "IBM Plex Sans Thai",
+      "translatedLines": "8,748 ข้อความ (100%)",
+      "coveragePercent": 100,
+      "engine": "Unreal Engine 5.3 (IoStore)",
+      "fileSize": "18.94 MB",
+      "releasedAt": "10 ธ.ค. 2026",
+      "updatedAt": "10 ธ.ค. 2026",
+      "supportedGamePlatform": "Steam / Epic Games (PC)"
+    },
+    "stores": [
+      {
+        "platform": "steam",
+        "label": "Steam (PC)",
+        "url": "https://store.steampowered.com/app/1939970/Nobody_Wants_to_Die/",
+        "steamAppId": 1939970
+      },
+      {
+        "platform": "xbox",
+        "label": "Xbox Series X|S",
+        "url": "https://www.xbox.com/th-th/games/store/nobody-wants-to-die/9MW8S0G6V2K4"
+      },
+      {
+        "platform": "playstation",
+        "label": "PlayStation Store (PS5)",
+        "url": "https://store.playstation.com/th-th/search/nobody%20wants%20to%20die"
+      },
+      {
+        "platform": "epic",
+        "label": "Epic Games Store",
+        "url": "https://store.epicgames.com/th/p/nobody-wants-to-die-90b543"
+      }
+    ],
+    "files": [
+      {
+        "id": "nwtd-v1-0",
+        "fileName": "NWTD_ThaiMod_v1.0.zip",
+        "label": "ม็อดแปลภาษาไทย 100% + โลโก้ไทย (Steam / Epic PC)",
+        "version": "v1.0",
+        "size": "18.94 MB",
+        "uploadedAt": "10 ธ.ค. 2026",
+        "sha256": "e3f89641977626bb431792c78f624e0daad7d6d5929669bc5f528752287402b8",
+        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/nobody-wants-to-die-v1.0/NWTD_ThaiMod_v1.0.zip",
+        "primaryHost": "GitHub Releases",
+        "installNote": "แตกไฟล์แล้วนำโฟลเดอร์ detnoir ไปวางรวมในโฟลเดอร์หลักของเกม ตั้งภาษาเป็น English",
+        "backupUrl": "https://drive.google.com/file/d/11VjUvzSNb0x3H4d9Ke6EScepL7F8W3wU/view?usp=sharing",
+        "backupHost": "Google Drive"
+      }
+    ],
+    "fallbackSteam": {
+      "name": "Nobody Wants to Die",
+      "releaseDate": "17 ก.ค. 2024",
+      "developers": [
+        "Critical Hit Games"
+      ],
+      "publishers": [
+        "PLAION",
+        "Deep Silver"
+      ],
+      "genres": [
+        "ผจญภัย",
+        "สืบสวน",
+        "ไซไฟ"
+      ],
+      "shortDescription": "สวมบทนักสืบ เจมส์ คาร์รา ในมหานครนิวยอร์กปี 2329 ที่มนุษยชาติซื้อความเป็นอมตะได้ ด้วยการสืบสวนคดีฆาตกรรมปริศนาเหนือธรรมชาติแนว Neo-Noir",
+      "minimumSpecs": [
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 10 64-bit"
+        },
+        {
+          "label": "โปรเซสเซอร์",
+          "value": "Intel Core i3-8100 or AMD Ryzen 5 2600X"
+        },
+        {
+          "label": "หน่วยความจำ",
+          "value": "แรม 8 GB"
+        },
+        {
+          "label": "กราฟิกส์",
+          "value": "NVIDIA GTX 1660 Super / AMD RX Vega 56 / Intel Arc A750"
+        },
+        {
+          "label": "DirectX",
+          "value": "เวอร์ชัน 12"
+        },
+        {
+          "label": "พื้นที่จัดเก็บข้อมูล",
+          "value": "พื้นที่ว่างที่พร้อมใช้งาน 30 GB"
+        }
+      ],
+      "recommendedSpecs": [
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 10/11 64-bit"
+        },
+        {
+          "label": "โปรเซสเซอร์",
+          "value": "Intel Core i5-10400 or AMD Ryzen 5 3600"
+        },
+        {
+          "label": "หน่วยความจำ",
+          "value": "แรม 16 GB"
+        },
+        {
+          "label": "กราฟิกส์",
+          "value": "NVIDIA RTX 3070 Ti / AMD RX 6750 XT"
+        },
+        {
+          "label": "DirectX",
+          "value": "เวอร์ชัน 12"
+        },
+        {
+          "label": "พื้นที่จัดเก็บข้อมูล",
+          "value": "พื้นที่ว่างที่พร้อมใช้งาน 30 GB (SSD)"
+        }
+      ]
+    }
+  },
+  {
     "slug": "lego-party",
     "gameTitle": "LEGO® Party!",
     "thaiTitle": "LEGO® Party! ม็อดภาษาไทย",
