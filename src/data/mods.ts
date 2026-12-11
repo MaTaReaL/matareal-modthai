@@ -868,7 +868,7 @@ export const MODS: ModEntry[] = [
       "โลโก้หน้าไตเติลภาษาไทย “ผ่าพิภพไททัน 3” และป้ายแจ้งเตือนฉากรบภาษาไทยครบชุด"
     ],
     "installSteps": [
-      "ดาวน์โหลดและแตกไฟล์ AOT3_Full_ThaiMod_v1.3.zip",
+      "ดาวน์โหลดและแตกไฟล์ AOT3_Full_ThaiMod_v1.4.zip",
       "นำโฟลเดอร์ asset และไฟล์ dinput8.dll ไปวางทับลงในโฟลเดอร์หลักของเกมที่มีไฟล์ AOT3.exe",
       "เข้าเกมไปที่ Option → Display Language แล้วเลือก “ภาษาไทย” ได้ทันที"
     ],
@@ -983,7 +983,7 @@ export const MODS: ModEntry[] = [
       ]
     },
     "specs": {
-      "version": "v1.3",
+      "version": "v1.4",
       "aiModel": "Gemini 4 Neon / Hydrogen",
       "fontUsed": "Kanit SDF",
       "translatedLines": "42,013 ประโยค (100%)",
@@ -991,15 +991,15 @@ export const MODS: ModEntry[] = [
       "engine": "Katana Engine",
       "fileSize": "22.3 MB",
       "releasedAt": "8 ธ.ค. 2026",
-      "updatedAt": "11 ธ.ค. 2026",
+      "updatedAt": "12 ธ.ค. 2026",
       "supportedGamePlatform": "Steam (PC)"
     },
     "latestUpdate": {
-      "version": "v1.3",
-      "previousVersion": "v1.2",
-      "dateIso": "2026-12-11",
-      "dateLabel": "11 ธ.ค. 2026",
-      "summary": "อัปเกรดบทพูดตาม Speaker ID จริงและคัมภีร์ AOT ระดับ Official (แก้เพศ ครับ/ค่ะ/คะ ยศทหาร และบุคลิกตัวละครตรง 100%)"
+      "version": "v1.4",
+      "previousVersion": "v1.3",
+      "dateIso": "2026-12-12",
+      "dateLabel": "12 ธ.ค. 2026",
+      "summary": "แก้บั๊กใหญ่ dinput8.dll เข้าเกมไม่ได้บางเครื่องและค้าง/แครชตอนโหลดเปลี่ยนฉาก + เกลาสรรพนามบทพูดยูมีร์"
     },
     "stores": [
       {
@@ -1021,17 +1021,17 @@ export const MODS: ModEntry[] = [
     ],
     "files": [
       {
-        "id": "aot3-v1-3",
-        "fileName": "AOT3_Full_ThaiMod_v1.3.zip",
+        "id": "aot3-v1-4",
+        "fileName": "AOT3_Full_ThaiMod_v1.4.zip",
         "label": "ม็อดแปลภาษาไทย 100% (Attack on Titan 3)",
-        "version": "v1.3",
+        "version": "v1.4",
         "size": "22.3 MB",
-        "uploadedAt": "11 ธ.ค. 2026",
-        "sha256": "a8130b32633465865f1a36f3b4c9ec1af499715f6fca56b5e9fcd22a5c656143",
-        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/aot3-v1.3/AOT3_Full_ThaiMod_v1.3.zip",
+        "uploadedAt": "12 ธ.ค. 2026",
+        "sha256": "3949bd5e316750dc69e8864532d34981675660e31bd5039b1d88cc1e4060619d",
+        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/aot3-v1.4/AOT3_Full_ThaiMod_v1.4.zip",
         "primaryHost": "GitHub Releases",
-        "installNote": "v1.3: อัปเกรดบทพูดกว่า 20,998 รายการตาม Speaker ID จริง + คัมภีร์ AOT ระดับ Official (เพศ/ยศ/สรรพนามตัวละครตรง 100%) — แตกไฟล์นำ asset และ dinput8.dll วางทับในโฟลเดอร์เกมที่มี AOT3.exe",
-        "backupUrl": "https://drive.google.com/file/d/1H1Keiee_1JeuG23hC5bGm_sfK7cEr9eN/view?usp=sharing",
+        "installNote": "v1.4: แก้บั๊กใหญ่ dinput8.dll เข้าเกมไม่ได้/ค้างแครชตอนเปลี่ยนฉาก + เกลาบทพูดยูมีร์ — แตกไฟล์นำ asset และ dinput8.dll วางทับในโฟลเดอร์เกมที่มี AOT3.exe",
+        "backupUrl": "https://drive.google.com/file/d/1ThZWwUbvvRHt4f91aYi4LZ897Ue0ryhT/view?usp=sharing",
         "backupHost": "Google Drive"
       }
     ],
