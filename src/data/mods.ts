@@ -9,6 +9,213 @@ import type { ModEntry } from "./types";
  */
 export const MODS: ModEntry[] = [
   {
+    "slug": "professor-layton-and-the-new-world-of-steam",
+    "gameTitle": "Professor Layton and the New World of Steam",
+    "thaiTitle": "Professor Layton and the New World of Steam ม็อดภาษาไทย (ศาสตราจารย์เลตัน กับโลกใหม่แห่งไอน้ำ)",
+    "shortDescription": "Professor Layton and the New World of Steam (ศาสตราจารย์เลตัน กับโลกใหม่แห่งไอน้ำ) - ม็อดภาษาไทย 100% แปลครบ 11,576 แถว | รองรับ : Steam / PC",
+    "overview": "ม็อดแปลภาษาไทยฉบับสมบูรณ์ 100% สำหรับเกมผจญภัยไขปริศนา Professor Layton and the New World of Steam (ศาสตราจารย์เลตัน กับโลกใหม่แห่งไอน้ำ) แปลครบทุกข้อความในเกม 11,576 แถว (9,040 ข้อความไม่ซ้ำ) ครอบคลุมเนื้อเรื่อง บทสนทนา โจทย์ปริศนา คำใบ้ เมนู และคำอธิบายไอเทม อ้างอิงความหมายและน้ำเสียงตัวละครจากทั้งต้นฉบับภาษาอังกฤษและภาษาญี่ปุ่น พร้อมโลโก้เกมภาษาไทยและปุ่มเริ่มเกมภาษาไทย ใช้ฟอนต์ Sarabun อ่านโจทย์ปริศนายาวๆ ได้คมชัดสบายตา",
+    "features": [
+      "แปลภาษาไทยครบ 100% ทั้งเกม (11,576 แถว) ครอบคลุมเนื้อเรื่อง บทสนทนา โจทย์ปริศนา คำใบ้ เมนู และสารานุกรมปริศนา",
+      "อ้างอิงทั้งต้นฉบับอังกฤษและญี่ปุ่น ให้สำนวนตัวละครเป็นธรรมชาติและเงื่อนไขโจทย์ปริศนาแม่นยำครบถ้วน",
+      "จัดทำโลโก้เกมภาษาไทย “ศาสตราจารย์เลตัน กับโลกใหม่แห่งไอน้ำ” หน้าไตเติลและฉากเปิด พร้อมปุ่มเริ่มเกมภาษาไทยและตราประทับ MaTaReaL",
+      "ใช้ฟอนต์ Sarabun (สารบรรณ) พร้อมแพตช์ Glyph ตัดคำอัตโนมัติ (สระ-วรรณยุกต์ตรงตำแหน่ง 100%)",
+      "แพ็กแบบ UE5.8 IoStore ครบ 3 ไฟล์คู่กัน (pak / utoc / ucas) วางใน ~mods ไม่ทับไฟล์ต้นฉบับเกม"
+    ],
+    "installSteps": [
+      "ดาวน์โหลดและแตกไฟล์ PL_NWoS_ThaiMod_v1.0.zip",
+      "คัดลอกโฟลเดอร์ L5LT_UE ไปวางรวมในโฟลเดอร์หลักของเกม (โฟลเดอร์เดียวกับที่มีไฟล์ LaytonGame.exe)",
+      "เข้าเกมแล้วตั้งค่าภาษาเป็น English (US) หรือ English (UK) เพื่อใช้งานภาษาไทย"
+    ],
+    "installPathExample": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Professor Layton and the New World of Steam\\",
+    "uninstallNote": "ลบเฉพาะไฟล์ม็อด 3 ไฟล์ (L5LT_UE_TH_P.pak, L5LT_UE_TH_P.utoc, L5LT_UE_TH_P.ucas) ออกจาก L5LT_UE\\Content\\Paks\\~mods\\",
+    "credits": [
+      {
+        "role": "Thai Localization & Modding",
+        "name": "MaTaReaL"
+      },
+      {
+        "role": "AI Translation Model",
+        "name": "Gemini 4 Neon / Hydrogen"
+      },
+      {
+        "role": "Thai Font",
+        "name": "Sarabun (SIL OFL 1.1)"
+      }
+    ],
+    "genres": [
+      "ผจญภัย",
+      "ไขปริศนา",
+      "สืบสวน",
+      "เนื้อเรื่อง"
+    ],
+    "releasedOrder": "2026-12-11",
+    "estimatedPriceThb": 2177,
+    "tags": [
+      "แปลภาษาไทย 100%",
+      "โลโก้ไทยในเกม",
+      "ไขปริศนา",
+      "Sarabun",
+      "Unreal Engine 5.8",
+      "Steam"
+    ],
+    "seoKeywords": [
+      "Professor Layton and the New World of Steam ม็อดไทย",
+      "Professor Layton and the New World of Steam ม็อดภาษาไทย",
+      "ศาสตราจารย์เลตัน กับโลกใหม่แห่งไอน้ำ ม็อดไทย",
+      "Layton New World of Steam แปลไทย",
+      "MaTaReaL ม็อดไทย"
+    ],
+    "nexusModUrl": "https://www.nexusmods.com/mods/1?game_id=11507",
+    "featured": true,
+    "media": {
+      "header": "/mods/professor-layton-and-the-new-world-of-steam/header.webp",
+      "cover": "/mods/professor-layton-and-the-new-world-of-steam/cover.webp",
+      "ogImage": "/mods/professor-layton-and-the-new-world-of-steam/og-share.jpg",
+      "gallery": [
+        {
+          "src": "/mods/professor-layton-and-the-new-world-of-steam/cover.webp",
+          "alt": "ภาพปกม็อดภาษาไทย Professor Layton and the New World of Steam",
+          "caption": "ภาพปกม็อดภาษาไทย ศาสตราจารย์เลตัน กับโลกใหม่แห่งไอน้ำ",
+          "tag": "Cover"
+        },
+        {
+          "src": "/mods/professor-layton-and-the-new-world-of-steam/gallery-01.webp",
+          "alt": "หน้าไตเติลและโลโก้ภาษาไทยในเกม",
+          "caption": "โลโก้เกมภาษาไทย ศาสตราจารย์เลตัน กับโลกใหม่แห่งไอน้ำ บนหน้าไตเติล",
+          "tag": "Title"
+        },
+        {
+          "src": "/mods/professor-layton-and-the-new-world-of-steam/gallery-02.webp",
+          "alt": "หน้าเลือกภาษาและเมนูภาษาไทย",
+          "caption": "หน้าเลือกภาษาและการตั้งค่าภาษาไทย",
+          "tag": "Menu"
+        },
+        {
+          "src": "/mods/professor-layton-and-the-new-world-of-steam/gallery-03.webp",
+          "alt": "ซับไตเติลบทสนทนาภาษาไทยฉากเปิดเกม",
+          "caption": "ซับไตเติลบทสนทนาภาษาไทยคมชัด สระ-วรรณยุกต์ตรงตำแหน่ง",
+          "tag": "Story"
+        },
+        {
+          "src": "/mods/professor-layton-and-the-new-world-of-steam/gallery-04.webp",
+          "alt": "ฉากคัตซีนและบทสนทนาภาษาไทย",
+          "caption": "ฉากคัตซีนภาษาไทยสไตล์ HoYoverse",
+          "tag": "Cutscene"
+        },
+        {
+          "src": "/mods/professor-layton-and-the-new-world-of-steam/gallery-05.webp",
+          "alt": "บรรยากาศเมืองสตีมไบซันพร้อมซับไตเติลไทย",
+          "caption": "เมืองสตีมไบซันกับคำบรรยายภาษาไทย",
+          "tag": "Gameplay"
+        },
+        {
+          "src": "/mods/professor-layton-and-the-new-world-of-steam/gallery-06.webp",
+          "alt": "บทสนทนาศาสตราจารย์เลตันและลุคภาษาไทย",
+          "caption": "บทสนทนาศาสตราจารย์เลตันและลุคในเมืองสตีมไบซัน",
+          "tag": "Dialogue"
+        }
+      ]
+    },
+    "specs": {
+      "version": "v1.0",
+      "aiModel": "Gemini 4 Neon / Hydrogen",
+      "fontUsed": "Sarabun",
+      "translatedLines": "11,576 แถว (100%)",
+      "coveragePercent": 100,
+      "engine": "Unreal Engine 5.8 (IoStore)",
+      "fileSize": "7.06 MB",
+      "releasedAt": "11 ธ.ค. 2026",
+      "updatedAt": "11 ธ.ค. 2026",
+      "supportedGamePlatform": "Steam (PC)"
+    },
+    "stores": [
+      {
+        "platform": "steam",
+        "label": "Steam (PC)",
+        "url": "https://store.steampowered.com/app/3384600/",
+        "steamAppId": 3384600
+      },
+      {
+        "platform": "playstation",
+        "label": "PlayStation Store (PS5)",
+        "url": "https://store.playstation.com/th-th/search/professor%20layton%20and%20the%20new%20world%20of%20steam"
+      },
+      {
+        "platform": "nintendo",
+        "label": "Nintendo Switch / Switch 2",
+        "url": "https://www.nintendo.com/us/search/#q=Professor+Layton+and+the+New+World+of+Steam"
+      }
+    ],
+    "files": [
+      {
+        "id": "pl-nwos-v1-0",
+        "fileName": "PL_NWoS_ThaiMod_v1.0.zip",
+        "label": "ม็อดแปลภาษาไทย 100% + โลโก้ไทย (Steam PC)",
+        "version": "v1.0",
+        "size": "7.06 MB",
+        "uploadedAt": "11 ธ.ค. 2026",
+        "sha256": "64B89EA796149F2BD24BB4D087053CEC9513793C24FCAC61AD520774C97CF44D",
+        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/professor-layton-nwos-v1.0/PL_NWoS_ThaiMod_v1.0.zip",
+        "primaryHost": "GitHub Releases",
+        "installNote": "แตกไฟล์แล้วนำโฟลเดอร์ L5LT_UE ไปวางรวมในโฟลเดอร์หลักของเกม ตั้งภาษาเป็น English",
+        "backupUrl": "https://drive.google.com/file/d/1X_fo2oJLOuTk-lYL80MjVsLn5xBQqbxa/view?usp=sharing",
+        "backupHost": "Google Drive"
+      }
+    ],
+    "fallbackSteam": {
+      "name": "Professor Layton and the New World of Steam",
+      "releaseDate": "9 ธ.ค. 2026",
+      "developers": [
+        "LEVEL5 Inc."
+      ],
+      "publishers": [
+        "LEVEL5 Inc."
+      ],
+      "genres": [
+        "ผจญภัย",
+        "ไขปริศนา",
+        "สืบสวน"
+      ],
+      "shortDescription": "ร่วมเดินทางไปกับศาสตราจารย์เลตันและลุคสู่เมืองจักรกลไอน้ำ สตีมไบซัน เพื่อไขปริศนาลึกลับครั้งใหม่ที่เต็มไปด้วยกลไกสุดท้าทาย",
+      "minimumSpecs": [
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 10 64-bit"
+        },
+        {
+          "label": "โปรเซสเซอร์",
+          "value": "Intel Core i5 / AMD Ryzen 5"
+        },
+        {
+          "label": "หน่วยความจำ",
+          "value": "แรม 8 GB"
+        },
+        {
+          "label": "DirectX",
+          "value": "เวอร์ชัน 12"
+        }
+      ],
+      "recommendedSpecs": [
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 10/11 64-bit"
+        },
+        {
+          "label": "โปรเซสเซอร์",
+          "value": "Intel Core i7 / AMD Ryzen 7"
+        },
+        {
+          "label": "หน่วยความจำ",
+          "value": "แรม 16 GB"
+        },
+        {
+          "label": "DirectX",
+          "value": "เวอร์ชัน 12"
+        }
+      ]
+    }
+  },
+  {
     "slug": "nobody-wants-to-die",
     "gameTitle": "Nobody Wants To Die",
     "thaiTitle": "Nobody Wants To Die ม็อดภาษาไทย (ไม่มีใครอยากตาย)",

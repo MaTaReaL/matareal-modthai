@@ -809,4 +809,27 @@ export const INSTALL_GUIDES: Record<string, ModInstallGuide> = {
       },
     ],
   },
+  "professor-layton-and-the-new-world-of-steam": {
+    zipSourceHint: "แตกไฟล์ PL_NWoS_ThaiMod_v1.0.zip — ข้าม README.txt และ OFL_FONT_LICENSE.txt",
+    platforms: [
+      {
+        platformLabel: "Steam (PC)",
+        howToOpen: "คลิกขวาที่เกมใน Steam → จัดการ (Manage) → เปิดหาไฟล์ภายในเครื่อง (Browse local files)",
+        rootFolderHint: "โฟลเดอร์หลักของเกม — ตำแหน่งเดียวกับ LaytonGame.exe",
+        dragSummary: "1 โฟลเดอร์ — L5LT_UE/",
+        dragItems: [{ name: "L5LT_UE/", type: "dir" }],
+        tree: [
+          { name: "LaytonGame.exe", type: "file", role: "anchor", badge: "จุดสังเกต" },
+          { name: "Engine/", type: "dir", role: "anchor", note: "โฟลเดอร์ต้นฉบับของเกม" },
+          {
+            name: "L5LT_UE/",
+            type: "dir",
+            role: "mod",
+            badge: "วางรวม / ทับที่นี่",
+            note: "วางรวมกับ L5LT_UE/ เดิมของเกม (ไฟล์ม็อด 3 ไฟล์จะไปอยู่ใน Content/Paks/~mods/)",
+          },
+        ],
+      },
+    ],
+  },
 };
