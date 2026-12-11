@@ -868,7 +868,7 @@ export const MODS: ModEntry[] = [
       "โลโก้หน้าไตเติลภาษาไทย “ผ่าพิภพไททัน 3” และป้ายแจ้งเตือนฉากรบภาษาไทยครบชุด"
     ],
     "installSteps": [
-      "ดาวน์โหลดและแตกไฟล์ AOT3_Full_ThaiMod_v1.4.zip",
+      "ดาวน์โหลดและแตกไฟล์ AOT3_Full_ThaiMod_v1.4.1.zip",
       "นำโฟลเดอร์ asset และไฟล์ dinput8.dll ไปวางทับลงในโฟลเดอร์หลักของเกมที่มีไฟล์ AOT3.exe",
       "เข้าเกมไปที่ Option → Display Language แล้วเลือก “ภาษาไทย” ได้ทันที"
     ],
@@ -983,7 +983,7 @@ export const MODS: ModEntry[] = [
       ]
     },
     "specs": {
-      "version": "v1.4",
+      "version": "v1.4.1",
       "aiModel": "Gemini 4 Neon / Hydrogen",
       "fontUsed": "Kanit SDF",
       "translatedLines": "42,013 ประโยค (100%)",
@@ -995,11 +995,11 @@ export const MODS: ModEntry[] = [
       "supportedGamePlatform": "Steam (PC)"
     },
     "latestUpdate": {
-      "version": "v1.4",
-      "previousVersion": "v1.3",
+      "version": "v1.4.1",
+      "previousVersion": "v1.4",
       "dateIso": "2026-12-12",
       "dateLabel": "12 ธ.ค. 2026",
-      "summary": "แก้บั๊กใหญ่ dinput8.dll เข้าเกมไม่ได้บางเครื่องและค้าง/แครชตอนโหลดเปลี่ยนฉาก + เกลาสรรพนามบทพูดยูมีร์"
+      "summary": "ปรับบทพูด NPC ที่ไม่ระบุเพศ 450 บรรทัดให้เป็นกลาง (แก้ NPC ชายหลุดพูดคะ/ค่ะ) + ปรับคริสต้า ซาช่า มีน่า แทนตัวว่า “หนู” ตอนคุยกับตัวเอก (317 บรรทัด)"
     },
     "stores": [
       {
@@ -1021,17 +1021,17 @@ export const MODS: ModEntry[] = [
     ],
     "files": [
       {
-        "id": "aot3-v1-4",
-        "fileName": "AOT3_Full_ThaiMod_v1.4.zip",
+        "id": "aot3-v1-4-1",
+        "fileName": "AOT3_Full_ThaiMod_v1.4.1.zip",
         "label": "ม็อดแปลภาษาไทย 100% (Attack on Titan 3)",
-        "version": "v1.4",
+        "version": "v1.4.1",
         "size": "22.3 MB",
         "uploadedAt": "12 ธ.ค. 2026",
-        "sha256": "3949bd5e316750dc69e8864532d34981675660e31bd5039b1d88cc1e4060619d",
-        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/aot3-v1.4/AOT3_Full_ThaiMod_v1.4.zip",
+        "sha256": "83664d5348de2c9f3756b20ba37d015283f1a859d561d646cbe415fa5bae8098",
+        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/aot3-v1.4.1/AOT3_Full_ThaiMod_v1.4.1.zip",
         "primaryHost": "GitHub Releases",
-        "installNote": "v1.4: แก้บั๊กใหญ่ dinput8.dll เข้าเกมไม่ได้/ค้างแครชตอนเปลี่ยนฉาก + เกลาบทพูดยูมีร์ — แตกไฟล์นำ asset และ dinput8.dll วางทับในโฟลเดอร์เกมที่มี AOT3.exe",
-        "backupUrl": "https://drive.google.com/file/d/1ThZWwUbvvRHt4f91aYi4LZ897Ue0ryhT/view?usp=sharing",
+        "installNote": "v1.4.1: แก้บทพูด NPC ไม่ระบุเพศให้เป็นกลาง (450 บรรทัด) + ปรับคริสต้า ซาช่า มีน่า แทนตัวว่า “หนู” ตอนคุยกับตัวเอก (317 บรรทัด) พร้อมตัวแก้แครช dinput8.dll — แตกไฟล์นำ asset และ dinput8.dll วางทับในโฟลเดอร์เกมที่มี AOT3.exe",
+        "backupUrl": "https://drive.google.com/file/d/1Uq6XhrB4HaUbXcJVlp0unxcO3Nl-Afv7/view?usp=sharing",
         "backupHost": "Google Drive"
       }
     ],
