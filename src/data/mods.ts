@@ -9,6 +9,209 @@ import type { ModEntry } from "./types";
  */
 export const MODS: ModEntry[] = [
   {
+    "slug": "waltz-and-jam",
+    "gameTitle": "Waltz and Jam",
+    "thaiTitle": "Waltz and Jam ม็อดภาษาไทย (วอลซ์กับแจม)",
+    "shortDescription": "Waltz and Jam (วอลซ์กับแจม) - ม็อดภาษาไทย 100% แปลครบ 6,850 แถว + โลโก้ไทย | รองรับ : Steam (PC)",
+    "overview": "ม็อดแปลภาษาไทยฉบับสมบูรณ์ 100% สำหรับเกมแอ็กชันผจญภัย Waltz and Jam (วอลซ์กับแจม) แปลครบทุกข้อความในเกม 6,850 แถว ครอบคลุมบทสนทนา เนื้อเรื่อง เควสต์ บันทึกของ G ไอเทม หินโฮลี่โมลี่ เมนู และคำอธิบายทั้งหมด อ้างอิงความหมายจากทั้งต้นฉบับภาษาเกาหลีและภาษาอังกฤษ เกลาสำนวนการ์ตูนวัยรุ่นอ่านสนุกและคงอารมณ์นิ่งกินใจในฉากสำคัญ พร้อมโลโก้เกมภาษาไทย “วอลซ์กับแจม” หน้าไตเติล เปลี่ยนชื่อป้ายเลือกภาษาเป็น “ภาษาไทย” และใช้ฟอนต์ FC Lamoon (เอฟซี ละมุน) ที่ปรับตำแหน่งสระ-วรรณยุกต์ครบ 4 ชั้น",
+    "features": [
+      "แปลภาษาไทยครบ 100% ทั้งเกม (6,850 แถว) ครอบคลุมบทสนทนา เนื้อเรื่อง เควสต์ บันทึกของ G ไอเทม หินโฮลี่โมลี่ และเมนูตั้งค่า",
+      "อ้างอิงทั้งต้นฉบับเกาหลีและอังกฤษ เกลาสำนวนการ์ตูนวัยรุ่นอ่านเพลิน พร้อมล็อกศัพท์เฉพาะตัวละครและสถานที่ตรงกันทั้งเกม",
+      "จัดทำโลโก้เกมภาษาไทย “วอลซ์กับแจม” บนหน้าหลัก พร้อมตราประทับ MaTaReaL และเครดิตภาษาไทย",
+      "ใช้ฟอนต์ FC Lamoon (เอฟซี ละมุน) ปรับ PUA ครบทุกตำแหน่ง สระไม่ลอย วรรณยุกต์ไม่ซ้อน พร้อมตัดคำไทยอัตโนมัติ",
+      "เปลี่ยนชื่อตัวเลือกภาษาในเมนูตั้งค่าเป็น “ภาษาไทย” ชัดเจน ติดตั้งง่ายแค่วางทับโฟลเดอร์ WaltzAndJam_Data"
+    ],
+    "installSteps": [
+      "ดาวน์โหลดและแตกไฟล์ WaltzAndJam_ThaiMod_v1.0.zip",
+      "คัดลอกโฟลเดอร์ WaltzAndJam_Data ไปวางทับในโฟลเดอร์หลักของเกม (ตำแหน่งเดียวกับ WaltzAndJam.exe)",
+      "เปิดเกม เข้า ตั้งค่า > ภาษา แล้วเลือก ภาษาไทย เพื่อใช้งาน"
+    ],
+    "installPathExample": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Waltz and Jam\\",
+    "uninstallNote": "บน Steam คลิกขวาที่เกม Waltz and Jam > Properties > Installed Files > กด Verify integrity of game files เพื่อคืนไฟล์ต้นฉบับ",
+    "credits": [
+      {
+        "role": "Thai Localization & Modding",
+        "name": "MaTaReaL"
+      },
+      {
+        "role": "AI Translation Model",
+        "name": "Gemini 4 Hydrogen"
+      },
+      {
+        "role": "Thai Font",
+        "name": "FC Lamoon (Fontcraft)"
+      }
+    ],
+    "genres": [
+      "แอ็กชัน",
+      "ผจญภัย",
+      "แคชชวล",
+      "อินดี้"
+    ],
+    "critics": {
+      "metacriticSlug": "waltz-and-jam",
+      "metacriticScore": 85,
+      "metacriticUrl": "https://www.metacritic.com/game/pc/waltz-and-jam"
+    },
+    "releasedOrder": "2026-12-12",
+    "estimatedPriceThb": 625,
+    "tags": [
+      "แปลภาษาไทย 100%",
+      "โลโก้ไทยในเกม",
+      "แอ็กชันผจญภัย",
+      "FC Lamoon",
+      "Unity 6",
+      "Steam"
+    ],
+    "seoKeywords": [
+      "Waltz and Jam ม็อดไทย",
+      "Waltz and Jam ม็อดภาษาไทย",
+      "วอลซ์กับแจม ม็อดไทย",
+      "Waltz and Jam แปลไทย",
+      "MaTaReaL ม็อดไทย"
+    ],
+    "nexusModUrl": "https://www.nexusmods.com/mods/1?game_id=11519",
+    "featured": true,
+    "media": {
+      "header": "/mods/waltz-and-jam/header.webp",
+      "cover": "/mods/waltz-and-jam/cover.webp",
+      "ogImage": "/mods/waltz-and-jam/og-share.jpg",
+      "gallery": [
+        {
+          "src": "/mods/waltz-and-jam/cover.webp",
+          "alt": "ภาพปกม็อดภาษาไทย Waltz and Jam วอลซ์กับแจม",
+          "caption": "ภาพปกม็อดภาษาไทย Waltz and Jam (วอลซ์กับแจม)",
+          "tag": "Cover"
+        },
+        {
+          "src": "/mods/waltz-and-jam/gallery-01.webp",
+          "alt": "หน้าไตเติลและโลโก้ภาษาไทย วอลซ์กับแจม",
+          "caption": "หน้าไตเติลพร้อมโลโก้ภาษาไทย วอลซ์กับแจม และเมนูภาษาไทย",
+          "tag": "Title"
+        },
+        {
+          "src": "/mods/waltz-and-jam/gallery-02.webp",
+          "alt": "หน้าตั้งค่าและการเลือกภาษาไทยในเกม",
+          "caption": "เมนูตั้งค่าพร้อมป้ายเลือกภาษา “ภาษาไทย”",
+          "tag": "Menu"
+        },
+        {
+          "src": "/mods/waltz-and-jam/gallery-03.webp",
+          "alt": "หน้าจอเลือกโหมดการเล่นภาษาไทย",
+          "caption": "หน้าเลือกโหมดปกติและโหมดช่วยเหลือภาษาไทย",
+          "tag": "UI"
+        },
+        {
+          "src": "/mods/waltz-and-jam/gallery-04.webp",
+          "alt": "ฉากคัตซีนเปิดเกมภาษาไทย",
+          "caption": "คัตซีนเปิดเกมพร้อมบทพูดภาษาไทยสไตล์การ์ตูน",
+          "tag": "Cutscene"
+        },
+        {
+          "src": "/mods/waltz-and-jam/gallery-05.webp",
+          "alt": "บทสนทนาผู้เฝ้าสุสานภาษาไทย",
+          "caption": "บทสนทนาในเกมพร้อมฟอนต์ FC Lamoon สระ-วรรณยุกต์ตรงตำแหน่ง",
+          "tag": "Dialogue"
+        },
+        {
+          "src": "/mods/waltz-and-jam/gallery-06.webp",
+          "alt": "หน้าจอจุดคืนชีพและข้อความระบบภาษาไทย",
+          "caption": "ข้อความแจ้งเตือนจุดคืนชีพและระบบเกมภาษาไทย",
+          "tag": "Gameplay"
+        }
+      ]
+    },
+    "specs": {
+      "version": "v1.0",
+      "aiModel": "Gemini 4 Hydrogen",
+      "fontUsed": "FC Lamoon",
+      "translatedLines": "6,850 แถว (100%)",
+      "coveragePercent": 100,
+      "engine": "Unity 6 (IL2CPP)",
+      "fileSize": "180.19 MB",
+      "releasedAt": "12 ธ.ค. 2026",
+      "updatedAt": "12 ธ.ค. 2026",
+      "supportedGamePlatform": "Steam (PC)"
+    },
+    "stores": [
+      {
+        "platform": "steam",
+        "label": "Steam (PC)",
+        "url": "https://store.steampowered.com/app/2686570/",
+        "steamAppId": 2686570
+      }
+    ],
+    "files": [
+      {
+        "id": "waltz-and-jam-v1-0",
+        "fileName": "WaltzAndJam_ThaiMod_v1.0.zip",
+        "label": "ม็อดแปลภาษาไทย 100% + โลโก้ไทย (Steam PC)",
+        "version": "v1.0",
+        "size": "180.19 MB",
+        "uploadedAt": "12 ธ.ค. 2026",
+        "sha256": "0F785C093D139EFDD6F5E83A3E6BA44565441E581EF0F60464817B3238E67C71",
+        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/waltz-and-jam-v1.0/WaltzAndJam_ThaiMod_v1.0.zip",
+        "primaryHost": "GitHub Releases",
+        "installNote": "แตกไฟล์แล้วนำโฟลเดอร์ WaltzAndJam_Data ไปวางทับในโฟลเดอร์หลักของเกม เลือกภาษาเป็น ภาษาไทย",
+        "backupUrl": "https://drive.google.com/file/d/18Q3OCm1pH3vQtfasVynW_unrodEsIn33/view?usp=sharing",
+        "backupHost": "Google Drive"
+      }
+    ],
+    "fallbackSteam": {
+      "name": "Waltz and Jam",
+      "releaseDate": "2 ธ.ค. 2026",
+      "developers": [
+        "Flyway Games, Inc."
+      ],
+      "publishers": [
+        "Flyway Games, Inc.",
+        "KRAFTON, Inc."
+      ],
+      "genres": [
+        "แอ็กชัน",
+        "ผจญภัย",
+        "แคชชวล"
+      ],
+      "shortDescription": "ผจญภัยไปกับวอลซ์ ดวงวิญญาณผู้ตื่นขึ้นท่ามกลางสุสาน และแจม ลูกสุนัขคู่ใจแสนซน ผ่านดินแดนแห่งบาปทั้งเจ็ดเพื่อไขความลับและฝ่าฟันปริศนาสุดสร้างสรรค์",
+      "minimumSpecs": [
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 10 64-bit"
+        },
+        {
+          "label": "โปรเซสเซอร์",
+          "value": "Intel Core i5 / AMD Ryzen 5"
+        },
+        {
+          "label": "หน่วยความจำ",
+          "value": "แรม 8 GB"
+        },
+        {
+          "label": "DirectX",
+          "value": "เวอร์ชัน 11"
+        }
+      ],
+      "recommendedSpecs": [
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 10/11 64-bit"
+        },
+        {
+          "label": "โปรเซสเซอร์",
+          "value": "Intel Core i7 / AMD Ryzen 7"
+        },
+        {
+          "label": "หน่วยความจำ",
+          "value": "แรม 16 GB"
+        },
+        {
+          "label": "DirectX",
+          "value": "เวอร์ชัน 12"
+        }
+      ]
+    }
+  },
+  {
     "slug": "professor-layton-and-the-new-world-of-steam",
     "gameTitle": "Professor Layton and the New World of Steam",
     "thaiTitle": "Professor Layton and the New World of Steam ม็อดภาษาไทย (ศาสตราจารย์เลตัน กับโลกใหม่แห่งไอน้ำ)",

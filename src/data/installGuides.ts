@@ -832,4 +832,26 @@ export const INSTALL_GUIDES: Record<string, ModInstallGuide> = {
       },
     ],
   },
+  "waltz-and-jam": {
+    zipSourceHint: "แตกไฟล์ WaltzAndJam_ThaiMod_v1.0.zip — ข้าม README.txt และ OFL_FONT_LICENSE.txt",
+    platforms: [
+      {
+        platformLabel: "Steam (PC)",
+        howToOpen: "คลิกขวาที่เกมใน Steam → จัดการ (Manage) → เปิดหาไฟล์ภายในเครื่อง (Browse local files)",
+        rootFolderHint: "โฟลเดอร์หลักของเกม — ตำแหน่งเดียวกับ WaltzAndJam.exe",
+        dragSummary: "1 โฟลเดอร์ — WaltzAndJam_Data/",
+        dragItems: [{ name: "WaltzAndJam_Data/", type: "dir" }],
+        tree: [
+          { name: "WaltzAndJam.exe", type: "file", role: "anchor", badge: "จุดสังเกต" },
+          {
+            name: "WaltzAndJam_Data/",
+            type: "dir",
+            role: "mod",
+            badge: "วางทับ / รวมที่นี่",
+            note: "วางรวมและกดยืนยันวางทับ 5 ไฟล์ใน StreamingAssets/aa/StandaloneWindows64/",
+          },
+        ],
+      },
+    ],
+  },
 };
