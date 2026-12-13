@@ -31,6 +31,10 @@ const RATE_LIMIT_MAP = new Map<string, number>();
 const LOGIN_FAIL_MAP = new Map<string, { count: number; resetAt: number }>();
 const LOCAL_ONLINE_MAP = new Map<string, number>();
 
+// Short-lived server cache + last-known-good fallback so Upstash 429s NEVER flicker counts to 0
+let CACHED_SITE_STATS: { data: SiteStats; expiresAt: number } | null = null;
+let CACHED_DL_COUNTS: { data: Record<string, number>; expiresAt: number } | null = null;
+
 function getRedisConfig(): { url: string; token: string } | null {
   const url =
     process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL || "";
@@ -48,19 +52,59 @@ async function upstashCmd<T = unknown>(command: (string | number)[]): Promise<T 
   const cfg = getRedisConfig();
   if (!cfg) return null;
 
-  const res = await fetch(cfg.url, {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${cfg.token}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(command),
-    cache: "no-store",
-  });
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const res = await fetch(cfg.url, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${cfg.token}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(command),
+        cache: "no-store",
+      });
 
-  if (!res.ok) return null;
-  const json = (await res.json()) as { result?: T };
-  return json.result ?? null;
+      if (res.status === 429 && attempt === 0) {
+        await new Promise((r) => setTimeout(r, 150));
+        continue;
+      }
+      if (!res.ok) return null;
+      const json = (await res.json()) as { result?: T };
+      return json.result ?? null;
+    } catch {
+      if (attempt === 0) await new Promise((r) => setTimeout(r, 150));
+    }
+  }
+  return null;
+}
+
+async function upstashPipeline(commands: (string | number)[][]): Promise<unknown[] | null> {
+  const cfg = getRedisConfig();
+  if (!cfg || commands.length === 0) return null;
+
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const res = await fetch(`${cfg.url}/pipeline`, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${cfg.token}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(commands),
+        cache: "no-store",
+      });
+      if (res.status === 429 && attempt === 0) {
+        await new Promise((r) => setTimeout(r, 150));
+        continue;
+      }
+      if (!res.ok) return null;
+      const json = (await res.json()) as { result?: unknown }[];
+      return Array.isArray(json) ? json.map((item) => item?.result ?? null) : null;
+    } catch {
+      if (attempt === 0) await new Promise((r) => setTimeout(r, 150));
+    }
+  }
+  return null;
 }
 
 async function readLocalStore(): Promise<LocalStoreSchema> {
@@ -142,10 +186,31 @@ export async function getAllDownloadCounts(slugs: string[]): Promise<Record<stri
   if (slugs.length === 0) return result;
 
   if (hasUpstash()) {
+    const now = Date.now();
+    if (CACHED_DL_COUNTS && CACHED_DL_COUNTS.expiresAt > now) {
+      slugs.forEach((s) => {
+        result[s] = CACHED_DL_COUNTS!.data[s] || 0;
+      });
+      return result;
+    }
+
     const keys = slugs.map((s) => `dl:${s}`);
     const values = await upstashCmd<(string | number | null)[]>(["MGET", ...keys]);
-    slugs.forEach((s, idx) => {
-      result[s] = Array.isArray(values) ? Number(values[idx]) || 0 : 0;
+    if (Array.isArray(values)) {
+      slugs.forEach((s, idx) => {
+        result[s] = Number(values[idx]) || 0;
+      });
+      CACHED_DL_COUNTS = { data: { ...result }, expiresAt: now + 15_000 };
+      return result;
+    }
+    if (CACHED_DL_COUNTS) {
+      slugs.forEach((s) => {
+        result[s] = CACHED_DL_COUNTS!.data[s] || 0;
+      });
+      return result;
+    }
+    slugs.forEach((s) => {
+      result[s] = 0;
     });
     return result;
   }
@@ -158,24 +223,68 @@ export async function getAllDownloadCounts(slugs: string[]): Promise<Record<stri
 }
 
 export async function getSiteStats(slugs: string[]): Promise<SiteStats> {
-  const counts = await getAllDownloadCounts(slugs);
-  const totalDownloads = Object.values(counts).reduce((a, b) => a + b, 0);
-  const nowSec = Math.floor(Date.now() / 1000);
+  const now = Date.now();
+  const nowSec = Math.floor(now / 1000);
 
   if (hasUpstash()) {
-    await upstashCmd(["ZREMRANGEBYSCORE", "site:online", 0, nowSec - 120]);
-    const [onlineRaw, visitsRaw] = await Promise.all([
-      upstashCmd<number>(["ZCARD", "site:online"]),
-      upstashCmd<string | number>(["GET", "site:visits"]),
+    if (CACHED_SITE_STATS && CACHED_SITE_STATS.expiresAt > now) {
+      return CACHED_SITE_STATS.data;
+    }
+
+    const dlKeys = slugs.map((s) => `dl:${s}`);
+    const pipe = await upstashPipeline([
+      ["MGET", ...dlKeys],
+      ["ZREMRANGEBYSCORE", "site:online", 0, nowSec - 120],
+      ["ZCARD", "site:online"],
+      ["GET", "site:visits"],
     ]);
+
+    if (pipe) {
+      const dlVals = Array.isArray(pipe[0]) ? (pipe[0] as (string | number | null)[]) : null;
+      const dlMap: Record<string, number> = {};
+      let totalDownloads = 0;
+      if (dlVals) {
+        slugs.forEach((s, idx) => {
+          const n = Number(dlVals[idx]) || 0;
+          dlMap[s] = n;
+          totalDownloads += n;
+        });
+        CACHED_DL_COUNTS = { data: dlMap, expiresAt: now + 15_000 };
+      } else if (CACHED_SITE_STATS) {
+        totalDownloads = CACHED_SITE_STATS.data.totalDownloads;
+      }
+
+      const visitsParsed = Number(pipe[3]);
+      const totalVisits =
+        Number.isFinite(visitsParsed) && visitsParsed > 0
+          ? visitsParsed
+          : CACHED_SITE_STATS?.data.totalVisits || 0;
+
+      const stats: SiteStats = {
+        onlineNow: Math.max(1, Number(pipe[2]) || 0),
+        totalVisits,
+        totalDownloads:
+          totalDownloads > 0 ? totalDownloads : CACHED_SITE_STATS?.data.totalDownloads || 0,
+        totalMods: slugs.length,
+      };
+      CACHED_SITE_STATS = { data: stats, expiresAt: now + 15_000 };
+      return stats;
+    }
+
+    if (CACHED_SITE_STATS) {
+      return CACHED_SITE_STATS.data;
+    }
+
     return {
-      onlineNow: Math.max(1, Number(onlineRaw) || 0),
-      totalVisits: Number(visitsRaw) || 0,
-      totalDownloads,
+      onlineNow: 1,
+      totalVisits: 0,
+      totalDownloads: 0,
       totalMods: slugs.length,
     };
   }
 
+  const counts = await getAllDownloadCounts(slugs);
+  const totalDownloads = Object.values(counts).reduce((a, b) => a + b, 0);
   for (const [sid, ts] of LOCAL_ONLINE_MAP.entries()) {
     if (nowSec - ts > 120) LOCAL_ONLINE_MAP.delete(sid);
   }
@@ -240,6 +349,8 @@ export async function recordDownload(
     const lock = await upstashCmd<string | null>(["SET", debounceKey, "1", "EX", 30, "NX"]);
     if (lock === "OK") {
       const nextCount = await upstashCmd<number>(["INCR", `dl:${slug}`]);
+      CACHED_DL_COUNTS = null;
+      CACHED_SITE_STATS = null;
       return { count: Number(nextCount) || 1, counted: true };
     }
     const existing = await getDownloadCount(slug);
