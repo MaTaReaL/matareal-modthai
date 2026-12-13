@@ -106,7 +106,7 @@ export function SiteAnalyticsTracker() {
       if (!document.hidden) {
         flushVisibleDelta("heartbeat", false);
       }
-    }, 30_000);
+    }, 120_000);
 
     const onVisibilityChange = () => {
       if (document.hidden) {

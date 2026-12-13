@@ -1,7 +1,7 @@
 import { MODS } from "@/data/mods";
 import { SITE_CONFIG } from "@/data/site";
 import { fetchBatchSteamSummary } from "@/lib/steam";
-import { getAllDownloadCounts, getSiteStats } from "@/lib/store";
+import { getHomePageStats } from "@/lib/store";
 import { HomeClient } from "@/components/HomeClient";
 
 export const dynamic = "force-dynamic";
@@ -9,9 +9,8 @@ export const dynamic = "force-dynamic";
 export default async function HomePage() {
   const slugs = MODS.map((m) => m.slug);
 
-  const [counts, initialStats, steamMap] = await Promise.all([
-    getAllDownloadCounts(slugs),
-    getSiteStats(slugs),
+  const [{ counts, stats: initialStats }, steamMap] = await Promise.all([
+    getHomePageStats(slugs),
     fetchBatchSteamSummary(MODS),
   ]);
 

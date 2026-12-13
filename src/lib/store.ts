@@ -1,5 +1,6 @@
 import fs from "fs/promises";
 import path from "path";
+import { revalidateTag, unstable_cache } from "next/cache";
 import type {
   BugReportItem,
   ModRequestItem,
@@ -54,7 +55,8 @@ async function upstashCmd<T = unknown>(command: (string | number)[]): Promise<T 
   const cfg = getRedisConfig();
   if (!cfg) return null;
 
-  for (let attempt = 0; attempt < 2; attempt++) {
+  const delays = [250, 600, 1200];
+  for (let attempt = 0; attempt <= delays.length; attempt++) {
     try {
       const res = await fetch(cfg.url, {
         method: "POST",
@@ -66,15 +68,17 @@ async function upstashCmd<T = unknown>(command: (string | number)[]): Promise<T 
         cache: "no-store",
       });
 
-      if (res.status === 429 && attempt === 0) {
-        await new Promise((r) => setTimeout(r, 150));
+      if ((res.status === 429 || res.status >= 500) && attempt < delays.length) {
+        await new Promise((r) => setTimeout(r, delays[attempt]));
         continue;
       }
       if (!res.ok) return null;
       const json = (await res.json()) as { result?: T };
       return json.result ?? null;
     } catch {
-      if (attempt === 0) await new Promise((r) => setTimeout(r, 150));
+      if (attempt < delays.length) {
+        await new Promise((r) => setTimeout(r, delays[attempt]));
+      }
     }
   }
   return null;
@@ -154,38 +158,101 @@ export async function getDownloadCount(slug: string): Promise<number> {
   return store.downloads[slug] || 0;
 }
 
+/** Shared cross-instance cached fetch of visits + all mod download counts (1 Redis call per 60s!) */
+const getCachedVisitsAndDownloads = unstable_cache(
+  async (slugsKey: string): Promise<{ totalVisits: number; downloads: Record<string, number> }> => {
+    const slugs = slugsKey ? slugsKey.split(",") : [];
+    const dlKeys = slugs.map((s) => `dl:${s}`);
+    const mgetVals = await upstashCmd<(string | number | null)[]>([
+      "MGET",
+      "site:visits",
+      ...dlKeys,
+    ]);
+    if (!Array.isArray(mgetVals) || mgetVals.length === 0) {
+      // Throw so Next.js Data Cache refuses to cache a transient 429/null blip!
+      throw new Error("Transient Upstash MGET failure");
+    }
+    const totalVisits = Number(mgetVals[0]) || 0;
+    const downloads: Record<string, number> = {};
+    slugs.forEach((s, idx) => {
+      downloads[s] = Number(mgetVals[idx + 1]) || 0;
+    });
+    return { totalVisits, downloads };
+  },
+  ["site-visits-and-downloads"],
+  { revalidate: 60, tags: ["site-stats"] }
+);
+
+export async function getHomePageStats(slugs: string[]): Promise<{
+  counts: Record<string, number>;
+  stats: SiteStats;
+}> {
+  const counts: Record<string, number> = {};
+  if (hasUpstash()) {
+    try {
+      const cached = await getCachedVisitsAndDownloads(slugs.join(","));
+      let totalDownloads = 0;
+      slugs.forEach((s) => {
+        const n = cached.downloads[s] || 0;
+        counts[s] = n;
+        totalDownloads += n;
+      });
+      const stats: SiteStats = {
+        onlineNow: CACHED_SITE_STATS?.data.onlineNow || 1,
+        totalVisits: cached.totalVisits,
+        totalDownloads,
+        totalMods: slugs.length,
+      };
+      CACHED_DL_COUNTS = { data: { ...counts }, expiresAt: Date.now() + 60_000 };
+      CACHED_SITE_STATS = { data: stats, expiresAt: Date.now() + 60_000 };
+      return { counts, stats };
+    } catch {
+      // Fallback to last-known-good in-memory cache if Upstash is throttling
+      if (CACHED_DL_COUNTS && CACHED_SITE_STATS) {
+        slugs.forEach((s) => {
+          counts[s] = CACHED_DL_COUNTS!.data[s] || 0;
+        });
+        return { counts, stats: CACHED_SITE_STATS.data };
+      }
+      slugs.forEach((s) => {
+        counts[s] = 0;
+      });
+      return {
+        counts,
+        stats: { onlineNow: 1, totalVisits: 0, totalDownloads: 0, totalMods: slugs.length },
+      };
+    }
+  }
+
+  const localCounts = await getAllDownloadCounts(slugs);
+  const localStats = await getSiteStats(slugs);
+  return { counts: localCounts, stats: localStats };
+}
+
 export async function getAllDownloadCounts(slugs: string[]): Promise<Record<string, number>> {
   const result: Record<string, number> = {};
   if (slugs.length === 0) return result;
 
   if (hasUpstash()) {
-    const now = Date.now();
-    if (CACHED_DL_COUNTS && CACHED_DL_COUNTS.expiresAt > now) {
+    try {
+      const cached = await getCachedVisitsAndDownloads(slugs.join(","));
       slugs.forEach((s) => {
-        result[s] = CACHED_DL_COUNTS!.data[s] || 0;
+        result[s] = cached.downloads[s] || 0;
       });
+      CACHED_DL_COUNTS = { data: { ...result }, expiresAt: Date.now() + 60_000 };
       return result;
-    }
-
-    const keys = slugs.map((s) => `dl:${s}`);
-    const values = await upstashCmd<(string | number | null)[]>(["MGET", ...keys]);
-    if (Array.isArray(values)) {
-      slugs.forEach((s, idx) => {
-        result[s] = Number(values[idx]) || 0;
-      });
-      CACHED_DL_COUNTS = { data: { ...result }, expiresAt: now + 15_000 };
-      return result;
-    }
-    if (CACHED_DL_COUNTS) {
+    } catch {
+      if (CACHED_DL_COUNTS) {
+        slugs.forEach((s) => {
+          result[s] = CACHED_DL_COUNTS!.data[s] || 0;
+        });
+        return result;
+      }
       slugs.forEach((s) => {
-        result[s] = CACHED_DL_COUNTS!.data[s] || 0;
+        result[s] = 0;
       });
       return result;
     }
-    slugs.forEach((s) => {
-      result[s] = 0;
-    });
-    return result;
   }
 
   const store = await readLocalStore();
@@ -200,44 +267,18 @@ export async function getSiteStats(slugs: string[]): Promise<SiteStats> {
   const nowSec = Math.floor(now / 1000);
 
   if (hasUpstash()) {
-    if (CACHED_SITE_STATS && CACHED_SITE_STATS.expiresAt > now) {
-      return CACHED_SITE_STATS.data;
-    }
-
-    // Fetch site:visits + all 40 dl:<slug> in ONE SINGLE atomic MGET command!
-    const dlKeys = slugs.map((s) => `dl:${s}`);
-    const mgetVals = await upstashCmd<(string | number | null)[]>([
-      "MGET",
-      "site:visits",
-      ...dlKeys,
-    ]);
-    const onlineRaw = await upstashCmd<number>(["ZCARD", "site:online"]);
-
-    // Prune stale online sessions lazily
-    upstashCmd(["ZREMRANGEBYSCORE", "site:online", 0, nowSec - 120]).catch(() => {});
-
     let totalVisits = CACHED_SITE_STATS?.data.totalVisits || 0;
     let totalDownloads = CACHED_SITE_STATS?.data.totalDownloads || 0;
 
-    if (Array.isArray(mgetVals) && mgetVals.length >= 1) {
-      const visitsParsed = Number(mgetVals[0]);
-      if (Number.isFinite(visitsParsed) && visitsParsed > 0) {
-        totalVisits = visitsParsed;
-      }
-
-      const dlMap: Record<string, number> = {};
-      let sumDl = 0;
-      slugs.forEach((s, idx) => {
-        const n = Number(mgetVals[idx + 1]) || 0;
-        dlMap[s] = n;
-        sumDl += n;
-      });
-      if (sumDl > 0) {
-        totalDownloads = sumDl;
-        CACHED_DL_COUNTS = { data: dlMap, expiresAt: now + 20_000 };
-      }
+    try {
+      const cached = await getCachedVisitsAndDownloads(slugs.join(","));
+      totalVisits = cached.totalVisits;
+      totalDownloads = Object.values(cached.downloads).reduce((a, b) => a + b, 0);
+    } catch {
+      // keep last-known-good
     }
 
+    const onlineRaw = await upstashCmd<number>(["ZCARD", "site:online"]);
     const stats: SiteStats = {
       onlineNow: Math.max(1, Number(onlineRaw) || CACHED_SITE_STATS?.data.onlineNow || 1),
       totalVisits,
@@ -245,8 +286,8 @@ export async function getSiteStats(slugs: string[]): Promise<SiteStats> {
       totalMods: slugs.length,
     };
 
-    if (stats.totalVisits > 0 && stats.totalDownloads > 0) {
-      CACHED_SITE_STATS = { data: stats, expiresAt: now + 20_000 };
+    if (stats.totalVisits > 0 || stats.totalDownloads > 0) {
+      CACHED_SITE_STATS = { data: stats, expiresAt: now + 60_000 };
     }
     return stats;
   }
@@ -319,6 +360,11 @@ export async function recordDownload(
       const nextCount = await upstashCmd<number>(["INCR", `dl:${slug}`]);
       CACHED_DL_COUNTS = null;
       CACHED_SITE_STATS = null;
+      try {
+        revalidateTag("site-stats");
+      } catch {
+        // ignore outside request lifecycle
+      }
       return { count: Number(nextCount) || 1, counted: true };
     }
     const existing = await getDownloadCount(slug);
@@ -648,19 +694,26 @@ export async function deleteModRequestAdmin(requestId: string): Promise<boolean>
 
 /* ==================== SEASONAL THEME SETTINGS ==================== */
 
+const getCachedThemeSettings = unstable_cache(
+  async (): Promise<SiteThemeSettings> => {
+    const raw = await upstashCmd<string>(["GET", "site:theme_settings"]);
+    if (!raw) return DEFAULT_THEME_SETTINGS;
+    try {
+      return sanitizeThemeSettings(JSON.parse(raw) as Partial<SiteThemeSettings>);
+    } catch {
+      return DEFAULT_THEME_SETTINGS;
+    }
+  },
+  ["site-theme-settings"],
+  { revalidate: 60, tags: ["site-theme"] }
+);
+
 export async function getSiteThemeSettings(): Promise<SiteThemeSettings> {
   if (hasUpstash()) {
-    const now = Date.now();
-    if (CACHED_THEME_SETTINGS && CACHED_THEME_SETTINGS.expiresAt > now) {
-      return CACHED_THEME_SETTINGS.data;
-    }
-    const raw = await upstashCmd<string>(["GET", "site:theme_settings"]);
-    if (!raw) return CACHED_THEME_SETTINGS?.data || DEFAULT_THEME_SETTINGS;
     try {
-      const parsed = JSON.parse(raw) as Partial<SiteThemeSettings>;
-      const clean = sanitizeThemeSettings(parsed);
-      CACHED_THEME_SETTINGS = { data: clean, expiresAt: now + 20_000 };
-      return clean;
+      const data = await getCachedThemeSettings();
+      CACHED_THEME_SETTINGS = { data, expiresAt: Date.now() + 60_000 };
+      return data;
     } catch {
       return CACHED_THEME_SETTINGS?.data || DEFAULT_THEME_SETTINGS;
     }
@@ -681,7 +734,12 @@ export async function setSiteThemeSettings(
 
   if (hasUpstash()) {
     await upstashCmd(["SET", "site:theme_settings", JSON.stringify(next)]);
-    CACHED_THEME_SETTINGS = { data: next, expiresAt: Date.now() + 20_000 };
+    CACHED_THEME_SETTINGS = { data: next, expiresAt: Date.now() + 60_000 };
+    try {
+      revalidateTag("site-theme");
+    } catch {
+      // ignore
+    }
     return next;
   }
 
@@ -693,19 +751,26 @@ export async function setSiteThemeSettings(
 
 /* ==================== BACKGROUND MUSIC PLAYLIST ==================== */
 
+const getCachedMusicSettings = unstable_cache(
+  async (): Promise<MusicPlaylistSettings> => {
+    const raw = await upstashCmd<string>(["GET", "site:music_playlist"]);
+    if (!raw) return DEFAULT_MUSIC_SETTINGS;
+    try {
+      return sanitizeMusicSettings(JSON.parse(raw) as Partial<MusicPlaylistSettings>);
+    } catch {
+      return DEFAULT_MUSIC_SETTINGS;
+    }
+  },
+  ["site-music-settings"],
+  { revalidate: 60, tags: ["site-music"] }
+);
+
 export async function getMusicPlaylistSettings(): Promise<MusicPlaylistSettings> {
   if (hasUpstash()) {
-    const now = Date.now();
-    if (CACHED_MUSIC_SETTINGS && CACHED_MUSIC_SETTINGS.expiresAt > now) {
-      return CACHED_MUSIC_SETTINGS.data;
-    }
-    const raw = await upstashCmd<string>(["GET", "site:music_playlist"]);
-    if (!raw) return CACHED_MUSIC_SETTINGS?.data || DEFAULT_MUSIC_SETTINGS;
     try {
-      const parsed = JSON.parse(raw) as Partial<MusicPlaylistSettings>;
-      const clean = sanitizeMusicSettings(parsed);
-      CACHED_MUSIC_SETTINGS = { data: clean, expiresAt: now + 20_000 };
-      return clean;
+      const data = await getCachedMusicSettings();
+      CACHED_MUSIC_SETTINGS = { data, expiresAt: Date.now() + 60_000 };
+      return data;
     } catch {
       return CACHED_MUSIC_SETTINGS?.data || DEFAULT_MUSIC_SETTINGS;
     }
@@ -726,7 +791,12 @@ export async function setMusicPlaylistSettings(
 
   if (hasUpstash()) {
     await upstashCmd(["SET", "site:music_playlist", JSON.stringify(next)]);
-    CACHED_MUSIC_SETTINGS = { data: next, expiresAt: Date.now() + 20_000 };
+    CACHED_MUSIC_SETTINGS = { data: next, expiresAt: Date.now() + 60_000 };
+    try {
+      revalidateTag("site-music");
+    } catch {
+      // ignore
+    }
     return next;
   }
 
