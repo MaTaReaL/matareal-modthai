@@ -34,6 +34,8 @@ const LOCAL_ONLINE_MAP = new Map<string, number>();
 // Short-lived server cache + last-known-good fallback so Upstash 429s NEVER flicker counts to 0
 let CACHED_SITE_STATS: { data: SiteStats; expiresAt: number } | null = null;
 let CACHED_DL_COUNTS: { data: Record<string, number>; expiresAt: number } | null = null;
+let CACHED_THEME_SETTINGS: { data: SiteThemeSettings; expiresAt: number } | null = null;
+let CACHED_MUSIC_SETTINGS: { data: MusicPlaylistSettings; expiresAt: number } | null = null;
 
 function getRedisConfig(): { url: string; token: string } | null {
   const url =
@@ -648,13 +650,19 @@ export async function deleteModRequestAdmin(requestId: string): Promise<boolean>
 
 export async function getSiteThemeSettings(): Promise<SiteThemeSettings> {
   if (hasUpstash()) {
+    const now = Date.now();
+    if (CACHED_THEME_SETTINGS && CACHED_THEME_SETTINGS.expiresAt > now) {
+      return CACHED_THEME_SETTINGS.data;
+    }
     const raw = await upstashCmd<string>(["GET", "site:theme_settings"]);
-    if (!raw) return DEFAULT_THEME_SETTINGS;
+    if (!raw) return CACHED_THEME_SETTINGS?.data || DEFAULT_THEME_SETTINGS;
     try {
       const parsed = JSON.parse(raw) as Partial<SiteThemeSettings>;
-      return sanitizeThemeSettings(parsed);
+      const clean = sanitizeThemeSettings(parsed);
+      CACHED_THEME_SETTINGS = { data: clean, expiresAt: now + 20_000 };
+      return clean;
     } catch {
-      return DEFAULT_THEME_SETTINGS;
+      return CACHED_THEME_SETTINGS?.data || DEFAULT_THEME_SETTINGS;
     }
   }
   const store = await readLocalStore();
@@ -673,6 +681,7 @@ export async function setSiteThemeSettings(
 
   if (hasUpstash()) {
     await upstashCmd(["SET", "site:theme_settings", JSON.stringify(next)]);
+    CACHED_THEME_SETTINGS = { data: next, expiresAt: Date.now() + 20_000 };
     return next;
   }
 
@@ -686,13 +695,19 @@ export async function setSiteThemeSettings(
 
 export async function getMusicPlaylistSettings(): Promise<MusicPlaylistSettings> {
   if (hasUpstash()) {
+    const now = Date.now();
+    if (CACHED_MUSIC_SETTINGS && CACHED_MUSIC_SETTINGS.expiresAt > now) {
+      return CACHED_MUSIC_SETTINGS.data;
+    }
     const raw = await upstashCmd<string>(["GET", "site:music_playlist"]);
-    if (!raw) return DEFAULT_MUSIC_SETTINGS;
+    if (!raw) return CACHED_MUSIC_SETTINGS?.data || DEFAULT_MUSIC_SETTINGS;
     try {
       const parsed = JSON.parse(raw) as Partial<MusicPlaylistSettings>;
-      return sanitizeMusicSettings(parsed);
+      const clean = sanitizeMusicSettings(parsed);
+      CACHED_MUSIC_SETTINGS = { data: clean, expiresAt: now + 20_000 };
+      return clean;
     } catch {
-      return DEFAULT_MUSIC_SETTINGS;
+      return CACHED_MUSIC_SETTINGS?.data || DEFAULT_MUSIC_SETTINGS;
     }
   }
   const store = await readLocalStore();
@@ -711,6 +726,7 @@ export async function setMusicPlaylistSettings(
 
   if (hasUpstash()) {
     await upstashCmd(["SET", "site:music_playlist", JSON.stringify(next)]);
+    CACHED_MUSIC_SETTINGS = { data: next, expiresAt: Date.now() + 20_000 };
     return next;
   }
 

@@ -406,6 +406,17 @@ export function FloatingMusicPlayer({ initialSettings }: FloatingMusicPlayerProp
             setDuration(ev.target.getDuration() || 0);
             if (!userPausedRef.current && !document.hidden && enabledRef.current) {
               ev.target.playVideo();
+              // If browser blocks YouTube autoplay on refresh, arm first-gesture unlock
+              window.setTimeout(() => {
+                try {
+                  const state = ev.target.getPlayerState();
+                  if (state !== window.YT?.PlayerState?.PLAYING && !userPausedRef.current) {
+                    setAwaitingGesture(true);
+                  }
+                } catch {
+                  setAwaitingGesture(true);
+                }
+              }, 900);
             }
           },
           onStateChange: (ev) => {
@@ -480,9 +491,9 @@ export function FloatingMusicPlayer({ initialSettings }: FloatingMusicPlayerProp
     return () => window.clearTimeout(timer);
   }, [settings.enabled, currentTrack, isYouTube, pauseAll, tryPlay]);
 
-  // First user interaction unlocks autoplay smoothly if browser blocked it
+  // First user interaction unlocks autoplay reliably (for both local audio & YouTube)
   useEffect(() => {
-    if (!awaitingGesture || !settings.enabled || userPaused) return;
+    if (!settings.enabled || !currentTrack || userPaused || isPlaying) return;
 
     const unlock = () => {
       if (!document.hidden && !userPausedRef.current && enabledRef.current) {
@@ -490,13 +501,15 @@ export function FloatingMusicPlayer({ initialSettings }: FloatingMusicPlayerProp
       }
     };
 
-    window.addEventListener("pointerdown", unlock, { once: true, passive: true });
-    window.addEventListener("keydown", unlock, { once: true, passive: true });
+    window.addEventListener("pointerdown", unlock, { passive: true });
+    window.addEventListener("click", unlock, { passive: true });
+    window.addEventListener("keydown", unlock, { passive: true });
     return () => {
       window.removeEventListener("pointerdown", unlock);
+      window.removeEventListener("click", unlock);
       window.removeEventListener("keydown", unlock);
     };
-  }, [awaitingGesture, settings.enabled, userPaused, tryPlay]);
+  }, [awaitingGesture, settings.enabled, currentTrack, userPaused, isPlaying, tryPlay]);
 
   // Strict Tab Visibility & Minimize Pause/Resume Gate
   useEffect(() => {
@@ -637,10 +650,22 @@ export function FloatingMusicPlayer({ initialSettings }: FloatingMusicPlayerProp
       <audio
         ref={audioRef}
         src={!isYouTube && currentTrack ? currentTrack.url : undefined}
-        preload="metadata"
+        preload="auto"
         onLoadedMetadata={(e) => {
           applySafeVolume();
           setDuration(e.currentTarget.duration || 0);
+        }}
+        onCanPlay={() => {
+          applySafeVolume();
+          if (
+            settings.enabled &&
+            !isYouTube &&
+            !isPlaying &&
+            !userPausedRef.current &&
+            !document.hidden
+          ) {
+            void tryPlay();
+          }
         }}
         onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime)}
         onPlay={() => {
