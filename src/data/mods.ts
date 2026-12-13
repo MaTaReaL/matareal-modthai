@@ -9,6 +9,208 @@ import type { ModEntry } from "./types";
  */
 export const MODS: ModEntry[] = [
   {
+    "slug": "stage-tour",
+    "gameTitle": "STAGE TOUR",
+    "thaiTitle": "STAGE TOUR ม็อดภาษาไทย",
+    "shortDescription": "STAGE TOUR - ม็อดภาษาไทย 100% แปลครบ 3,486 ข้อความ พร้อมฟอนต์ IBM Plex Sans Thai | รองรับ : Steam (PC)",
+    "overview": "ม็อดแปลภาษาไทยฉบับสมบูรณ์ 100% สำหรับเกมดนตรีริทึมร็อก STAGE TOUR จาก RedOctane Games แปลครบทุกข้อความในเกมทั้งหมด 3,486 ข้อความ ครอบคลุมหน้าเมนูหลัก, โหมดทัวร์ (Tour Mode), เล่นด่วน, วัดความแม่นยำ, ปาร์ตี้, คาราโอเกะ, ฝึกซ้อม, การปรับแต่งคอนโทรลเลอร์และกีตาร์, ระบบตั้งค่า, บทสนทนาในเกม, เควสต์, ชื่อมอดิฟายเออร์ และไอเทมสะสม คงทับศัพท์ชื่อเพลงและชื่อศิลปินลิขสิทธิ์ต้นฉบับเพื่ออรรถรส ใช้ฟอนต์ IBM Plex Sans Thai ปรับแต่งระยะสระ-วรรณยุกต์ (PUA) สำหรับ Unity 6 ให้อ่านคมชัด ตัดคำภาษาไทยอัตโนมัติ ไม่มีสระลอยหรือวรรณยุกต์ทับซ้อน",
+    "features": [
+      "แปลภาษาไทยครบ 100% ทั้งหมด 3,486 ข้อความ ครอบคลุมทุกโหมดการเล่น (โหมดทัวร์, เล่นด่วน, วัดความแม่นยำ, ปาร์ตี้, คาราโอเกะ, ฝึกซ้อม), เมนู UI, ตั้งค่า, เควสต์ และมอดิฟายเออร์",
+      "เกลาสำนวนภาษาไทยสไตล์เกมดนตรีร็อกสมัยใหม่ กระชับ ชัดเจน ทรงพลัง พร้อมคงชื่อเพลง ชื่อวง และแบรนด์เครื่องดนตรีลิขสิทธิ์ต้นฉบับ",
+      "ฟอนต์ IBM Plex Sans Thai (Medium / SemiBold / Bold) ปรับแต่ง PUA สำหรับ Unity 6 คาลิเบรตสระบน-วรรณยุกต์และหางพยัญชนะไม่ซ้อนทับและไม่หลุดขอบ",
+      "ระบบตัดคำภาษาไทยอัตโนมัติ (ZWSP) รองรับการขึ้นบรรทัดใหม่ในป้ายข้อความและระบบผันตัวเลข Plural ได้อย่างถูกต้อง",
+      "ติดตั้งง่ายเพียงวางโฟลเดอร์ StageTour_Data/ ทับในโฟลเดอร์เกม รองรับการเล่นครบทุกโหมดทั้งโซโล่และเล่นกับเพื่อน"
+    ],
+    "installSteps": [
+      "ดาวน์โหลดและแตกไฟล์ STAGE_TOUR_ThaiMod_v1.0.zip",
+      "เปิดเข้าไปในโฟลเดอร์ STAGE_TOUR_ThaiMod/ แล้วนำโฟลเดอร์ StageTour_Data/ ไปวางทับในโฟลเดอร์หลักของเกม (ตำแหน่งเดียวกับ StageTour.exe) และกดยืนยันวางทับไฟล์",
+      "เปิดเกมและเลือกภาษาในตั้งค่าเป็น English ก็พร้อมแสดงผลภาษาไทยทันที"
+    ],
+    "installPathExample": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\STAGE TOUR\\",
+    "uninstallNote": "ใน Steam คลิกขวาที่เกม → คุณสมบัติ → ไฟล์ที่ติดตั้ง → กด ตรวจสอบความสมบูรณ์ของไฟล์เกม (Verify integrity of game files) เพื่อคืนค่าไฟล์เกมต้นฉบับ",
+    "credits": [
+      {
+        "role": "Thai Localization & Modding",
+        "name": "MaTaReaL"
+      },
+      {
+        "role": "AI Translation Model",
+        "name": "Gemini 4 Neon / Hydrogen"
+      },
+      {
+        "role": "Thai Font",
+        "name": "IBM Plex Sans Thai (SIL OFL 1.1)"
+      }
+    ],
+    "genres": [
+      "แอ็กชัน",
+      "ดนตรี",
+      "จังหวะ"
+    ],
+    "releasedOrder": "2026-12-14",
+    "estimatedPriceThb": 1079,
+    "tags": [
+      "แปลภาษาไทย 100%",
+      "STAGE TOUR",
+      "เกมดนตรี",
+      "IBM Plex Sans Thai",
+      "Unity 6 IL2CPP",
+      "Steam"
+    ],
+    "seoKeywords": [
+      "STAGE TOUR ม็อดไทย",
+      "STAGE TOUR ม็อดภาษาไทย",
+      "STAGE TOUR แปลไทย",
+      "Stage Tour Thai Mod",
+      "MaTaReaL ม็อดไทย"
+    ],
+    "nexusModUrl": "https://www.nexusmods.com/mods/7?game_id=11496",
+    "featured": true,
+    "media": {
+      "header": "/mods/stage-tour/header.webp",
+      "cover": "/mods/stage-tour/cover.webp",
+      "ogImage": "/mods/stage-tour/og-share.jpg",
+      "gallery": [
+        {
+          "src": "/mods/stage-tour/cover.webp",
+          "alt": "ภาพปกม็อดภาษาไทย STAGE TOUR",
+          "caption": "ภาพปกม็อดภาษาไทย STAGE TOUR",
+          "tag": "Cover"
+        },
+        {
+          "src": "/mods/stage-tour/gallery-01.webp",
+          "alt": "หน้าเมนูหลักภาษาไทยในเกม STAGE TOUR",
+          "caption": "หน้าเมนูหลักภาษาไทย (เล่นเลย, ฝึกซ้อม, ปาร์ตี้, คอลเลกชัน, ตั้งค่า, ออกจากเกม)",
+          "tag": "Main Menu"
+        },
+        {
+          "src": "/mods/stage-tour/gallery-02.webp",
+          "alt": "หน้าต่างตั้งค่าผู้เล่นภาษาไทยในเกม STAGE TOUR",
+          "caption": "หน้าต่างแนะนำการตั้งค่าผู้เล่นและเมนูตั้งค่าทั่วไปภาษาไทย",
+          "tag": "Settings"
+        },
+        {
+          "src": "/mods/stage-tour/gallery-03.webp",
+          "alt": "หน้าเมนูตั้งค่าภาพและกราฟิกภาษาไทยในเกม STAGE TOUR",
+          "caption": "เมนูตั้งค่าวิดีโอและคุณภาพกราฟิกภาษาไทยครบทุกตัวเลือก",
+          "tag": "Graphics"
+        },
+        {
+          "src": "/mods/stage-tour/gallery-04.webp",
+          "alt": "เมนูตั้งค่าส่วนตัวผู้เล่นและหน้าเครดิตในเกม STAGE TOUR",
+          "caption": "แถบตั้งค่าส่วนตัวผู้เล่น (ความเร็วไฮเวย์, คอนโทรลเลอร์, ไมโครโฟน) และหน้าเครดิต",
+          "tag": "Profile"
+        },
+        {
+          "src": "/mods/stage-tour/gallery-05.webp",
+          "alt": "หน้าจอเลือกเพลงโหมดเล่นด่วนภาษาไทยในเกม STAGE TOUR",
+          "caption": "หน้าจอเลือกเพลงในโหมดเล่นด่วน (Quickplay) แสดงรายละเอียดเพลงภาษาไทย",
+          "tag": "Quickplay"
+        },
+        {
+          "src": "/mods/stage-tour/gallery-06.webp",
+          "alt": "หน้าจอเลือกเครื่องดนตรีและระดับความยากภาษาไทยในเกม STAGE TOUR",
+          "caption": "หน้าเลือกเครื่องดนตรี ระดับความยาก และความยากเฉลี่ยของเพลงในโหมดเล่นด่วน",
+          "tag": "Gameplay"
+        }
+      ]
+    },
+    "specs": {
+      "version": "v1.0",
+      "aiModel": "Gemini 4 Neon / Hydrogen",
+      "fontUsed": "IBM Plex Sans Thai",
+      "translatedLines": "3,486 ข้อความ (100%)",
+      "coveragePercent": 100,
+      "engine": "Unity 6 (IL2CPP)",
+      "fileSize": "161.96 MB",
+      "releasedAt": "14 ธ.ค. 2026",
+      "updatedAt": "14 ธ.ค. 2026",
+      "supportedGamePlatform": "Steam (PC)"
+    },
+    "stores": [
+      {
+        "platform": "steam",
+        "label": "Steam (PC)",
+        "url": "https://store.steampowered.com/app/4452700/STAGE_TOUR/",
+        "steamAppId": 4452700
+      }
+    ],
+    "files": [
+      {
+        "id": "stage-tour-v1-0",
+        "fileName": "STAGE_TOUR_ThaiMod_v1.0.zip",
+        "label": "ม็อดแปลภาษาไทย 100% (STAGE TOUR)",
+        "version": "v1.0",
+        "size": "161.96 MB",
+        "uploadedAt": "14 ธ.ค. 2026",
+        "sha256": "7f23bdb599651eef854159a88776ce26cfaf447f0a666ea9373186b4d2129700",
+        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/stage-tour-v1.0/STAGE_TOUR_ThaiMod_v1.0.zip",
+        "primaryHost": "GitHub Releases",
+        "installNote": "แตกไฟล์แล้วเปิดโฟลเดอร์ STAGE_TOUR_ThaiMod จากนั้นนำโฟลเดอร์ StageTour_Data ไปวางทับในโฟลเดอร์หลักของเกม (ตั้งภาษาในเกมเป็น English)",
+        "backupUrl": "https://drive.google.com/file/d/1S0HDkO6daT4JSUK12VIoR8gVRTDgIt8y/view?usp=sharing",
+        "backupHost": "Google Drive"
+      }
+    ],
+    "fallbackSteam": {
+      "name": "STAGE TOUR",
+      "releaseDate": "9 ธ.ค. 2026",
+      "developers": [
+        "RedOctane Games"
+      ],
+      "publishers": [
+        "RedOctane Games"
+      ],
+      "genres": [
+        "แอ็กชัน"
+      ],
+      "shortDescription": "สร้างวงดนตรี ขึ้นเวที และออกทัวร์ใน Stage Tour วิวัฒนาการขั้นต่อไปของเกมริทึมดนตรี บรรเลงเพลงลิขสิทธิ์กว่า 90 แทร็ก ปลดล็อกกีตาร์แท้จาก Gibson®, Epiphone® และ Kramer® กว่า 180 รุ่น พร้อม 5 โหมดการเล่นรวมถึงโหมดทัวร์สไตล์โร้กไลต์",
+      "minimumSpecs": [
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 10 (64-bit)"
+        },
+        {
+          "label": "โปรเซสเซอร์",
+          "value": "Pentium Dual-Core G620 / FX-4100 X4"
+        },
+        {
+          "label": "หน่วยความจำ",
+          "value": "แรม 8 GB"
+        },
+        {
+          "label": "กราฟิกส์",
+          "value": "GeForce GTX 460 / Radeon HD 7770"
+        },
+        {
+          "label": "พื้นที่จัดเก็บข้อมูล",
+          "value": "พื้นที่ว่าง 15 GB"
+        }
+      ],
+      "recommendedSpecs": [
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 10 / 11 (64-bit)"
+        },
+        {
+          "label": "โปรเซสเซอร์",
+          "value": "Core i3-8100 / Ryzen 3 1200"
+        },
+        {
+          "label": "หน่วยความจำ",
+          "value": "แรม 8 GB"
+        },
+        {
+          "label": "กราฟิกส์",
+          "value": "GeForce GTX 1050 Ti / Radeon R9 380"
+        },
+        {
+          "label": "พื้นที่จัดเก็บข้อมูล",
+          "value": "พื้นที่ว่าง 15 GB"
+        }
+      ]
+    }
+  },
+  {
     "slug": "we-were-here-tomorrow",
     "gameTitle": "We Were Here Tomorrow",
     "thaiTitle": "We Were Here Tomorrow ม็อดภาษาไทย (พรุ่งนี้ ที่เคยอยู่ด้วยกัน)",

@@ -888,4 +888,26 @@ export const INSTALL_GUIDES: Record<string, ModInstallGuide> = {
       },
     ],
   },
+  "stage-tour": {
+    zipSourceHint: "แตกไฟล์ STAGE_TOUR_ThaiMod_v1.0.zip แล้วเปิดเข้าไปในโฟลเดอร์ STAGE_TOUR_ThaiMod/ (ข้าม README.txt และ OFL_FONT_LICENSE.txt)",
+    platforms: [
+      {
+        platformLabel: "Steam (PC)",
+        howToOpen: "คลิกขวาที่เกมใน Steam → จัดการ (Manage) → เปิดหาไฟล์ภายในเครื่อง (Browse local files)",
+        rootFolderHint: "โฟลเดอร์หลักของเกม — ตำแหน่งเดียวกับ StageTour.exe",
+        dragSummary: "1 โฟลเดอร์ — StageTour_Data/",
+        dragItems: [{ name: "StageTour_Data/", type: "dir" }],
+        tree: [
+          { name: "StageTour.exe", type: "file", role: "anchor", badge: "จุดสังเกต" },
+          {
+            name: "StageTour_Data/",
+            type: "dir",
+            role: "mod",
+            badge: "วางรวม / ทับที่นี่",
+            note: "วางรวมกับโฟลเดอร์เดิมของเกมและกดยืนยันวางทับ 4 ไฟล์ (.assets และ .bundle ใน StreamingAssets/aa/StandaloneWindows64/)",
+          },
+        ],
+      },
+    ],
+  },
 };
