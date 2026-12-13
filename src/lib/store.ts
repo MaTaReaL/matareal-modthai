@@ -1,6 +1,5 @@
 import fs from "fs/promises";
 import path from "path";
-import { revalidateTag, unstable_cache } from "next/cache";
 import type {
   BugReportItem,
   ModRequestItem,
@@ -9,6 +8,17 @@ import type {
   SiteThemeSettings,
 } from "@/data/types";
 import { DEFAULT_MUSIC_SETTINGS, sanitizeMusicSettings } from "@/lib/music";
+import {
+  hasNeonDb,
+  neonCountOnline,
+  neonDel,
+  neonGet,
+  neonIncr,
+  neonMGet,
+  neonSet,
+  neonSetNx,
+  neonTouchOnline,
+} from "@/lib/neonKv";
 import { DEFAULT_THEME_SETTINGS, sanitizeThemeSettings } from "@/lib/theme";
 
 interface LocalStoreSchema {
@@ -32,75 +42,6 @@ const RATE_LIMIT_MAP = new Map<string, number>();
 const LOGIN_FAIL_MAP = new Map<string, { count: number; resetAt: number }>();
 const LOCAL_ONLINE_MAP = new Map<string, number>();
 
-// Short-lived server cache + last-known-good fallback so Upstash 429s NEVER flicker counts to 0
-let CACHED_SITE_STATS: { data: SiteStats; expiresAt: number } | null = null;
-let CACHED_DL_COUNTS: { data: Record<string, number>; expiresAt: number } | null = null;
-let CACHED_THEME_SETTINGS: { data: SiteThemeSettings; expiresAt: number } | null = null;
-let CACHED_MUSIC_SETTINGS: { data: MusicPlaylistSettings; expiresAt: number } | null = null;
-
-function getRedisConfig(): { url: string; token: string } | null {
-  const url =
-    process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL || "";
-  const token =
-    process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN || "";
-  if (!url || !token) return null;
-  return { url: url.replace(/\/$/, ""), token };
-}
-
-function hasUpstash(): boolean {
-  return Boolean(getRedisConfig());
-}
-
-async function upstashCmd<T = unknown>(
-  command: (string | number)[],
-  opts?: { insideCache?: boolean }
-): Promise<T | null> {
-  const cfg = getRedisConfig();
-  if (!cfg) return null;
-
-  const delays = [250, 600, 1200];
-  for (let attempt = 0; attempt <= delays.length; attempt++) {
-    try {
-      const fetchInit: RequestInit = {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${cfg.token}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(command),
-      };
-      if (!opts?.insideCache) {
-        fetchInit.cache = "no-store";
-      }
-
-      const res = await fetch(cfg.url, fetchInit);
-
-      if ((res.status === 429 || res.status >= 500) && attempt < delays.length) {
-        await new Promise((r) => setTimeout(r, delays[attempt]));
-        continue;
-      }
-      if (!res.ok) {
-        const errBody = await res.text().catch(() => "");
-        console.error("[Upstash] cmd failed:", command[0], "HTTP", res.status, errBody.slice(0, 200));
-        return null;
-      }
-      const json = (await res.json()) as { result?: T; error?: string };
-      if (json.error) {
-        console.error("[Upstash] cmd error:", command[0], json.error.slice(0, 200));
-        return null;
-      }
-      return json.result ?? null;
-    } catch (err) {
-      if (attempt < delays.length) {
-        await new Promise((r) => setTimeout(r, delays[attempt]));
-      } else {
-        console.error("[Upstash] fetch exception:", command[0], err instanceof Error ? err.message : String(err));
-      }
-    }
-  }
-  return null;
-}
-
 async function readLocalStore(): Promise<LocalStoreSchema> {
   try {
     const raw = await fs.readFile(LOCAL_STORE_PATH, "utf-8");
@@ -122,7 +63,7 @@ async function writeLocalStore(data: LocalStoreSchema): Promise<void> {
   try {
     await fs.writeFile(LOCAL_STORE_PATH, JSON.stringify(data, null, 2), "utf-8");
   } catch {
-    // Serverless read-only FS fallback when Redis is not configured
+    // Read-only FS fallback
   }
 }
 
@@ -130,8 +71,8 @@ async function writeLocalStore(data: LocalStoreSchema): Promise<void> {
 
 export async function checkAdminLoginAllowed(clientIp: string): Promise<boolean> {
   const key = `admin_fail:${clientIp}`;
-  if (hasUpstash()) {
-    const count = Number(await upstashCmd<string | number>(["GET", key])) || 0;
+  if (hasNeonDb()) {
+    const count = Number(await neonGet(key)) || 0;
     return count < 5;
   }
   const entry = LOGIN_FAIL_MAP.get(key);
@@ -141,9 +82,8 @@ export async function checkAdminLoginAllowed(clientIp: string): Promise<boolean>
 
 export async function recordAdminLoginFailure(clientIp: string): Promise<void> {
   const key = `admin_fail:${clientIp}`;
-  if (hasUpstash()) {
-    const c = Number(await upstashCmd<number>(["INCR", key])) || 1;
-    if (c === 1) await upstashCmd(["EXPIRE", key, 900]); // 15-minute lockout window
+  if (hasNeonDb()) {
+    await neonIncr(key, 900);
     return;
   }
   const now = Date.now();
@@ -157,8 +97,8 @@ export async function recordAdminLoginFailure(clientIp: string): Promise<void> {
 
 export async function clearAdminLoginFailures(clientIp: string): Promise<void> {
   const key = `admin_fail:${clientIp}`;
-  if (hasUpstash()) {
-    await upstashCmd(["DEL", key]);
+  if (hasNeonDb()) {
+    await neonDel(key);
     return;
   }
   LOGIN_FAIL_MAP.delete(key);
@@ -167,76 +107,42 @@ export async function clearAdminLoginFailures(clientIp: string): Promise<void> {
 /* ==================== DOWNLOADS & PRESENCE ==================== */
 
 export async function getDownloadCount(slug: string): Promise<number> {
-  if (hasUpstash()) {
-    const val = await upstashCmd<string | number>(["GET", `dl:${slug}`]);
+  if (hasNeonDb()) {
+    const val = await neonGet(`dl:${slug}`);
     return Number(val) || 0;
   }
   const store = await readLocalStore();
   return store.downloads[slug] || 0;
 }
 
-/** Shared cross-instance cached fetch of visits + all mod download counts (1 Redis call per 60s!) */
-const getCachedVisitsAndDownloads = unstable_cache(
-  async (slugsKey: string): Promise<{ totalVisits: number; downloads: Record<string, number> }> => {
-    const slugs = slugsKey ? slugsKey.split(",") : [];
-    const dlKeys = slugs.map((s) => `dl:${s}`);
-    const mgetVals = await upstashCmd<(string | number | null)[]>(
-      ["MGET", "site:visits", ...dlKeys],
-      { insideCache: true }
-    );
-    if (!Array.isArray(mgetVals) || mgetVals.length === 0) {
-      throw new Error("Transient Upstash MGET failure");
-    }
-    const totalVisits = Number(mgetVals[0]) || 0;
-    const downloads: Record<string, number> = {};
-    slugs.forEach((s, idx) => {
-      downloads[s] = Number(mgetVals[idx + 1]) || 0;
-    });
-    return { totalVisits, downloads };
-  },
-  ["site-visits-and-downloads"],
-  { revalidate: 15, tags: ["site-stats"] }
-);
-
 export async function getHomePageStats(slugs: string[]): Promise<{
   counts: Record<string, number>;
   stats: SiteStats;
 }> {
   const counts: Record<string, number> = {};
-  if (hasUpstash()) {
-    try {
-      const cached = await getCachedVisitsAndDownloads(slugs.join(","));
-      let totalDownloads = 0;
-      slugs.forEach((s) => {
-        const n = cached.downloads[s] || 0;
-        counts[s] = n;
-        totalDownloads += n;
-      });
-      const stats: SiteStats = {
-        onlineNow: CACHED_SITE_STATS?.data.onlineNow || 1,
-        totalVisits: cached.totalVisits,
+  const nowSec = Math.floor(Date.now() / 1000);
+
+  if (hasNeonDb()) {
+    const keys = ["site:visits", ...slugs.map((s) => `dl:${s}`)];
+    const [kvMap, onlineNow] = await Promise.all([
+      neonMGet(keys),
+      neonCountOnline(nowSec, 180),
+    ]);
+    let totalDownloads = 0;
+    slugs.forEach((s) => {
+      const n = Number(kvMap[`dl:${s}`]) || 0;
+      counts[s] = n;
+      totalDownloads += n;
+    });
+    return {
+      counts,
+      stats: {
+        onlineNow,
+        totalVisits: Number(kvMap["site:visits"]) || 0,
         totalDownloads,
         totalMods: slugs.length,
-      };
-      CACHED_DL_COUNTS = { data: { ...counts }, expiresAt: Date.now() + 60_000 };
-      CACHED_SITE_STATS = { data: stats, expiresAt: Date.now() + 60_000 };
-      return { counts, stats };
-    } catch {
-      // Fallback to last-known-good in-memory cache if Upstash is throttling
-      if (CACHED_DL_COUNTS && CACHED_SITE_STATS) {
-        slugs.forEach((s) => {
-          counts[s] = CACHED_DL_COUNTS!.data[s] || 0;
-        });
-        return { counts, stats: CACHED_SITE_STATS.data };
-      }
-      slugs.forEach((s) => {
-        counts[s] = 0;
-      });
-      return {
-        counts,
-        stats: { onlineNow: 1, totalVisits: 0, totalDownloads: 0, totalMods: slugs.length },
-      };
-    }
+      },
+    };
   }
 
   const localCounts = await getAllDownloadCounts(slugs);
@@ -248,26 +154,13 @@ export async function getAllDownloadCounts(slugs: string[]): Promise<Record<stri
   const result: Record<string, number> = {};
   if (slugs.length === 0) return result;
 
-  if (hasUpstash()) {
-    try {
-      const cached = await getCachedVisitsAndDownloads(slugs.join(","));
-      slugs.forEach((s) => {
-        result[s] = cached.downloads[s] || 0;
-      });
-      CACHED_DL_COUNTS = { data: { ...result }, expiresAt: Date.now() + 60_000 };
-      return result;
-    } catch {
-      if (CACHED_DL_COUNTS) {
-        slugs.forEach((s) => {
-          result[s] = CACHED_DL_COUNTS!.data[s] || 0;
-        });
-        return result;
-      }
-      slugs.forEach((s) => {
-        result[s] = 0;
-      });
-      return result;
-    }
+  if (hasNeonDb()) {
+    const keys = slugs.map((s) => `dl:${s}`);
+    const kvMap = await neonMGet(keys);
+    slugs.forEach((s) => {
+      result[s] = Number(kvMap[`dl:${s}`]) || 0;
+    });
+    return result;
   }
 
   const store = await readLocalStore();
@@ -278,39 +171,30 @@ export async function getAllDownloadCounts(slugs: string[]): Promise<Record<stri
 }
 
 export async function getSiteStats(slugs: string[]): Promise<SiteStats> {
-  const now = Date.now();
-  const nowSec = Math.floor(now / 1000);
+  const nowSec = Math.floor(Date.now() / 1000);
 
-  if (hasUpstash()) {
-    let totalVisits = CACHED_SITE_STATS?.data.totalVisits || 0;
-    let totalDownloads = CACHED_SITE_STATS?.data.totalDownloads || 0;
-
-    try {
-      const cached = await getCachedVisitsAndDownloads(slugs.join(","));
-      totalVisits = cached.totalVisits;
-      totalDownloads = Object.values(cached.downloads).reduce((a, b) => a + b, 0);
-    } catch {
-      // keep last-known-good
-    }
-
-    const onlineRaw = await upstashCmd<number>(["ZCARD", "site:online"]);
-    const stats: SiteStats = {
-      onlineNow: Math.max(1, Number(onlineRaw) || CACHED_SITE_STATS?.data.onlineNow || 1),
-      totalVisits,
+  if (hasNeonDb()) {
+    const keys = ["site:visits", ...slugs.map((s) => `dl:${s}`)];
+    const [kvMap, onlineNow] = await Promise.all([
+      neonMGet(keys),
+      neonCountOnline(nowSec, 180),
+    ]);
+    let totalDownloads = 0;
+    slugs.forEach((s) => {
+      totalDownloads += Number(kvMap[`dl:${s}`]) || 0;
+    });
+    return {
+      onlineNow,
+      totalVisits: Number(kvMap["site:visits"]) || 0,
       totalDownloads,
       totalMods: slugs.length,
     };
-
-    if (stats.totalVisits > 0 || stats.totalDownloads > 0) {
-      CACHED_SITE_STATS = { data: stats, expiresAt: now + 60_000 };
-    }
-    return stats;
   }
 
   const counts = await getAllDownloadCounts(slugs);
   const totalDownloads = Object.values(counts).reduce((a, b) => a + b, 0);
   for (const [sid, ts] of LOCAL_ONLINE_MAP.entries()) {
-    if (nowSec - ts > 120) LOCAL_ONLINE_MAP.delete(sid);
+    if (nowSec - ts > 180) LOCAL_ONLINE_MAP.delete(sid);
   }
   const store = await readLocalStore();
   return {
@@ -329,31 +213,28 @@ export async function recordPresence(
   const nowSec = Math.floor(Date.now() / 1000);
   const safeSid = sessionId.replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 48) || clientIp;
 
-  if (hasUpstash()) {
-    await Promise.all([
-      upstashCmd(["ZADD", "site:online", nowSec, safeSid]),
-      upstashCmd(["ZREMRANGEBYSCORE", "site:online", 0, nowSec - 180]),
+  if (hasNeonDb()) {
+    const [onlineNow, isNewVisit] = await Promise.all([
+      neonTouchOnline(safeSid, nowSec, 180),
+      neonSetNx(`visit_rl:${clientIp}`, "1", 1800),
     ]);
 
-    const visitLock = await upstashCmd<string | null>([
-      "SET",
-      `visit_rl:${clientIp}`,
-      "1",
-      "EX",
-      1800,
-      "NX",
-    ]);
-    if (visitLock === "OK") {
-      await upstashCmd(["INCR", "site:visits"]);
-      CACHED_SITE_STATS = null;
-      try {
-        revalidateTag("site-stats");
-      } catch {
-        // ignore
-      }
+    if (isNewVisit) {
+      await neonIncr("site:visits");
     }
 
-    return getSiteStats(allSlugs);
+    const keys = ["site:visits", ...allSlugs.map((s) => `dl:${s}`)];
+    const kvMap = await neonMGet(keys);
+    let totalDownloads = 0;
+    allSlugs.forEach((s) => {
+      totalDownloads += Number(kvMap[`dl:${s}`]) || 0;
+    });
+    return {
+      onlineNow,
+      totalVisits: Number(kvMap["site:visits"]) || 0,
+      totalDownloads,
+      totalMods: allSlugs.length,
+    };
   }
 
   LOCAL_ONLINE_MAP.set(safeSid, nowSec);
@@ -375,18 +256,11 @@ export async function recordDownload(
   const safeScope = scope.replace(/[^a-zA-Z0-9:_-]/g, "").slice(0, 64) || "default";
   const debounceKey = `dl_rl:${slug}:${safeScope}:${clientIp}`;
 
-  if (hasUpstash()) {
-    const lock = await upstashCmd<string | null>(["SET", debounceKey, "1", "EX", 30, "NX"]);
-    if (lock === "OK") {
-      const nextCount = await upstashCmd<number>(["INCR", `dl:${slug}`]);
-      CACHED_DL_COUNTS = null;
-      CACHED_SITE_STATS = null;
-      try {
-        revalidateTag("site-stats");
-      } catch {
-        // ignore outside request lifecycle
-      }
-      return { count: Number(nextCount) || 1, counted: true };
+  if (hasNeonDb()) {
+    const acquired = await neonSetNx(debounceKey, "1", 30);
+    if (acquired) {
+      const nextCount = await neonIncr(`dl:${slug}`);
+      return { count: nextCount, counted: true };
     }
     const existing = await getDownloadCount(slug);
     return { count: existing, counted: false };
@@ -410,18 +284,15 @@ export async function recordDownload(
 /* ==================== BUG REPORTS ==================== */
 
 export async function getBugReports(slug: string): Promise<BugReportItem[]> {
-  if (hasUpstash()) {
-    const rawList = await upstashCmd<string[]>(["LRANGE", `bugs:${slug}`, 0, 99]);
-    if (!Array.isArray(rawList)) return [];
-    return rawList
-      .map((item) => {
-        try {
-          return JSON.parse(item) as BugReportItem;
-        } catch {
-          return null;
-        }
-      })
-      .filter((x): x is BugReportItem => x !== null);
+  if (hasNeonDb()) {
+    const raw = await neonGet(`bugs:${slug}`);
+    if (!raw) return [];
+    try {
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? (parsed as BugReportItem[]) : [];
+    } catch {
+      return [];
+    }
   }
 
   const store = await readLocalStore();
@@ -429,15 +300,12 @@ export async function getBugReports(slug: string): Promise<BugReportItem[]> {
 }
 
 async function saveBugReportsList(slug: string, list: BugReportItem[]): Promise<void> {
-  if (hasUpstash()) {
-    await upstashCmd(["DEL", `bugs:${slug}`]);
-    if (list.length > 0) {
-      await upstashCmd(["RPUSH", `bugs:${slug}`, ...list.map((b) => JSON.stringify(b))]);
-    }
+  if (hasNeonDb()) {
+    await neonSet(`bugs:${slug}`, JSON.stringify(list.slice(0, 100)));
     return;
   }
   const store = await readLocalStore();
-  store.bugs[slug] = list;
+  store.bugs[slug] = list.slice(0, 100);
   await writeLocalStore(store);
 }
 
@@ -448,13 +316,14 @@ export async function addBugReport(
 ): Promise<{ ok: boolean; error?: string }> {
   const rlKey = `bug_rl:${clientIp}`;
 
-  if (hasUpstash()) {
-    const lock = await upstashCmd<string | null>(["SET", rlKey, "1", "EX", 30, "NX"]);
-    if (lock !== "OK") {
+  if (hasNeonDb()) {
+    const acquired = await neonSetNx(rlKey, "1", 30);
+    if (!acquired) {
       return { ok: false, error: "ส่งรายงานถี่เกินไป กรุณารอ 30 วินาทีแล้วลองใหม่ครับ" };
     }
-    await upstashCmd(["LPUSH", `bugs:${slug}`, JSON.stringify(report)]);
-    await upstashCmd(["LTRIM", `bugs:${slug}`, 0, 99]);
+    const list = await getBugReports(slug);
+    list.unshift(report);
+    await saveBugReportsList(slug, list);
     return { ok: true };
   }
 
@@ -497,8 +366,8 @@ export async function deleteBugReport(slug: string, bugId: string): Promise<bool
 /* ==================== MOD REQUEST BOARD ==================== */
 
 export async function getModRequests(): Promise<ModRequestItem[]> {
-  if (hasUpstash()) {
-    const raw = await upstashCmd<string>(["GET", "site:mod_requests"]);
+  if (hasNeonDb()) {
+    const raw = await neonGet("site:mod_requests");
     if (!raw) return [];
     try {
       const parsed = JSON.parse(raw);
@@ -512,8 +381,8 @@ export async function getModRequests(): Promise<ModRequestItem[]> {
 }
 
 async function saveModRequests(list: ModRequestItem[]): Promise<void> {
-  if (hasUpstash()) {
-    await upstashCmd(["SET", "site:mod_requests", JSON.stringify(list.slice(0, 200))]);
+  if (hasNeonDb()) {
+    await neonSet("site:mod_requests", JSON.stringify(list.slice(0, 200)));
     return;
   }
   const store = await readLocalStore();
@@ -526,9 +395,9 @@ export async function addModRequest(
   clientIp: string
 ): Promise<{ ok: boolean; error?: string; existing?: ModRequestItem }> {
   const rlKey = `req_rl:${clientIp}`;
-  if (hasUpstash()) {
-    const lock = await upstashCmd<string | null>(["SET", rlKey, "1", "EX", 45, "NX"]);
-    if (lock !== "OK") {
+  if (hasNeonDb()) {
+    const acquired = await neonSetNx(rlKey, "1", 45);
+    if (!acquired) {
       return { ok: false, error: "เสนอเกมถี่เกินไป กรุณารอ 45 วินาทีแล้วลองใหม่ครับ" };
     }
   } else {
@@ -540,7 +409,6 @@ export async function addModRequest(
   }
 
   const list = await getModRequests();
-  // Prevent duplicate Steam AppID or exact same game name
   const dup = list.find(
     (r) =>
       (item.steamAppId && r.steamAppId === item.steamAppId) ||
@@ -566,15 +434,11 @@ export async function recordRequestSubmitter(
   const usrKey = `req_sub:usr:${submitterTag}`;
   const netKey = `req_sub:net:${netTag}`;
 
-  if (hasUpstash()) {
-    const [usrRaw, netRaw] = await Promise.all([
-      upstashCmd<number>(["INCR", usrKey]),
-      upstashCmd<number>(["INCR", netKey]),
+  if (hasNeonDb()) {
+    const [usrCount, netCount] = await Promise.all([
+      neonIncr(usrKey, 86400 * 365),
+      neonIncr(netKey, 86400 * 365),
     ]);
-    const usrCount = Number(usrRaw) || 1;
-    const netCount = Number(netRaw) || 1;
-    if (usrCount === 1) await upstashCmd(["EXPIRE", usrKey, 86400 * 365]);
-    if (netCount === 1) await upstashCmd(["EXPIRE", netKey, 86400 * 365]);
     return { usrCount, netCount };
   }
 
@@ -594,7 +458,7 @@ export async function getVotedRequestIds(
   const safeVid = visitorId?.trim();
   const safeIp = clientIp?.trim();
 
-  if (hasUpstash()) {
+  if (hasNeonDb()) {
     const keys: string[] = [];
     const keyOwners: string[] = [];
     for (const id of requestIds) {
@@ -608,11 +472,10 @@ export async function getVotedRequestIds(
       }
     }
     if (keys.length === 0) return [];
-    const values = await upstashCmd<(string | null)[]>(["MGET", ...keys]);
-    if (!Array.isArray(values)) return [];
+    const kvMap = await neonMGet(keys);
     const voted = new Set<string>();
-    values.forEach((val, idx) => {
-      if (val) voted.add(keyOwners[idx]);
+    keys.forEach((k, idx) => {
+      if (kvMap[k]) voted.add(keyOwners[idx]);
     });
     return Array.from(voted);
   }
@@ -637,10 +500,10 @@ export async function voteModRequest(
   const ipKey = `req_vote:${requestId}:${clientIp}`;
   const vidKey = visitorId ? `req_vote:vid:${requestId}:${visitorId}` : null;
 
-  if (hasUpstash()) {
+  if (hasNeonDb()) {
     const checkKeys = vidKey ? [vidKey, ipKey] : [ipKey];
-    const existing = await upstashCmd<(string | null)[]>(["MGET", ...checkKeys]);
-    if (Array.isArray(existing) && existing.some(Boolean)) {
+    const existing = await neonMGet(checkKeys);
+    if (checkKeys.some((k) => Boolean(existing[k]))) {
       return { ok: false, alreadyVoted: true, error: "คุณโหวตเกมนี้ไปแล้วครับ" };
     }
   } else {
@@ -656,12 +519,10 @@ export async function voteModRequest(
   list[idx] = { ...list[idx], votes: (list[idx].votes ?? 0) + 1 };
   await saveModRequests(list);
 
-  if (hasUpstash()) {
-    const writes: Promise<unknown>[] = [
-      upstashCmd(["SET", ipKey, "1", "EX", 86400 * 30]),
-    ];
+  if (hasNeonDb()) {
+    const writes: Promise<unknown>[] = [neonSet(ipKey, "1", 86400 * 30)];
     if (vidKey) {
-      writes.push(upstashCmd(["SET", vidKey, "1", "EX", 86400 * 365]));
+      writes.push(neonSet(vidKey, "1", 86400 * 365));
     }
     await Promise.all(writes);
   } else {
@@ -715,28 +576,14 @@ export async function deleteModRequestAdmin(requestId: string): Promise<boolean>
 
 /* ==================== SEASONAL THEME SETTINGS ==================== */
 
-const getCachedThemeSettings = unstable_cache(
-  async (): Promise<SiteThemeSettings> => {
-    const raw = await upstashCmd<string>(["GET", "site:theme_settings"], { insideCache: true });
+export async function getSiteThemeSettings(): Promise<SiteThemeSettings> {
+  if (hasNeonDb()) {
+    const raw = await neonGet("site:theme_settings");
     if (!raw) return DEFAULT_THEME_SETTINGS;
     try {
       return sanitizeThemeSettings(JSON.parse(raw) as Partial<SiteThemeSettings>);
     } catch {
       return DEFAULT_THEME_SETTINGS;
-    }
-  },
-  ["site-theme-settings"],
-  { revalidate: 60, tags: ["site-theme"] }
-);
-
-export async function getSiteThemeSettings(): Promise<SiteThemeSettings> {
-  if (hasUpstash()) {
-    try {
-      const data = await getCachedThemeSettings();
-      CACHED_THEME_SETTINGS = { data, expiresAt: Date.now() + 60_000 };
-      return data;
-    } catch {
-      return CACHED_THEME_SETTINGS?.data || DEFAULT_THEME_SETTINGS;
     }
   }
   const store = await readLocalStore();
@@ -753,14 +600,8 @@ export async function setSiteThemeSettings(
     updatedAt: new Date().toISOString(),
   });
 
-  if (hasUpstash()) {
-    await upstashCmd(["SET", "site:theme_settings", JSON.stringify(next)]);
-    CACHED_THEME_SETTINGS = { data: next, expiresAt: Date.now() + 60_000 };
-    try {
-      revalidateTag("site-theme");
-    } catch {
-      // ignore
-    }
+  if (hasNeonDb()) {
+    await neonSet("site:theme_settings", JSON.stringify(next));
     return next;
   }
 
@@ -772,50 +613,22 @@ export async function setSiteThemeSettings(
 
 /* ==================== BACKGROUND MUSIC PLAYLIST ==================== */
 
-const getCachedMusicSettings = unstable_cache(
-  async (): Promise<MusicPlaylistSettings> => {
-    const raw = await upstashCmd<string>(["GET", "site:music_playlist"], { insideCache: true });
+export async function getMusicPlaylistSettingsFresh(): Promise<MusicPlaylistSettings> {
+  if (hasNeonDb()) {
+    const raw = await neonGet("site:music_playlist");
     if (!raw) return DEFAULT_MUSIC_SETTINGS;
     try {
       return sanitizeMusicSettings(JSON.parse(raw) as Partial<MusicPlaylistSettings>);
     } catch {
       return DEFAULT_MUSIC_SETTINGS;
     }
-  },
-  ["site-music-settings"],
-  { revalidate: 60, tags: ["site-music"] }
-);
-
-export async function getMusicPlaylistSettingsFresh(): Promise<MusicPlaylistSettings> {
-  if (hasUpstash()) {
-    const raw = await upstashCmd<string>(["GET", "site:music_playlist"]);
-    if (raw) {
-      try {
-        const clean = sanitizeMusicSettings(JSON.parse(raw) as Partial<MusicPlaylistSettings>);
-        CACHED_MUSIC_SETTINGS = { data: clean, expiresAt: Date.now() + 60_000 };
-        return clean;
-      } catch {
-        // fall through
-      }
-    }
-    return CACHED_MUSIC_SETTINGS?.data || DEFAULT_MUSIC_SETTINGS;
   }
   const store = await readLocalStore();
   return store.music ? sanitizeMusicSettings(store.music) : DEFAULT_MUSIC_SETTINGS;
 }
 
 export async function getMusicPlaylistSettings(): Promise<MusicPlaylistSettings> {
-  if (hasUpstash()) {
-    try {
-      const data = await getCachedMusicSettings();
-      CACHED_MUSIC_SETTINGS = { data, expiresAt: Date.now() + 60_000 };
-      return data;
-    } catch {
-      return CACHED_MUSIC_SETTINGS?.data || DEFAULT_MUSIC_SETTINGS;
-    }
-  }
-  const store = await readLocalStore();
-  return store.music ? sanitizeMusicSettings(store.music) : DEFAULT_MUSIC_SETTINGS;
+  return getMusicPlaylistSettingsFresh();
 }
 
 export async function setMusicPlaylistSettings(
@@ -828,17 +641,8 @@ export async function setMusicPlaylistSettings(
     updatedAt: new Date().toISOString(),
   });
 
-  if (hasUpstash()) {
-    const res = await upstashCmd<string>(["SET", "site:music_playlist", JSON.stringify(next)]);
-    if (res !== "OK") {
-      throw new Error("Upstash Redis SET failed");
-    }
-    CACHED_MUSIC_SETTINGS = { data: next, expiresAt: Date.now() + 60_000 };
-    try {
-      revalidateTag("site-music");
-    } catch {
-      // ignore
-    }
+  if (hasNeonDb()) {
+    await neonSet("site:music_playlist", JSON.stringify(next));
     return next;
   }
 

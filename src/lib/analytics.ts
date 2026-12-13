@@ -8,66 +8,14 @@ import type {
   AnalyticsModSummary,
   AnalyticsSessionLog,
 } from "@/data/types";
+import { hasNeonDb, neonGet, neonSet } from "@/lib/neonKv";
 import { getAllDownloadCounts, getSiteStats } from "@/lib/store";
 
-/* ==================== REDIS SINGLE-KEY HELPER ==================== */
-
-function getRedisConfig(): { url: string; token: string } | null {
-  const url =
-    process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL || "";
-  const token =
-    process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN || "";
-  if (!url || !token) return null;
-  return { url: url.replace(/\/$/, ""), token };
-}
-
-function hasUpstash(): boolean {
-  return Boolean(getRedisConfig());
-}
-
-const ANALYTICS_REDIS_KEY = "site:analytics_v2";
-let LAST_REDIS_ERROR: string | null = null;
+const ANALYTICS_DB_KEY = "site:analytics_v2";
+let LAST_DB_ERROR: string | null = null;
 
 export function getLastAnalyticsRedisError(): string | null {
-  return LAST_REDIS_ERROR;
-}
-
-async function redisSingleCmd<T = unknown>(
-  command: (string | number)[]
-): Promise<{ ok: boolean; result: T | null; error?: string }> {
-  const cfg = getRedisConfig();
-  if (!cfg) return { ok: false, result: null };
-
-  try {
-    const res = await fetch(cfg.url, {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${cfg.token}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(command),
-      cache: "no-store",
-    });
-
-    if (!res.ok) {
-      const errText = await res.text().catch(() => `HTTP ${res.status}`);
-      LAST_REDIS_ERROR = errText.slice(0, 220);
-      console.error("[Analytics Redis]", command[0], "HTTP", res.status, LAST_REDIS_ERROR);
-      return { ok: false, result: null, error: LAST_REDIS_ERROR };
-    }
-    const data = (await res.json()) as { result?: T; error?: string };
-    if (data.error) {
-      LAST_REDIS_ERROR = data.error.slice(0, 220);
-      console.error("[Analytics Redis] cmd error:", LAST_REDIS_ERROR);
-      return { ok: false, result: null, error: LAST_REDIS_ERROR };
-    }
-    LAST_REDIS_ERROR = null;
-    return { ok: true, result: data.result ?? null };
-  } catch (err) {
-    const msg = err instanceof Error ? err.message : String(err);
-    LAST_REDIS_ERROR = msg.slice(0, 220);
-    return { ok: false, result: null, error: LAST_REDIS_ERROR };
-  }
+  return LAST_DB_ERROR;
 }
 
 /* ==================== BANGKOK TIME & PARSERS ==================== */
@@ -303,15 +251,17 @@ function pruneAnalyticsStore(db: CompactAnalyticsStore): CompactAnalyticsStore {
 }
 
 async function readAnalyticsBlob(): Promise<{ ok: boolean; db: CompactAnalyticsStore }> {
-  if (hasUpstash()) {
-    const res = await redisSingleCmd<string>(["GET", ANALYTICS_REDIS_KEY]);
-    if (!res.ok) return { ok: false, db: emptyAnalyticsStore() };
-    if (!res.result) return { ok: true, db: emptyAnalyticsStore() };
+  if (hasNeonDb()) {
     try {
-      const parsed = JSON.parse(res.result) as Partial<CompactAnalyticsStore>;
+      const raw = await neonGet(ANALYTICS_DB_KEY);
+      LAST_DB_ERROR = null;
+      if (!raw) return { ok: true, db: emptyAnalyticsStore() };
+      const parsed = JSON.parse(raw) as Partial<CompactAnalyticsStore>;
       return { ok: true, db: { ...emptyAnalyticsStore(), ...parsed } };
-    } catch {
-      return { ok: true, db: emptyAnalyticsStore() };
+    } catch (err) {
+      LAST_DB_ERROR = err instanceof Error ? err.message.slice(0, 220) : String(err);
+      console.error("[Analytics Neon] read error:", LAST_DB_ERROR);
+      return { ok: false, db: emptyAnalyticsStore() };
     }
   }
 
@@ -326,13 +276,16 @@ async function readAnalyticsBlob(): Promise<{ ok: boolean; db: CompactAnalyticsS
 
 async function writeAnalyticsBlob(db: CompactAnalyticsStore): Promise<boolean> {
   const pruned = pruneAnalyticsStore(db);
-  if (hasUpstash()) {
-    const res = await redisSingleCmd<string>([
-      "SET",
-      ANALYTICS_REDIS_KEY,
-      JSON.stringify(pruned),
-    ]);
-    return res.ok;
+  if (hasNeonDb()) {
+    try {
+      await neonSet(ANALYTICS_DB_KEY, JSON.stringify(pruned));
+      LAST_DB_ERROR = null;
+      return true;
+    } catch (err) {
+      LAST_DB_ERROR = err instanceof Error ? err.message.slice(0, 220) : String(err);
+      console.error("[Analytics Neon] write error:", LAST_DB_ERROR);
+      return false;
+    }
   }
 
   try {
@@ -665,8 +618,8 @@ export async function getAnalyticsDashboardData(): Promise<AnalyticsDashboardDat
 
   return {
     generatedAtIso: new Date().toISOString(),
-    storageMode: hasUpstash() ? "upstash-redis" : "local-json",
-    redisError: !blob.ok ? LAST_REDIS_ERROR || "ไม่สามารถเชื่อมต่อฐานข้อมูล Redis ได้" : undefined,
+    storageMode: hasNeonDb() ? "neon-postgres" : "local-json",
+    redisError: !blob.ok ? LAST_DB_ERROR || "ไม่สามารถเชื่อมต่อฐานข้อมูล Neon ได้" : undefined,
     summary: {
       onlineNow: siteStats.onlineNow,
       totalVisitsAllTime: siteStats.totalVisits,

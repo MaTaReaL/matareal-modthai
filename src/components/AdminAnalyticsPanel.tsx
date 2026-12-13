@@ -358,7 +358,11 @@ export function AdminAnalyticsPanel({
             <code className="font-mono text-emerald-100">USR-xxxx</code>) ไม่เก็บ IP ดิบ
             ไม่ติดตามข้ามเว็บ · ฐานข้อมูล:{" "}
             <span className="font-mono text-white">
-              {data.storageMode === "upstash-redis" ? "Upstash Redis (Live)" : "Local JSON"}
+              {data.storageMode === "neon-postgres"
+                ? "Neon Postgres (Singapore · Live)"
+                : data.storageMode === "upstash-redis"
+                  ? "Upstash Redis (Live)"
+                  : "Local JSON"}
             </span>
           </span>
         </div>

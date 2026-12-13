@@ -319,7 +319,7 @@ export interface AnalyticsKeyCount {
 
 export interface AnalyticsDashboardData {
   generatedAtIso: string;
-  storageMode: "upstash-redis" | "local-json";
+  storageMode: "neon-postgres" | "upstash-redis" | "local-json";
   redisError?: string;
   summary: {
     onlineNow: number;
