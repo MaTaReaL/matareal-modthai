@@ -282,6 +282,7 @@ export interface CollectEventInput {
   referrer: string;
   deltaSec: number;
   userAgent: string;
+  browserHint?: string;
   country: string;
 }
 
@@ -295,7 +296,13 @@ export async function recordAnalyticsEvent(input: CollectEventInput): Promise<vo
 
   const deltaSec = Math.min(300, Math.max(0, Math.round(input.deltaSec || 0)));
   const bkk = getBangkokParts();
-  const { device, os, browser } = parseUserAgent(input.userAgent);
+  const parsedUa = parseUserAgent(input.userAgent);
+  const device = parsedUa.device;
+  const os = parsedUa.os;
+  const browser =
+    input.browserHint && ["Brave", "Vivaldi", "Arc", "Opera", "Edge", "Chrome", "Firefox", "Safari"].includes(input.browserHint)
+      ? input.browserHint
+      : parsedUa.browser;
   const ref = normalizeReferrer(input.referrer);
   const country = (input.country || "TH").toUpperCase().slice(0, 8);
   const modSlug = extractModSlug(safePath);

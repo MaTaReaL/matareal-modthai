@@ -26,6 +26,7 @@ export async function POST(req: NextRequest) {
     pathname?: string;
     referrer?: string;
     deltaSec?: number;
+    browserHint?: string;
   };
   try {
     body = (await req.json()) as typeof body;
@@ -54,6 +55,14 @@ export async function POST(req: NextRequest) {
 
   const isOwnDevice = verifyAdminSessionToken(req.cookies.get(ADMIN_COOKIE_NAME)?.value);
 
+  const secChUa = req.headers.get("sec-ch-ua") || "";
+  const browserHint =
+    typeof body.browserHint === "string" && body.browserHint.trim()
+      ? body.browserHint.trim()
+      : /"Brave"/i.test(secChUa)
+        ? "Brave"
+        : undefined;
+
   try {
     await recordAnalyticsEvent({
       eventType,
@@ -65,6 +74,7 @@ export async function POST(req: NextRequest) {
       referrer: typeof body.referrer === "string" ? body.referrer : "",
       deltaSec: typeof body.deltaSec === "number" ? body.deltaSec : 0,
       userAgent: ua,
+      browserHint,
       country,
     });
   } catch {

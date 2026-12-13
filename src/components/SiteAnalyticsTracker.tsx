@@ -26,9 +26,21 @@ export function SiteAnalyticsTracker() {
   const visibleSinceRef = useRef<number>(0);
   const currentPathRef = useRef<string>(pathname || "/");
   const sessionIdRef = useRef<string>("");
+  const browserHintRef = useRef<string | undefined>(undefined);
 
   useEffect(() => {
     sessionIdRef.current = getOrCreateAnalyticsSessionId();
+    const nav = navigator as Navigator & {
+      brave?: { isBrave?: () => Promise<boolean> };
+    };
+    if (nav.brave && typeof nav.brave.isBrave === "function") {
+      nav.brave
+        .isBrave()
+        .then((isBrave) => {
+          if (isBrave) browserHintRef.current = "Brave";
+        })
+        .catch(() => {});
+    }
   }, []);
 
   const sendEvent = (
@@ -46,6 +58,7 @@ export function SiteAnalyticsTracker() {
       pathname: pathToSend,
       referrer: typeof document !== "undefined" ? document.referrer || "" : "",
       deltaSec: Math.max(0, Math.round(deltaSec)),
+      browserHint: browserHintRef.current,
     });
 
     if (useBeacon && typeof navigator !== "undefined" && typeof navigator.sendBeacon === "function") {
