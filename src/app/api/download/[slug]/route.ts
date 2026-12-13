@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getModBySlug } from "@/data/mods";
 import { recordAnalyticsDownload } from "@/lib/analytics";
 import { recordDownload } from "@/lib/store";
+import { deriveSubmitterTag, sanitizeVisitorId, VISITOR_COOKIE_NAME } from "@/lib/visitor";
 
 export const dynamic = "force-dynamic";
 
@@ -52,7 +53,9 @@ export async function POST(
   );
 
   if (counted) {
-    recordAnalyticsDownload(slug, mirror, sessionId).catch(() => {});
+    const vid = sanitizeVisitorId(req.cookies.get(VISITOR_COOKIE_NAME)?.value);
+    const visitorTag = vid ? deriveSubmitterTag(vid) : undefined;
+    recordAnalyticsDownload(slug, mirror, sessionId, visitorTag).catch(() => {});
   }
 
   return NextResponse.json({
@@ -83,7 +86,9 @@ export async function GET(
 
   const { counted } = await recordDownload(slug, getClientIp(req), `${file.id}:${mirror}`);
   if (counted) {
-    recordAnalyticsDownload(slug, mirror).catch(() => {});
+    const vid = sanitizeVisitorId(req.cookies.get(VISITOR_COOKIE_NAME)?.value);
+    const visitorTag = vid ? deriveSubmitterTag(vid) : undefined;
+    recordAnalyticsDownload(slug, mirror, undefined, visitorTag).catch(() => {});
   }
   return NextResponse.redirect(targetUrl, 302);
 }

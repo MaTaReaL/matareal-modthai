@@ -7,9 +7,11 @@ import type {
   AnalyticsKeyCount,
   AnalyticsModSummary,
   AnalyticsSessionLog,
+  AnonymousVisitorProfile,
+  VisitorModRequestRef,
 } from "@/data/types";
 import { hasNeonDb, neonGet, neonSet } from "@/lib/neonKv";
-import { getAllDownloadCounts, getSiteStats } from "@/lib/store";
+import { getAllDownloadCounts, getModRequests, getSiteStats } from "@/lib/store";
 
 const ANALYTICS_DB_KEY = "site:analytics_v2";
 let LAST_DB_ERROR: string | null = null;
@@ -177,6 +179,28 @@ function extractModSlug(pathname: string): string | null {
 
 /* ==================== COMPACT SINGLE-BLOB STORE (1 CMD READ / 2 CMDS WRITE!) ==================== */
 
+interface StoredVisitorProfile {
+  visitorTag: string;
+  activeState: "online" | "away";
+  currentPath: string;
+  firstSeenIso: string;
+  firstSeenLabel: string;
+  lastSeenIso: string;
+  lastSeenLabel: string;
+  totalSessions: number;
+  totalPageviews: number;
+  totalDurationSec: number;
+  visitDays: string[];
+  device: "Desktop" | "Mobile" | "Tablet";
+  os: string;
+  browser: string;
+  country: string;
+  referrers: string[];
+  pagesHistory: { path: string; count: number; lastAtLabel: string }[];
+  modsViewed: Record<string, number>;
+  modsDownloaded: Record<string, { count: number; lastAtLabel: string }>;
+}
+
 interface CompactAnalyticsStore {
   days: Record<
     string,
@@ -208,6 +232,7 @@ interface CompactAnalyticsStore {
   durationBuckets: Record<string, number>;
   adminTags: string[];
   sessions: AnalyticsSessionLog[];
+  profiles: Record<string, StoredVisitorProfile>;
 }
 
 const LOCAL_ANALYTICS_PATH = path.join(process.cwd(), ".local-analytics.json");
@@ -229,11 +254,11 @@ function emptyAnalyticsStore(): CompactAnalyticsStore {
     durationBuckets: {},
     adminTags: [],
     sessions: [],
+    profiles: {},
   };
 }
 
 function pruneAnalyticsStore(db: CompactAnalyticsStore): CompactAnalyticsStore {
-  // Keep only last 35 days so JSON payload stays tiny (< 35 KB)
   const validDates = new Set(getLastNDatesBangkok(35).map((d) => d.dateKey));
   const nextDays: CompactAnalyticsStore["days"] = {};
   for (const [k, v] of Object.entries(db.days)) {
@@ -247,6 +272,22 @@ function pruneAnalyticsStore(db: CompactAnalyticsStore): CompactAnalyticsStore {
   db.days = nextDays;
   db.sessions = Array.isArray(db.sessions) ? db.sessions.slice(0, 60) : [];
   db.adminTags = Array.isArray(db.adminTags) ? db.adminTags.slice(0, 30) : [];
+
+  // Keep top 200 most recently active anonymous visitor profiles
+  const rawProfiles = db.profiles && typeof db.profiles === "object" ? db.profiles : {};
+  const sortedEntries = Object.entries(rawProfiles)
+    .sort((a, b) => (b[1]?.lastSeenIso || "").localeCompare(a[1]?.lastSeenIso || ""))
+    .slice(0, 200);
+  const nextProfiles: Record<string, StoredVisitorProfile> = {};
+  for (const [tag, prof] of sortedEntries) {
+    nextProfiles[tag] = {
+      ...prof,
+      visitDays: Array.isArray(prof.visitDays) ? prof.visitDays.slice(-60) : [],
+      referrers: Array.isArray(prof.referrers) ? prof.referrers.slice(0, 10) : [],
+      pagesHistory: Array.isArray(prof.pagesHistory) ? prof.pagesHistory.slice(0, 25) : [],
+    };
+  }
+  db.profiles = nextProfiles;
   return db;
 }
 
@@ -441,13 +482,100 @@ export async function recordAnalyticsEvent(input: CollectEventInput): Promise<vo
     }
   }
 
+  // Upsert Anonymous Visitor Profile for live presence + deep insights
+  if (!db.profiles || typeof db.profiles !== "object") {
+    db.profiles = {};
+  }
+  const existingProfile = db.profiles[input.visitorTag];
+  if (!existingProfile) {
+    db.profiles[input.visitorTag] = {
+      visitorTag: input.visitorTag,
+      activeState: input.eventType === "leave" ? "away" : "online",
+      currentPath: safePath,
+      firstSeenIso: nowIso,
+      firstSeenLabel: bkk.timeLabel,
+      lastSeenIso: nowIso,
+      lastSeenLabel: bkk.timeLabel,
+      totalSessions: 1,
+      totalPageviews: input.eventType === "pageview" ? 1 : 0,
+      totalDurationSec: deltaSec,
+      visitDays: [bkk.dateKey],
+      device,
+      os,
+      browser,
+      country,
+      referrers: [ref],
+      pagesHistory:
+        input.eventType === "pageview"
+          ? [{ path: safePath, count: 1, lastAtLabel: bkk.timeLabel }]
+          : [],
+      modsViewed: modSlug && input.eventType === "pageview" ? { [modSlug]: 1 } : {},
+      modsDownloaded: {},
+    };
+  } else {
+    existingProfile.activeState = input.eventType === "leave" ? "away" : "online";
+    existingProfile.currentPath = safePath;
+    existingProfile.lastSeenIso = nowIso;
+    existingProfile.lastSeenLabel = bkk.timeLabel;
+    existingProfile.device = device;
+    existingProfile.os = os;
+    if (input.browserHint || existingProfile.browser === "Other") {
+      existingProfile.browser = browser;
+    } else if (existingProfile.browser !== "Brave") {
+      existingProfile.browser = browser;
+    }
+    existingProfile.country = country;
+    if (existingIdx === -1) {
+      existingProfile.totalSessions = (existingProfile.totalSessions || 0) + 1;
+    }
+    if (!Array.isArray(existingProfile.visitDays)) existingProfile.visitDays = [];
+    if (!existingProfile.visitDays.includes(bkk.dateKey)) {
+      existingProfile.visitDays.push(bkk.dateKey);
+    }
+    if (!Array.isArray(existingProfile.referrers)) existingProfile.referrers = [];
+    if (ref && !existingProfile.referrers.includes(ref)) {
+      existingProfile.referrers.unshift(ref);
+    }
+    if (deltaSec > 0) {
+      existingProfile.totalDurationSec = Math.min(
+        3_600_000,
+        (existingProfile.totalDurationSec || 0) + deltaSec
+      );
+    }
+    if (input.eventType === "pageview") {
+      existingProfile.totalPageviews = (existingProfile.totalPageviews || 0) + 1;
+      if (!Array.isArray(existingProfile.pagesHistory)) existingProfile.pagesHistory = [];
+      const pIdx = existingProfile.pagesHistory.findIndex((p) => p.path === safePath);
+      if (pIdx >= 0) {
+        const updated = {
+          path: safePath,
+          count: existingProfile.pagesHistory[pIdx].count + 1,
+          lastAtLabel: bkk.timeLabel,
+        };
+        existingProfile.pagesHistory.splice(pIdx, 1);
+        existingProfile.pagesHistory.unshift(updated);
+      } else {
+        existingProfile.pagesHistory.unshift({
+          path: safePath,
+          count: 1,
+          lastAtLabel: bkk.timeLabel,
+        });
+      }
+      if (modSlug) {
+        if (!existingProfile.modsViewed) existingProfile.modsViewed = {};
+        existingProfile.modsViewed[modSlug] = (existingProfile.modsViewed[modSlug] || 0) + 1;
+      }
+    }
+  }
+
   await writeAnalyticsBlob(db);
 }
 
 export async function recordAnalyticsDownload(
   slug: string,
   mirror: "primary" | "backup",
-  sessionId?: string
+  sessionId?: string,
+  visitorTag?: string
 ): Promise<void> {
   const bkk = getBangkokParts();
   const safeSid = sessionId ? sessionId.replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 48) : "";
@@ -474,11 +602,25 @@ export async function recordAnalyticsDownload(
   if (mirror === "backup") db.days[bkk.dateKey].mirrorBackup += 1;
   else db.days[bkk.dateKey].mirrorPrimary += 1;
 
+  let resolvedTag = visitorTag || "";
   if (safeSid) {
     const sess = db.sessions.find((s) => s.sessionId === safeSid);
-    if (sess && !sess.downloadedSlugs.includes(slug)) {
-      sess.downloadedSlugs.push(slug);
+    if (sess) {
+      if (!resolvedTag) resolvedTag = sess.visitorTag;
+      if (!sess.downloadedSlugs.includes(slug)) {
+        sess.downloadedSlugs.push(slug);
+      }
     }
+  }
+
+  if (resolvedTag && db.profiles?.[resolvedTag]) {
+    const prof = db.profiles[resolvedTag];
+    if (!prof.modsDownloaded) prof.modsDownloaded = {};
+    const prev = prof.modsDownloaded[slug];
+    prof.modsDownloaded[slug] = {
+      count: (prev?.count || 0) + 1,
+      lastAtLabel: bkk.timeLabel,
+    };
   }
 
   await writeAnalyticsBlob(db);
@@ -501,10 +643,11 @@ function toRankedList(map: Record<string, number>, limit = 10): AnalyticsKeyCoun
 
 export async function getAnalyticsDashboardData(): Promise<AnalyticsDashboardData> {
   const slugs = MODS.map((m) => m.slug);
-  const [siteStats, dlCounts, blob] = await Promise.all([
+  const [siteStats, dlCounts, blob, modRequests] = await Promise.all([
     getSiteStats(slugs),
     getAllDownloadCounts(slugs),
     readAnalyticsBlob(),
+    getModRequests(),
   ]);
 
   const db = blob.db;
@@ -547,6 +690,112 @@ export async function getAnalyticsDashboardData(): Promise<AnalyticsDashboardDat
     ...s,
     isOwnDevice: Boolean(s.isOwnDevice || adminTagSet.has(s.visitorTag)),
   }));
+
+  // Map mod requests submitted by each anonymous visitorTag
+  const requestsByTag = new Map<string, VisitorModRequestRef[]>();
+  for (const r of modRequests) {
+    if (!r.submitterTag) continue;
+    const list = requestsByTag.get(r.submitterTag) || [];
+    list.push({
+      id: r.id,
+      gameName: r.gameName,
+      status: r.status,
+      votes: r.votes || 0,
+      createdAt: r.createdAt,
+    });
+    requestsByTag.set(r.submitterTag, list);
+  }
+
+  // Merge stored profiles + backfill any recentSessions not yet in profiles
+  const nowMs = Date.now();
+  const mergedProfiles = new Map<string, StoredVisitorProfile>();
+  if (db.profiles && typeof db.profiles === "object") {
+    for (const [tag, prof] of Object.entries(db.profiles)) {
+      mergedProfiles.set(tag, prof);
+    }
+  }
+  for (const s of recentSessions) {
+    if (!mergedProfiles.has(s.visitorTag)) {
+      const modsViewed: Record<string, number> = {};
+      for (const sl of s.modSlugsVisited || []) modsViewed[sl] = 1;
+      const modsDownloaded: Record<string, { count: number; lastAtLabel: string }> = {};
+      for (const sl of s.downloadedSlugs || []) {
+        modsDownloaded[sl] = { count: 1, lastAtLabel: s.startedAtLabel };
+      }
+      mergedProfiles.set(s.visitorTag, {
+        visitorTag: s.visitorTag,
+        activeState: nowMs - Date.parse(s.lastSeenIso) <= 180_000 ? "online" : "away",
+        currentPath: s.lastPath || "/",
+        firstSeenIso: s.startedAtIso,
+        firstSeenLabel: s.startedAtLabel,
+        lastSeenIso: s.lastSeenIso,
+        lastSeenLabel: s.startedAtLabel,
+        totalSessions: 1,
+        totalPageviews: s.pageviews || 1,
+        totalDurationSec: s.durationSec || 0,
+        visitDays: [s.startedAtIso.slice(0, 10)],
+        device: s.device,
+        os: s.os,
+        browser: s.browser,
+        country: s.country,
+        referrers: [s.referrer],
+        pagesHistory: [{ path: s.lastPath || "/", count: s.pageviews || 1, lastAtLabel: s.startedAtLabel }],
+        modsViewed,
+        modsDownloaded,
+      });
+    }
+  }
+
+  const visitorProfiles: AnonymousVisitorProfile[] = Array.from(mergedProfiles.values())
+    .map((p) => {
+      const lastSeenMs = Date.parse(p.lastSeenIso || "");
+      const isOnline =
+        p.activeState === "online" &&
+        Number.isFinite(lastSeenMs) &&
+        nowMs - lastSeenMs <= 210_000;
+      const modsViewed = Object.entries(p.modsViewed || {})
+        .map(([slug, count]) => ({ slug, count }))
+        .sort((a, b) => b.count - a.count);
+      const modsDownloaded = Object.entries(p.modsDownloaded || {})
+        .map(([slug, info]) => ({
+          slug,
+          count: info?.count || 1,
+          lastAtLabel: info?.lastAtLabel || p.lastSeenLabel,
+        }))
+        .sort((a, b) => b.count - a.count);
+
+      return {
+        visitorTag: p.visitorTag,
+        isOwnDevice: adminTagSet.has(p.visitorTag),
+        isOnline,
+        activeState: isOnline ? "online" : "away",
+        currentPath: p.currentPath || "/",
+        firstSeenIso: p.firstSeenIso,
+        firstSeenLabel: p.firstSeenLabel,
+        lastSeenIso: p.lastSeenIso,
+        lastSeenLabel: p.lastSeenLabel,
+        totalSessions: Math.max(1, p.totalSessions || 1),
+        totalPageviews: Math.max(1, p.totalPageviews || 1),
+        totalDurationSec: Math.max(0, p.totalDurationSec || 0),
+        visitDaysCount: Math.max(1, Array.isArray(p.visitDays) ? p.visitDays.length : 1),
+        device: p.device || "Desktop",
+        os: p.os || "Other",
+        browser: p.browser || "Other",
+        country: p.country || "TH",
+        referrers: Array.isArray(p.referrers) ? p.referrers : [],
+        pagesHistory: Array.isArray(p.pagesHistory) ? p.pagesHistory : [],
+        modsViewed,
+        modsDownloaded,
+        requestsSubmitted: requestsByTag.get(p.visitorTag) || [],
+      } satisfies AnonymousVisitorProfile;
+    })
+    .sort((a, b) => {
+      if (a.isOnline !== b.isOnline) return a.isOnline ? -1 : 1;
+      return (b.lastSeenIso || "").localeCompare(a.lastSeenIso || "");
+    })
+    .slice(0, 100);
+
+  const onlineProfiles = visitorProfiles.filter((p) => p.isOnline);
 
   const hourly = Array.from({ length: 24 }, (_, hour) => ({
     hour,
@@ -654,6 +903,8 @@ export async function getAnalyticsDashboardData(): Promise<AnalyticsDashboardDat
     countries: toRankedList(db.countries, 10),
     durationBuckets,
     recentSessions,
+    onlineProfiles,
+    visitorProfiles,
     adminTags,
   };
 }

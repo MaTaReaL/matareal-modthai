@@ -115,12 +115,21 @@ export function SiteAnalyticsTracker() {
       }
     };
 
+    // Lightweight 90s visible-only heartbeat so Admin Live Online Now stays accurate
+    const interval = window.setInterval(() => {
+      if (!document.hidden) {
+        flushVisibleDelta("heartbeat", false);
+      }
+    }, 90_000);
+
     const onVisibilityChange = () => {
       if (document.hidden) {
         flushVisibleDelta("leave", true);
         visibleSinceRef.current = 0;
       } else {
         visibleSinceRef.current = Date.now();
+        // Immediately mark back online when returning to our tab
+        sendEvent("heartbeat", currentPathRef.current, 0, false);
       }
     };
 
@@ -133,6 +142,7 @@ export function SiteAnalyticsTracker() {
     window.addEventListener("pagehide", onPageHide);
 
     return () => {
+      window.clearInterval(interval);
       document.removeEventListener("visibilitychange", onVisibilityChange);
       window.removeEventListener("pagehide", onPageHide);
     };

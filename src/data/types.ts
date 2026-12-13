@@ -319,6 +319,39 @@ export interface AnalyticsKeyCount {
   percent: number;
 }
 
+export interface VisitorModRequestRef {
+  id: string;
+  gameName: string;
+  status: ModRequestStatus;
+  votes: number;
+  createdAt: string;
+}
+
+export interface AnonymousVisitorProfile {
+  visitorTag: string;
+  isOwnDevice?: boolean;
+  isOnline: boolean;
+  activeState: "online" | "away";
+  currentPath: string;
+  firstSeenIso: string;
+  firstSeenLabel: string;
+  lastSeenIso: string;
+  lastSeenLabel: string;
+  totalSessions: number;
+  totalPageviews: number;
+  totalDurationSec: number;
+  visitDaysCount: number;
+  device: "Desktop" | "Mobile" | "Tablet";
+  os: string;
+  browser: string;
+  country: string;
+  referrers: string[];
+  pagesHistory: { path: string; count: number; lastAtLabel: string }[];
+  modsViewed: { slug: string; count: number }[];
+  modsDownloaded: { slug: string; count: number; lastAtLabel: string }[];
+  requestsSubmitted: VisitorModRequestRef[];
+}
+
 export interface AnalyticsDashboardData {
   generatedAtIso: string;
   storageMode: "neon-postgres" | "upstash-redis" | "local-json";
@@ -356,5 +389,7 @@ export interface AnalyticsDashboardData {
   countries: AnalyticsKeyCount[];
   durationBuckets: AnalyticsKeyCount[];
   recentSessions: AnalyticsSessionLog[];
+  onlineProfiles: AnonymousVisitorProfile[];
+  visitorProfiles: AnonymousVisitorProfile[];
   adminTags: string[];
 }

@@ -16,7 +16,9 @@ import {
   Globe2,
   HardDriveDownload,
   Laptop,
+  MessageSquarePlus,
   Monitor,
+  Radio,
   RefreshCw,
   ShieldCheck,
   Smartphone,
@@ -25,7 +27,16 @@ import {
   UserCheck,
   Users,
 } from "lucide-react";
-import type { AnalyticsDashboardData, AnalyticsKeyCount } from "@/data/types";
+import type {
+  AnalyticsDashboardData,
+  AnalyticsKeyCount,
+  AnonymousVisitorProfile,
+} from "@/data/types";
+import {
+  getVisitorAvatarGradient,
+  getVisitorFrequencyLabel,
+  VisitorProfileModal,
+} from "./VisitorProfileModal";
 
 interface AdminAnalyticsPanelProps {
   initialData: AnalyticsDashboardData;
@@ -147,11 +158,32 @@ export function AdminAnalyticsPanel({
   const [rangeDays, setRangeDays] = useState<7 | 14 | 30>(14);
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
   const [refreshing, setRefreshing] = useState(false);
+  const [autoLiveRefresh, setAutoLiveRefresh] = useState(true);
   const [myDeviceTag, setMyDeviceTag] = useState<string | null>(null);
   const [togglingTag, setTogglingTag] = useState<string | null>(null);
+  const [selectedProfileTag, setSelectedProfileTag] = useState<string | null>(null);
+  const [hideOwnOnline, setHideOwnOnline] = useState(false);
+  const [profileFilter, setProfileFilter] = useState<
+    "all" | "others" | "returning" | "downloaders" | "requesters"
+  >("all");
   const [sessionFilter, setSessionFilter] = useState<
     "all" | "others" | "own" | "downloads" | "mods"
   >("all");
+
+  // Auto-refresh live online & analytics every 15s while tab is visible
+  useEffect(() => {
+    if (!autoLiveRefresh) return;
+    const id = window.setInterval(() => {
+      if (document.hidden) return;
+      fetch("/api/admin/analytics", { cache: "no-store" })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((next: AnalyticsDashboardData | null) => {
+          if (next) setData(next);
+        })
+        .catch(() => {});
+    }, 15_000);
+    return () => window.clearInterval(id);
+  }, [autoLiveRefresh]);
 
   // Automatically remember the current admin browser as "เครื่องเราเอง"
   useEffect(() => {
@@ -172,6 +204,14 @@ export function AdminAnalyticsPanel({
           recentSessions: prev.recentSessions.map((s) => ({
             ...s,
             isOwnDevice: Boolean(s.isOwnDevice || tagSet.has(s.visitorTag)),
+          })),
+          onlineProfiles: (prev.onlineProfiles || []).map((p) => ({
+            ...p,
+            isOwnDevice: Boolean(p.isOwnDevice || tagSet.has(p.visitorTag)),
+          })),
+          visitorProfiles: (prev.visitorProfiles || []).map((p) => ({
+            ...p,
+            isOwnDevice: Boolean(p.isOwnDevice || tagSet.has(p.visitorTag)),
           })),
         }));
       })
@@ -196,6 +236,12 @@ export function AdminAnalyticsPanel({
         recentSessions: prev.recentSessions.map((s) =>
           s.visitorTag === visitorTag ? { ...s, isOwnDevice: nextOwn } : s
         ),
+        onlineProfiles: (prev.onlineProfiles || []).map((p) =>
+          p.visitorTag === visitorTag ? { ...p, isOwnDevice: nextOwn } : p
+        ),
+        visitorProfiles: (prev.visitorProfiles || []).map((p) =>
+          p.visitorTag === visitorTag ? { ...p, isOwnDevice: nextOwn } : p
+        ),
       };
     });
 
@@ -215,6 +261,14 @@ export function AdminAnalyticsPanel({
           recentSessions: prev.recentSessions.map((s) => ({
             ...s,
             isOwnDevice: tagSet.has(s.visitorTag),
+          })),
+          onlineProfiles: (prev.onlineProfiles || []).map((p) => ({
+            ...p,
+            isOwnDevice: tagSet.has(p.visitorTag),
+          })),
+          visitorProfiles: (prev.visitorProfiles || []).map((p) => ({
+            ...p,
+            isOwnDevice: tagSet.has(p.visitorTag),
           })),
         }));
       }
@@ -260,6 +314,35 @@ export function AdminAnalyticsPanel({
     () => Math.max(1, ...data.topMods.map((m) => Math.max(m.views, m.downloads))),
     [data.topMods]
   );
+
+  const visibleOnlineProfiles = useMemo(() => {
+    const list = data.onlineProfiles || [];
+    return hideOwnOnline ? list.filter((p) => !p.isOwnDevice) : list;
+  }, [data.onlineProfiles, hideOwnOnline]);
+
+  const filteredVisitorProfiles = useMemo(() => {
+    const list = data.visitorProfiles || [];
+    if (profileFilter === "others") return list.filter((p) => !p.isOwnDevice);
+    if (profileFilter === "returning") {
+      return list.filter((p) => p.totalSessions >= 2 || p.visitDaysCount >= 2);
+    }
+    if (profileFilter === "downloaders") {
+      return list.filter((p) => p.modsDownloaded.length > 0);
+    }
+    if (profileFilter === "requesters") {
+      return list.filter((p) => p.requestsSubmitted.length > 0);
+    }
+    return list;
+  }, [data.visitorProfiles, profileFilter]);
+
+  const selectedProfile: AnonymousVisitorProfile | null = useMemo(() => {
+    if (!selectedProfileTag) return null;
+    return (
+      (data.visitorProfiles || []).find((p) => p.visitorTag === selectedProfileTag) ||
+      (data.onlineProfiles || []).find((p) => p.visitorTag === selectedProfileTag) ||
+      null
+    );
+  }, [data.visitorProfiles, data.onlineProfiles, selectedProfileTag]);
 
   const filteredSessions = useMemo(() => {
     if (sessionFilter === "others") {
@@ -497,6 +580,125 @@ export function AdminAnalyticsPanel({
             {data.summary.mirrorBackupCount}
           </div>
         </div>
+      </div>
+
+      {/* Live Online Now — Real-Time Anonymous Visitor Cards */}
+      <div className="glass-panel rounded-2xl p-5 sm:p-6 border border-emerald-400/30 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="font-display text-base font-bold text-white inline-flex items-center gap-2">
+              <Radio className="w-4 h-4 text-emerald-400 animate-pulse" />
+              กำลังออนไลน์อยู่ตอนนี้ ({visibleOnlineProfiles.length} โปรไฟล์สด)
+            </h2>
+            <p className="text-xs text-[#9c94a6] mt-0.5">
+              กดที่การ์ดผู้เข้าชมเพื่อดูโปรไฟล์เชิงลึก (ความถี่การเข้าเว็บ, หน้าที่เปิด, เกมที่โหลด, คำขอเกม, เบราว์เซอร์)
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setHideOwnOnline((v) => !v)}
+              className={`px-3 py-1.5 rounded-xl text-[11px] font-bold border transition cursor-pointer ${
+                hideOwnOnline
+                  ? "bg-amber-400/20 border-amber-300/50 text-amber-200"
+                  : "bg-white/[0.05] border-white/12 text-[#cbc5d0] hover:text-white"
+              }`}
+            >
+              {hideOwnOnline ? "กำลังซ่อนเครื่องเรา" : "ซ่อนเครื่องเรา"}
+            </button>
+            <button
+              type="button"
+              onClick={() => setAutoLiveRefresh((v) => !v)}
+              className={`px-3 py-1.5 rounded-xl text-[11px] font-bold border transition cursor-pointer ${
+                autoLiveRefresh
+                  ? "bg-emerald-500/20 border-emerald-400/45 text-emerald-200"
+                  : "bg-white/[0.05] border-white/12 text-[#9c94a6]"
+              }`}
+            >
+              {autoLiveRefresh ? "สดทุก 15 วิ: เปิด" : "สดทุก 15 วิ: ปิด"}
+            </button>
+          </div>
+        </div>
+
+        {visibleOnlineProfiles.length === 0 ? (
+          <div className="text-xs text-[#8a8293] py-6 text-center rounded-xl bg-white/[0.02] border border-dashed border-white/10">
+            ยังไม่มีผู้เข้าชมเปิดหน้าเว็บอยู่ในช่วง 3 นาทีนี้ (ผู้เข้าชมจะปรากฏทันทีที่เปิดหน้าเว็บ)
+          </div>
+        ) : (
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {visibleOnlineProfiles.map((p) => {
+              const grad = getVisitorAvatarGradient(p.visitorTag);
+              const freq = getVisitorFrequencyLabel(p);
+              const dlCount = p.modsDownloaded.reduce((s, m) => s + m.count, 0);
+              return (
+                <button
+                  key={p.visitorTag}
+                  type="button"
+                  onClick={() => setSelectedProfileTag(p.visitorTag)}
+                  className={`text-left rounded-2xl p-3.5 border transition hover:scale-[1.01] cursor-pointer space-y-2.5 ${
+                    p.isOwnDevice
+                      ? "bg-amber-400/[0.08] border-amber-300/40 hover:border-amber-300/75"
+                      : "bg-white/[0.035] border-emerald-400/25 hover:border-[#ff4d8d]/60 hover:bg-white/[0.055]"
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <div className="relative shrink-0">
+                        <div
+                          className={`w-9 h-9 rounded-xl bg-gradient-to-br ${grad} flex items-center justify-center font-mono font-bold text-white text-xs`}
+                        >
+                          {p.visitorTag.replace(/^USR-/, "").slice(0, 2)}
+                        </div>
+                        <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-[#110d17] animate-pulse" />
+                      </div>
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-1.5">
+                          <span className="font-mono text-xs font-bold text-white truncate">
+                            {p.visitorTag}
+                          </span>
+                          {p.isOwnDevice && (
+                            <Crown className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+                          )}
+                        </div>
+                        <div className="text-[10px] text-[#9c94a6] truncate">
+                          {p.os} · {p.browser} · {p.country}
+                        </div>
+                      </div>
+                    </div>
+                    <span className="text-[10px] font-bold text-[#ff8cb6] shrink-0">
+                      ดูโปรไฟล์ →
+                    </span>
+                  </div>
+
+                  <div className="px-2.5 py-1.5 rounded-lg bg-black/25 border border-white/[0.06] font-mono text-[11px] text-[#d5cedc] truncate">
+                    กำลังดู: <span className="text-white">{p.currentPath}</span>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-1.5 text-[10px]">
+                    <span className={`px-1.5 py-0.5 rounded border font-bold ${freq.tone}`}>
+                      เข้า {p.totalSessions} ครั้ง
+                    </span>
+                    <span className="px-1.5 py-0.5 rounded bg-white/[0.06] text-[#cbc5d0]">
+                      {formatDuration(p.totalDurationSec)}
+                    </span>
+                    {dlCount > 0 && (
+                      <span className="px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-200 font-bold">
+                        โหลด {dlCount}
+                      </span>
+                    )}
+                    {p.requestsSubmitted.length > 0 && (
+                      <span className="px-1.5 py-0.5 rounded bg-[#ff4d8d]/20 text-[#ff9ac0] font-bold inline-flex items-center gap-0.5">
+                        <MessageSquarePlus className="w-2.5 h-2.5" />
+                        ขอเกม {p.requestsSubmitted.length}
+                      </span>
+                    )}
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        )}
       </div>
 
       {/* Main Chart: Daily Visits & Downloads Trend (Interactive SVG Area Chart) */}
@@ -953,6 +1155,113 @@ export function AdminAnalyticsPanel({
         </div>
       </div>
 
+      {/* Anonymous Visitor Profiles Directory (Click any card for deep insights) */}
+      <div className="glass-panel rounded-2xl p-5 sm:p-6 border border-white/12 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 className="font-display text-base font-bold text-white inline-flex items-center gap-2">
+              <Users className="w-4 h-4 text-[#ff77a9]" />
+              โปรไฟล์ผู้เข้าชมแบบไม่ระบุตัวตน ({filteredVisitorProfiles.length} เครื่อง)
+            </h3>
+            <p className="text-xs text-[#9c94a6] mt-0.5">
+              รวมประวัติสะสมแยกตามเครื่อง (`USR-xxxx`) กดดูได้ว่าเครื่องนี้เข้าบ่อยแค่ไหน เปิดหน้าอะไร เคยส่งคำขอเกมมั้ย
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-1.5 bg-white/[0.04] p-1 rounded-xl border border-white/10">
+            {(
+              [
+                ["all", "ทั้งหมด"],
+                ["others", "ไม่รวมเครื่องเรา"],
+                ["returning", "ขาประจำ (2+ ครั้ง)"],
+                ["downloaders", "เคยโหลดม็อด"],
+                ["requesters", "เคยเสนอเกม"],
+              ] as const
+            ).map(([id, label]) => (
+              <button
+                key={id}
+                type="button"
+                onClick={() => setProfileFilter(id)}
+                className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer ${
+                  profileFilter === id
+                    ? "bg-[#ff4d8d] text-white"
+                    : "text-[#b6aec0] hover:text-white"
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {filteredVisitorProfiles.length === 0 ? (
+          <div className="text-xs text-[#8a8293] py-6 text-center">
+            ยังไม่มีโปรไฟล์ผู้เข้าชมในหมวดนี้
+          </div>
+        ) : (
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5 max-h-[360px] overflow-y-auto pr-1">
+            {filteredVisitorProfiles.slice(0, 30).map((p) => {
+              const grad = getVisitorAvatarGradient(p.visitorTag);
+              const dlCount = p.modsDownloaded.reduce((s, m) => s + m.count, 0);
+              return (
+                <button
+                  key={p.visitorTag}
+                  type="button"
+                  onClick={() => setSelectedProfileTag(p.visitorTag)}
+                  className={`text-left rounded-xl p-3 border transition cursor-pointer flex items-center justify-between gap-2.5 ${
+                    p.isOwnDevice
+                      ? "bg-amber-400/[0.06] border-amber-300/35 hover:border-amber-300/70"
+                      : "bg-white/[0.03] border-white/10 hover:border-[#ff4d8d]/55 hover:bg-white/[0.055]"
+                  }`}
+                >
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <div className="relative shrink-0">
+                      <div
+                        className={`w-8 h-8 rounded-lg bg-gradient-to-br ${grad} flex items-center justify-center font-mono font-bold text-white text-[11px]`}
+                      >
+                        {p.visitorTag.replace(/^USR-/, "").slice(0, 2)}
+                      </div>
+                      {p.isOnline && (
+                        <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-[#110d17]" />
+                      )}
+                    </div>
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-1.5">
+                        <span className="font-mono text-xs font-bold text-white truncate">
+                          {p.visitorTag}
+                        </span>
+                        {p.isOwnDevice && (
+                          <Crown className="w-3 h-3 text-amber-300 shrink-0" />
+                        )}
+                      </div>
+                      <div className="text-[10px] text-[#9c94a6] truncate">
+                        เข้า {p.totalSessions} ครั้ง ({p.visitDaysCount} วัน) · {p.browser}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="text-right shrink-0 space-y-0.5">
+                    <div className="text-[10px] font-mono text-[#cbc5d0]">{p.lastSeenLabel}</div>
+                    <div className="flex items-center justify-end gap-1 text-[9px]">
+                      {dlCount > 0 && (
+                        <span className="px-1.5 py-0.2 rounded bg-sky-500/20 text-sky-200 font-bold">
+                          โหลด {dlCount}
+                        </span>
+                      )}
+                      {p.requestsSubmitted.length > 0 && (
+                        <span className="px-1.5 py-0.2 rounded bg-[#ff4d8d]/20 text-[#ff9ac0] font-bold">
+                          ขอ {p.requestsSubmitted.length}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        )}
+      </div>
+
       {/* Recent Anonymous Visitor Activity Feed */}
       <div className="glass-panel rounded-2xl p-5 sm:p-6 border border-white/12 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -1034,7 +1343,14 @@ export function AdminAnalyticsPanel({
                     >
                       <td className="py-2.5 pr-3 pl-2">
                         <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="font-mono font-bold text-white">{s.visitorTag}</span>
+                          <button
+                            type="button"
+                            onClick={() => setSelectedProfileTag(s.visitorTag)}
+                            title="คลิกดูโปรไฟล์เชิงลึกของเครื่องนี้"
+                            className="font-mono font-bold text-white hover:text-[#ff77a9] underline decoration-white/25 hover:decoration-[#ff77a9] cursor-pointer transition"
+                          >
+                            {s.visitorTag}
+                          </button>
                           {isOwn && (
                             <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-amber-400/20 border border-amber-300/45 text-amber-200 text-[9px] font-bold">
                               <Crown className="w-2.5 h-2.5" />
@@ -1143,6 +1459,15 @@ export function AdminAnalyticsPanel({
           </div>
         )}
       </div>
+
+      {/* Deep Anonymous Visitor Profile Modal */}
+      <VisitorProfileModal
+        profile={selectedProfile}
+        isThisBrowser={Boolean(myDeviceTag && selectedProfile?.visitorTag === myDeviceTag)}
+        togglingOwn={Boolean(selectedProfile && togglingTag === selectedProfile.visitorTag)}
+        onToggleOwn={handleToggleOwnDevice}
+        onClose={() => setSelectedProfileTag(null)}
+      />
     </div>
   );
 }
