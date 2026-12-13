@@ -115,12 +115,12 @@ export function SiteAnalyticsTracker() {
       }
     };
 
-    // Lightweight 90s visible-only heartbeat so Admin Live Online Now stays accurate
+    // Real-time 25s visible-only heartbeat so Admin Live Online Now reflects visitors immediately
     const interval = window.setInterval(() => {
       if (!document.hidden) {
         flushVisibleDelta("heartbeat", false);
       }
-    }, 90_000);
+    }, 25_000);
 
     const onVisibilityChange = () => {
       if (document.hidden) {

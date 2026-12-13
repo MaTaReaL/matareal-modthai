@@ -513,6 +513,10 @@ export async function recordAnalyticsEvent(input: CollectEventInput): Promise<vo
       modsDownloaded: {},
     };
   } else {
+    const lastSeenMs = Date.parse(existingProfile.lastSeenIso || "");
+    const returnedAfterGap =
+      Number.isFinite(lastSeenMs) && Date.now() - lastSeenMs > 20 * 60 * 1000;
+
     existingProfile.activeState = input.eventType === "leave" ? "away" : "online";
     existingProfile.currentPath = safePath;
     existingProfile.lastSeenIso = nowIso;
@@ -525,7 +529,7 @@ export async function recordAnalyticsEvent(input: CollectEventInput): Promise<vo
       existingProfile.browser = browser;
     }
     existingProfile.country = country;
-    if (existingIdx === -1) {
+    if (existingIdx === -1 || returnedAfterGap) {
       existingProfile.totalSessions = (existingProfile.totalSessions || 0) + 1;
     }
     if (!Array.isArray(existingProfile.visitDays)) existingProfile.visitDays = [];
@@ -926,4 +930,60 @@ export async function setAdminDeviceTag(
 
   const saved = await writeAnalyticsBlob(db);
   return { ok: saved, adminTags: db.adminTags };
+}
+
+/** Keep Live Online Now profiles synced when /api/presence pings from any open tab */
+export async function touchVisitorOnlineFromPresence(input: {
+  visitorTag: string;
+  isOwnDevice?: boolean;
+  userAgent: string;
+  country: string;
+  browserHint?: string;
+}): Promise<void> {
+  const { ok, db } = await readAnalyticsBlob();
+  if (!ok) return;
+
+  const bkk = getBangkokParts();
+  const nowIso = new Date().toISOString();
+  const parsedUa = parseUserAgent(input.userAgent);
+  const browser = input.browserHint || parsedUa.browser;
+
+  if (input.isOwnDevice && !db.adminTags.includes(input.visitorTag)) {
+    db.adminTags.push(input.visitorTag);
+  }
+  if (!db.profiles || typeof db.profiles !== "object") {
+    db.profiles = {};
+  }
+
+  const existing = db.profiles[input.visitorTag];
+  if (!existing) {
+    db.profiles[input.visitorTag] = {
+      visitorTag: input.visitorTag,
+      activeState: "online",
+      currentPath: "/",
+      firstSeenIso: nowIso,
+      firstSeenLabel: bkk.timeLabel,
+      lastSeenIso: nowIso,
+      lastSeenLabel: bkk.timeLabel,
+      totalSessions: 1,
+      totalPageviews: 1,
+      totalDurationSec: 0,
+      visitDays: [bkk.dateKey],
+      device: parsedUa.device,
+      os: parsedUa.os,
+      browser,
+      country: (input.country || "TH").toUpperCase().slice(0, 8),
+      referrers: ["เข้าตรง (Direct)"],
+      pagesHistory: [{ path: "/", count: 1, lastAtLabel: bkk.timeLabel }],
+      modsViewed: {},
+      modsDownloaded: {},
+    };
+  } else {
+    existing.activeState = "online";
+    existing.lastSeenIso = nowIso;
+    existing.lastSeenLabel = bkk.timeLabel;
+    if (input.browserHint) existing.browser = input.browserHint;
+  }
+
+  await writeAnalyticsBlob(db);
 }

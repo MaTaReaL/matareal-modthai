@@ -159,6 +159,13 @@ export function AdminAnalyticsPanel({
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
   const [refreshing, setRefreshing] = useState(false);
   const [autoLiveRefresh, setAutoLiveRefresh] = useState(true);
+  const [lastSyncedAt, setLastSyncedAt] = useState<string>(() =>
+    new Date(initialData.generatedAtIso).toLocaleTimeString("th-TH", {
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+    })
+  );
   const [myDeviceTag, setMyDeviceTag] = useState<string | null>(null);
   const [togglingTag, setTogglingTag] = useState<string | null>(null);
   const [selectedProfileTag, setSelectedProfileTag] = useState<string | null>(null);
@@ -170,7 +177,7 @@ export function AdminAnalyticsPanel({
     "all" | "others" | "own" | "downloads" | "mods"
   >("all");
 
-  // Auto-refresh live online & analytics every 15s while tab is visible
+  // Real-time 5-second auto-refresh while admin tab is visible
   useEffect(() => {
     if (!autoLiveRefresh) return;
     const id = window.setInterval(() => {
@@ -178,10 +185,19 @@ export function AdminAnalyticsPanel({
       fetch("/api/admin/analytics", { cache: "no-store" })
         .then((r) => (r.ok ? r.json() : null))
         .then((next: AnalyticsDashboardData | null) => {
-          if (next) setData(next);
+          if (next) {
+            setData(next);
+            setLastSyncedAt(
+              new Date().toLocaleTimeString("th-TH", {
+                hour: "2-digit",
+                minute: "2-digit",
+                second: "2-digit",
+              })
+            );
+          }
         })
         .catch(() => {});
-    }, 15_000);
+    }, 5_000);
     return () => window.clearInterval(id);
   }, [autoLiveRefresh]);
 
@@ -284,6 +300,13 @@ export function AdminAnalyticsPanel({
       if (res.ok) {
         const next = (await res.json()) as AnalyticsDashboardData;
         setData(next);
+        setLastSyncedAt(
+          new Date().toLocaleTimeString("th-TH", {
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+          })
+        );
       }
     } finally {
       setRefreshing(false);
@@ -589,9 +612,12 @@ export function AdminAnalyticsPanel({
             <h2 className="font-display text-base font-bold text-white inline-flex items-center gap-2">
               <Radio className="w-4 h-4 text-emerald-400 animate-pulse" />
               กำลังออนไลน์อยู่ตอนนี้ ({visibleOnlineProfiles.length} โปรไฟล์สด)
+              <span className="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-200 text-[10px] font-mono font-semibold">
+                LIVE · {lastSyncedAt}
+              </span>
             </h2>
             <p className="text-xs text-[#9c94a6] mt-0.5">
-              กดที่การ์ดผู้เข้าชมเพื่อดูโปรไฟล์เชิงลึก (ความถี่การเข้าเว็บ, หน้าที่เปิด, เกมที่โหลด, คำขอเกม, เบราว์เซอร์)
+              อัปเดตสดอัตโนมัติทุก 5 วินาที · กดที่การ์ดเพื่อดูประวัติเชิงลึก (หน้าใหม่/ขาประจำ, หน้าที่เปิด, เกมที่โหลด, คำขอเกม)
             </p>
           </div>
 
@@ -616,7 +642,7 @@ export function AdminAnalyticsPanel({
                   : "bg-white/[0.05] border-white/12 text-[#9c94a6]"
               }`}
             >
-              {autoLiveRefresh ? "สดทุก 15 วิ: เปิด" : "สดทุก 15 วิ: ปิด"}
+              {autoLiveRefresh ? "เรียลไทม์ทุก 5 วิ: เปิด" : "เรียลไทม์ทุก 5 วิ: ปิด"}
             </button>
           </div>
         </div>
@@ -676,8 +702,12 @@ export function AdminAnalyticsPanel({
                   </div>
 
                   <div className="flex flex-wrap items-center gap-1.5 text-[10px]">
-                    <span className={`px-1.5 py-0.5 rounded border font-bold ${freq.tone}`}>
-                      เข้า {p.totalSessions} ครั้ง
+                    <span className={`px-2 py-0.5 rounded-md border font-bold ${freq.tone}`}>
+                      {p.totalSessions <= 1
+                        ? "✨ หน้าใหม่ · ครั้งที่ 1"
+                        : p.totalSessions >= 5
+                          ? `🔥 ขาประจำ · มาแล้ว ${p.totalSessions} ครั้ง`
+                          : `⚡ เคยมาแล้ว ${p.totalSessions} ครั้ง`}
                     </span>
                     <span className="px-1.5 py-0.5 rounded bg-white/[0.06] text-[#cbc5d0]">
                       {formatDuration(p.totalDurationSec)}
@@ -1164,7 +1194,7 @@ export function AdminAnalyticsPanel({
               โปรไฟล์ผู้เข้าชมแบบไม่ระบุตัวตน ({filteredVisitorProfiles.length} เครื่อง)
             </h3>
             <p className="text-xs text-[#9c94a6] mt-0.5">
-              รวมประวัติสะสมแยกตามเครื่อง (`USR-xxxx`) กดดูได้ว่าเครื่องนี้เข้าบ่อยแค่ไหน เปิดหน้าอะไร เคยส่งคำขอเกมมั้ย
+              รวมประวัติสะสมแยกตามเครื่อง (<code className="font-mono text-[#d5cedc]">USR-xxxx</code>) กดดูได้ว่าเครื่องนี้เข้าบ่อยแค่ไหน เปิดหน้าอะไร เคยส่งคำขอเกมมั้ย
             </p>
           </div>
 
@@ -1199,61 +1229,77 @@ export function AdminAnalyticsPanel({
             ยังไม่มีโปรไฟล์ผู้เข้าชมในหมวดนี้
           </div>
         ) : (
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5 max-h-[360px] overflow-y-auto pr-1">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5 max-h-[380px] overflow-y-auto pr-1">
             {filteredVisitorProfiles.slice(0, 30).map((p) => {
               const grad = getVisitorAvatarGradient(p.visitorTag);
+              const freq = getVisitorFrequencyLabel(p);
               const dlCount = p.modsDownloaded.reduce((s, m) => s + m.count, 0);
               return (
                 <button
                   key={p.visitorTag}
                   type="button"
                   onClick={() => setSelectedProfileTag(p.visitorTag)}
-                  className={`text-left rounded-xl p-3 border transition cursor-pointer flex items-center justify-between gap-2.5 ${
+                  className={`text-left rounded-xl p-3 border transition cursor-pointer space-y-2 ${
                     p.isOwnDevice
                       ? "bg-amber-400/[0.06] border-amber-300/35 hover:border-amber-300/70"
                       : "bg-white/[0.03] border-white/10 hover:border-[#ff4d8d]/55 hover:bg-white/[0.055]"
                   }`}
                 >
-                  <div className="flex items-center gap-2.5 min-w-0">
-                    <div className="relative shrink-0">
-                      <div
-                        className={`w-8 h-8 rounded-lg bg-gradient-to-br ${grad} flex items-center justify-center font-mono font-bold text-white text-[11px]`}
-                      >
-                        {p.visitorTag.replace(/^USR-/, "").slice(0, 2)}
-                      </div>
-                      {p.isOnline && (
-                        <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-[#110d17]" />
-                      )}
-                    </div>
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-1.5">
-                        <span className="font-mono text-xs font-bold text-white truncate">
-                          {p.visitorTag}
-                        </span>
-                        {p.isOwnDevice && (
-                          <Crown className="w-3 h-3 text-amber-300 shrink-0" />
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <div className="relative shrink-0">
+                        <div
+                          className={`w-8 h-8 rounded-lg bg-gradient-to-br ${grad} flex items-center justify-center font-mono font-bold text-white text-[11px]`}
+                        >
+                          {p.visitorTag.replace(/^USR-/, "").slice(0, 2)}
+                        </div>
+                        {p.isOnline && (
+                          <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-[#110d17] animate-pulse" />
                         )}
                       </div>
-                      <div className="text-[10px] text-[#9c94a6] truncate">
-                        เข้า {p.totalSessions} ครั้ง ({p.visitDaysCount} วัน) · {p.browser}
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-1.5">
+                          <span className="font-mono text-xs font-bold text-white truncate">
+                            {p.visitorTag}
+                          </span>
+                          {p.isOwnDevice && (
+                            <Crown className="w-3 h-3 text-amber-300 shrink-0" />
+                          )}
+                          {p.isOnline && (
+                            <span className="px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-300 text-[9px] font-bold">
+                              ออนไลน์
+                            </span>
+                          )}
+                        </div>
+                        <div className="text-[10px] text-[#9c94a6] truncate">
+                          {p.os} · {p.browser} · {p.country}
+                        </div>
                       </div>
+                    </div>
+
+                    <div className="text-[10px] font-mono text-[#9c94a6] shrink-0">
+                      {p.lastSeenLabel}
                     </div>
                   </div>
 
-                  <div className="text-right shrink-0 space-y-0.5">
-                    <div className="text-[10px] font-mono text-[#cbc5d0]">{p.lastSeenLabel}</div>
-                    <div className="flex items-center justify-end gap-1 text-[9px]">
-                      {dlCount > 0 && (
-                        <span className="px-1.5 py-0.2 rounded bg-sky-500/20 text-sky-200 font-bold">
-                          โหลด {dlCount}
-                        </span>
-                      )}
-                      {p.requestsSubmitted.length > 0 && (
-                        <span className="px-1.5 py-0.2 rounded bg-[#ff4d8d]/20 text-[#ff9ac0] font-bold">
-                          ขอ {p.requestsSubmitted.length}
-                        </span>
-                      )}
-                    </div>
+                  <div className="flex flex-wrap items-center gap-1.5 text-[10px]">
+                    <span className={`px-2 py-0.5 rounded-md border font-bold ${freq.tone}`}>
+                      {p.totalSessions <= 1
+                        ? "✨ หน้าใหม่ · 1 ครั้ง"
+                        : p.totalSessions >= 5
+                          ? `🔥 ขาประจำ · ${p.totalSessions} ครั้ง (${p.visitDaysCount} วัน)`
+                          : `⚡ เคยมาแล้ว ${p.totalSessions} ครั้ง`}
+                    </span>
+                    {dlCount > 0 && (
+                      <span className="px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-200 font-bold">
+                        โหลด {dlCount}
+                      </span>
+                    )}
+                    {p.requestsSubmitted.length > 0 && (
+                      <span className="px-1.5 py-0.5 rounded bg-[#ff4d8d]/20 text-[#ff9ac0] font-bold">
+                        ขอเกม {p.requestsSubmitted.length}
+                      </span>
+                    )}
                   </div>
                 </button>
               );
