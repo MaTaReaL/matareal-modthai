@@ -67,7 +67,8 @@ async function ensureInitialized(): Promise<void> {
       if (dlKeys.length > 0) {
         await sql`
           INSERT INTO app_kv (k, v, expires_at)
-          SELECT * FROM UNNEST(${dlKeys}::text[], ${dlVals}::text[], ARRAY_FILL(NULL::bigint, ARRAY[${dlKeys.length}]))
+          SELECT u.k, u.v, NULL::bigint
+          FROM UNNEST(${dlKeys}::text[], ${dlVals}::text[]) AS u(k, v)
           ON CONFLICT (k) DO NOTHING
         `;
       }
