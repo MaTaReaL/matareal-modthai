@@ -92,6 +92,16 @@ export function MediaStage({
                   <span>ขยายเต็มจอ</span>
                 </button>
               </div>
+              {img.showCaption && img.caption && (
+                <figcaption className="px-4 py-3 bg-[#100d15] border-t border-white/[0.08] flex flex-wrap items-center gap-2.5 text-xs sm:text-sm text-[#e6e0ec]">
+                  {img.tag && (
+                    <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#ff4d8d]/18 text-[#ff86b3] border border-[#ff4d8d]/35 shrink-0">
+                      {img.tag}
+                    </span>
+                  )}
+                  <span>{img.caption}</span>
+                </figcaption>
+              )}
             </figure>
           ))}
         </div>
@@ -266,11 +276,17 @@ export function MediaStage({
 
             <div
               onClick={(e) => e.stopPropagation()}
-              className="mt-3 flex items-center px-3.5 py-1 rounded-full bg-white/10 text-xs text-white/90"
+              className="mt-3 flex flex-wrap items-center justify-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 text-xs text-white/90 max-w-4xl text-center"
             >
               <span className="font-mono opacity-85">
                 {safeIndex + 1}/{images.length}
               </span>
+              {current.showCaption && current.caption && (
+                <>
+                  <span className="opacity-45">•</span>
+                  <span>{current.caption}</span>
+                </>
+              )}
             </div>
           </motion.div>
         )}

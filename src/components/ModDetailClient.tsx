@@ -622,11 +622,18 @@ export function ModDetailClient({
                 transition={{ duration: 0.22 }}
                 className="space-y-4"
               >
-                {mainFiles.map((file) => {
-                  const archiveEntries = ARCHIVE_TREES[file.id] || [];
-                  return (
-                  <div key={file.id} className="glass-panel rounded-2xl p-5 sm:p-6 space-y-4">
-                    <div className="flex flex-wrap items-start justify-between gap-4">
+                <div
+                  className={
+                    mainFiles.length >= 2
+                      ? "grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch"
+                      : "space-y-4"
+                  }
+                >
+                  {mainFiles.map((file) => {
+                    const archiveEntries = ARCHIVE_TREES[file.id] || [];
+                    return (
+                    <div key={file.id} className="glass-panel rounded-2xl p-5 sm:p-6 flex flex-col gap-4 h-full">
+                      <div className="flex flex-wrap items-start justify-between gap-4">
                       <div className="space-y-1">
                         <div className="flex flex-wrap items-center gap-2">
                           <h2 className="font-display text-base font-bold text-white">
@@ -685,7 +692,7 @@ export function ModDetailClient({
                       </div>
                     </div>
 
-                    <div className="rounded-xl p-4 bg-white/[0.03] border border-white/[0.07] space-y-2 text-xs leading-relaxed">
+                    <div className="rounded-xl p-4 bg-white/[0.03] border border-white/[0.07] space-y-2 text-xs leading-relaxed flex-1">
                       <p className="text-[#d4ced9]">{renderHighlightedPaths(file.installNote)}</p>
                       {file.knownNotice && (
                         <p className="text-amber-300/90 flex items-start gap-2">
@@ -695,7 +702,7 @@ export function ModDetailClient({
                       )}
                     </div>
 
-                    <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#8a8293] font-mono">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#8a8293] font-mono mt-auto pt-1">
                       <span className="truncate">SHA-256: {file.sha256}</span>
                       <button
                         type="button"
@@ -710,6 +717,7 @@ export function ModDetailClient({
                   </div>
                   );
                 })}
+                </div>
 
                 {/* OPTIONAL ADD-ON MODS (Collapsed by default with clear "ม็อดเสริม — ไม่ต้องลงก็ได้" notice) */}
                 {optionalFiles.length > 0 && (

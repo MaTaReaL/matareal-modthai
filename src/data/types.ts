@@ -23,6 +23,8 @@ export interface GalleryImage {
   alt: string;
   caption: string;
   tag: string;
+  /** Optional: render caption bar directly below image in gallery & lightbox */
+  showCaption?: boolean;
 }
 
 export interface ModMedia {

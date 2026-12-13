@@ -1503,7 +1503,7 @@ export const MODS: ModEntry[] = [
       },
       {
         "role": "Thai Fonts",
-        "name": "Kanit, Chonburi, Maitree & IBM Plex Sans Thai (SIL OFL 1.1)"
+        "name": "Kanit, Sarabun, Chonburi, Maitree & IBM Plex Sans Thai (SIL OFL 1.1)"
       }
     ],
     "genres": [
@@ -1526,6 +1526,7 @@ export const MODS: ModEntry[] = [
       "Attack on Titan 3",
       "โลโก้ไทยในเกม",
       "Kanit SDF",
+      "Sarabun SDF",
       "Katana Engine",
       "Steam PC"
     ],
@@ -1549,6 +1550,13 @@ export const MODS: ModEntry[] = [
           "alt": "ภาพปกม็อดภาษาไทย Attack on Titan 3 (ผ่าพิภพไททัน 3)",
           "caption": "ภาพปกม็อดภาษาไทย Attack on Titan 3 (ผ่าพิภพไททัน 3)",
           "tag": "Cover"
+        },
+        {
+          "src": "/mods/aot3/gallery-09.webp",
+          "alt": "ภาพเปรียบเทียบฟอนต์จริงในเกม Kanit กับ Sarabun — Attack on Titan 3",
+          "caption": "ฟอนต์ Sarabun อ่านง่ายขึ้น ใช้ได้เหมือนกันครับ ลงอันไหนก็ได้",
+          "tag": "เปรียบเทียบฟอนต์",
+          "showCaption": true
         },
         {
           "src": "/mods/aot3/gallery-01.webp",
@@ -1603,21 +1611,21 @@ export const MODS: ModEntry[] = [
     "specs": {
       "version": "v1.4.1",
       "aiModel": "Gemini 4 Neon / Hydrogen",
-      "fontUsed": "Kanit SDF",
+      "fontUsed": "Kanit SDF / Sarabun SDF",
       "translatedLines": "42,013 ประโยค (100%)",
       "coveragePercent": 100,
       "engine": "Katana Engine",
       "fileSize": "22.3 MB",
       "releasedAt": "8 ธ.ค. 2026",
-      "updatedAt": "12 ธ.ค. 2026",
+      "updatedAt": "14 ธ.ค. 2026",
       "supportedGamePlatform": "Steam (PC)"
     },
     "latestUpdate": {
       "version": "v1.4.1",
       "previousVersion": "v1.4",
-      "dateIso": "2026-12-12",
-      "dateLabel": "12 ธ.ค. 2026",
-      "summary": "ปรับบทพูด NPC ที่ไม่ระบุเพศ 450 บรรทัดให้เป็นกลาง (แก้ NPC ชายหลุดพูดคะ/ค่ะ) + ปรับคริสต้า ซาช่า มีน่า แทนตัวว่า “หนู” ตอนคุยกับตัวเอก (317 บรรทัด)"
+      "dateIso": "2026-12-14",
+      "dateLabel": "14 ธ.ค. 2026",
+      "summary": "เพิ่มเวอร์ชันทางเลือกฟอนต์ Sarabun (มีหัว อ่านง่าย) + แก้บทพูด NPC ไม่ระบุเพศ 450 บรรทัด และปรับคริสต้า ซาช่า มีน่า แทนตัวว่า “หนู” (317 บรรทัด)"
     },
     "stores": [
       {
@@ -1641,7 +1649,7 @@ export const MODS: ModEntry[] = [
       {
         "id": "aot3-v1-4-1",
         "fileName": "AOT3_Full_ThaiMod_v1.4.1.zip",
-        "label": "ม็อดแปลภาษาไทย 100% (Attack on Titan 3)",
+        "label": "ฟอนต์หลัก Kanit — ม็อดแปลไทย 100%",
         "version": "v1.4.1",
         "size": "22.3 MB",
         "uploadedAt": "12 ธ.ค. 2026",
@@ -1650,6 +1658,20 @@ export const MODS: ModEntry[] = [
         "primaryHost": "GitHub Releases",
         "installNote": "v1.4.1: แก้บทพูด NPC ไม่ระบุเพศให้เป็นกลาง (450 บรรทัด) + ปรับคริสต้า ซาช่า มีน่า แทนตัวว่า “หนู” ตอนคุยกับตัวเอก (317 บรรทัด) พร้อมตัวแก้แครช dinput8.dll — แตกไฟล์นำ asset และ dinput8.dll วางทับในโฟลเดอร์เกมที่มี AOT3.exe",
         "backupUrl": "https://drive.google.com/file/d/1Uq6XhrB4HaUbXcJVlp0unxcO3Nl-Afv7/view?usp=sharing",
+        "backupHost": "Google Drive"
+      },
+      {
+        "id": "aot3-v1-4-1-sarabun",
+        "fileName": "AOT3_Full_ThaiMod_v1.4.1_Sarabun.zip",
+        "label": "ทางเลือก ฟอนต์ Sarabun (มีหัว อ่านง่าย)",
+        "version": "v1.4.1",
+        "size": "22.3 MB",
+        "uploadedAt": "14 ธ.ค. 2026",
+        "sha256": "82de4c6bdfcaf5d0e8624e35e7b1f8dd636e5064b0bea2f4bbef494b8f9ec198",
+        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/aot3-v1.4.1/AOT3_Full_ThaiMod_v1.4.1_Sarabun.zip",
+        "primaryHost": "GitHub Releases",
+        "installNote": "เวอร์ชันทางเลือกฟอนต์ Sarabun (มีหัว อ่านง่ายขึ้น) เนื้อหาคำแปลและระบบเหมือนเวอร์ชันหลัก 100% ลงอันไหนก็ได้ — แตกไฟล์นำ asset และ dinput8.dll วางทับในโฟลเดอร์เกมที่มี AOT3.exe",
+        "backupUrl": "https://drive.google.com/open?id=1Zi0nQjyKuGW2338Jir6c2kdpP-WPQDmR",
         "backupHost": "Google Drive"
       }
     ],
