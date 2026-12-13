@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   ArrowRight,
+  BarChart3,
   CalendarClock,
   CheckCircle2,
   Crown,
@@ -12,14 +13,22 @@ import {
   Lock,
   LogOut,
   MessageSquarePlus,
+  Music2,
   ShieldCheck,
   Snowflake,
   Sun,
 } from "lucide-react";
 import { MODS } from "@/data/mods";
-import type { SeasonalThemeMode, SiteThemeSettings } from "@/data/types";
+import type {
+  AnalyticsDashboardData,
+  MusicPlaylistSettings,
+  SeasonalThemeMode,
+  SiteThemeSettings,
+} from "@/data/types";
 import type { SiteStats } from "@/lib/store";
 import type { ResolvedThemeState } from "@/lib/theme";
+import { AdminAnalyticsPanel } from "./AdminAnalyticsPanel";
+import { AdminMusicPanel } from "./AdminMusicPanel";
 import { useSiteTheme } from "./ThemeProvider";
 
 interface AdminLoginClientProps {
@@ -27,15 +36,22 @@ interface AdminLoginClientProps {
   stats: SiteStats;
   pendingRequestsCount: number;
   initialThemeSettings: SiteThemeSettings;
+  initialMusicSettings: MusicPlaylistSettings;
+  initialAnalytics: AnalyticsDashboardData | null;
 }
+
+type AdminTab = "analytics" | "music" | "controls";
 
 export function AdminLoginClient({
   initialIsAdmin,
   stats,
   pendingRequestsCount,
   initialThemeSettings,
+  initialMusicSettings,
+  initialAnalytics,
 }: AdminLoginClientProps) {
   const [isAdmin, setIsAdmin] = useState(initialIsAdmin);
+  const [activeTab, setActiveTab] = useState<AdminTab>("analytics");
   const [key, setKey] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -180,19 +196,20 @@ export function AdminLoginClient({
   }
 
   return (
-    <div className="max-w-[1120px] mx-auto px-4 sm:px-6 pt-10 pb-20 space-y-6">
-      <div className="glass-panel rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4 border border-amber-300/30">
+    <div className="max-w-[1240px] mx-auto px-4 sm:px-6 pt-8 pb-24 space-y-6">
+      {/* Header */}
+      <div className="glass-panel rounded-2xl p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4 border border-amber-300/30">
         <div className="flex items-center gap-3">
           <div className="w-11 h-11 rounded-xl bg-amber-400/15 border border-amber-300/40 flex items-center justify-center text-amber-300">
             <Crown className="w-5 h-5" />
           </div>
           <div>
             <h1 className="font-display text-xl font-bold text-white">
-              แผงควบคุมแอดมิน — MaTaReaL
+              แผงควบคุมแอดมิน — MaTaReaL Command Center
             </h1>
             <p className="text-xs text-emerald-300 inline-flex items-center gap-1.5 mt-0.5">
               <ShieldCheck className="w-3.5 h-3.5" />
-              เชื่อมต่อเซสชันเข้ารหัส HttpOnly เรียบร้อย
+              เชื่อมต่อเซสชันเข้ารหัส HttpOnly เรียบร้อย · ออนไลน์ {stats.onlineNow} คน
             </p>
           </div>
         </div>
@@ -207,188 +224,231 @@ export function AdminLoginClient({
         </button>
       </div>
 
-      {/* Quick Overview */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        {[
-          ["ออนไลน์ตอนนี้", `${stats.onlineNow} คน`],
-          ["ผู้เข้าชมรวม", `${stats.totalVisits} ครั้ง`],
-          ["ยอดโหลดรวม", `${stats.totalDownloads} ครั้ง`],
-          ["คำขอเกมรอตรวจ", `${pendingRequestsCount} เกม`],
-        ].map(([k, v]) => (
-          <div key={k} className="glass-panel rounded-xl p-4">
-            <div className="text-[11px] text-[#8a8293]">{k}</div>
-            <div className="font-display text-lg font-bold text-white mt-1">{v}</div>
-          </div>
-        ))}
-      </div>
-
-      {/* Seasonal Theme Switcher (Live Redis Control + Auto Date Window) */}
-      <div className="glass-panel rounded-2xl p-5 sm:p-6 space-y-4 border border-white/12">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="space-y-1">
-            <h2 className="font-display text-base font-bold text-white inline-flex items-center gap-2">
-              <Snowflake className="w-4 h-4 text-sky-300" />
-              ธีมหน้าเว็บตามเทศกาล (คริสต์มาส &amp; ปีใหม่)
-            </h2>
-            <p className="text-xs text-[#9c94a6]">
-              สลับได้ทันทีโดยไม่ต้อง Deploy ใหม่ หรือปล่อยให้อัตโนมัติตามช่วงวันที่กำหนด
-            </p>
-          </div>
-
-          <span
-            className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border ${
-              theme.isFestive
-                ? "bg-amber-400/15 text-amber-200 border-amber-300/40"
-                : "bg-white/[0.06] text-[#d5cedc] border-white/15"
-            }`}
-          >
-            {theme.isFestive ? (
-              <>
-                <Snowflake className="w-3.5 h-3.5 text-sky-300" />
-                กำลังแสดง: เทศกาลสิ้นปี
-              </>
-            ) : (
-              <>
-                <Sun className="w-3.5 h-3.5 text-[#ff77a9]" />
-                กำลังแสดง: โหมดปกติ
-              </>
-            )}
-          </span>
-        </div>
-
-        <div className="grid sm:grid-cols-3 gap-2.5">
-          {(
-            [
-              {
-                id: "auto",
-                title: "อัตโนมัติตามช่วงวัน",
-                desc: `เปิดเฉพาะ ${autoStart} ถึง ${autoEnd} แล้วกลับปกติเอง`,
-                icon: <CalendarClock className="w-4 h-4 text-amber-300" />,
-              },
-              {
-                id: "festive",
-                title: "เปิดธีมเทศกาลทันที",
-                desc: "แสดงหิมะตก ไฟประดับ และแบนเนอร์อวยพรตลอดเวลา",
-                icon: <Snowflake className="w-4 h-4 text-sky-300" />,
-              },
-              {
-                id: "normal",
-                title: "โหมดปกติ (ปิดเทศกาล)",
-                desc: "กลับเป็นหน้าเว็บ MaTaReaL แบบปกติ 100%",
-                icon: <Sun className="w-4 h-4 text-[#ff77a9]" />,
-              },
-            ] as const
-          ).map((opt) => {
-            const active = themeMode === opt.id;
-            return (
-              <button
-                key={opt.id}
-                type="button"
-                disabled={themeSaving}
-                onClick={() => saveThemeSettings({ mode: opt.id })}
-                className={`text-left rounded-xl p-3.5 border transition cursor-pointer disabled:opacity-60 ${
-                  active
-                    ? "bg-[#ff4d8d]/16 border-[#ff4d8d]/55 text-white"
-                    : "bg-white/[0.03] border-white/10 text-[#cbc5d0] hover:border-white/25 hover:bg-white/[0.05]"
-                }`}
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-2 text-xs font-bold text-white">
-                    {opt.icon}
-                    {opt.title}
-                  </span>
-                  {active && <CheckCircle2 className="w-4 h-4 text-[#ff77a9] shrink-0" />}
-                </div>
-                <p className="text-[11px] text-[#9c94a6] mt-1.5 leading-relaxed">{opt.desc}</p>
-              </button>
-            );
-          })}
-        </div>
-
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            saveThemeSettings({ mode: themeMode, autoStart, autoEnd });
-          }}
-          className="pt-3 border-t border-white/[0.08] flex flex-wrap items-end gap-3"
-        >
-          <label className="space-y-1">
-            <span className="block text-[11px] font-semibold text-[#9c94a6]">
-              วันเริ่มอัตโนมัติ (MM-DD)
-            </span>
-            <input
-              type="text"
-              value={autoStart}
-              onChange={(e) => setAutoStart(e.target.value)}
-              placeholder="12-01"
-              className="w-28 px-3 py-1.5 rounded-lg bg-[#17131c] border border-white/12 text-xs font-mono text-white outline-none focus:border-[#ff4d8d]"
-            />
-          </label>
-          <label className="space-y-1">
-            <span className="block text-[11px] font-semibold text-[#9c94a6]">
-              วันสิ้นสุดอัตโนมัติ (MM-DD)
-            </span>
-            <input
-              type="text"
-              value={autoEnd}
-              onChange={(e) => setAutoEnd(e.target.value)}
-              placeholder="01-07"
-              className="w-28 px-3 py-1.5 rounded-lg bg-[#17131c] border border-white/12 text-xs font-mono text-white outline-none focus:border-[#ff4d8d]"
-            />
-          </label>
-          <button
-            type="submit"
-            disabled={themeSaving}
-            className="px-4 py-1.5 rounded-lg text-xs font-bold bg-white/[0.08] hover:bg-[#ff4d8d]/25 border border-white/15 hover:border-[#ff4d8d]/45 text-white transition cursor-pointer disabled:opacity-60"
-          >
-            {themeSaving ? "กำลังบันทึก..." : "บันทึกช่วงวันที่"}
-          </button>
-
-          {themeMessage && (
-            <span
-              className={`text-xs font-medium ${
-                themeMessage.type === "ok" ? "text-emerald-300" : "text-rose-300"
+      {/* Section Tabs */}
+      <div className="flex flex-wrap items-center gap-2 p-1.5 rounded-2xl bg-white/[0.03] border border-white/10">
+        {(
+          [
+            {
+              id: "analytics",
+              label: "สถิติ & วิเคราะห์ผู้เข้าชมละเอียด",
+              icon: <BarChart3 className="w-4 h-4" />,
+            },
+            {
+              id: "music",
+              label: `จัดการเพลง & เพลย์ลิสต์ (${initialMusicSettings.tracks.length})`,
+              icon: <Music2 className="w-4 h-4" />,
+            },
+            {
+              id: "controls",
+              label: "ธีมเทศกาล & เครื่องมือแอดมิน",
+              icon: <Snowflake className="w-4 h-4" />,
+            },
+          ] as const
+        ).map((tab) => {
+          const active = activeTab === tab.id;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setActiveTab(tab.id)}
+              className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer ${
+                active
+                  ? "bg-gradient-to-r from-[#ff4d8d] to-[#d91e36] text-white shadow-[0_0_20px_rgba(255,77,141,0.35)]"
+                  : "text-[#cbc5d0] hover:text-white hover:bg-white/[0.06]"
               }`}
             >
-              {themeMessage.text}
-            </span>
-          )}
-        </form>
+              {tab.icon}
+              {tab.label}
+            </button>
+          );
+        })}
       </div>
 
-      {/* Quick Admin Actions */}
-      <div className="grid sm:grid-cols-2 gap-4">
-        <Link
-          href="/requests"
-          className="glass-panel spot-card rounded-2xl p-5 flex items-center justify-between gap-4 border border-amber-300/25 hover:border-amber-300/60"
-        >
-          <div className="relative z-10 space-y-1">
-            <div className="text-sm font-bold text-white inline-flex items-center gap-2">
-              <MessageSquarePlus className="w-4 h-4 text-[#ff77a9]" />
-              จัดการบอร์ดเสนอทำม็อดภาษาไทย
-            </div>
-            <p className="text-xs text-[#9c94a6]">
-              กดปุ่มเขียว (ทำเสร็จแล้ว) / ปุ่มฟ้า (กำลังทำ) / ปุ่มแดง (ทำไม่ได้) หรือลบสแปม
-            </p>
-          </div>
-          <ArrowRight className="relative z-10 w-5 h-5 text-amber-300 shrink-0" />
-        </Link>
+      {/* Tab 1: Deep Analytics Dashboard */}
+      {activeTab === "analytics" && initialAnalytics && (
+        <AdminAnalyticsPanel
+          initialData={initialAnalytics}
+          pendingRequestsCount={pendingRequestsCount}
+        />
+      )}
 
-        <div className="glass-panel rounded-2xl p-5 space-y-2.5">
-          <div className="text-sm font-bold text-white">จัดการแท็บแจ้งบัคของแต่ละเกม</div>
-          <div className="flex flex-wrap gap-2">
-            {MODS.map((m) => (
-              <Link
-                key={m.slug}
-                href={`/mods/${m.slug}`}
-                className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/[0.05] hover:bg-[#ff4d8d]/20 border border-white/10 text-white transition"
+      {/* Tab 2: Background Music & Playlist Manager */}
+      {activeTab === "music" && (
+        <AdminMusicPanel initialSettings={initialMusicSettings} />
+      )}
+
+      {/* Tab 3: Seasonal Theme & Admin Shortcuts */}
+      {activeTab === "controls" && (
+        <div className="space-y-6">
+          {/* Seasonal Theme Switcher (Live Redis Control + Auto Date Window) */}
+          <div className="glass-panel rounded-2xl p-5 sm:p-6 space-y-4 border border-white/12">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="space-y-1">
+                <h2 className="font-display text-base font-bold text-white inline-flex items-center gap-2">
+                  <Snowflake className="w-4 h-4 text-sky-300" />
+                  ธีมหน้าเว็บตามเทศกาล (คริสต์มาส &amp; ปีใหม่)
+                </h2>
+                <p className="text-xs text-[#9c94a6]">
+                  สลับได้ทันทีโดยไม่ต้อง Deploy ใหม่ หรือปล่อยให้อัตโนมัติตามช่วงวันที่กำหนด
+                </p>
+              </div>
+
+              <span
+                className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border ${
+                  theme.isFestive
+                    ? "bg-amber-400/15 text-amber-200 border-amber-300/40"
+                    : "bg-white/[0.06] text-[#d5cedc] border-white/15"
+                }`}
               >
-                {m.gameTitle} →
-              </Link>
-            ))}
+                {theme.isFestive ? (
+                  <>
+                    <Snowflake className="w-3.5 h-3.5 text-sky-300" />
+                    กำลังแสดง: เทศกาลสิ้นปี
+                  </>
+                ) : (
+                  <>
+                    <Sun className="w-3.5 h-3.5 text-[#ff77a9]" />
+                    กำลังแสดง: โหมดปกติ
+                  </>
+                )}
+              </span>
+            </div>
+
+            <div className="grid sm:grid-cols-3 gap-2.5">
+              {(
+                [
+                  {
+                    id: "auto",
+                    title: "อัตโนมัติตามช่วงวัน",
+                    desc: `เปิดเฉพาะ ${autoStart} ถึง ${autoEnd} แล้วกลับปกติเอง`,
+                    icon: <CalendarClock className="w-4 h-4 text-amber-300" />,
+                  },
+                  {
+                    id: "festive",
+                    title: "เปิดธีมเทศกาลทันที",
+                    desc: "แสดงหิมะตก ไฟประดับ และแบนเนอร์อวยพรตลอดเวลา",
+                    icon: <Snowflake className="w-4 h-4 text-sky-300" />,
+                  },
+                  {
+                    id: "normal",
+                    title: "โหมดปกติ (ปิดเทศกาล)",
+                    desc: "กลับเป็นหน้าเว็บ MaTaReaL แบบปกติ 100%",
+                    icon: <Sun className="w-4 h-4 text-[#ff77a9]" />,
+                  },
+                ] as const
+              ).map((opt) => {
+                const active = themeMode === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    disabled={themeSaving}
+                    onClick={() => saveThemeSettings({ mode: opt.id })}
+                    className={`text-left rounded-xl p-3.5 border transition cursor-pointer disabled:opacity-60 ${
+                      active
+                        ? "bg-[#ff4d8d]/16 border-[#ff4d8d]/55 text-white"
+                        : "bg-white/[0.03] border-white/10 text-[#cbc5d0] hover:border-white/25 hover:bg-white/[0.05]"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-2 text-xs font-bold text-white">
+                        {opt.icon}
+                        {opt.title}
+                      </span>
+                      {active && <CheckCircle2 className="w-4 h-4 text-[#ff77a9] shrink-0" />}
+                    </div>
+                    <p className="text-[11px] text-[#9c94a6] mt-1.5 leading-relaxed">{opt.desc}</p>
+                  </button>
+                );
+              })}
+            </div>
+
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                saveThemeSettings({ mode: themeMode, autoStart, autoEnd });
+              }}
+              className="pt-3 border-t border-white/[0.08] flex flex-wrap items-end gap-3"
+            >
+              <label className="space-y-1">
+                <span className="block text-[11px] font-semibold text-[#9c94a6]">
+                  วันเริ่มอัตโนมัติ (MM-DD)
+                </span>
+                <input
+                  type="text"
+                  value={autoStart}
+                  onChange={(e) => setAutoStart(e.target.value)}
+                  placeholder="12-01"
+                  className="w-28 px-3 py-1.5 rounded-lg bg-[#17131c] border border-white/12 text-xs font-mono text-white outline-none focus:border-[#ff4d8d]"
+                />
+              </label>
+              <label className="space-y-1">
+                <span className="block text-[11px] font-semibold text-[#9c94a6]">
+                  วันสิ้นสุดอัตโนมัติ (MM-DD)
+                </span>
+                <input
+                  type="text"
+                  value={autoEnd}
+                  onChange={(e) => setAutoEnd(e.target.value)}
+                  placeholder="01-07"
+                  className="w-28 px-3 py-1.5 rounded-lg bg-[#17131c] border border-white/12 text-xs font-mono text-white outline-none focus:border-[#ff4d8d]"
+                />
+              </label>
+              <button
+                type="submit"
+                disabled={themeSaving}
+                className="px-4 py-1.5 rounded-lg text-xs font-bold bg-white/[0.08] hover:bg-[#ff4d8d]/25 border border-white/15 hover:border-[#ff4d8d]/45 text-white transition cursor-pointer disabled:opacity-60"
+              >
+                {themeSaving ? "กำลังบันทึก..." : "บันทึกช่วงวันที่"}
+              </button>
+
+              {themeMessage && (
+                <span
+                  className={`text-xs font-medium ${
+                    themeMessage.type === "ok" ? "text-emerald-300" : "text-rose-300"
+                  }`}
+                >
+                  {themeMessage.text}
+                </span>
+              )}
+            </form>
+          </div>
+
+          {/* Quick Admin Actions */}
+          <div className="grid sm:grid-cols-2 gap-4">
+            <Link
+              href="/requests"
+              className="glass-panel spot-card rounded-2xl p-5 flex items-center justify-between gap-4 border border-amber-300/25 hover:border-amber-300/60"
+            >
+              <div className="relative z-10 space-y-1">
+                <div className="text-sm font-bold text-white inline-flex items-center gap-2">
+                  <MessageSquarePlus className="w-4 h-4 text-[#ff77a9]" />
+                  จัดการบอร์ดเสนอทำม็อดภาษาไทย ({pendingRequestsCount} รอตรวจ)
+                </div>
+                <p className="text-xs text-[#9c94a6]">
+                  กดปุ่มเขียว (ทำเสร็จแล้ว) / ปุ่มฟ้า (กำลังทำ) / ปุ่มแดง (ทำไม่ได้) หรือลบสแปม
+                </p>
+              </div>
+              <ArrowRight className="relative z-10 w-5 h-5 text-amber-300 shrink-0" />
+            </Link>
+
+            <div className="glass-panel rounded-2xl p-5 space-y-2.5">
+              <div className="text-sm font-bold text-white">จัดการแท็บแจ้งบัคของแต่ละเกม</div>
+              <div className="flex flex-wrap gap-2">
+                {MODS.map((m) => (
+                  <Link
+                    key={m.slug}
+                    href={`/mods/${m.slug}`}
+                    className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/[0.05] hover:bg-[#ff4d8d]/20 border border-white/10 text-white transition"
+                  >
+                    {m.gameTitle} →
+                  </Link>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }

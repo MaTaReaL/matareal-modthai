@@ -8,7 +8,9 @@ import { AmbientBackdrop } from "@/components/AmbientBackdrop";
 import { AdminBar } from "@/components/AdminBar";
 import { SiteThemeProvider } from "@/components/ThemeProvider";
 import { FestiveSnowfall } from "@/components/FestiveSnowfall";
-import { getSiteThemeSettings } from "@/lib/store";
+import { FloatingMusicPlayer } from "@/components/FloatingMusicPlayer";
+import { SiteAnalyticsTracker } from "@/components/SiteAnalyticsTracker";
+import { getMusicPlaylistSettings, getSiteThemeSettings } from "@/lib/store";
 import { resolveThemeState } from "@/lib/theme";
 import "./globals.css";
 
@@ -116,7 +118,10 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const themeSettings = await getSiteThemeSettings();
+  const [themeSettings, musicSettings] = await Promise.all([
+    getSiteThemeSettings(),
+    getMusicPlaylistSettings(),
+  ]);
   const initialTheme = resolveThemeState(themeSettings);
 
   return (
@@ -129,10 +134,12 @@ export default async function RootLayout({
         <SiteThemeProvider initialResolved={initialTheme}>
           <AmbientBackdrop />
           <FestiveSnowfall />
+          <SiteAnalyticsTracker />
           <AdminBar />
           <Navbar />
           <main className="flex-1 relative z-10">{children}</main>
           <Footer />
+          <FloatingMusicPlayer initialSettings={musicSettings} />
         </SiteThemeProvider>
       </body>
     </html>

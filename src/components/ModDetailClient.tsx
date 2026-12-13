@@ -27,6 +27,7 @@ import type { LiveSteamData } from "@/lib/steam";
 import { ARCHIVE_TREES } from "@/data/archiveTrees";
 import { INSTALL_GUIDES } from "@/data/installGuides";
 import { SITE_CONFIG } from "@/data/site";
+import { getOrCreateAnalyticsSessionId } from "./SiteAnalyticsTracker";
 import {
   AiModelLogos,
   DiscordLogo,
@@ -168,7 +169,11 @@ export function ModDetailClient({
       const res = await fetch(`/api/download/${mod.slug}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ fileId, mirror }),
+        body: JSON.stringify({
+          fileId,
+          mirror,
+          sessionId: getOrCreateAnalyticsSessionId(),
+        }),
       });
       const data = await res.json();
       if (data.ok) {

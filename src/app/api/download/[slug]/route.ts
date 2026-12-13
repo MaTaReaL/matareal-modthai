@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getModBySlug } from "@/data/mods";
+import { recordAnalyticsDownload } from "@/lib/analytics";
 import { recordDownload } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
@@ -22,10 +23,16 @@ export async function POST(
 
   let fileId = mod.files[0]?.id;
   let mirror: "primary" | "backup" = "primary";
+  let sessionId: string | undefined;
   try {
-    const body = (await req.json()) as { fileId?: string; mirror?: "primary" | "backup" };
+    const body = (await req.json()) as {
+      fileId?: string;
+      mirror?: "primary" | "backup";
+      sessionId?: string;
+    };
     if (body.fileId) fileId = body.fileId;
     if (body.mirror === "backup") mirror = "backup";
+    if (typeof body.sessionId === "string") sessionId = body.sessionId;
   } catch {
     // default file & primary mirror
   }
@@ -43,6 +50,10 @@ export async function POST(
     getClientIp(req),
     `${file.id}:${mirror}`
   );
+
+  if (counted) {
+    recordAnalyticsDownload(slug, mirror, sessionId).catch(() => {});
+  }
 
   return NextResponse.json({
     ok: true,
@@ -70,6 +81,9 @@ export async function GET(
   const targetUrl =
     mirror === "backup" && file.backupUrl ? file.backupUrl : file.primaryUrl;
 
-  await recordDownload(slug, getClientIp(req), `${file.id}:${mirror}`);
+  const { counted } = await recordDownload(slug, getClientIp(req), `${file.id}:${mirror}`);
+  if (counted) {
+    recordAnalyticsDownload(slug, mirror).catch(() => {});
+  }
   return NextResponse.redirect(targetUrl, 302);
 }

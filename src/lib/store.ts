@@ -4,8 +4,10 @@ import type {
   BugReportItem,
   ModRequestItem,
   ModRequestStatus,
+  MusicPlaylistSettings,
   SiteThemeSettings,
 } from "@/data/types";
+import { DEFAULT_MUSIC_SETTINGS, sanitizeMusicSettings } from "@/lib/music";
 import { DEFAULT_THEME_SETTINGS, sanitizeThemeSettings } from "@/lib/theme";
 
 interface LocalStoreSchema {
@@ -14,6 +16,7 @@ interface LocalStoreSchema {
   requests: ModRequestItem[];
   visits: number;
   theme?: SiteThemeSettings;
+  music?: MusicPlaylistSettings;
 }
 
 export interface SiteStats {
@@ -70,6 +73,7 @@ async function readLocalStore(): Promise<LocalStoreSchema> {
       requests: parsed.requests || [],
       visits: parsed.visits || 0,
       theme: parsed.theme ? sanitizeThemeSettings(parsed.theme) : undefined,
+      music: parsed.music ? sanitizeMusicSettings(parsed.music) : undefined,
     };
   } catch {
     return { downloads: {}, bugs: {}, requests: [], visits: 0 };
@@ -587,6 +591,44 @@ export async function setSiteThemeSettings(
 
   const store = await readLocalStore();
   store.theme = next;
+  await writeLocalStore(store);
+  return next;
+}
+
+/* ==================== BACKGROUND MUSIC PLAYLIST ==================== */
+
+export async function getMusicPlaylistSettings(): Promise<MusicPlaylistSettings> {
+  if (hasUpstash()) {
+    const raw = await upstashCmd<string>(["GET", "site:music_playlist"]);
+    if (!raw) return DEFAULT_MUSIC_SETTINGS;
+    try {
+      const parsed = JSON.parse(raw) as Partial<MusicPlaylistSettings>;
+      return sanitizeMusicSettings(parsed);
+    } catch {
+      return DEFAULT_MUSIC_SETTINGS;
+    }
+  }
+  const store = await readLocalStore();
+  return store.music ? sanitizeMusicSettings(store.music) : DEFAULT_MUSIC_SETTINGS;
+}
+
+export async function setMusicPlaylistSettings(
+  patch: Partial<MusicPlaylistSettings>
+): Promise<MusicPlaylistSettings> {
+  const current = await getMusicPlaylistSettings();
+  const next = sanitizeMusicSettings({
+    ...current,
+    ...patch,
+    updatedAt: new Date().toISOString(),
+  });
+
+  if (hasUpstash()) {
+    await upstashCmd(["SET", "site:music_playlist", JSON.stringify(next)]);
+    return next;
+  }
+
+  const store = await readLocalStore();
+  store.music = next;
   await writeLocalStore(store);
   return next;
 }

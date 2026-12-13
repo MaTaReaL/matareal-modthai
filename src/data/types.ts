@@ -223,3 +223,117 @@ export interface ModRequestItem {
   createdAtIso?: string;
   submitterTag?: string;
 }
+
+/* ==================== BACKGROUND MUSIC PLAYLIST ==================== */
+
+export interface MusicTrack {
+  id: string;
+  title: string;
+  artist: string;
+  /** Relative path under /audio/... or direct https://... audio URL */
+  url: string;
+  /** Optional short vibe/season tag, e.g. "Festive", "Lo-Fi", "RPG" */
+  tag?: string;
+  enabled: boolean;
+  addedAt: string;
+}
+
+export interface MusicPlaylistSettings {
+  /** Master switch for background music across the site */
+  enabled: boolean;
+  /** Default soft volume (0.05 - 0.8), e.g. 0.22 */
+  defaultVolume: number;
+  /** Loop playlist continuously */
+  loop: boolean;
+  /** Shuffle order */
+  shuffle: boolean;
+  tracks: MusicTrack[];
+  updatedAt?: string;
+}
+
+/* ==================== PRIVACY-FRIENDLY ANALYTICS ==================== */
+
+export interface AnalyticsSessionLog {
+  sessionId: string;
+  visitorTag: string;
+  isReturning: boolean;
+  startedAtIso: string;
+  lastSeenIso: string;
+  /** Bangkok time formatted e.g. "13 ธ.ค. 21:15" */
+  startedAtLabel: string;
+  durationSec: number;
+  pageviews: number;
+  entryPath: string;
+  lastPath: string;
+  modSlugsVisited: string[];
+  downloadedSlugs: string[];
+  device: "Desktop" | "Mobile" | "Tablet";
+  os: string;
+  browser: string;
+  referrer: string;
+  country: string;
+}
+
+export interface AnalyticsDailyPoint {
+  date: string; // YYYY-MM-DD (Bangkok)
+  label: string; // e.g. "13 ธ.ค."
+  visits: number;
+  uniqueVisitors: number;
+  pageviews: number;
+  downloads: number;
+  avgDurationSec: number;
+}
+
+export interface AnalyticsModSummary {
+  slug: string;
+  gameTitle: string;
+  thaiTitle: string;
+  views: number;
+  downloads: number;
+  conversionRate: number;
+  avgDurationSec: number;
+}
+
+export interface AnalyticsKeyCount {
+  key: string;
+  count: number;
+  percent: number;
+}
+
+export interface AnalyticsDashboardData {
+  generatedAtIso: string;
+  storageMode: "upstash-redis" | "local-json";
+  summary: {
+    onlineNow: number;
+    totalVisitsAllTime: number;
+    totalDownloadsAllTime: number;
+    todayVisits: number;
+    todayUnique: number;
+    todayPageviews: number;
+    todayDownloads: number;
+    last7DaysVisits: number;
+    last7DaysDownloads: number;
+    last30DaysVisits: number;
+    last30DaysDownloads: number;
+    avgSessionDurationSec: number;
+    bounceRatePercent: number;
+    newVisitorPercent: number;
+    returningVisitorPercent: number;
+    peakHour: number; // 0..23 Bangkok
+    peakHourCount: number;
+    mirrorPrimaryCount: number;
+    mirrorBackupCount: number;
+  };
+  daily: AnalyticsDailyPoint[]; // 30 days oldest -> newest
+  hourly: { hour: number; label: string; count: number }[]; // 0..23
+  weekdays: { day: number; label: string; count: number }[]; // 0..6 (Sun..Sat)
+  topMods: AnalyticsModSummary[];
+  topPages: AnalyticsKeyCount[];
+  devices: AnalyticsKeyCount[];
+  oses: AnalyticsKeyCount[];
+  browsers: AnalyticsKeyCount[];
+  referrers: AnalyticsKeyCount[];
+  countries: AnalyticsKeyCount[];
+  durationBuckets: AnalyticsKeyCount[];
+  recentSessions: AnalyticsSessionLog[];
+}

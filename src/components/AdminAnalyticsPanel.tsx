@@ -1,0 +1,994 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import Link from "next/link";
+import {
+  Activity,
+  BarChart3,
+  Clock,
+  Download,
+  ExternalLink,
+  Eye,
+  Flame,
+  Gamepad2,
+  Globe2,
+  HardDriveDownload,
+  Monitor,
+  RefreshCw,
+  ShieldCheck,
+  Smartphone,
+  Tablet,
+  TrendingUp,
+  UserCheck,
+  Users,
+} from "lucide-react";
+import type { AnalyticsDashboardData, AnalyticsKeyCount } from "@/data/types";
+
+interface AdminAnalyticsPanelProps {
+  initialData: AnalyticsDashboardData;
+  pendingRequestsCount: number;
+}
+
+function formatDuration(sec: number): string {
+  if (!Number.isFinite(sec) || sec <= 0) return "0 วิ";
+  if (sec < 60) return `${Math.round(sec)} วิ`;
+  const m = Math.floor(sec / 60);
+  const s = Math.round(sec % 60);
+  if (m < 60) return s > 0 ? `${m} น. ${s} วิ` : `${m} นาที`;
+  const h = Math.floor(m / 60);
+  const remM = m % 60;
+  return `${h} ชม. ${remM} น.`;
+}
+
+const DONUT_COLORS = [
+  "#ff4d8d",
+  "#38bdf8",
+  "#fbbf24",
+  "#34d399",
+  "#a78bfa",
+  "#fb7185",
+];
+
+function MiniDonutChart({
+  title,
+  items,
+  emptyLabel = "ยังไม่มีข้อมูล",
+}: {
+  title: string;
+  items: AnalyticsKeyCount[];
+  emptyLabel?: string;
+}) {
+  const total = items.reduce((s, i) => s + i.count, 0);
+  const radius = 38;
+  const circumference = 2 * Math.PI * radius;
+
+  let accOffset = 0;
+  const segments = items.slice(0, 6).map((item, idx) => {
+    const frac = total > 0 ? item.count / total : 0;
+    const dash = frac * circumference;
+    const seg = {
+      ...item,
+      color: DONUT_COLORS[idx % DONUT_COLORS.length],
+      dash,
+      offset: accOffset,
+    };
+    accOffset += dash;
+    return seg;
+  });
+
+  return (
+    <div className="glass-panel rounded-2xl p-4 sm:p-5 border border-white/10 space-y-3.5">
+      <div className="text-xs font-bold text-white">{title}</div>
+      {total === 0 ? (
+        <div className="text-[11px] text-[#8a8293] py-6 text-center">{emptyLabel}</div>
+      ) : (
+        <div className="flex items-center gap-4">
+          <div className="relative w-24 h-24 shrink-0">
+            <svg viewBox="0 0 100 100" className="w-full h-full -rotate-90">
+              <circle
+                cx="50"
+                cy="50"
+                r={radius}
+                fill="none"
+                stroke="rgba(255,255,255,0.08)"
+                strokeWidth="12"
+              />
+              {segments.map((seg) => (
+                <circle
+                  key={seg.key}
+                  cx="50"
+                  cy="50"
+                  r={radius}
+                  fill="none"
+                  stroke={seg.color}
+                  strokeWidth="12"
+                  strokeDasharray={`${seg.dash} ${circumference}`}
+                  strokeDashoffset={-seg.offset}
+                  strokeLinecap="butt"
+                />
+              ))}
+            </svg>
+            <div className="absolute inset-0 flex flex-col items-center justify-center">
+              <span className="font-display text-sm font-bold text-white">{total}</span>
+              <span className="text-[9px] text-[#8a8293]">ครั้ง</span>
+            </div>
+          </div>
+
+          <div className="flex-1 min-w-0 space-y-1.5">
+            {segments.map((seg) => (
+              <div key={seg.key} className="flex items-center justify-between gap-2 text-[11px]">
+                <span className="inline-flex items-center gap-1.5 min-w-0 text-[#d5cedc]">
+                  <span
+                    className="w-2.5 h-2.5 rounded-full shrink-0"
+                    style={{ backgroundColor: seg.color }}
+                  />
+                  <span className="truncate">{seg.key}</span>
+                </span>
+                <span className="font-mono text-[#9c94a6] shrink-0">
+                  {seg.count} ({seg.percent}%)
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export function AdminAnalyticsPanel({
+  initialData,
+  pendingRequestsCount,
+}: AdminAnalyticsPanelProps) {
+  const [data, setData] = useState<AnalyticsDashboardData>(initialData);
+  const [rangeDays, setRangeDays] = useState<7 | 14 | 30>(14);
+  const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
+  const [refreshing, setRefreshing] = useState(false);
+  const [sessionFilter, setSessionFilter] = useState<"all" | "downloads" | "mods">("all");
+
+  const handleRefresh = async () => {
+    setRefreshing(true);
+    try {
+      const res = await fetch("/api/admin/analytics", { cache: "no-store" });
+      if (res.ok) {
+        const next = (await res.json()) as AnalyticsDashboardData;
+        setData(next);
+      }
+    } finally {
+      setRefreshing(false);
+    }
+  };
+
+  const dailySlice = useMemo(() => data.daily.slice(-rangeDays), [data.daily, rangeDays]);
+
+  const maxDailyVal = useMemo(() => {
+    const peak = Math.max(
+      1,
+      ...dailySlice.map((d) => Math.max(d.visits, d.pageviews, d.downloads))
+    );
+    return peak;
+  }, [dailySlice]);
+
+  const maxHourlyVal = useMemo(
+    () => Math.max(1, ...data.hourly.map((h) => h.count)),
+    [data.hourly]
+  );
+
+  const maxWeekdayVal = useMemo(
+    () => Math.max(1, ...data.weekdays.map((w) => w.count)),
+    [data.weekdays]
+  );
+
+  const maxModMetric = useMemo(
+    () => Math.max(1, ...data.topMods.map((m) => Math.max(m.views, m.downloads))),
+    [data.topMods]
+  );
+
+  const filteredSessions = useMemo(() => {
+    if (sessionFilter === "downloads") {
+      return data.recentSessions.filter((s) => s.downloadedSlugs.length > 0);
+    }
+    if (sessionFilter === "mods") {
+      return data.recentSessions.filter((s) => s.modSlugsVisited.length > 0);
+    }
+    return data.recentSessions;
+  }, [data.recentSessions, sessionFilter]);
+
+  // Build SVG Area Chart coordinates
+  const chartW = 720;
+  const chartH = 210;
+  const padX = 28;
+  const padY = 20;
+  const innerW = chartW - padX * 2;
+  const innerH = chartH - padY * 2;
+
+  const pointsVisits = dailySlice.map((d, i) => {
+    const x =
+      dailySlice.length > 1
+        ? padX + (i / (dailySlice.length - 1)) * innerW
+        : padX + innerW / 2;
+    const y = padY + innerH - (d.visits / maxDailyVal) * innerH;
+    return { x, y, d };
+  });
+
+  const pointsDownloads = dailySlice.map((d, i) => {
+    const x =
+      dailySlice.length > 1
+        ? padX + (i / (dailySlice.length - 1)) * innerW
+        : padX + innerW / 2;
+    const y = padY + innerH - (d.downloads / maxDailyVal) * innerH;
+    return { x, y, d };
+  });
+
+  const visitsLinePath = pointsVisits
+    .map((p, i) => `${i === 0 ? "M" : "L"} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`)
+    .join(" ");
+  const visitsAreaPath =
+    pointsVisits.length > 0
+      ? `${visitsLinePath} L ${pointsVisits[pointsVisits.length - 1].x.toFixed(1)} ${(
+          padY + innerH
+        ).toFixed(1)} L ${pointsVisits[0].x.toFixed(1)} ${(padY + innerH).toFixed(1)} Z`
+      : "";
+
+  const downloadsLinePath = pointsDownloads
+    .map((p, i) => `${i === 0 ? "M" : "L"} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`)
+    .join(" ");
+
+  const activeHover =
+    hoveredIdx !== null && dailySlice[hoveredIdx]
+      ? dailySlice[hoveredIdx]
+      : dailySlice[dailySlice.length - 1];
+
+  const mirrorTotal =
+    data.summary.mirrorPrimaryCount + data.summary.mirrorBackupCount;
+  const mirrorPrimaryPct =
+    mirrorTotal > 0
+      ? Math.round((data.summary.mirrorPrimaryCount / mirrorTotal) * 100)
+      : 0;
+
+  return (
+    <div className="space-y-6">
+      {/* Privacy & Live Refresh Header */}
+      <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-emerald-500/[0.07] border border-emerald-400/25">
+        <div className="flex items-center gap-2.5 text-xs text-emerald-200">
+          <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
+          <span>
+            <strong>Privacy-First Analytics:</strong> เก็บเฉพาะรหัสเซสชันไม่ระบุตัวตน (
+            <code className="font-mono text-emerald-100">USR-xxxx</code>) ไม่เก็บ IP ดิบ
+            ไม่ติดตามข้ามเว็บ · ฐานข้อมูล:{" "}
+            <span className="font-mono text-white">
+              {data.storageMode === "upstash-redis" ? "Upstash Redis (Live)" : "Local JSON"}
+            </span>
+          </span>
+        </div>
+
+        <button
+          type="button"
+          onClick={handleRefresh}
+          disabled={refreshing}
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-white/10 hover:bg-[#ff4d8d]/30 border border-white/15 text-white transition cursor-pointer disabled:opacity-60"
+        >
+          <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? "animate-spin" : ""}`} />
+          {refreshing ? "กำลังอัปเดต..." : "รีเฟรชข้อมูลสด"}
+        </button>
+      </div>
+
+      {/* 8 KPI Summary Cards */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div className="glass-panel rounded-2xl p-4 border border-emerald-400/25">
+          <div className="flex items-center justify-between text-[11px] text-[#9c94a6]">
+            <span>ออนไลน์ตอนนี้</span>
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+          </div>
+          <div className="font-display text-2xl font-bold text-white mt-1">
+            {data.summary.onlineNow}{" "}
+            <span className="text-xs font-normal text-emerald-300">คน</span>
+          </div>
+          <div className="text-[10px] text-[#8a8293] mt-1">
+            คำขอเกมรอตรวจ: <strong className="text-amber-300">{pendingRequestsCount}</strong> เกม
+          </div>
+        </div>
+
+        <div className="glass-panel rounded-2xl p-4 border border-[#ff4d8d]/25">
+          <div className="flex items-center justify-between text-[11px] text-[#9c94a6]">
+            <span>เข้าชมวันนี้ (Unique)</span>
+            <Users className="w-3.5 h-3.5 text-[#ff77a9]" />
+          </div>
+          <div className="font-display text-2xl font-bold text-white mt-1">
+            {data.summary.todayVisits}{" "}
+            <span className="text-xs font-normal text-[#ff77a9]">
+              ({data.summary.todayUnique} คน)
+            </span>
+          </div>
+          <div className="text-[10px] text-[#8a8293] mt-1">
+            เปิดดู {data.summary.todayPageviews} หน้า · 7 วัน: {data.summary.last7DaysVisits} ครั้ง
+          </div>
+        </div>
+
+        <div className="glass-panel rounded-2xl p-4 border border-sky-400/25">
+          <div className="flex items-center justify-between text-[11px] text-[#9c94a6]">
+            <span>ดาวน์โหลดวันนี้ / รวม</span>
+            <Download className="w-3.5 h-3.5 text-sky-300" />
+          </div>
+          <div className="font-display text-2xl font-bold text-white mt-1">
+            {data.summary.todayDownloads}{" "}
+            <span className="text-xs font-normal text-sky-300">
+              / {data.summary.totalDownloadsAllTime}
+            </span>
+          </div>
+          <div className="text-[10px] text-[#8a8293] mt-1">
+            7 วัน: {data.summary.last7DaysDownloads} · 30 วัน: {data.summary.last30DaysDownloads}
+          </div>
+        </div>
+
+        <div className="glass-panel rounded-2xl p-4 border border-amber-400/25">
+          <div className="flex items-center justify-between text-[11px] text-[#9c94a6]">
+            <span>เวลาเฉลี่ยต่อคน</span>
+            <Clock className="w-3.5 h-3.5 text-amber-300" />
+          </div>
+          <div className="font-display text-2xl font-bold text-white mt-1">
+            {formatDuration(data.summary.avgSessionDurationSec)}
+          </div>
+          <div className="text-[10px] text-[#8a8293] mt-1">
+            ออกเร็ว (&lt;15วิ): {data.summary.bounceRatePercent}%
+          </div>
+        </div>
+
+        <div className="glass-panel rounded-2xl p-4 border border-white/10">
+          <div className="flex items-center justify-between text-[11px] text-[#9c94a6]">
+            <span>ช่วงเวลาพีคที่สุด</span>
+            <Flame className="w-3.5 h-3.5 text-orange-400" />
+          </div>
+          <div className="font-display text-xl font-bold text-white mt-1">
+            {String(data.summary.peakHour).padStart(2, "0")}:00 –{" "}
+            {String((data.summary.peakHour + 1) % 24).padStart(2, "0")}:00 น.
+          </div>
+          <div className="text-[10px] text-[#8a8293] mt-1">
+            สะสม {data.summary.peakHourCount} เซสชันในช่วงนี้
+          </div>
+        </div>
+
+        <div className="glass-panel rounded-2xl p-4 border border-white/10">
+          <div className="flex items-center justify-between text-[11px] text-[#9c94a6]">
+            <span>ผู้เข้าชมใหม่ vs ขาประจำ</span>
+            <UserCheck className="w-3.5 h-3.5 text-violet-300" />
+          </div>
+          <div className="font-display text-xl font-bold text-white mt-1">
+            {data.summary.newVisitorPercent}%{" "}
+            <span className="text-xs font-normal text-[#9c94a6]">/</span>{" "}
+            <span className="text-emerald-300">{data.summary.returningVisitorPercent}%</span>
+          </div>
+          <div className="text-[10px] text-[#8a8293] mt-1">
+            ใหม่ {data.summary.newVisitorPercent}% · กลับมาซ้ำ {data.summary.returningVisitorPercent}%
+          </div>
+        </div>
+
+        <div className="glass-panel rounded-2xl p-4 border border-white/10">
+          <div className="flex items-center justify-between text-[11px] text-[#9c94a6]">
+            <span>เข้าชมรวม 30 วัน / ทั้งหมด</span>
+            <TrendingUp className="w-3.5 h-3.5 text-[#ff77a9]" />
+          </div>
+          <div className="font-display text-xl font-bold text-white mt-1">
+            {data.summary.last30DaysVisits}{" "}
+            <span className="text-xs font-normal text-[#9c94a6]">
+              / {data.summary.totalVisitsAllTime}
+            </span>
+          </div>
+          <div className="text-[10px] text-[#8a8293] mt-1">
+            เฉพาะข้อมูล 30 วันล่าสุด vs สะสมตั้งแต่เปิดเว็บ
+          </div>
+        </div>
+
+        <div className="glass-panel rounded-2xl p-4 border border-white/10">
+          <div className="flex items-center justify-between text-[11px] text-[#9c94a6]">
+            <span>สัดส่วนเซิร์ฟเวอร์โหลด</span>
+            <HardDriveDownload className="w-3.5 h-3.5 text-sky-300" />
+          </div>
+          <div className="font-display text-xl font-bold text-white mt-1">
+            {mirrorTotal > 0 ? `${mirrorPrimaryPct}% หลัก` : "ยังไม่มีข้อมูล"}
+          </div>
+          <div className="text-[10px] text-[#8a8293] mt-1">
+            GitHub: {data.summary.mirrorPrimaryCount} · Drive สำรอง:{" "}
+            {data.summary.mirrorBackupCount}
+          </div>
+        </div>
+      </div>
+
+      {/* Main Chart: Daily Visits & Downloads Trend (Interactive SVG Area Chart) */}
+      <div className="glass-panel rounded-2xl p-5 sm:p-6 border border-white/12 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="font-display text-base font-bold text-white inline-flex items-center gap-2">
+              <BarChart3 className="w-4 h-4 text-[#ff77a9]" />
+              แนวโน้มยอดเข้าชม &amp; ยอดดาวน์โหลดรายวัน
+            </h2>
+            <p className="text-xs text-[#9c94a6] mt-0.5">
+              ชี้เมาส์บนกราฟเพื่อดูรายละเอียดแต่ละวัน (เวลาประเทศไทย)
+            </p>
+          </div>
+
+          <div className="flex items-center gap-1.5 bg-white/[0.04] p-1 rounded-xl border border-white/10">
+            {([7, 14, 30] as const).map((r) => (
+              <button
+                key={r}
+                type="button"
+                onClick={() => {
+                  setRangeDays(r);
+                  setHoveredIdx(null);
+                }}
+                className={`px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${
+                  rangeDays === r
+                    ? "bg-[#ff4d8d] text-white"
+                    : "text-[#b6aec0] hover:text-white"
+                }`}
+              >
+                {r} วัน
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Selected / Hovered Day Readout Bar */}
+        {activeHover && (
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 px-3.5 py-2 rounded-xl bg-white/[0.04] border border-white/[0.08] text-xs">
+            <span className="font-bold text-white">{activeHover.label}</span>
+            <span className="text-[#ff8cb6]">
+              เข้าชม: <strong>{activeHover.visits}</strong>
+            </span>
+            <span className="text-violet-300">
+              ไม่ซ้ำ: <strong>{activeHover.uniqueVisitors}</strong> คน
+            </span>
+            <span className="text-amber-300">
+              เปิดหน้า: <strong>{activeHover.pageviews}</strong>
+            </span>
+            <span className="text-sky-300">
+              ดาวน์โหลด: <strong>{activeHover.downloads}</strong>
+            </span>
+            <span className="text-emerald-300">
+              เฉลี่ย: <strong>{formatDuration(activeHover.avgDurationSec)}</strong>
+            </span>
+          </div>
+        )}
+
+        <div className="w-full overflow-x-auto">
+          <svg
+            viewBox={`0 0 ${chartW} ${chartH + 24}`}
+            className="w-full min-w-[520px] h-56 select-none"
+          >
+            <defs>
+              <linearGradient id="visitsGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#ff4d8d" stopOpacity="0.42" />
+                <stop offset="100%" stopColor="#ff4d8d" stopOpacity="0.02" />
+              </linearGradient>
+            </defs>
+
+            {/* Horizontal gridlines */}
+            {[0, 0.25, 0.5, 0.75, 1].map((frac) => {
+              const y = padY + innerH - frac * innerH;
+              const val = Math.round(maxDailyVal * frac);
+              return (
+                <g key={frac}>
+                  <line
+                    x1={padX}
+                    y1={y}
+                    x2={chartW - padX}
+                    y2={y}
+                    stroke="rgba(255,255,255,0.07)"
+                    strokeDasharray="3 4"
+                  />
+                  <text
+                    x={padX - 6}
+                    y={y + 3}
+                    textAnchor="end"
+                    className="fill-[#7c7486] text-[9px] font-mono"
+                  >
+                    {val}
+                  </text>
+                </g>
+              );
+            })}
+
+            {/* Area & Line for Visits */}
+            {visitsAreaPath && <path d={visitsAreaPath} fill="url(#visitsGrad)" />}
+            {visitsLinePath && (
+              <path
+                d={visitsLinePath}
+                fill="none"
+                stroke="#ff4d8d"
+                strokeWidth="2.5"
+                strokeLinejoin="round"
+                strokeLinecap="round"
+              />
+            )}
+
+            {/* Line for Downloads */}
+            {downloadsLinePath && (
+              <path
+                d={downloadsLinePath}
+                fill="none"
+                stroke="#38bdf8"
+                strokeWidth="2.2"
+                strokeDasharray="5 3"
+                strokeLinejoin="round"
+                strokeLinecap="round"
+              />
+            )}
+
+            {/* Interactive Hover Columns & Dots */}
+            {pointsVisits.map((p, idx) => {
+              const dlP = pointsDownloads[idx];
+              const isHovered = hoveredIdx === idx;
+              const showLabel =
+                rangeDays <= 14 ||
+                idx % 3 === 0 ||
+                idx === pointsVisits.length - 1;
+              return (
+                <g
+                  key={p.d.date}
+                  onMouseEnter={() => setHoveredIdx(idx)}
+                  onClick={() => setHoveredIdx(idx)}
+                  className="cursor-pointer"
+                >
+                  <rect
+                    x={p.x - innerW / (dailySlice.length * 2)}
+                    y={padY}
+                    width={Math.max(16, innerW / dailySlice.length)}
+                    height={innerH}
+                    fill="transparent"
+                  />
+                  {isHovered && (
+                    <line
+                      x1={p.x}
+                      y1={padY}
+                      x2={p.x}
+                      y2={padY + innerH}
+                      stroke="rgba(255,255,255,0.22)"
+                      strokeWidth="1"
+                    />
+                  )}
+                  <circle
+                    cx={p.x}
+                    cy={p.y}
+                    r={isHovered ? 5 : 3}
+                    fill="#ff4d8d"
+                    stroke="#0b0811"
+                    strokeWidth="1.5"
+                  />
+                  {dlP && (
+                    <circle
+                      cx={dlP.x}
+                      cy={dlP.y}
+                      r={isHovered ? 4.5 : 2.5}
+                      fill="#38bdf8"
+                      stroke="#0b0811"
+                      strokeWidth="1.5"
+                    />
+                  )}
+                  {showLabel && (
+                    <text
+                      x={p.x}
+                      y={chartH + 12}
+                      textAnchor="middle"
+                      className="fill-[#8a8293] text-[9px]"
+                    >
+                      {p.d.label}
+                    </text>
+                  )}
+                </g>
+              );
+            })}
+          </svg>
+        </div>
+
+        <div className="flex items-center gap-5 text-[11px] text-[#9c94a6]">
+          <span className="inline-flex items-center gap-1.5">
+            <span className="w-3 h-1 rounded-full bg-[#ff4d8d]" />
+            ยอดเข้าชม (เซสชัน)
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span className="w-3 h-1 rounded-full bg-sky-400" />
+            ยอดดาวน์โหลดม็อด
+          </span>
+        </div>
+      </div>
+
+      {/* 24-Hour Peak Heatmap + Day of Week */}
+      <div className="grid lg:grid-cols-3 gap-4">
+        <div className="lg:col-span-2 glass-panel rounded-2xl p-5 border border-white/12 space-y-4">
+          <div className="flex items-center justify-between gap-2">
+            <div>
+              <h3 className="font-display text-sm font-bold text-white inline-flex items-center gap-2">
+                <Clock className="w-4 h-4 text-amber-300" />
+                ช่วงเวลาที่คนเข้าเว็บเยอะที่สุด (24 ชั่วโมง · เวลาไทย)
+              </h3>
+              <p className="text-[11px] text-[#9c94a6]">
+                ช่วยเลือกเวลาปล่อยม็อดใหม่หรือประกาศอัปเดตให้ตรงช่วงพีค
+              </p>
+            </div>
+            <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-400/15 text-amber-200 border border-amber-300/35">
+              พีคสุด {String(data.summary.peakHour).padStart(2, "0")}:00 น.
+            </span>
+          </div>
+
+          <div className="grid grid-cols-12 sm:grid-cols-24 gap-1 items-end h-36 pt-3">
+            {data.hourly.map((h) => {
+              const pct = Math.max(6, Math.round((h.count / maxHourlyVal) * 100));
+              const isPeak = h.hour === data.summary.peakHour && h.count > 0;
+              return (
+                <div
+                  key={h.hour}
+                  title={`${h.label} น. — ${h.count} ครั้ง`}
+                  className="flex flex-col items-center justify-end h-full gap-1 group"
+                >
+                  <div className="w-full flex-1 flex items-end">
+                    <div
+                      className={`w-full rounded-t-md transition-all ${
+                        isPeak
+                          ? "bg-gradient-to-t from-[#ff4d8d] to-amber-300 shadow-[0_0_12px_rgba(255,77,141,0.5)]"
+                          : h.count > 0
+                            ? "bg-[#ff4d8d]/55 group-hover:bg-[#ff77a9]"
+                            : "bg-white/[0.06]"
+                      }`}
+                      style={{ height: `${pct}%` }}
+                    />
+                  </div>
+                  <span className="text-[9px] font-mono text-[#8a8293]">
+                    {h.hour % 3 === 0 ? String(h.hour).padStart(2, "0") : ""}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Day of Week */}
+        <div className="glass-panel rounded-2xl p-5 border border-white/12 space-y-3.5">
+          <h3 className="font-display text-sm font-bold text-white">
+            ยอดเข้าชมแยกตามวันในสัปดาห์
+          </h3>
+          <div className="space-y-2.5">
+            {data.weekdays.map((w) => {
+              const pct = Math.round((w.count / maxWeekdayVal) * 100);
+              return (
+                <div key={w.day} className="space-y-1">
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="text-[#d5cedc] font-semibold">วัน{w.label}</span>
+                    <span className="font-mono text-[#9c94a6]">{w.count}</span>
+                  </div>
+                  <div className="h-2 rounded-full bg-white/[0.06] overflow-hidden">
+                    <div
+                      className="h-full rounded-full bg-gradient-to-r from-[#ff4d8d] to-violet-400"
+                      style={{ width: `${Math.max(w.count > 0 ? 6 : 0, pct)}%` }}
+                    />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
+      {/* Top Games Engagement & Conversion */}
+      <div className="glass-panel rounded-2xl p-5 sm:p-6 border border-white/12 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 className="font-display text-base font-bold text-white inline-flex items-center gap-2">
+              <Gamepad2 className="w-4 h-4 text-[#ff77a9]" />
+              เกมที่ผู้เข้าชมเปิดดู &amp; ดาวน์โหลดเยอะที่สุด
+            </h3>
+            <p className="text-xs text-[#9c94a6]">
+              เทียบยอดเข้าชมหน้าเกม vs ยอดดาวน์โหลดจริง พร้อมอัตราการกดโหลด (Conversion %) และเวลาเฉลี่ยที่อ่านหน้าเกม
+            </p>
+          </div>
+        </div>
+
+        <div className="space-y-3">
+          {data.topMods.slice(0, 10).map((m, idx) => {
+            const viewW = Math.round((m.views / maxModMetric) * 100);
+            const dlW = Math.round((m.downloads / maxModMetric) * 100);
+            return (
+              <div
+                key={m.slug}
+                className="p-3.5 rounded-xl bg-white/[0.03] border border-white/[0.07] hover:border-white/15 transition space-y-2"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <span className="w-6 h-6 rounded-lg bg-[#ff4d8d]/18 text-[#ff8cb6] text-xs font-bold flex items-center justify-center shrink-0">
+                      {idx + 1}
+                    </span>
+                    <Link
+                      href={`/mods/${m.slug}`}
+                      className="text-xs sm:text-sm font-bold text-white hover:text-[#ff77a9] truncate inline-flex items-center gap-1"
+                    >
+                      {m.gameTitle}
+                      <ExternalLink className="w-3 h-3 opacity-60 shrink-0" />
+                    </Link>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2 text-[11px]">
+                    <span className="px-2 py-0.5 rounded-md bg-white/[0.06] text-[#d5cedc] inline-flex items-center gap-1">
+                      <Eye className="w-3 h-3 text-[#ff77a9]" />
+                      {m.views} ดู
+                    </span>
+                    <span className="px-2 py-0.5 rounded-md bg-sky-500/15 text-sky-200 inline-flex items-center gap-1">
+                      <Download className="w-3 h-3" />
+                      {m.downloads} โหลด
+                    </span>
+                    <span className="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 font-mono">
+                      Conv. {m.conversionRate}%
+                    </span>
+                    {m.avgDurationSec > 0 && (
+                      <span className="px-2 py-0.5 rounded-md bg-amber-400/15 text-amber-200 font-mono">
+                        ~{formatDuration(m.avgDurationSec)}
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                <div className="space-y-1">
+                  <div className="h-1.5 rounded-full bg-white/[0.05] overflow-hidden">
+                    <div
+                      className="h-full rounded-full bg-[#ff4d8d]"
+                      style={{ width: `${Math.max(m.views > 0 ? 3 : 0, viewW)}%` }}
+                    />
+                  </div>
+                  <div className="h-1.5 rounded-full bg-white/[0.05] overflow-hidden">
+                    <div
+                      className="h-full rounded-full bg-sky-400"
+                      style={{ width: `${Math.max(m.downloads > 0 ? 3 : 0, dlW)}%` }}
+                    />
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Audience Breakdown Grid (Donuts + Duration + Referrers + Pages) */}
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <MiniDonutChart title="อุปกรณ์ที่ใช้เข้าชม (Device)" items={data.devices} />
+        <MiniDonutChart title="ระบบปฏิบัติการ (OS)" items={data.oses} />
+        <MiniDonutChart title="เบราว์เซอร์ (Browser)" items={data.browsers} />
+      </div>
+
+      <div className="grid lg:grid-cols-3 gap-4">
+        {/* Session Duration Distribution */}
+        <div className="glass-panel rounded-2xl p-5 border border-white/10 space-y-3">
+          <div className="text-xs font-bold text-white inline-flex items-center gap-1.5">
+            <Clock className="w-3.5 h-3.5 text-amber-300" />
+            ระยะเวลาที่เปิดเว็บต่อคน
+          </div>
+          <div className="space-y-2.5">
+            {data.durationBuckets.map((b) => (
+              <div key={b.key} className="space-y-1">
+                <div className="flex items-center justify-between text-[11px]">
+                  <span className="text-[#d5cedc]">{b.key}</span>
+                  <span className="font-mono text-[#9c94a6]">
+                    {b.count} ({b.percent}%)
+                  </span>
+                </div>
+                <div className="h-1.5 rounded-full bg-white/[0.06] overflow-hidden">
+                  <div
+                    className="h-full rounded-full bg-gradient-to-r from-amber-400 to-[#ff4d8d]"
+                    style={{ width: `${Math.max(b.count > 0 ? 4 : 0, b.percent)}%` }}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Traffic Sources / Referrers */}
+        <div className="glass-panel rounded-2xl p-5 border border-white/10 space-y-3">
+          <div className="text-xs font-bold text-white inline-flex items-center gap-1.5">
+            <Globe2 className="w-3.5 h-3.5 text-sky-300" />
+            ช่องทางที่มาของผู้เข้าชม (Referrers)
+          </div>
+          {data.referrers.length === 0 ? (
+            <div className="text-[11px] text-[#8a8293] py-6 text-center">ยังไม่มีข้อมูล</div>
+          ) : (
+            <div className="space-y-2">
+              {data.referrers.slice(0, 7).map((r) => (
+                <div key={r.key} className="space-y-1">
+                  <div className="flex items-center justify-between text-[11px]">
+                    <span className="text-[#d5cedc] truncate">{r.key}</span>
+                    <span className="font-mono text-[#9c94a6] shrink-0">
+                      {r.count} ({r.percent}%)
+                    </span>
+                  </div>
+                  <div className="h-1.5 rounded-full bg-white/[0.06] overflow-hidden">
+                    <div
+                      className="h-full rounded-full bg-sky-400"
+                      style={{ width: `${Math.max(4, r.percent)}%` }}
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* Top Pages & Countries */}
+        <div className="glass-panel rounded-2xl p-5 border border-white/10 space-y-4">
+          <div className="space-y-2.5">
+            <div className="text-xs font-bold text-white">หน้าเว็บยอดนิยม</div>
+            {data.topPages.length === 0 ? (
+              <div className="text-[11px] text-[#8a8293]">ยังไม่มีข้อมูล</div>
+            ) : (
+              <div className="space-y-1.5">
+                {data.topPages.slice(0, 6).map((p) => (
+                  <div
+                    key={p.key}
+                    className="flex items-center justify-between gap-2 text-[11px]"
+                  >
+                    <span className="font-mono text-[#cbc5d0] truncate">{p.key}</span>
+                    <span className="font-mono text-[#ff8cb6] shrink-0">{p.count}</span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {data.countries.length > 0 && (
+            <div className="pt-3 border-t border-white/[0.08] space-y-2">
+              <div className="text-xs font-bold text-white">ประเทศ / ภูมิภาค</div>
+              <div className="flex flex-wrap gap-1.5">
+                {data.countries.slice(0, 8).map((c) => (
+                  <span
+                    key={c.key}
+                    className="px-2 py-0.5 rounded-lg bg-white/[0.06] border border-white/10 text-[11px] text-[#d5cedc] font-mono"
+                  >
+                    {c.key}: {c.count}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Recent Anonymous Visitor Activity Feed */}
+      <div className="glass-panel rounded-2xl p-5 sm:p-6 border border-white/12 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 className="font-display text-base font-bold text-white inline-flex items-center gap-2">
+              <Activity className="w-4 h-4 text-emerald-400" />
+              บันทึกผู้เข้าชมล่าสุด (ใครเข้ามา เวลาไหน เปิดเกมอะไร นานแค่ไหน)
+            </h3>
+            <p className="text-xs text-[#9c94a6]">
+              แสดงล่าสุดสูงสุด 60 เซสชัน แบบไม่ระบุตัวตน (Anonymous Tag) เพื่อความปลอดภัยและความเป็นส่วนตัว
+            </p>
+          </div>
+
+          <div className="flex items-center gap-1.5 bg-white/[0.04] p-1 rounded-xl border border-white/10">
+            {(
+              [
+                ["all", "ทั้งหมด"],
+                ["mods", "เข้าดูหน้าเกม"],
+                ["downloads", "มีการดาวน์โหลด"],
+              ] as const
+            ).map(([id, label]) => (
+              <button
+                key={id}
+                type="button"
+                onClick={() => setSessionFilter(id)}
+                className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer ${
+                  sessionFilter === id
+                    ? "bg-[#ff4d8d] text-white"
+                    : "text-[#b6aec0] hover:text-white"
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {filteredSessions.length === 0 ? (
+          <div className="text-xs text-[#8a8293] py-8 text-center">
+            ยังไม่มีบันทึกเซสชันในหมวดนี้ — ข้อมูลจะเริ่มบันทึกทันทีที่มีผู้เข้าชมเปิดหน้าเว็บ
+          </div>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse text-xs min-w-[740px]">
+              <thead>
+                <tr className="border-b border-white/10 text-[11px] text-[#8a8293]">
+                  <th className="py-2 pr-3 font-semibold">ผู้เข้าชม (ไม่ระบุตัวตน)</th>
+                  <th className="py-2 pr-3 font-semibold">เวลาเข้า (ไทย)</th>
+                  <th className="py-2 pr-3 font-semibold">หน้า / เกมที่เปิด</th>
+                  <th className="py-2 pr-3 font-semibold">ระยะเวลา</th>
+                  <th className="py-2 pr-3 font-semibold">อุปกรณ์ &amp; ที่มา</th>
+                  <th className="py-2 font-semibold">สถานะโหลด</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-white/[0.06]">
+                {filteredSessions.map((s) => (
+                  <tr key={s.sessionId} className="hover:bg-white/[0.025] transition">
+                    <td className="py-2.5 pr-3">
+                      <div className="flex items-center gap-1.5">
+                        <span className="font-mono font-bold text-white">{s.visitorTag}</span>
+                        <span
+                          className={`px-1.5 py-0.5 rounded text-[9px] font-bold ${
+                            s.isReturning
+                              ? "bg-emerald-500/15 text-emerald-300"
+                              : "bg-violet-500/15 text-violet-200"
+                          }`}
+                        >
+                          {s.isReturning ? "ขาประจำ" : "ใหม่"}
+                        </span>
+                      </div>
+                      <div className="text-[10px] text-[#8a8293]">
+                        {s.pageviews} หน้า · {s.country}
+                      </div>
+                    </td>
+
+                    <td className="py-2.5 pr-3 font-mono text-[#cbc5d0] whitespace-nowrap">
+                      {s.startedAtLabel}
+                    </td>
+
+                    <td className="py-2.5 pr-3 max-w-[240px]">
+                      <div className="font-mono text-[11px] text-[#d5cedc] truncate">
+                        {s.lastPath}
+                      </div>
+                      {s.modSlugsVisited.length > 0 && (
+                        <div className="flex flex-wrap gap-1 mt-1">
+                          {s.modSlugsVisited.slice(0, 3).map((slug) => (
+                            <span
+                              key={slug}
+                              className="px-1.5 py-0.5 rounded bg-[#ff4d8d]/15 text-[#ff8cb6] text-[10px]"
+                            >
+                              {slug}
+                            </span>
+                          ))}
+                          {s.modSlugsVisited.length > 3 && (
+                            <span className="text-[10px] text-[#8a8293]">
+                              +{s.modSlugsVisited.length - 3}
+                            </span>
+                          )}
+                        </div>
+                      )}
+                    </td>
+
+                    <td className="py-2.5 pr-3 font-mono text-amber-200 whitespace-nowrap">
+                      {formatDuration(s.durationSec)}
+                    </td>
+
+                    <td className="py-2.5 pr-3">
+                      <div className="inline-flex items-center gap-1 text-[#d5cedc]">
+                        {s.device === "Mobile" ? (
+                          <Smartphone className="w-3.5 h-3.5 text-sky-300" />
+                        ) : s.device === "Tablet" ? (
+                          <Tablet className="w-3.5 h-3.5 text-violet-300" />
+                        ) : (
+                          <Monitor className="w-3.5 h-3.5 text-[#ff77a9]" />
+                        )}
+                        <span>
+                          {s.os} · {s.browser}
+                        </span>
+                      </div>
+                      <div className="text-[10px] text-[#8a8293] truncate max-w-[160px]">
+                        จาก: {s.referrer}
+                      </div>
+                    </td>
+
+                    <td className="py-2.5">
+                      {s.downloadedSlugs.length > 0 ? (
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-sky-500/20 border border-sky-400/35 text-sky-200 text-[10px] font-bold">
+                          <Download className="w-3 h-3" />
+                          โหลด {s.downloadedSlugs.length} ม็อด
+                        </span>
+                      ) : (
+                        <span className="text-[10px] text-[#7c7486]">เยี่ยมชม</span>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
