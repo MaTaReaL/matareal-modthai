@@ -235,7 +235,7 @@ export function AdminLoginClient({
             },
             {
               id: "music",
-              label: `จัดการเพลง & เพลย์ลิสต์ (${initialMusicSettings.tracks.length})`,
+              label: `จัดการเพลง & เพลย์ลิสต์ (${initialMusicSettings.playlist.filter((p) => p.enabled).length}/${initialMusicSettings.library.length})`,
               icon: <Music2 className="w-4 h-4" />,
             },
             {

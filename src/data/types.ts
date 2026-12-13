@@ -230,24 +230,40 @@ export interface MusicTrack {
   id: string;
   title: string;
   artist: string;
-  /** Relative path under /audio/... or direct https://... audio URL */
+  /** "youtube" for admin-added YouTube links, "local" for built-in site audio files */
+  sourceType: "youtube" | "local";
+  /** Relative path under /audio/... or YouTube watch URL */
   url: string;
-  /** Optional short vibe/season tag, e.g. "Festive", "Lo-Fi", "RPG" */
+  /** 11-char YouTube video ID when sourceType === "youtube" */
+  youtubeId?: string;
+  /** Real thumbnail URL (YouTube hqdefault or site cover) */
+  thumbnail?: string;
+  /** Optional short vibe/season tag, e.g. "Festive", "YouTube" */
   tag?: string;
   enabled: boolean;
   addedAt: string;
 }
 
+export interface PlaylistQueueItem {
+  trackId: string;
+  enabled: boolean;
+}
+
 export interface MusicPlaylistSettings {
   /** Master switch for background music across the site */
   enabled: boolean;
-  /** Default soft volume (0.05 - 0.8), e.g. 0.22 */
+  /** Default gentle volume (0.02 - 0.6), default 0.10 */
   defaultVolume: number;
   /** Loop playlist continuously */
   loop: boolean;
   /** Shuffle order */
   shuffle: boolean;
-  tracks: MusicTrack[];
+  /** All saved tracks in the Music Library */
+  library: MusicTrack[];
+  /** Ordered active playlist on the site (dragged from library, with per-track toggle) */
+  playlist: PlaylistQueueItem[];
+  /** Legacy field kept for backward compatibility */
+  tracks?: MusicTrack[];
   updatedAt?: string;
 }
 

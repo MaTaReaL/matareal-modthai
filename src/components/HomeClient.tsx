@@ -241,7 +241,11 @@ export function HomeClient({
         if (!res.ok) return;
         const data = (await res.json()) as SiteStats;
         if (!cancelled && typeof data.onlineNow === "number") {
-          setStats(data);
+          setStats((prev) => ({
+            ...data,
+            totalVisits: Math.max(prev.totalVisits, data.totalVisits || 0),
+            totalDownloads: Math.max(prev.totalDownloads, data.totalDownloads || 0),
+          }));
         }
       } catch {
         // ignore transient network glitches

@@ -139,11 +139,21 @@ export async function getDownloadCount(slug: string): Promise<number> {
 
 export async function getAllDownloadCounts(slugs: string[]): Promise<Record<string, number>> {
   const result: Record<string, number> = {};
-  await Promise.all(
-    slugs.map(async (s) => {
-      result[s] = await getDownloadCount(s);
-    })
-  );
+  if (slugs.length === 0) return result;
+
+  if (hasUpstash()) {
+    const keys = slugs.map((s) => `dl:${s}`);
+    const values = await upstashCmd<(string | number | null)[]>(["MGET", ...keys]);
+    slugs.forEach((s, idx) => {
+      result[s] = Array.isArray(values) ? Number(values[idx]) || 0 : 0;
+    });
+    return result;
+  }
+
+  const store = await readLocalStore();
+  slugs.forEach((s) => {
+    result[s] = store.downloads[s] || 0;
+  });
   return result;
 }
 
