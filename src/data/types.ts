@@ -273,6 +273,7 @@ export interface AnalyticsSessionLog {
   sessionId: string;
   visitorTag: string;
   isReturning: boolean;
+  isOwnDevice?: boolean;
   startedAtIso: string;
   lastSeenIso: string;
   /** Bangkok time formatted e.g. "13 ธ.ค. 21:15" */
@@ -352,4 +353,5 @@ export interface AnalyticsDashboardData {
   countries: AnalyticsKeyCount[];
   durationBuckets: AnalyticsKeyCount[];
   recentSessions: AnalyticsSessionLog[];
+  adminTags: string[];
 }

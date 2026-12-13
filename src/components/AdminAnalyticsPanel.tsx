@@ -1,11 +1,12 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   Activity,
   BarChart3,
   Clock,
+  Crown,
   Download,
   ExternalLink,
   Eye,
@@ -13,6 +14,7 @@ import {
   Gamepad2,
   Globe2,
   HardDriveDownload,
+  Laptop,
   Monitor,
   RefreshCw,
   ShieldCheck,
@@ -144,7 +146,63 @@ export function AdminAnalyticsPanel({
   const [rangeDays, setRangeDays] = useState<7 | 14 | 30>(14);
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
   const [refreshing, setRefreshing] = useState(false);
-  const [sessionFilter, setSessionFilter] = useState<"all" | "downloads" | "mods">("all");
+  const [myDeviceTag, setMyDeviceTag] = useState<string | null>(null);
+  const [togglingTag, setTogglingTag] = useState<string | null>(null);
+  const [sessionFilter, setSessionFilter] = useState<
+    "all" | "others" | "own" | "downloads" | "mods"
+  >("all");
+
+  // Automatically remember the current admin browser as "เครื่องเราเอง"
+  useEffect(() => {
+    let active = true;
+    fetch("/api/admin/analytics/mark-device", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ markCurrent: true, isOwn: true }),
+    })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((res: { ok?: boolean; visitorTag?: string; adminTags?: string[] } | null) => {
+        if (!active || !res?.ok || !res.visitorTag) return;
+        setMyDeviceTag(res.visitorTag);
+        const tagSet = new Set(res.adminTags || [res.visitorTag]);
+        setData((prev) => ({
+          ...prev,
+          adminTags: Array.from(tagSet),
+          recentSessions: prev.recentSessions.map((s) => ({
+            ...s,
+            isOwnDevice: Boolean(s.isOwnDevice || tagSet.has(s.visitorTag)),
+          })),
+        }));
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const handleToggleOwnDevice = async (visitorTag: string, currentlyOwn: boolean) => {
+    setTogglingTag(visitorTag);
+    try {
+      const res = await fetch("/api/admin/analytics/mark-device", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ visitorTag, isOwn: !currentlyOwn }),
+      });
+      if (!res.ok) return;
+      const json = (await res.json()) as { ok?: boolean; adminTags?: string[] };
+      const tagSet = new Set(json.adminTags || []);
+      setData((prev) => ({
+        ...prev,
+        adminTags: Array.from(tagSet),
+        recentSessions: prev.recentSessions.map((s) => ({
+          ...s,
+          isOwnDevice: tagSet.has(s.visitorTag),
+        })),
+      }));
+    } finally {
+      setTogglingTag(null);
+    }
+  };
 
   const handleRefresh = async () => {
     setRefreshing(true);
@@ -185,6 +243,12 @@ export function AdminAnalyticsPanel({
   );
 
   const filteredSessions = useMemo(() => {
+    if (sessionFilter === "others") {
+      return data.recentSessions.filter((s) => !s.isOwnDevice);
+    }
+    if (sessionFilter === "own") {
+      return data.recentSessions.filter((s) => Boolean(s.isOwnDevice));
+    }
     if (sessionFilter === "downloads") {
       return data.recentSessions.filter((s) => s.downloadedSlugs.length > 0);
     }
@@ -856,15 +920,27 @@ export function AdminAnalyticsPanel({
               <Activity className="w-4 h-4 text-emerald-400" />
               บันทึกผู้เข้าชมล่าสุด (ใครเข้ามา เวลาไหน เปิดเกมอะไร นานแค่ไหน)
             </h3>
-            <p className="text-xs text-[#9c94a6]">
-              แสดงล่าสุดสูงสุด 60 เซสชัน แบบไม่ระบุตัวตน (Anonymous Tag) เพื่อความปลอดภัยและความเป็นส่วนตัว
+            <p className="text-xs text-[#9c94a6] mt-0.5">
+              แสดงล่าสุดสูงสุด 60 เซสชัน ·{" "}
+              <span className="text-amber-300 font-semibold">
+                จดจำเครื่องเราแล้ว {data.adminTags?.length || 0} เครื่อง
+              </span>
+              {myDeviceTag && (
+                <>
+                  {" "}
+                  (เครื่องนี้:{" "}
+                  <code className="font-mono text-amber-200">{myDeviceTag}</code>)
+                </>
+              )}
             </p>
           </div>
 
-          <div className="flex items-center gap-1.5 bg-white/[0.04] p-1 rounded-xl border border-white/10">
+          <div className="flex flex-wrap items-center gap-1.5 bg-white/[0.04] p-1 rounded-xl border border-white/10">
             {(
               [
                 ["all", "ทั้งหมด"],
+                ["others", "เฉพาะคนอื่น (ไม่รวมเรา)"],
+                ["own", "👑 เฉพาะเครื่องเราเอง"],
                 ["mods", "เข้าดูหน้าเกม"],
                 ["downloads", "มีการดาวน์โหลด"],
               ] as const
@@ -903,25 +979,61 @@ export function AdminAnalyticsPanel({
                 </tr>
               </thead>
               <tbody className="divide-y divide-white/[0.06]">
-                {filteredSessions.map((s) => (
-                  <tr key={s.sessionId} className="hover:bg-white/[0.025] transition">
-                    <td className="py-2.5 pr-3">
-                      <div className="flex items-center gap-1.5">
-                        <span className="font-mono font-bold text-white">{s.visitorTag}</span>
-                        <span
-                          className={`px-1.5 py-0.5 rounded text-[9px] font-bold ${
-                            s.isReturning
-                              ? "bg-emerald-500/15 text-emerald-300"
-                              : "bg-violet-500/15 text-violet-200"
-                          }`}
-                        >
-                          {s.isReturning ? "ขาประจำ" : "ใหม่"}
-                        </span>
-                      </div>
-                      <div className="text-[10px] text-[#8a8293]">
-                        {s.pageviews} หน้า · {s.country}
-                      </div>
-                    </td>
+                {filteredSessions.map((s) => {
+                  const isOwn = Boolean(s.isOwnDevice);
+                  const isThisBrowser = Boolean(myDeviceTag && s.visitorTag === myDeviceTag);
+                  return (
+                    <tr
+                      key={s.sessionId}
+                      className={`transition ${
+                        isOwn
+                          ? "bg-amber-400/[0.06] hover:bg-amber-400/[0.11] border-l-2 border-amber-400"
+                          : "hover:bg-white/[0.025]"
+                      }`}
+                    >
+                      <td className="py-2.5 pr-3 pl-2">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className="font-mono font-bold text-white">{s.visitorTag}</span>
+                          {isOwn && (
+                            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-amber-400/20 border border-amber-300/45 text-amber-200 text-[9px] font-bold">
+                              <Crown className="w-2.5 h-2.5" />
+                              {isThisBrowser ? "เครื่องนี้ (เรา)" : "เครื่องเราเอง"}
+                            </span>
+                          )}
+                          <span
+                            className={`px-1.5 py-0.5 rounded text-[9px] font-bold ${
+                              s.isReturning
+                                ? "bg-emerald-500/15 text-emerald-300"
+                                : "bg-violet-500/15 text-violet-200"
+                            }`}
+                          >
+                            {s.isReturning ? "ขาประจำ" : "ใหม่"}
+                          </span>
+                        </div>
+                        <div className="flex items-center gap-2 text-[10px] text-[#8a8293] mt-0.5">
+                          <span>
+                            {s.pageviews} หน้า · {s.country}
+                          </span>
+                          <button
+                            type="button"
+                            disabled={togglingTag === s.visitorTag}
+                            onClick={() => handleToggleOwnDevice(s.visitorTag, isOwn)}
+                            title={
+                              isOwn
+                                ? "คลิกเพื่อเอาป้ายเครื่องเราเองออก"
+                                : "คลิกเพื่อจดจำรหัสนี้เป็นเครื่องเราเอง"
+                            }
+                            className={`inline-flex items-center gap-0.5 underline decoration-dotted transition cursor-pointer disabled:opacity-50 ${
+                              isOwn
+                                ? "text-amber-300/80 hover:text-rose-300"
+                                : "text-[#8a8293] hover:text-amber-300"
+                            }`}
+                          >
+                            <Laptop className="w-2.5 h-2.5" />
+                            {isOwn ? "ยกเลิกเครื่องเรา" : "จดจำเครื่องเรา"}
+                          </button>
+                        </div>
+                      </td>
 
                     <td className="py-2.5 pr-3 font-mono text-[#cbc5d0] whitespace-nowrap">
                       {s.startedAtLabel}
@@ -983,7 +1095,8 @@ export function AdminAnalyticsPanel({
                       )}
                     </td>
                   </tr>
-                ))}
+                  );
+                })}
               </tbody>
             </table>
           </div>

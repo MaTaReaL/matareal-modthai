@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { ADMIN_COOKIE_NAME, verifyAdminSessionToken } from "@/lib/admin";
 import { recordAnalyticsEvent } from "@/lib/analytics";
 import {
   attachVisitorCookie,
@@ -51,12 +52,15 @@ export async function POST(req: NextRequest) {
     req.headers.get("cf-ipcountry") ||
     "TH";
 
+  const isOwnDevice = verifyAdminSessionToken(req.cookies.get(ADMIN_COOKIE_NAME)?.value);
+
   try {
     await recordAnalyticsEvent({
       eventType,
       sessionId,
       visitorTag,
       isReturning,
+      isOwnDevice,
       pathname: typeof body.pathname === "string" ? body.pathname : "/",
       referrer: typeof body.referrer === "string" ? body.referrer : "",
       deltaSec: typeof body.deltaSec === "number" ? body.deltaSec : 0,

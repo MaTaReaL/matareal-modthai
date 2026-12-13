@@ -223,6 +223,7 @@ interface LocalAnalyticsStore {
   countries: Record<string, number>;
   pages: Record<string, number>;
   durationBuckets: Record<string, number>;
+  adminTags: string[];
   sessions: AnalyticsSessionLog[];
 }
 
@@ -243,6 +244,7 @@ function emptyLocalAnalytics(): LocalAnalyticsStore {
     countries: {},
     pages: {},
     durationBuckets: {},
+    adminTags: [],
     sessions: [],
   };
 }
@@ -275,6 +277,7 @@ export interface CollectEventInput {
   sessionId: string;
   visitorTag: string;
   isReturning: boolean;
+  isOwnDevice?: boolean;
   pathname: string;
   referrer: string;
   deltaSec: number;
@@ -357,6 +360,10 @@ export async function recordAnalyticsEvent(input: CollectEventInput): Promise<vo
       ["EXPIRE", uvKey, 86400 * 90],
       ["EXPIRE", dayKey, 86400 * 90],
     ];
+
+    if (input.isOwnDevice) {
+      cmds.push(["SADD", "ana:admin_tags", input.visitorTag]);
+    }
 
     if (isNewSession) {
       cmds.push(
@@ -638,6 +645,7 @@ export async function getAnalyticsDashboardData(): Promise<AnalyticsDashboardDat
   let pagesMap: Record<string, number> = {};
   let durBucketsMap: Record<string, number> = {};
   let recentSessions: AnalyticsSessionLog[] = [];
+  let adminTags: string[] = [];
 
   let totalDurSec = 0;
   let totalDurSess = 0;
@@ -667,7 +675,8 @@ export async function getAnalyticsDashboardData(): Promise<AnalyticsDashboardDat
       ["HGETALL", "ana:countries"],
       ["HGETALL", "ana:pages"],
       ["HGETALL", "ana:dur_buckets"],
-      ["LRANGE", "ana:recent_ids", 0, 59]
+      ["LRANGE", "ana:recent_ids", 0, 59],
+      ["SMEMBERS", "ana:admin_tags"]
     );
 
     const res = await upstashPipeline(cmds);
@@ -708,6 +717,10 @@ export async function getAnalyticsDashboardData(): Promise<AnalyticsDashboardDat
     countriesMap = parseRedisHash(res[baseIdx + 9]);
     pagesMap = parseRedisHash(res[baseIdx + 10]);
     durBucketsMap = parseRedisHash(res[baseIdx + 11]);
+
+    if (Array.isArray(res[baseIdx + 13])) {
+      adminTags = (res[baseIdx + 13] as string[]).filter(Boolean);
+    }
 
     const recentIds = Array.isArray(res[baseIdx + 12])
       ? (res[baseIdx + 12] as string[]).filter(Boolean)
@@ -765,7 +778,14 @@ export async function getAnalyticsDashboardData(): Promise<AnalyticsDashboardDat
     pagesMap = db.pages;
     durBucketsMap = db.durationBuckets;
     recentSessions = db.sessions.slice(0, 60);
+    adminTags = Array.isArray(db.adminTags) ? db.adminTags : [];
   }
+
+  const adminTagSet = new Set(adminTags);
+  recentSessions = recentSessions.map((s) => ({
+    ...s,
+    isOwnDevice: Boolean(s.isOwnDevice || adminTagSet.has(s.visitorTag)),
+  }));
 
   const hourly = Array.from({ length: 24 }, (_, hour) => ({
     hour,
@@ -872,5 +892,31 @@ export async function getAnalyticsDashboardData(): Promise<AnalyticsDashboardDat
     countries: toRankedList(countriesMap, 10),
     durationBuckets,
     recentSessions,
+    adminTags,
   };
+}
+
+export async function setAdminDeviceTag(
+  visitorTag: string,
+  isOwn: boolean
+): Promise<string[]> {
+  const cleanTag = visitorTag.trim().toUpperCase().slice(0, 24);
+  if (!cleanTag) return [];
+
+  if (hasUpstash()) {
+    await upstashPipeline([
+      [isOwn ? "SADD" : "SREM", "ana:admin_tags", cleanTag],
+      ["SMEMBERS", "ana:admin_tags"],
+    ]);
+    const res = await upstashPipeline([["SMEMBERS", "ana:admin_tags"]]);
+    return Array.isArray(res[0]) ? (res[0] as string[]).filter(Boolean) : [];
+  }
+
+  const db = await readLocalAnalytics();
+  const set = new Set(Array.isArray(db.adminTags) ? db.adminTags : []);
+  if (isOwn) set.add(cleanTag);
+  else set.delete(cleanTag);
+  db.adminTags = Array.from(set);
+  await writeLocalAnalytics(db);
+  return db.adminTags;
 }
