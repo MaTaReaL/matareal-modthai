@@ -1648,7 +1648,7 @@ export const MODS: ModEntry[] = [
     "files": [
       {
         "id": "aot3-v1-4-1",
-        "fileName": "AOT3_Full_ThaiMod_v1.4.1.zip",
+        "fileName": "AOT3_Full_ThaiMod_v1.4.1_Kanit.zip",
         "label": "ฟอนต์หลัก Kanit — ม็อดแปลไทย 100%",
         "version": "v1.4.1",
         "size": "22.3 MB",
