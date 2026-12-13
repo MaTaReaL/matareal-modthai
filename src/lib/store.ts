@@ -202,46 +202,49 @@ export async function getSiteStats(slugs: string[]): Promise<SiteStats> {
       return CACHED_SITE_STATS.data;
     }
 
+    // Fetch site:visits + all 40 dl:<slug> in ONE SINGLE atomic MGET command!
     const dlKeys = slugs.map((s) => `dl:${s}`);
-    const [dlVals, onlineRaw, visitsRaw] = await Promise.all([
-      upstashCmd<(string | number | null)[]>(["MGET", ...dlKeys]),
-      upstashCmd<number>(["ZCARD", "site:online"]),
-      upstashCmd<string | number>(["GET", "site:visits"]),
+    const mgetVals = await upstashCmd<(string | number | null)[]>([
+      "MGET",
+      "site:visits",
+      ...dlKeys,
     ]);
+    const onlineRaw = await upstashCmd<number>(["ZCARD", "site:online"]);
 
-    // Prune stale online sessions lazily (fire-and-forget, never blocks stats)
+    // Prune stale online sessions lazily
     upstashCmd(["ZREMRANGEBYSCORE", "site:online", 0, nowSec - 120]).catch(() => {});
 
-    const dlMap: Record<string, number> = {};
-    let totalDownloads = 0;
-    if (Array.isArray(dlVals)) {
+    let totalVisits = CACHED_SITE_STATS?.data.totalVisits || 0;
+    let totalDownloads = CACHED_SITE_STATS?.data.totalDownloads || 0;
+
+    if (Array.isArray(mgetVals) && mgetVals.length >= 1) {
+      const visitsParsed = Number(mgetVals[0]);
+      if (Number.isFinite(visitsParsed) && visitsParsed > 0) {
+        totalVisits = visitsParsed;
+      }
+
+      const dlMap: Record<string, number> = {};
+      let sumDl = 0;
       slugs.forEach((s, idx) => {
-        const n = Number(dlVals[idx]) || 0;
+        const n = Number(mgetVals[idx + 1]) || 0;
         dlMap[s] = n;
-        totalDownloads += n;
+        sumDl += n;
       });
-      CACHED_DL_COUNTS = { data: dlMap, expiresAt: now + 15_000 };
-    } else if (CACHED_SITE_STATS) {
-      totalDownloads = CACHED_SITE_STATS.data.totalDownloads;
+      if (sumDl > 0) {
+        totalDownloads = sumDl;
+        CACHED_DL_COUNTS = { data: dlMap, expiresAt: now + 20_000 };
+      }
     }
 
-    const visitsParsed = Number(visitsRaw);
-    const totalVisits =
-      Number.isFinite(visitsParsed) && visitsParsed > 0
-        ? visitsParsed
-        : CACHED_SITE_STATS?.data.totalVisits || 0;
-
     const stats: SiteStats = {
-      onlineNow: Math.max(1, Number(onlineRaw) || 0),
+      onlineNow: Math.max(1, Number(onlineRaw) || CACHED_SITE_STATS?.data.onlineNow || 1),
       totalVisits,
-      totalDownloads:
-        totalDownloads > 0 ? totalDownloads : CACHED_SITE_STATS?.data.totalDownloads || 0,
+      totalDownloads,
       totalMods: slugs.length,
     };
 
-    // Only cache for 15s when we got valid non-zero visits & downloads
     if (stats.totalVisits > 0 && stats.totalDownloads > 0) {
-      CACHED_SITE_STATS = { data: stats, expiresAt: now + 15_000 };
+      CACHED_SITE_STATS = { data: stats, expiresAt: now + 20_000 };
     }
     return stats;
   }
