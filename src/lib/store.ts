@@ -78,35 +78,6 @@ async function upstashCmd<T = unknown>(command: (string | number)[]): Promise<T 
   return null;
 }
 
-async function upstashPipeline(commands: (string | number)[][]): Promise<unknown[] | null> {
-  const cfg = getRedisConfig();
-  if (!cfg || commands.length === 0) return null;
-
-  for (let attempt = 0; attempt < 2; attempt++) {
-    try {
-      const res = await fetch(`${cfg.url}/pipeline`, {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${cfg.token}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(commands),
-        cache: "no-store",
-      });
-      if (res.status === 429 && attempt === 0) {
-        await new Promise((r) => setTimeout(r, 150));
-        continue;
-      }
-      if (!res.ok) return null;
-      const json = (await res.json()) as { result?: unknown }[];
-      return Array.isArray(json) ? json.map((item) => item?.result ?? null) : null;
-    } catch {
-      if (attempt === 0) await new Promise((r) => setTimeout(r, 150));
-    }
-  }
-  return null;
-}
-
 async function readLocalStore(): Promise<LocalStoreSchema> {
   try {
     const raw = await fs.readFile(LOCAL_STORE_PATH, "utf-8");
@@ -232,55 +203,47 @@ export async function getSiteStats(slugs: string[]): Promise<SiteStats> {
     }
 
     const dlKeys = slugs.map((s) => `dl:${s}`);
-    const pipe = await upstashPipeline([
-      ["MGET", ...dlKeys],
-      ["ZREMRANGEBYSCORE", "site:online", 0, nowSec - 120],
-      ["ZCARD", "site:online"],
-      ["GET", "site:visits"],
+    const [dlVals, onlineRaw, visitsRaw] = await Promise.all([
+      upstashCmd<(string | number | null)[]>(["MGET", ...dlKeys]),
+      upstashCmd<number>(["ZCARD", "site:online"]),
+      upstashCmd<string | number>(["GET", "site:visits"]),
     ]);
 
-    if (pipe) {
-      const dlVals = Array.isArray(pipe[0]) ? (pipe[0] as (string | number | null)[]) : null;
-      const dlMap: Record<string, number> = {};
-      let totalDownloads = 0;
-      if (dlVals) {
-        slugs.forEach((s, idx) => {
-          const n = Number(dlVals[idx]) || 0;
-          dlMap[s] = n;
-          totalDownloads += n;
-        });
-        CACHED_DL_COUNTS = { data: dlMap, expiresAt: now + 15_000 };
-      } else if (CACHED_SITE_STATS) {
-        totalDownloads = CACHED_SITE_STATS.data.totalDownloads;
-      }
+    // Prune stale online sessions lazily (fire-and-forget, never blocks stats)
+    upstashCmd(["ZREMRANGEBYSCORE", "site:online", 0, nowSec - 120]).catch(() => {});
 
-      const visitsParsed = Number(pipe[3]);
-      const totalVisits =
-        Number.isFinite(visitsParsed) && visitsParsed > 0
-          ? visitsParsed
-          : CACHED_SITE_STATS?.data.totalVisits || 0;
-
-      const stats: SiteStats = {
-        onlineNow: Math.max(1, Number(pipe[2]) || 0),
-        totalVisits,
-        totalDownloads:
-          totalDownloads > 0 ? totalDownloads : CACHED_SITE_STATS?.data.totalDownloads || 0,
-        totalMods: slugs.length,
-      };
-      CACHED_SITE_STATS = { data: stats, expiresAt: now + 15_000 };
-      return stats;
+    const dlMap: Record<string, number> = {};
+    let totalDownloads = 0;
+    if (Array.isArray(dlVals)) {
+      slugs.forEach((s, idx) => {
+        const n = Number(dlVals[idx]) || 0;
+        dlMap[s] = n;
+        totalDownloads += n;
+      });
+      CACHED_DL_COUNTS = { data: dlMap, expiresAt: now + 15_000 };
+    } else if (CACHED_SITE_STATS) {
+      totalDownloads = CACHED_SITE_STATS.data.totalDownloads;
     }
 
-    if (CACHED_SITE_STATS) {
-      return CACHED_SITE_STATS.data;
-    }
+    const visitsParsed = Number(visitsRaw);
+    const totalVisits =
+      Number.isFinite(visitsParsed) && visitsParsed > 0
+        ? visitsParsed
+        : CACHED_SITE_STATS?.data.totalVisits || 0;
 
-    return {
-      onlineNow: 1,
-      totalVisits: 0,
-      totalDownloads: 0,
+    const stats: SiteStats = {
+      onlineNow: Math.max(1, Number(onlineRaw) || 0),
+      totalVisits,
+      totalDownloads:
+        totalDownloads > 0 ? totalDownloads : CACHED_SITE_STATS?.data.totalDownloads || 0,
       totalMods: slugs.length,
     };
+
+    // Only cache for 15s when we got valid non-zero visits & downloads
+    if (stats.totalVisits > 0 && stats.totalDownloads > 0) {
+      CACHED_SITE_STATS = { data: stats, expiresAt: now + 15_000 };
+    }
+    return stats;
   }
 
   const counts = await getAllDownloadCounts(slugs);
