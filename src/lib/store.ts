@@ -51,33 +51,50 @@ function hasUpstash(): boolean {
   return Boolean(getRedisConfig());
 }
 
-async function upstashCmd<T = unknown>(command: (string | number)[]): Promise<T | null> {
+async function upstashCmd<T = unknown>(
+  command: (string | number)[],
+  opts?: { insideCache?: boolean }
+): Promise<T | null> {
   const cfg = getRedisConfig();
   if (!cfg) return null;
 
   const delays = [250, 600, 1200];
   for (let attempt = 0; attempt <= delays.length; attempt++) {
     try {
-      const res = await fetch(cfg.url, {
+      const fetchInit: RequestInit = {
         method: "POST",
         headers: {
           Authorization: `Bearer ${cfg.token}`,
           "Content-Type": "application/json",
         },
         body: JSON.stringify(command),
-        cache: "no-store",
-      });
+      };
+      if (!opts?.insideCache) {
+        fetchInit.cache = "no-store";
+      }
+
+      const res = await fetch(cfg.url, fetchInit);
 
       if ((res.status === 429 || res.status >= 500) && attempt < delays.length) {
         await new Promise((r) => setTimeout(r, delays[attempt]));
         continue;
       }
-      if (!res.ok) return null;
-      const json = (await res.json()) as { result?: T };
+      if (!res.ok) {
+        const errBody = await res.text().catch(() => "");
+        console.error("[Upstash] cmd failed:", command[0], "HTTP", res.status, errBody.slice(0, 200));
+        return null;
+      }
+      const json = (await res.json()) as { result?: T; error?: string };
+      if (json.error) {
+        console.error("[Upstash] cmd error:", command[0], json.error.slice(0, 200));
+        return null;
+      }
       return json.result ?? null;
-    } catch {
+    } catch (err) {
       if (attempt < delays.length) {
         await new Promise((r) => setTimeout(r, delays[attempt]));
+      } else {
+        console.error("[Upstash] fetch exception:", command[0], err instanceof Error ? err.message : String(err));
       }
     }
   }
@@ -163,13 +180,11 @@ const getCachedVisitsAndDownloads = unstable_cache(
   async (slugsKey: string): Promise<{ totalVisits: number; downloads: Record<string, number> }> => {
     const slugs = slugsKey ? slugsKey.split(",") : [];
     const dlKeys = slugs.map((s) => `dl:${s}`);
-    const mgetVals = await upstashCmd<(string | number | null)[]>([
-      "MGET",
-      "site:visits",
-      ...dlKeys,
-    ]);
+    const mgetVals = await upstashCmd<(string | number | null)[]>(
+      ["MGET", "site:visits", ...dlKeys],
+      { insideCache: true }
+    );
     if (!Array.isArray(mgetVals) || mgetVals.length === 0) {
-      // Throw so Next.js Data Cache refuses to cache a transient 429/null blip!
       throw new Error("Transient Upstash MGET failure");
     }
     const totalVisits = Number(mgetVals[0]) || 0;
@@ -180,7 +195,7 @@ const getCachedVisitsAndDownloads = unstable_cache(
     return { totalVisits, downloads };
   },
   ["site-visits-and-downloads"],
-  { revalidate: 60, tags: ["site-stats"] }
+  { revalidate: 15, tags: ["site-stats"] }
 );
 
 export async function getHomePageStats(slugs: string[]): Promise<{
@@ -330,6 +345,12 @@ export async function recordPresence(
     ]);
     if (visitLock === "OK") {
       await upstashCmd(["INCR", "site:visits"]);
+      CACHED_SITE_STATS = null;
+      try {
+        revalidateTag("site-stats");
+      } catch {
+        // ignore
+      }
     }
 
     return getSiteStats(allSlugs);
@@ -696,7 +717,7 @@ export async function deleteModRequestAdmin(requestId: string): Promise<boolean>
 
 const getCachedThemeSettings = unstable_cache(
   async (): Promise<SiteThemeSettings> => {
-    const raw = await upstashCmd<string>(["GET", "site:theme_settings"]);
+    const raw = await upstashCmd<string>(["GET", "site:theme_settings"], { insideCache: true });
     if (!raw) return DEFAULT_THEME_SETTINGS;
     try {
       return sanitizeThemeSettings(JSON.parse(raw) as Partial<SiteThemeSettings>);
@@ -753,7 +774,7 @@ export async function setSiteThemeSettings(
 
 const getCachedMusicSettings = unstable_cache(
   async (): Promise<MusicPlaylistSettings> => {
-    const raw = await upstashCmd<string>(["GET", "site:music_playlist"]);
+    const raw = await upstashCmd<string>(["GET", "site:music_playlist"], { insideCache: true });
     if (!raw) return DEFAULT_MUSIC_SETTINGS;
     try {
       return sanitizeMusicSettings(JSON.parse(raw) as Partial<MusicPlaylistSettings>);

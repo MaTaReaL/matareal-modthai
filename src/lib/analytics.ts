@@ -45,12 +45,25 @@ async function upstashPipeline(commands: (string | number)[][]): Promise<unknown
         await new Promise((r) => setTimeout(r, delays[attempt]));
         continue;
       }
-      if (!res.ok) return null;
-      const data = (await res.json()) as { result?: unknown }[];
-      return Array.isArray(data) ? data.map((d) => d?.result ?? null) : null;
-    } catch {
+      if (!res.ok) {
+        const errBody = await res.text().catch(() => "");
+        console.error("[Upstash Pipeline] HTTP", res.status, errBody.slice(0, 200));
+        return null;
+      }
+      const data = (await res.json()) as { result?: unknown; error?: string }[];
+      if (Array.isArray(data)) {
+        const firstErr = data.find((d) => d?.error)?.error;
+        if (firstErr) {
+          console.error("[Upstash Pipeline] cmd error:", firstErr.slice(0, 200));
+        }
+        return data.map((d) => d?.result ?? null);
+      }
+      return null;
+    } catch (err) {
       if (attempt < delays.length) {
         await new Promise((r) => setTimeout(r, delays[attempt]));
+      } else {
+        console.error("[Upstash Pipeline] exception:", err instanceof Error ? err.message : String(err));
       }
     }
   }
