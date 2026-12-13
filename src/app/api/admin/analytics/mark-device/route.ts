@@ -42,13 +42,19 @@ export async function POST(req: NextRequest) {
   }
 
   const isOwn = body.isOwn !== false;
-  const adminTags = await setAdminDeviceTag(targetTag, isOwn);
+  const result = await setAdminDeviceTag(targetTag, isOwn);
+  if (!result.ok) {
+    return NextResponse.json(
+      { error: "บันทึกไม่สำเร็จ (ฐานข้อมูลกำลังยุ่ง) กรุณาลองอีกครั้ง" },
+      { status: 503 }
+    );
+  }
 
   const res = NextResponse.json({
     ok: true,
     visitorTag: targetTag,
     isOwn,
-    adminTags,
+    adminTags: result.adminTags,
   });
 
   if (createdNewCookie && visitorId) {

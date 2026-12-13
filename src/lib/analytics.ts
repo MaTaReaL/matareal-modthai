@@ -25,25 +25,36 @@ function hasUpstash(): boolean {
   return Boolean(getRedisConfig());
 }
 
-async function upstashPipeline(commands: (string | number)[][]): Promise<unknown[]> {
+async function upstashPipeline(commands: (string | number)[][]): Promise<unknown[] | null> {
   const cfg = getRedisConfig();
-  if (!cfg || commands.length === 0) return [];
-  try {
-    const res = await fetch(`${cfg.url}/pipeline`, {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${cfg.token}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(commands),
-      cache: "no-store",
-    });
-    if (!res.ok) return [];
-    const data = (await res.json()) as { result?: unknown }[];
-    return Array.isArray(data) ? data.map((d) => d?.result ?? null) : [];
-  } catch {
-    return [];
+  if (!cfg || commands.length === 0) return null;
+
+  const delays = [250, 600, 1200];
+  for (let attempt = 0; attempt <= delays.length; attempt++) {
+    try {
+      const res = await fetch(`${cfg.url}/pipeline`, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${cfg.token}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(commands),
+        cache: "no-store",
+      });
+      if ((res.status === 429 || res.status >= 500) && attempt < delays.length) {
+        await new Promise((r) => setTimeout(r, delays[attempt]));
+        continue;
+      }
+      if (!res.ok) return null;
+      const data = (await res.json()) as { result?: unknown }[];
+      return Array.isArray(data) ? data.map((d) => d?.result ?? null) : null;
+    } catch {
+      if (attempt < delays.length) {
+        await new Promise((r) => setTimeout(r, delays[attempt]));
+      }
+    }
   }
+  return null;
 }
 
 /* ==================== BANGKOK TIME & PARSERS ==================== */
@@ -310,7 +321,8 @@ export async function recordAnalyticsEvent(input: CollectEventInput): Promise<vo
 
   if (hasUpstash()) {
     const sessKey = `ana:sess:${safeSessionId}`;
-    const [existingRaw] = await upstashPipeline([["GET", sessKey]]);
+    const pipe = await upstashPipeline([["GET", sessKey]]);
+    const existingRaw = pipe?.[0];
     let session: AnalyticsSessionLog | null = null;
     if (typeof existingRaw === "string") {
       try {
@@ -549,7 +561,8 @@ export async function recordAnalyticsDownload(
     ];
 
     if (safeSid) {
-      const [raw] = await upstashPipeline([["HGET", "ana:sess_archive", safeSid]]);
+      const pipe = await upstashPipeline([["HGET", "ana:sess_archive", safeSid]]);
+      const raw = pipe?.[0];
       if (typeof raw === "string") {
         try {
           const sess = JSON.parse(raw) as AnalyticsSessionLog;
@@ -686,7 +699,7 @@ export async function getAnalyticsDashboardData(): Promise<AnalyticsDashboardDat
       ["SMEMBERS", "ana:admin_tags"]
     );
 
-    const res = await upstashPipeline(cmds);
+    const res = (await upstashPipeline(cmds)) || [];
 
     daily = dates30.map((d, i) => {
       const h = parseRedisHash(res[i * 2]);
@@ -733,7 +746,8 @@ export async function getAnalyticsDashboardData(): Promise<AnalyticsDashboardDat
       ? (res[baseIdx + 12] as string[]).filter(Boolean)
       : [];
     if (recentIds.length > 0) {
-      const [sessVals] = await upstashPipeline([["HMGET", "ana:sess_archive", ...recentIds]]);
+      const pipe = await upstashPipeline([["HMGET", "ana:sess_archive", ...recentIds]]);
+      const sessVals = pipe?.[0];
       if (Array.isArray(sessVals)) {
         recentSessions = sessVals
           .map((raw) => {
@@ -906,17 +920,22 @@ export async function getAnalyticsDashboardData(): Promise<AnalyticsDashboardDat
 export async function setAdminDeviceTag(
   visitorTag: string,
   isOwn: boolean
-): Promise<string[]> {
+): Promise<{ ok: boolean; adminTags: string[] }> {
   const cleanTag = visitorTag.trim().toUpperCase().slice(0, 24);
-  if (!cleanTag) return [];
+  if (!cleanTag) return { ok: false, adminTags: [] };
 
   if (hasUpstash()) {
-    await upstashPipeline([
+    const res = await upstashPipeline([
       [isOwn ? "SADD" : "SREM", "ana:admin_tags", cleanTag],
       ["SMEMBERS", "ana:admin_tags"],
     ]);
-    const res = await upstashPipeline([["SMEMBERS", "ana:admin_tags"]]);
-    return Array.isArray(res[0]) ? (res[0] as string[]).filter(Boolean) : [];
+    if (!res || !Array.isArray(res[1])) {
+      return { ok: false, adminTags: [] };
+    }
+    return {
+      ok: true,
+      adminTags: (res[1] as string[]).filter(Boolean),
+    };
   }
 
   const db = await readLocalAnalytics();
@@ -925,5 +944,5 @@ export async function setAdminDeviceTag(
   else set.delete(cleanTag);
   db.adminTags = Array.from(set);
   await writeLocalAnalytics(db);
-  return db.adminTags;
+  return { ok: true, adminTags: db.adminTags };
 }

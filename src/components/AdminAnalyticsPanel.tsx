@@ -182,23 +182,41 @@ export function AdminAnalyticsPanel({
 
   const handleToggleOwnDevice = async (visitorTag: string, currentlyOwn: boolean) => {
     setTogglingTag(visitorTag);
+    const nextOwn = !currentlyOwn;
+
+    // Optimistic UI update so the badge & highlight appear immediately
+    setData((prev) => {
+      const nextSet = new Set(prev.adminTags || []);
+      if (nextOwn) nextSet.add(visitorTag);
+      else nextSet.delete(visitorTag);
+      return {
+        ...prev,
+        adminTags: Array.from(nextSet),
+        recentSessions: prev.recentSessions.map((s) =>
+          s.visitorTag === visitorTag ? { ...s, isOwnDevice: nextOwn } : s
+        ),
+      };
+    });
+
     try {
       const res = await fetch("/api/admin/analytics/mark-device", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ visitorTag, isOwn: !currentlyOwn }),
+        body: JSON.stringify({ visitorTag, isOwn: nextOwn }),
       });
       if (!res.ok) return;
       const json = (await res.json()) as { ok?: boolean; adminTags?: string[] };
-      const tagSet = new Set(json.adminTags || []);
-      setData((prev) => ({
-        ...prev,
-        adminTags: Array.from(tagSet),
-        recentSessions: prev.recentSessions.map((s) => ({
-          ...s,
-          isOwnDevice: tagSet.has(s.visitorTag),
-        })),
-      }));
+      if (json.ok && Array.isArray(json.adminTags)) {
+        const tagSet = new Set(json.adminTags);
+        setData((prev) => ({
+          ...prev,
+          adminTags: Array.from(tagSet),
+          recentSessions: prev.recentSessions.map((s) => ({
+            ...s,
+            isOwnDevice: tagSet.has(s.visitorTag),
+          })),
+        }));
+      }
     } finally {
       setTogglingTag(null);
     }
