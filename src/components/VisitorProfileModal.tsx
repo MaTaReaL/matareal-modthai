@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import {
+  Bot,
   CalendarClock,
   Clock,
   Crown,
@@ -145,6 +146,15 @@ export function VisitorProfileModal({
                     {isThisBrowser ? "เครื่องนี้ (เรา)" : "เครื่องเราเอง"}
                   </span>
                 )}
+                {profile.isSuspectedBot && (
+                  <span
+                    title={profile.botReason || "น่าสงสัยบอทจากต่างประเทศ"}
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-orange-500/20 border border-orange-400/50 text-orange-200 text-[10px] font-bold"
+                  >
+                    <Bot className="w-3 h-3" />
+                    น่าสงสัยบอท
+                  </span>
+                )}
               </div>
 
               <div className="flex flex-wrap items-center gap-1.5">
@@ -184,6 +194,15 @@ export function VisitorProfileModal({
         </div>
 
         <div className="p-5 space-y-5">
+          {profile.isSuspectedBot && (
+            <div className="rounded-2xl px-4 py-2.5 bg-orange-500/12 border border-orange-400/40 flex items-center gap-2.5 text-xs text-orange-200">
+              <Bot className="w-4 h-4 text-orange-300 shrink-0" />
+              <span>
+                <strong>ติดแท็กน่าสงสัยบอท:</strong> {profile.botReason || "เข้าจากต่างประเทศและไม่มีการโต้ตอบ"}
+              </span>
+            </div>
+          )}
+
           {/* Live Current Page Banner */}
           <div className="rounded-2xl p-3.5 bg-white/[0.035] border border-white/10 flex flex-wrap items-center justify-between gap-3">
             <div className="min-w-0">

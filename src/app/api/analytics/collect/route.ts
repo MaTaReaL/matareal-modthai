@@ -12,7 +12,7 @@ import {
 export const dynamic = "force-dynamic";
 
 const BOT_UA_REGEX =
-  /bot|crawl|spider|slurp|mediapartners|headless|lighthouse|pingdom|uptime|vercel-screenshot|facebookexternalhit|twitterbot|discordbot/i;
+  /bot|crawl|spider|slurp|mediapartners|headless|lighthouse|pingdom|uptime|vercel-screenshot|facebookexternalhit|twitterbot|discordbot|python-requests|curl\/|wget\/|aiohttp|httpx|go-http-client|playwright|puppeteer|selenium|phantomjs|bytespider|petalbot|ahrefs|semrush|mj12bot|dotbot/i;
 
 export async function POST(req: NextRequest) {
   const ua = req.headers.get("user-agent") || "";

@@ -6,6 +6,7 @@ import {
   Activity,
   AlertTriangle,
   BarChart3,
+  Bot,
   Clock,
   Crown,
   Download,
@@ -170,11 +171,12 @@ export function AdminAnalyticsPanel({
   const [togglingTag, setTogglingTag] = useState<string | null>(null);
   const [selectedProfileTag, setSelectedProfileTag] = useState<string | null>(null);
   const [hideOwnOnline, setHideOwnOnline] = useState(false);
+  const [hideBotsOnline, setHideBotsOnline] = useState(false);
   const [profileFilter, setProfileFilter] = useState<
-    "all" | "others" | "returning" | "downloaders" | "requesters"
+    "all" | "others" | "thai" | "bots" | "returning" | "downloaders" | "requesters"
   >("all");
   const [sessionFilter, setSessionFilter] = useState<
-    "all" | "others" | "own" | "downloads" | "mods"
+    "all" | "others" | "thai" | "bots" | "own" | "downloads" | "mods"
   >("all");
 
   // Real-time 5-second auto-refresh while admin tab is visible
@@ -339,13 +341,17 @@ export function AdminAnalyticsPanel({
   );
 
   const visibleOnlineProfiles = useMemo(() => {
-    const list = data.onlineProfiles || [];
-    return hideOwnOnline ? list.filter((p) => !p.isOwnDevice) : list;
-  }, [data.onlineProfiles, hideOwnOnline]);
+    let list = data.onlineProfiles || [];
+    if (hideOwnOnline) list = list.filter((p) => !p.isOwnDevice);
+    if (hideBotsOnline) list = list.filter((p) => !p.isSuspectedBot);
+    return list;
+  }, [data.onlineProfiles, hideOwnOnline, hideBotsOnline]);
 
   const filteredVisitorProfiles = useMemo(() => {
     const list = data.visitorProfiles || [];
-    if (profileFilter === "others") return list.filter((p) => !p.isOwnDevice);
+    if (profileFilter === "others") return list.filter((p) => !p.isOwnDevice && !p.isSuspectedBot);
+    if (profileFilter === "thai") return list.filter((p) => p.country === "TH");
+    if (profileFilter === "bots") return list.filter((p) => Boolean(p.isSuspectedBot));
     if (profileFilter === "returning") {
       return list.filter((p) => p.totalSessions >= 2 || p.visitDaysCount >= 2);
     }
@@ -369,7 +375,13 @@ export function AdminAnalyticsPanel({
 
   const filteredSessions = useMemo(() => {
     if (sessionFilter === "others") {
-      return data.recentSessions.filter((s) => !s.isOwnDevice);
+      return data.recentSessions.filter((s) => !s.isOwnDevice && !s.isSuspectedBot);
+    }
+    if (sessionFilter === "thai") {
+      return data.recentSessions.filter((s) => s.country === "TH");
+    }
+    if (sessionFilter === "bots") {
+      return data.recentSessions.filter((s) => Boolean(s.isSuspectedBot));
     }
     if (sessionFilter === "own") {
       return data.recentSessions.filter((s) => Boolean(s.isOwnDevice));
@@ -624,6 +636,18 @@ export function AdminAnalyticsPanel({
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
+              onClick={() => setHideBotsOnline((v) => !v)}
+              className={`px-3 py-1.5 rounded-xl text-[11px] font-bold border inline-flex items-center gap-1 transition cursor-pointer ${
+                hideBotsOnline
+                  ? "bg-orange-500/20 border-orange-400/50 text-orange-200"
+                  : "bg-white/[0.05] border-white/12 text-[#cbc5d0] hover:text-white"
+              }`}
+            >
+              <Bot className="w-3.5 h-3.5" />
+              {hideBotsOnline ? "กำลังซ่อนบอท" : "ซ่อนบอท/ต่างชาติ"}
+            </button>
+            <button
+              type="button"
               onClick={() => setHideOwnOnline((v) => !v)}
               className={`px-3 py-1.5 rounded-xl text-[11px] font-bold border transition cursor-pointer ${
                 hideOwnOnline
@@ -685,6 +709,15 @@ export function AdminAnalyticsPanel({
                           </span>
                           {p.isOwnDevice && (
                             <Crown className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+                          )}
+                          {p.isSuspectedBot && (
+                            <span
+                              title={p.botReason || "น่าสงสัยบอท"}
+                              className="inline-flex items-center gap-0.5 px-1.5 py-0.2 rounded bg-orange-500/20 border border-orange-400/45 text-orange-200 text-[9px] font-bold shrink-0"
+                            >
+                              <Bot className="w-2.5 h-2.5" />
+                              บอท
+                            </span>
                           )}
                         </div>
                         <div className="text-[10px] text-[#9c94a6] truncate">
@@ -1202,7 +1235,9 @@ export function AdminAnalyticsPanel({
             {(
               [
                 ["all", "ทั้งหมด"],
-                ["others", "ไม่รวมเครื่องเรา"],
+                ["others", "คนไทยทั่วไป (ไม่รวมเรา/บอท)"],
+                ["thai", "🇹🇭 คนไทย (TH)"],
+                ["bots", "🤖 น่าสงสัยบอท"],
                 ["returning", "ขาประจำ (2+ ครั้ง)"],
                 ["downloaders", "เคยโหลดม็อด"],
                 ["requesters", "เคยเสนอเกม"],
@@ -1264,6 +1299,15 @@ export function AdminAnalyticsPanel({
                           </span>
                           {p.isOwnDevice && (
                             <Crown className="w-3 h-3 text-amber-300 shrink-0" />
+                          )}
+                          {p.isSuspectedBot && (
+                            <span
+                              title={p.botReason || "น่าสงสัยบอท"}
+                              className="inline-flex items-center gap-0.5 px-1.5 py-0.2 rounded bg-orange-500/20 border border-orange-400/45 text-orange-200 text-[9px] font-bold shrink-0"
+                            >
+                              <Bot className="w-2.5 h-2.5" />
+                              บอท
+                            </span>
                           )}
                           {p.isOnline && (
                             <span className="px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-300 text-[9px] font-bold">
@@ -1335,7 +1379,9 @@ export function AdminAnalyticsPanel({
             {(
               [
                 ["all", "ทั้งหมด"],
-                ["others", "เฉพาะคนอื่น (ไม่รวมเรา)"],
+                ["others", "คนจริง (ไม่รวมเรา/บอท)"],
+                ["thai", "🇹🇭 คนไทย (TH)"],
+                ["bots", "🤖 น่าสงสัยบอท"],
                 ["own", "👑 เฉพาะเครื่องเราเอง"],
                 ["mods", "เข้าดูหน้าเกม"],
                 ["downloads", "มีการดาวน์โหลด"],
@@ -1401,6 +1447,15 @@ export function AdminAnalyticsPanel({
                             <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-amber-400/20 border border-amber-300/45 text-amber-200 text-[9px] font-bold">
                               <Crown className="w-2.5 h-2.5" />
                               {isThisBrowser ? "เครื่องนี้ (เรา)" : "เครื่องเราเอง"}
+                            </span>
+                          )}
+                          {s.isSuspectedBot && (
+                            <span
+                              title={s.botReason || "น่าสงสัยบอท"}
+                              className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md bg-orange-500/20 border border-orange-400/45 text-orange-200 text-[9px] font-bold"
+                            >
+                              <Bot className="w-2.5 h-2.5" />
+                              น่าสงสัยบอท
                             </span>
                           )}
                           <span

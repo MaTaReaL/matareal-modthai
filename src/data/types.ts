@@ -276,6 +276,8 @@ export interface AnalyticsSessionLog {
   visitorTag: string;
   isReturning: boolean;
   isOwnDevice?: boolean;
+  isSuspectedBot?: boolean;
+  botReason?: string;
   startedAtIso: string;
   lastSeenIso: string;
   /** Bangkok time formatted e.g. "13 ธ.ค. 21:15" */
@@ -330,6 +332,8 @@ export interface VisitorModRequestRef {
 export interface AnonymousVisitorProfile {
   visitorTag: string;
   isOwnDevice?: boolean;
+  isSuspectedBot?: boolean;
+  botReason?: string;
   isOnline: boolean;
   activeState: "online" | "away";
   currentPath: string;

@@ -645,6 +645,56 @@ function toRankedList(map: Record<string, number>, limit = 10): AnalyticsKeyCoun
     }));
 }
 
+function evaluateBotSuspicion(input: {
+  isOwnDevice: boolean;
+  country: string;
+  os: string;
+  durationSec: number;
+  pageviews: number;
+  downloadsCount: number;
+  requestsCount: number;
+}): { isSuspectedBot: boolean; botReason?: string } {
+  if (input.isOwnDevice) return { isSuspectedBot: false };
+  const c = (input.country || "TH").toUpperCase();
+
+  if (c !== "TH") {
+    if (input.downloadsCount > 0 || input.requestsCount > 0) {
+      return { isSuspectedBot: false };
+    }
+    if (input.os === "Linux") {
+      return {
+        isSuspectedBot: true,
+        botReason: `เข้าจากต่างประเทศ (${c}) + Linux Server`,
+      };
+    }
+    if (input.durationSec <= 15) {
+      return {
+        isSuspectedBot: true,
+        botReason: `เข้าจากต่างประเทศ (${c}) · ไม่โต้ตอบ`,
+      };
+    }
+    return {
+      isSuspectedBot: true,
+      botReason: `เข้าจากต่างประเทศ (${c}) · ยังไม่โหลด/ขอเกม`,
+    };
+  }
+
+  if (
+    input.os === "Linux" &&
+    input.durationSec < 5 &&
+    input.pageviews <= 1 &&
+    input.downloadsCount === 0 &&
+    input.requestsCount === 0
+  ) {
+    return {
+      isSuspectedBot: true,
+      botReason: "Linux Headless · แวะดู 0 วิ",
+    };
+  }
+
+  return { isSuspectedBot: false };
+}
+
 export async function getAnalyticsDashboardData(): Promise<AnalyticsDashboardData> {
   const slugs = MODS.map((m) => m.slug);
   const [siteStats, dlCounts, blob, modRequests] = await Promise.all([
@@ -690,10 +740,24 @@ export async function getAnalyticsDashboardData(): Promise<AnalyticsDashboardDat
 
   const adminTags = Array.isArray(db.adminTags) ? db.adminTags : [];
   const adminTagSet = new Set(adminTags);
-  const recentSessions = (db.sessions || []).slice(0, 60).map((s) => ({
-    ...s,
-    isOwnDevice: Boolean(s.isOwnDevice || adminTagSet.has(s.visitorTag)),
-  }));
+  const recentSessions = (db.sessions || []).slice(0, 60).map((s) => {
+    const isOwnDevice = Boolean(s.isOwnDevice || adminTagSet.has(s.visitorTag));
+    const botCheck = evaluateBotSuspicion({
+      isOwnDevice,
+      country: s.country,
+      os: s.os,
+      durationSec: s.durationSec,
+      pageviews: s.pageviews,
+      downloadsCount: s.downloadedSlugs?.length || 0,
+      requestsCount: 0,
+    });
+    return {
+      ...s,
+      isOwnDevice,
+      isSuspectedBot: botCheck.isSuspectedBot,
+      botReason: botCheck.botReason,
+    };
+  });
 
   // Map mod requests submitted by each anonymous visitorTag
   const requestsByTag = new Map<string, VisitorModRequestRef[]>();
@@ -768,9 +832,24 @@ export async function getAnalyticsDashboardData(): Promise<AnalyticsDashboardDat
         }))
         .sort((a, b) => b.count - a.count);
 
+      const isOwnDevice = adminTagSet.has(p.visitorTag);
+      const requestsSubmitted = requestsByTag.get(p.visitorTag) || [];
+      const downloadsCount = modsDownloaded.reduce((sum, d) => sum + d.count, 0);
+      const botCheck = evaluateBotSuspicion({
+        isOwnDevice,
+        country: p.country || "TH",
+        os: p.os || "Other",
+        durationSec: p.totalDurationSec || 0,
+        pageviews: p.totalPageviews || 1,
+        downloadsCount,
+        requestsCount: requestsSubmitted.length,
+      });
+
       return {
         visitorTag: p.visitorTag,
-        isOwnDevice: adminTagSet.has(p.visitorTag),
+        isOwnDevice,
+        isSuspectedBot: botCheck.isSuspectedBot,
+        botReason: botCheck.botReason,
         isOnline,
         activeState: isOnline ? "online" : "away",
         currentPath: p.currentPath || "/",
@@ -790,7 +869,7 @@ export async function getAnalyticsDashboardData(): Promise<AnalyticsDashboardDat
         pagesHistory: Array.isArray(p.pagesHistory) ? p.pagesHistory : [],
         modsViewed,
         modsDownloaded,
-        requestsSubmitted: requestsByTag.get(p.visitorTag) || [],
+        requestsSubmitted,
       } satisfies AnonymousVisitorProfile;
     })
     .sort((a, b) => {
