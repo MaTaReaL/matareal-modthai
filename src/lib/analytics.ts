@@ -10,7 +10,7 @@ import type {
 } from "@/data/types";
 import { getAllDownloadCounts, getSiteStats } from "@/lib/store";
 
-/* ==================== REDIS PIPELINE HELPER ==================== */
+/* ==================== REDIS SINGLE-KEY HELPER ==================== */
 
 function getRedisConfig(): { url: string; token: string } | null {
   const url =
@@ -25,49 +25,49 @@ function hasUpstash(): boolean {
   return Boolean(getRedisConfig());
 }
 
-async function upstashPipeline(commands: (string | number)[][]): Promise<unknown[] | null> {
-  const cfg = getRedisConfig();
-  if (!cfg || commands.length === 0) return null;
+const ANALYTICS_REDIS_KEY = "site:analytics_v2";
+let LAST_REDIS_ERROR: string | null = null;
 
-  const delays = [250, 600, 1200];
-  for (let attempt = 0; attempt <= delays.length; attempt++) {
-    try {
-      const res = await fetch(`${cfg.url}/pipeline`, {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${cfg.token}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(commands),
-        cache: "no-store",
-      });
-      if ((res.status === 429 || res.status >= 500) && attempt < delays.length) {
-        await new Promise((r) => setTimeout(r, delays[attempt]));
-        continue;
-      }
-      if (!res.ok) {
-        const errBody = await res.text().catch(() => "");
-        console.error("[Upstash Pipeline] HTTP", res.status, errBody.slice(0, 200));
-        return null;
-      }
-      const data = (await res.json()) as { result?: unknown; error?: string }[];
-      if (Array.isArray(data)) {
-        const firstErr = data.find((d) => d?.error)?.error;
-        if (firstErr) {
-          console.error("[Upstash Pipeline] cmd error:", firstErr.slice(0, 200));
-        }
-        return data.map((d) => d?.result ?? null);
-      }
-      return null;
-    } catch (err) {
-      if (attempt < delays.length) {
-        await new Promise((r) => setTimeout(r, delays[attempt]));
-      } else {
-        console.error("[Upstash Pipeline] exception:", err instanceof Error ? err.message : String(err));
-      }
+export function getLastAnalyticsRedisError(): string | null {
+  return LAST_REDIS_ERROR;
+}
+
+async function redisSingleCmd<T = unknown>(
+  command: (string | number)[]
+): Promise<{ ok: boolean; result: T | null; error?: string }> {
+  const cfg = getRedisConfig();
+  if (!cfg) return { ok: false, result: null };
+
+  try {
+    const res = await fetch(cfg.url, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${cfg.token}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(command),
+      cache: "no-store",
+    });
+
+    if (!res.ok) {
+      const errText = await res.text().catch(() => `HTTP ${res.status}`);
+      LAST_REDIS_ERROR = errText.slice(0, 220);
+      console.error("[Analytics Redis]", command[0], "HTTP", res.status, LAST_REDIS_ERROR);
+      return { ok: false, result: null, error: LAST_REDIS_ERROR };
     }
+    const data = (await res.json()) as { result?: T; error?: string };
+    if (data.error) {
+      LAST_REDIS_ERROR = data.error.slice(0, 220);
+      console.error("[Analytics Redis] cmd error:", LAST_REDIS_ERROR);
+      return { ok: false, result: null, error: LAST_REDIS_ERROR };
+    }
+    LAST_REDIS_ERROR = null;
+    return { ok: true, result: data.result ?? null };
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : String(err);
+    LAST_REDIS_ERROR = msg.slice(0, 220);
+    return { ok: false, result: null, error: LAST_REDIS_ERROR };
   }
-  return null;
 }
 
 /* ==================== BANGKOK TIME & PARSERS ==================== */
@@ -96,10 +96,9 @@ export function getBangkokParts(date = new Date()): {
   weekday: number;
   timeLabel: string;
 } {
-  // Shift UTC by +7 hours for Asia/Bangkok (Thailand has no DST)
   const bkk = new Date(date.getTime() + 7 * 60 * 60 * 1000);
   const y = bkk.getUTCFullYear();
-  const m = bkk.getUTCMonth(); // 0..11
+  const m = bkk.getUTCMonth();
   const d = bkk.getUTCDate();
   const hh = bkk.getUTCHours();
   const mm = bkk.getUTCMinutes();
@@ -136,7 +135,8 @@ export function parseUserAgent(ua: string): {
 } {
   const s = ua || "";
   const isTablet = /iPad|Tablet|PlayBook|Silk|(Android(?!.*Mobile))/i.test(s);
-  const isMobile = !isTablet && /Mobile|iPhone|iPod|Android|BlackBerry|IEMobile|Opera Mini/i.test(s);
+  const isMobile =
+    !isTablet && /Mobile|iPhone|iPod|Android|BlackBerry|IEMobile|Opera Mini/i.test(s);
   const device: "Desktop" | "Mobile" | "Tablet" = isTablet
     ? "Tablet"
     : isMobile
@@ -167,19 +167,30 @@ export function normalizeReferrer(rawRef?: string | null): string {
   try {
     const u = new URL(trimmed);
     const host = u.hostname.replace(/^www\./i, "").toLowerCase();
-    if (!host || host.includes("matareal-modthai") || host === "localhost" || host === "127.0.0.1") {
+    if (
+      !host ||
+      host.includes("matareal-modthai") ||
+      host === "localhost" ||
+      host === "127.0.0.1"
+    ) {
       return "เข้าตรง (Direct)";
     }
     if (host.includes("google.")) return "Google Search";
     if (host.includes("nexusmods.com")) return "Nexus Mods";
     if (host.includes("youtube.com") || host === "youtu.be") return "YouTube";
-    if (host.includes("facebook.com") || host === "fb.com" || host === "l.facebook.com" || host === "m.facebook.com") {
+    if (
+      host.includes("facebook.com") ||
+      host === "fb.com" ||
+      host === "l.facebook.com" ||
+      host === "m.facebook.com"
+    ) {
       return "Facebook";
     }
     if (host.includes("discord.com") || host.includes("discord.gg")) return "Discord";
     if (host.includes("tiktok.com")) return "TikTok";
     if (host.includes("reddit.com")) return "Reddit";
-    if (host.includes("t.co") || host.includes("x.com") || host.includes("twitter.com")) return "X (Twitter)";
+    if (host.includes("t.co") || host.includes("x.com") || host.includes("twitter.com"))
+      return "X (Twitter)";
     if (host.includes("bing.com")) return "Bing Search";
     if (host.includes("github.com")) return "GitHub";
     return host.slice(0, 40);
@@ -216,9 +227,9 @@ function extractModSlug(pathname: string): string | null {
   return m ? m[1] : null;
 }
 
-/* ==================== LOCAL JSON FALLBACK ==================== */
+/* ==================== COMPACT SINGLE-BLOB STORE (1 CMD READ / 2 CMDS WRITE!) ==================== */
 
-interface LocalAnalyticsStore {
+interface CompactAnalyticsStore {
   days: Record<
     string,
     {
@@ -253,7 +264,7 @@ interface LocalAnalyticsStore {
 
 const LOCAL_ANALYTICS_PATH = path.join(process.cwd(), ".local-analytics.json");
 
-function emptyLocalAnalytics(): LocalAnalyticsStore {
+function emptyAnalyticsStore(): CompactAnalyticsStore {
   return {
     days: {},
     hours: {},
@@ -273,24 +284,62 @@ function emptyLocalAnalytics(): LocalAnalyticsStore {
   };
 }
 
-async function readLocalAnalytics(): Promise<LocalAnalyticsStore> {
+function pruneAnalyticsStore(db: CompactAnalyticsStore): CompactAnalyticsStore {
+  // Keep only last 35 days so JSON payload stays tiny (< 35 KB)
+  const validDates = new Set(getLastNDatesBangkok(35).map((d) => d.dateKey));
+  const nextDays: CompactAnalyticsStore["days"] = {};
+  for (const [k, v] of Object.entries(db.days)) {
+    if (validDates.has(k)) {
+      nextDays[k] = {
+        ...v,
+        uniqueTags: Array.isArray(v.uniqueTags) ? v.uniqueTags.slice(-400) : [],
+      };
+    }
+  }
+  db.days = nextDays;
+  db.sessions = Array.isArray(db.sessions) ? db.sessions.slice(0, 60) : [];
+  db.adminTags = Array.isArray(db.adminTags) ? db.adminTags.slice(0, 30) : [];
+  return db;
+}
+
+async function readAnalyticsBlob(): Promise<{ ok: boolean; db: CompactAnalyticsStore }> {
+  if (hasUpstash()) {
+    const res = await redisSingleCmd<string>(["GET", ANALYTICS_REDIS_KEY]);
+    if (!res.ok) return { ok: false, db: emptyAnalyticsStore() };
+    if (!res.result) return { ok: true, db: emptyAnalyticsStore() };
+    try {
+      const parsed = JSON.parse(res.result) as Partial<CompactAnalyticsStore>;
+      return { ok: true, db: { ...emptyAnalyticsStore(), ...parsed } };
+    } catch {
+      return { ok: true, db: emptyAnalyticsStore() };
+    }
+  }
+
   try {
     const raw = await fs.readFile(LOCAL_ANALYTICS_PATH, "utf-8");
-    const parsed = JSON.parse(raw) as Partial<LocalAnalyticsStore>;
-    return {
-      ...emptyLocalAnalytics(),
-      ...parsed,
-    };
+    const parsed = JSON.parse(raw) as Partial<CompactAnalyticsStore>;
+    return { ok: true, db: { ...emptyAnalyticsStore(), ...parsed } };
   } catch {
-    return emptyLocalAnalytics();
+    return { ok: true, db: emptyAnalyticsStore() };
   }
 }
 
-async function writeLocalAnalytics(data: LocalAnalyticsStore): Promise<void> {
+async function writeAnalyticsBlob(db: CompactAnalyticsStore): Promise<boolean> {
+  const pruned = pruneAnalyticsStore(db);
+  if (hasUpstash()) {
+    const res = await redisSingleCmd<string>([
+      "SET",
+      ANALYTICS_REDIS_KEY,
+      JSON.stringify(pruned),
+    ]);
+    return res.ok;
+  }
+
   try {
-    await fs.writeFile(LOCAL_ANALYTICS_PATH, JSON.stringify(data, null, 2), "utf-8");
+    await fs.writeFile(LOCAL_ANALYTICS_PATH, JSON.stringify(pruned, null, 2), "utf-8");
+    return true;
   } catch {
-    // Read-only serverless FS fallback
+    return false;
   }
 }
 
@@ -312,19 +361,21 @@ export interface CollectEventInput {
 
 export async function recordAnalyticsEvent(input: CollectEventInput): Promise<void> {
   const safePath = normalizePath(input.pathname);
-  // Do not pollute visitor stats with admin dashboard visits
   if (safePath.startsWith("/admin")) return;
 
   const safeSessionId = input.sessionId.replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 48);
   if (!safeSessionId) return;
 
-  const deltaSec = Math.min(300, Math.max(0, Math.round(input.deltaSec || 0)));
+  const deltaSec = Math.min(600, Math.max(0, Math.round(input.deltaSec || 0)));
   const bkk = getBangkokParts();
   const parsedUa = parseUserAgent(input.userAgent);
   const device = parsedUa.device;
   const os = parsedUa.os;
   const browser =
-    input.browserHint && ["Brave", "Vivaldi", "Arc", "Opera", "Edge", "Chrome", "Firefox", "Safari"].includes(input.browserHint)
+    input.browserHint &&
+    ["Brave", "Vivaldi", "Arc", "Opera", "Edge", "Chrome", "Firefox", "Safari"].includes(
+      input.browserHint
+    )
       ? input.browserHint
       : parsedUa.browser;
   const ref = normalizeReferrer(input.referrer);
@@ -332,131 +383,13 @@ export async function recordAnalyticsEvent(input: CollectEventInput): Promise<vo
   const modSlug = extractModSlug(safePath);
   const nowIso = new Date().toISOString();
 
-  if (hasUpstash()) {
-    const sessKey = `ana:sess:${safeSessionId}`;
-    const pipe = await upstashPipeline([["GET", sessKey]]);
-    const existingRaw = pipe?.[0];
-    let session: AnalyticsSessionLog | null = null;
-    if (typeof existingRaw === "string") {
-      try {
-        session = JSON.parse(existingRaw) as AnalyticsSessionLog;
-      } catch {
-        session = null;
-      }
-    }
+  const { ok, db } = await readAnalyticsBlob();
+  if (!ok) return;
 
-    const isNewSession = !session;
-    const prevBucket = session ? getDurationBucket(session.durationSec) : null;
-    const prevWasBounce = session ? session.pageviews <= 1 && session.durationSec < 15 : false;
-
-    if (!session) {
-      session = {
-        sessionId: safeSessionId,
-        visitorTag: input.visitorTag,
-        isReturning: input.isReturning,
-        startedAtIso: nowIso,
-        lastSeenIso: nowIso,
-        startedAtLabel: bkk.timeLabel,
-        durationSec: deltaSec,
-        pageviews: input.eventType === "pageview" ? 1 : 0,
-        entryPath: safePath,
-        lastPath: safePath,
-        modSlugsVisited: modSlug ? [modSlug] : [],
-        downloadedSlugs: [],
-        device,
-        os,
-        browser,
-        referrer: ref,
-        country,
-      };
-    } else {
-      session.lastSeenIso = nowIso;
-      session.durationSec = Math.min(14_400, session.durationSec + deltaSec);
-      session.lastPath = safePath;
-      if (input.eventType === "pageview") {
-        session.pageviews += 1;
-      }
-      if (modSlug && !session.modSlugsVisited.includes(modSlug)) {
-        session.modSlugsVisited = [...session.modSlugsVisited, modSlug].slice(0, 12);
-      }
-    }
-
-    const nextBucket = getDurationBucket(session.durationSec);
-    const nextIsBounce = session.pageviews <= 1 && session.durationSec < 15;
-    const dayKey = `ana:day:${bkk.dateKey}`;
-    const uvKey = `ana:day_uv:${bkk.dateKey}`;
-
-    const cmds: (string | number)[][] = [
-      ["SET", sessKey, JSON.stringify(session), "EX", 3600],
-      ["SADD", uvKey, input.visitorTag],
-      ["EXPIRE", uvKey, 86400 * 90],
-      ["EXPIRE", dayKey, 86400 * 90],
-    ];
-
-    if (input.isOwnDevice) {
-      cmds.push(["SADD", "ana:admin_tags", input.visitorTag]);
-    }
-
-    if (isNewSession) {
-      cmds.push(
-        ["HINCRBY", dayKey, "visits", 1],
-        ["HINCRBY", dayKey, "durationSessions", 1],
-        ["HINCRBY", dayKey, input.isReturning ? "returningVisitors" : "newVisitors", 1],
-        ["HINCRBY", "ana:hours", String(bkk.hour), 1],
-        ["HINCRBY", "ana:weekdays", String(bkk.weekday), 1],
-        ["HINCRBY", "ana:devices", device, 1],
-        ["HINCRBY", "ana:os", os, 1],
-        ["HINCRBY", "ana:browsers", browser, 1],
-        ["HINCRBY", "ana:referrers", ref, 1],
-        ["HINCRBY", "ana:countries", country, 1],
-        ["HINCRBY", "ana:dur_buckets", nextBucket, 1],
-        ["LPUSH", "ana:recent_ids", safeSessionId],
-        ["LTRIM", "ana:recent_ids", 0, 79]
-      );
-      if (nextIsBounce) {
-        cmds.push(["HINCRBY", dayKey, "bounceSessions", 1]);
-      }
-    } else {
-      if (prevBucket && prevBucket !== nextBucket) {
-        cmds.push(
-          ["HINCRBY", "ana:dur_buckets", prevBucket, -1],
-          ["HINCRBY", "ana:dur_buckets", nextBucket, 1]
-        );
-      }
-      if (prevWasBounce && !nextIsBounce) {
-        cmds.push(["HINCRBY", dayKey, "bounceSessions", -1]);
-      }
-    }
-
-    if (input.eventType === "pageview") {
-      cmds.push(
-        ["HINCRBY", dayKey, "pageviews", 1],
-        ["HINCRBY", "ana:pages", safePath, 1]
-      );
-      if (modSlug) {
-        cmds.push(["HINCRBY", "ana:mods:views", modSlug, 1]);
-      }
-    }
-
-    if (deltaSec > 0) {
-      cmds.push(["HINCRBY", dayKey, "durationSec", deltaSec]);
-      if (modSlug) {
-        cmds.push(
-          ["HINCRBY", "ana:mods:dur", modSlug, deltaSec],
-          ["HINCRBY", "ana:mods:dur_n", modSlug, 1]
-        );
-      }
-    }
-
-    // Also keep a persistent copy of the session summary in a hash so recent logs survive >1h
-    cmds.push(["HSET", "ana:sess_archive", safeSessionId, JSON.stringify(session)]);
-
-    await upstashPipeline(cmds);
-    return;
+  if (input.isOwnDevice && !db.adminTags.includes(input.visitorTag)) {
+    db.adminTags.push(input.visitorTag);
   }
 
-  // Local JSON fallback
-  const db = await readLocalAnalytics();
   if (!db.days[bkk.dateKey]) {
     db.days[bkk.dateKey] = {
       visits: 0,
@@ -483,6 +416,7 @@ export async function recordAnalyticsEvent(input: CollectEventInput): Promise<vo
       sessionId: safeSessionId,
       visitorTag: input.visitorTag,
       isReturning: input.isReturning,
+      isOwnDevice: Boolean(input.isOwnDevice || db.adminTags.includes(input.visitorTag)),
       startedAtIso: nowIso,
       lastSeenIso: nowIso,
       startedAtLabel: bkk.timeLabel,
@@ -499,7 +433,6 @@ export async function recordAnalyticsEvent(input: CollectEventInput): Promise<vo
       country,
     };
     db.sessions.unshift(newSess);
-    db.sessions = db.sessions.slice(0, 80);
 
     day.visits += 1;
     day.durationSessions += 1;
@@ -524,6 +457,7 @@ export async function recordAnalyticsEvent(input: CollectEventInput): Promise<vo
     sess.lastSeenIso = nowIso;
     sess.durationSec = Math.min(14_400, sess.durationSec + deltaSec);
     sess.lastPath = safePath;
+    if (input.browserHint) sess.browser = browser;
     if (input.eventType === "pageview") sess.pageviews += 1;
     if (modSlug && !sess.modSlugsVisited.includes(modSlug)) {
       sess.modSlugsVisited.push(modSlug);
@@ -554,7 +488,7 @@ export async function recordAnalyticsEvent(input: CollectEventInput): Promise<vo
     }
   }
 
-  await writeLocalAnalytics(db);
+  await writeAnalyticsBlob(db);
 }
 
 export async function recordAnalyticsDownload(
@@ -565,36 +499,9 @@ export async function recordAnalyticsDownload(
   const bkk = getBangkokParts();
   const safeSid = sessionId ? sessionId.replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 48) : "";
 
-  if (hasUpstash()) {
-    const dayKey = `ana:day:${bkk.dateKey}`;
-    const cmds: (string | number)[][] = [
-      ["HINCRBY", dayKey, "downloads", 1],
-      ["HINCRBY", dayKey, mirror === "backup" ? "mirrorBackup" : "mirrorPrimary", 1],
-      ["EXPIRE", dayKey, 86400 * 90],
-    ];
+  const { ok, db } = await readAnalyticsBlob();
+  if (!ok) return;
 
-    if (safeSid) {
-      const pipe = await upstashPipeline([["HGET", "ana:sess_archive", safeSid]]);
-      const raw = pipe?.[0];
-      if (typeof raw === "string") {
-        try {
-          const sess = JSON.parse(raw) as AnalyticsSessionLog;
-          if (!sess.downloadedSlugs.includes(slug)) {
-            sess.downloadedSlugs.push(slug);
-            cmds.push(["HSET", "ana:sess_archive", safeSid, JSON.stringify(sess)]);
-            cmds.push(["SET", `ana:sess:${safeSid}`, JSON.stringify(sess), "EX", 3600]);
-          }
-        } catch {
-          // ignore
-        }
-      }
-    }
-
-    await upstashPipeline(cmds);
-    return;
-  }
-
-  const db = await readLocalAnalytics();
   if (!db.days[bkk.dateKey]) {
     db.days[bkk.dateKey] = {
       visits: 0,
@@ -620,27 +527,11 @@ export async function recordAnalyticsDownload(
       sess.downloadedSlugs.push(slug);
     }
   }
-  await writeLocalAnalytics(db);
+
+  await writeAnalyticsBlob(db);
 }
 
 /* ==================== DASHBOARD AGGREGATION ==================== */
-
-function parseRedisHash(raw: unknown): Record<string, number> {
-  const out: Record<string, number> = {};
-  if (Array.isArray(raw)) {
-    for (let i = 0; i < raw.length; i += 2) {
-      const k = String(raw[i]);
-      const v = Number(raw[i + 1]) || 0;
-      if (v > 0) out[k] = v;
-    }
-  } else if (raw && typeof raw === "object") {
-    for (const [k, v] of Object.entries(raw as Record<string, unknown>)) {
-      const n = Number(v) || 0;
-      if (n > 0) out[k] = n;
-    }
-  }
-  return out;
-}
 
 function toRankedList(map: Record<string, number>, limit = 10): AnalyticsKeyCount[] {
   const entries = Object.entries(map).filter(([, c]) => c > 0);
@@ -657,28 +548,14 @@ function toRankedList(map: Record<string, number>, limit = 10): AnalyticsKeyCoun
 
 export async function getAnalyticsDashboardData(): Promise<AnalyticsDashboardData> {
   const slugs = MODS.map((m) => m.slug);
-  const [siteStats, dlCounts] = await Promise.all([
+  const [siteStats, dlCounts, blob] = await Promise.all([
     getSiteStats(slugs),
     getAllDownloadCounts(slugs),
+    readAnalyticsBlob(),
   ]);
 
+  const db = blob.db;
   const dates30 = getLastNDatesBangkok(30);
-
-  let daily: AnalyticsDailyPoint[] = [];
-  let hoursMap: Record<string, number> = {};
-  let weekdaysMap: Record<string, number> = {};
-  let modViewsMap: Record<string, number> = {};
-  let modDurSecMap: Record<string, number> = {};
-  let modDurNMap: Record<string, number> = {};
-  let devicesMap: Record<string, number> = {};
-  let osesMap: Record<string, number> = {};
-  let browsersMap: Record<string, number> = {};
-  let referrersMap: Record<string, number> = {};
-  let countriesMap: Record<string, number> = {};
-  let pagesMap: Record<string, number> = {};
-  let durBucketsMap: Record<string, number> = {};
-  let recentSessions: AnalyticsSessionLog[] = [];
-  let adminTags: string[] = [];
 
   let totalDurSec = 0;
   let totalDurSess = 0;
@@ -688,135 +565,32 @@ export async function getAnalyticsDashboardData(): Promise<AnalyticsDashboardDat
   let mirrorPrimary = 0;
   let mirrorBackup = 0;
 
-  if (hasUpstash()) {
-    const cmds: (string | number)[][] = [];
-    for (const d of dates30) {
-      cmds.push(["HGETALL", `ana:day:${d.dateKey}`]);
-      cmds.push(["SCARD", `ana:day_uv:${d.dateKey}`]);
-    }
-    const baseIdx = cmds.length;
-    cmds.push(
-      ["HGETALL", "ana:hours"],
-      ["HGETALL", "ana:weekdays"],
-      ["HGETALL", "ana:mods:views"],
-      ["HGETALL", "ana:mods:dur"],
-      ["HGETALL", "ana:mods:dur_n"],
-      ["HGETALL", "ana:devices"],
-      ["HGETALL", "ana:os"],
-      ["HGETALL", "ana:browsers"],
-      ["HGETALL", "ana:referrers"],
-      ["HGETALL", "ana:countries"],
-      ["HGETALL", "ana:pages"],
-      ["HGETALL", "ana:dur_buckets"],
-      ["LRANGE", "ana:recent_ids", 0, 59],
-      ["SMEMBERS", "ana:admin_tags"]
-    );
+  const daily: AnalyticsDailyPoint[] = dates30.map((d) => {
+    const h = db.days[d.dateKey];
+    const dSec = h?.durationSec || 0;
+    const dSess = h?.durationSessions || 0;
+    totalDurSec += dSec;
+    totalDurSess += dSess;
+    totalNew += h?.newVisitors || 0;
+    totalRet += h?.returningVisitors || 0;
+    totalBounce += h?.bounceSessions || 0;
+    mirrorPrimary += h?.mirrorPrimary || 0;
+    mirrorBackup += h?.mirrorBackup || 0;
 
-    const res = (await upstashPipeline(cmds)) || [];
+    return {
+      date: d.dateKey,
+      label: d.label,
+      visits: h?.visits || 0,
+      uniqueVisitors: h?.uniqueTags?.length || 0,
+      pageviews: h?.pageviews || 0,
+      downloads: h?.downloads || 0,
+      avgDurationSec: dSess > 0 ? Math.round(dSec / dSess) : 0,
+    };
+  });
 
-    daily = dates30.map((d, i) => {
-      const h = parseRedisHash(res[i * 2]);
-      const uv = Number(res[i * 2 + 1]) || 0;
-      const dSec = h.durationSec || 0;
-      const dSess = h.durationSessions || 0;
-      totalDurSec += dSec;
-      totalDurSess += dSess;
-      totalNew += h.newVisitors || 0;
-      totalRet += h.returningVisitors || 0;
-      totalBounce += h.bounceSessions || 0;
-      mirrorPrimary += h.mirrorPrimary || 0;
-      mirrorBackup += h.mirrorBackup || 0;
-
-      return {
-        date: d.dateKey,
-        label: d.label,
-        visits: h.visits || 0,
-        uniqueVisitors: uv,
-        pageviews: h.pageviews || 0,
-        downloads: h.downloads || 0,
-        avgDurationSec: dSess > 0 ? Math.round(dSec / dSess) : 0,
-      };
-    });
-
-    hoursMap = parseRedisHash(res[baseIdx + 0]);
-    weekdaysMap = parseRedisHash(res[baseIdx + 1]);
-    modViewsMap = parseRedisHash(res[baseIdx + 2]);
-    modDurSecMap = parseRedisHash(res[baseIdx + 3]);
-    modDurNMap = parseRedisHash(res[baseIdx + 4]);
-    devicesMap = parseRedisHash(res[baseIdx + 5]);
-    osesMap = parseRedisHash(res[baseIdx + 6]);
-    browsersMap = parseRedisHash(res[baseIdx + 7]);
-    referrersMap = parseRedisHash(res[baseIdx + 8]);
-    countriesMap = parseRedisHash(res[baseIdx + 9]);
-    pagesMap = parseRedisHash(res[baseIdx + 10]);
-    durBucketsMap = parseRedisHash(res[baseIdx + 11]);
-
-    if (Array.isArray(res[baseIdx + 13])) {
-      adminTags = (res[baseIdx + 13] as string[]).filter(Boolean);
-    }
-
-    const recentIds = Array.isArray(res[baseIdx + 12])
-      ? (res[baseIdx + 12] as string[]).filter(Boolean)
-      : [];
-    if (recentIds.length > 0) {
-      const pipe = await upstashPipeline([["HMGET", "ana:sess_archive", ...recentIds]]);
-      const sessVals = pipe?.[0];
-      if (Array.isArray(sessVals)) {
-        recentSessions = sessVals
-          .map((raw) => {
-            if (typeof raw !== "string") return null;
-            try {
-              return JSON.parse(raw) as AnalyticsSessionLog;
-            } catch {
-              return null;
-            }
-          })
-          .filter((s): s is AnalyticsSessionLog => s !== null);
-      }
-    }
-  } else {
-    const db = await readLocalAnalytics();
-    daily = dates30.map((d) => {
-      const h = db.days[d.dateKey];
-      const dSec = h?.durationSec || 0;
-      const dSess = h?.durationSessions || 0;
-      totalDurSec += dSec;
-      totalDurSess += dSess;
-      totalNew += h?.newVisitors || 0;
-      totalRet += h?.returningVisitors || 0;
-      totalBounce += h?.bounceSessions || 0;
-      mirrorPrimary += h?.mirrorPrimary || 0;
-      mirrorBackup += h?.mirrorBackup || 0;
-
-      return {
-        date: d.dateKey,
-        label: d.label,
-        visits: h?.visits || 0,
-        uniqueVisitors: h?.uniqueTags?.length || 0,
-        pageviews: h?.pageviews || 0,
-        downloads: h?.downloads || 0,
-        avgDurationSec: dSess > 0 ? Math.round(dSec / dSess) : 0,
-      };
-    });
-
-    hoursMap = db.hours;
-    weekdaysMap = db.weekdays;
-    modViewsMap = db.modViews;
-    modDurSecMap = db.modDurSec;
-    modDurNMap = db.modDurN;
-    devicesMap = db.devices;
-    osesMap = db.oses;
-    browsersMap = db.browsers;
-    referrersMap = db.referrers;
-    countriesMap = db.countries;
-    pagesMap = db.pages;
-    durBucketsMap = db.durationBuckets;
-    recentSessions = db.sessions.slice(0, 60);
-    adminTags = Array.isArray(db.adminTags) ? db.adminTags : [];
-  }
-
+  const adminTags = Array.isArray(db.adminTags) ? db.adminTags : [];
   const adminTagSet = new Set(adminTags);
-  recentSessions = recentSessions.map((s) => ({
+  const recentSessions = (db.sessions || []).slice(0, 60).map((s) => ({
     ...s,
     isOwnDevice: Boolean(s.isOwnDevice || adminTagSet.has(s.visitorTag)),
   }));
@@ -824,7 +598,7 @@ export async function getAnalyticsDashboardData(): Promise<AnalyticsDashboardDat
   const hourly = Array.from({ length: 24 }, (_, hour) => ({
     hour,
     label: `${String(hour).padStart(2, "0")}:00`,
-    count: hoursMap[String(hour)] || 0,
+    count: db.hours[String(hour)] || 0,
   }));
 
   let peakHour = 20;
@@ -839,14 +613,14 @@ export async function getAnalyticsDashboardData(): Promise<AnalyticsDashboardDat
   const weekdays = Array.from({ length: 7 }, (_, day) => ({
     day,
     label: THAI_WEEKDAYS[day],
-    count: weekdaysMap[String(day)] || 0,
+    count: db.weekdays[String(day)] || 0,
   }));
 
   const topMods: AnalyticsModSummary[] = MODS.map((m) => {
-    const views = modViewsMap[m.slug] || 0;
+    const views = db.modViews[m.slug] || 0;
     const downloads = dlCounts[m.slug] || 0;
-    const durN = modDurNMap[m.slug] || 0;
-    const durSec = modDurSecMap[m.slug] || 0;
+    const durN = db.modDurN[m.slug] || 0;
+    const durSec = db.modDurSec[m.slug] || 0;
     const conversionRate =
       views > 0 ? Math.min(100, Math.round((downloads / views) * 1000) / 10) : 0;
     return {
@@ -861,9 +635,9 @@ export async function getAnalyticsDashboardData(): Promise<AnalyticsDashboardDat
   }).sort((a, b) => b.views * 2 + b.downloads * 3 - (a.views * 2 + a.downloads * 3));
 
   const bucketTotal =
-    DURATION_BUCKET_ORDER.reduce((sum, k) => sum + (durBucketsMap[k] || 0), 0) || 1;
+    DURATION_BUCKET_ORDER.reduce((sum, k) => sum + (db.durationBuckets[k] || 0), 0) || 1;
   const durationBuckets: AnalyticsKeyCount[] = DURATION_BUCKET_ORDER.map((key) => {
-    const count = durBucketsMap[key] || 0;
+    const count = db.durationBuckets[key] || 0;
     return {
       key,
       count,
@@ -892,6 +666,7 @@ export async function getAnalyticsDashboardData(): Promise<AnalyticsDashboardDat
   return {
     generatedAtIso: new Date().toISOString(),
     storageMode: hasUpstash() ? "upstash-redis" : "local-json",
+    redisError: !blob.ok ? LAST_REDIS_ERROR || "ไม่สามารถเชื่อมต่อฐานข้อมูล Redis ได้" : undefined,
     summary: {
       onlineNow: siteStats.onlineNow,
       totalVisitsAllTime: siteStats.totalVisits,
@@ -918,12 +693,12 @@ export async function getAnalyticsDashboardData(): Promise<AnalyticsDashboardDat
     hourly,
     weekdays,
     topMods,
-    topPages: toRankedList(pagesMap, 12),
-    devices: toRankedList(devicesMap, 5),
-    oses: toRankedList(osesMap, 6),
-    browsers: toRankedList(browsersMap, 6),
-    referrers: toRankedList(referrersMap, 10),
-    countries: toRankedList(countriesMap, 10),
+    topPages: toRankedList(db.pages, 12),
+    devices: toRankedList(db.devices, 5),
+    oses: toRankedList(db.oses, 6),
+    browsers: toRankedList(db.browsers, 6),
+    referrers: toRankedList(db.referrers, 10),
+    countries: toRankedList(db.countries, 10),
     durationBuckets,
     recentSessions,
     adminTags,
@@ -937,25 +712,14 @@ export async function setAdminDeviceTag(
   const cleanTag = visitorTag.trim().toUpperCase().slice(0, 24);
   if (!cleanTag) return { ok: false, adminTags: [] };
 
-  if (hasUpstash()) {
-    const res = await upstashPipeline([
-      [isOwn ? "SADD" : "SREM", "ana:admin_tags", cleanTag],
-      ["SMEMBERS", "ana:admin_tags"],
-    ]);
-    if (!res || !Array.isArray(res[1])) {
-      return { ok: false, adminTags: [] };
-    }
-    return {
-      ok: true,
-      adminTags: (res[1] as string[]).filter(Boolean),
-    };
-  }
+  const { ok, db } = await readAnalyticsBlob();
+  if (!ok) return { ok: false, adminTags: [] };
 
-  const db = await readLocalAnalytics();
   const set = new Set(Array.isArray(db.adminTags) ? db.adminTags : []);
   if (isOwn) set.add(cleanTag);
   else set.delete(cleanTag);
   db.adminTags = Array.from(set);
-  await writeLocalAnalytics(db);
-  return { ok: true, adminTags: db.adminTags };
+
+  const saved = await writeAnalyticsBlob(db);
+  return { ok: saved, adminTags: db.adminTags };
 }

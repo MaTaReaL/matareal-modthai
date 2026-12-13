@@ -253,7 +253,11 @@ export function HomeClient({
     };
 
     ping();
-    const interval = setInterval(ping, 45_000);
+    const interval = setInterval(() => {
+      if (typeof document !== "undefined" && !document.hidden) {
+        ping();
+      }
+    }, 120_000);
     return () => {
       cancelled = true;
       clearInterval(interval);

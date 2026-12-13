@@ -332,7 +332,7 @@ export async function recordPresence(
   if (hasUpstash()) {
     await Promise.all([
       upstashCmd(["ZADD", "site:online", nowSec, safeSid]),
-      upstashCmd(["ZREMRANGEBYSCORE", "site:online", 0, nowSec - 120]),
+      upstashCmd(["ZREMRANGEBYSCORE", "site:online", 0, nowSec - 180]),
     ]);
 
     const visitLock = await upstashCmd<string | null>([

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   Activity,
+  AlertTriangle,
   BarChart3,
   Clock,
   Crown,
@@ -330,6 +331,24 @@ export function AdminAnalyticsPanel({
 
   return (
     <div className="space-y-6">
+      {/* Live Redis Quota / Connection Alert */}
+      {data.redisError && (
+        <div className="rounded-2xl p-4 bg-rose-500/15 border border-rose-400/50 text-rose-100 flex items-start gap-3 text-xs">
+          <AlertTriangle className="w-5 h-5 text-rose-300 shrink-0 mt-0.5" />
+          <div className="space-y-1">
+            <div className="font-bold text-sm text-white">
+              ฐานข้อมูล Upstash Redis ติดข้อจำกัด (บันทึกข้อมูลใหม่ชั่วคราวไม่ได้)
+            </div>
+            <p className="text-rose-200/90 font-mono text-[11px] break-all">
+              {data.redisError}
+            </p>
+            <p className="text-rose-100/85">
+              ข้อมูลเดิมปลอดภัยทั้งหมด แต่จะต้องเพิ่มโควต้า/เปลี่ยนฐานข้อมูล Redis ใน Vercel Storage เพื่อให้เริ่มนับยอดใหม่ต่อได้ทันที
+            </p>
+          </div>
+        </div>
+      )}
+
       {/* Privacy & Live Refresh Header */}
       <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-emerald-500/[0.07] border border-emerald-400/25">
         <div className="flex items-center gap-2.5 text-xs text-emerald-200">

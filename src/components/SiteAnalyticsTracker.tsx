@@ -115,12 +115,6 @@ export function SiteAnalyticsTracker() {
       }
     };
 
-    const interval = window.setInterval(() => {
-      if (!document.hidden) {
-        flushVisibleDelta("heartbeat", false);
-      }
-    }, 120_000);
-
     const onVisibilityChange = () => {
       if (document.hidden) {
         flushVisibleDelta("leave", true);
@@ -139,7 +133,6 @@ export function SiteAnalyticsTracker() {
     window.addEventListener("pagehide", onPageHide);
 
     return () => {
-      window.clearInterval(interval);
       document.removeEventListener("visibilitychange", onVisibilityChange);
       window.removeEventListener("pagehide", onPageHide);
     };
