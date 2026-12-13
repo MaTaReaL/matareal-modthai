@@ -4,7 +4,7 @@ import { isCurrentUserAdmin } from "@/lib/admin";
 import { getAnalyticsDashboardData } from "@/lib/analytics";
 import {
   getModRequests,
-  getMusicPlaylistSettings,
+  getMusicPlaylistSettingsFresh,
   getSiteStats,
   getSiteThemeSettings,
 } from "@/lib/store";
@@ -24,7 +24,7 @@ export default async function AdminPage() {
     getSiteStats(getAllModSlugs()),
     getModRequests(),
     getSiteThemeSettings(),
-    getMusicPlaylistSettings(),
+    getMusicPlaylistSettingsFresh(),
     isAdmin ? getAnalyticsDashboardData() : Promise.resolve(null),
   ]);
 

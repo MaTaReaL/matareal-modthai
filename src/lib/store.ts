@@ -765,6 +765,24 @@ const getCachedMusicSettings = unstable_cache(
   { revalidate: 60, tags: ["site-music"] }
 );
 
+export async function getMusicPlaylistSettingsFresh(): Promise<MusicPlaylistSettings> {
+  if (hasUpstash()) {
+    const raw = await upstashCmd<string>(["GET", "site:music_playlist"]);
+    if (raw) {
+      try {
+        const clean = sanitizeMusicSettings(JSON.parse(raw) as Partial<MusicPlaylistSettings>);
+        CACHED_MUSIC_SETTINGS = { data: clean, expiresAt: Date.now() + 60_000 };
+        return clean;
+      } catch {
+        // fall through
+      }
+    }
+    return CACHED_MUSIC_SETTINGS?.data || DEFAULT_MUSIC_SETTINGS;
+  }
+  const store = await readLocalStore();
+  return store.music ? sanitizeMusicSettings(store.music) : DEFAULT_MUSIC_SETTINGS;
+}
+
 export async function getMusicPlaylistSettings(): Promise<MusicPlaylistSettings> {
   if (hasUpstash()) {
     try {
@@ -782,7 +800,7 @@ export async function getMusicPlaylistSettings(): Promise<MusicPlaylistSettings>
 export async function setMusicPlaylistSettings(
   patch: Partial<MusicPlaylistSettings>
 ): Promise<MusicPlaylistSettings> {
-  const current = await getMusicPlaylistSettings();
+  const current = await getMusicPlaylistSettingsFresh();
   const next = sanitizeMusicSettings({
     ...current,
     ...patch,
@@ -790,7 +808,10 @@ export async function setMusicPlaylistSettings(
   });
 
   if (hasUpstash()) {
-    await upstashCmd(["SET", "site:music_playlist", JSON.stringify(next)]);
+    const res = await upstashCmd<string>(["SET", "site:music_playlist", JSON.stringify(next)]);
+    if (res !== "OK") {
+      throw new Error("Upstash Redis SET failed");
+    }
     CACHED_MUSIC_SETTINGS = { data: next, expiresAt: Date.now() + 60_000 };
     try {
       revalidateTag("site-music");

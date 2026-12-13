@@ -195,12 +195,14 @@ export function AdminMusicPanel({ initialSettings }: AdminMusicPanelProps) {
   };
 
   const togglePlaylistItem = (trackId: string) => {
-    setSettings((s) => ({
-      ...s,
-      playlist: s.playlist.map((p) =>
+    const next: MusicPlaylistSettings = {
+      ...settings,
+      playlist: settings.playlist.map((p) =>
         p.trackId === trackId ? { ...p, enabled: !p.enabled } : p
       ),
-    }));
+    };
+    setSettings(next);
+    void persistSettings(next);
   };
 
   const deleteFromLibrary = (trackId: string) => {
