@@ -854,4 +854,38 @@ export const INSTALL_GUIDES: Record<string, ModInstallGuide> = {
       },
     ],
   },
+  "we-were-here-tomorrow": {
+    zipSourceHint: "แตกไฟล์ WWHT_ThaiMod_v1.0.zip แล้วเปิดเข้าไปในโฟลเดอร์ WWHT_ThaiMod/ (ข้าม README_TH.txt และ OFL_FONT_LICENSE.txt)",
+    platforms: [
+      {
+        platformLabel: "Steam (PC)",
+        howToOpen: "คลิกขวาที่เกมใน Steam → จัดการ (Manage) → เปิดหาไฟล์ภายในเครื่อง (Browse local files)",
+        rootFolderHint: "โฟลเดอร์หลักของเกม — ตำแหน่งเดียวกับ We Were Here Tomorrow.exe",
+        dragSummary: "3 โฟลเดอร์ + 3 ไฟล์",
+        dragItems: [
+          { name: "BepInEx/", type: "dir" },
+          { name: "dotnet/", type: "dir" },
+          { name: "We Were Here Tomorrow_Data/", type: "dir" },
+          { name: "winhttp.dll", type: "file" },
+          { name: "doorstop_config.ini", type: "file" },
+          { name: ".doorstop_version", type: "file" },
+        ],
+        tree: [
+          { name: "We Were Here Tomorrow.exe", type: "file", role: "anchor", badge: "จุดสังเกต" },
+          {
+            name: "We Were Here Tomorrow_Data/",
+            type: "dir",
+            role: "mod",
+            badge: "วางรวม / ทับที่นี่",
+            note: "วางรวมกับโฟลเดอร์เดิมของเกม (ทับไฟล์ภาษาไทยใน StreamingAssets/Language/English/)",
+          },
+          { name: "BepInEx/", type: "dir", role: "mod", badge: "ติดตั้งที่นี่" },
+          { name: "dotnet/", type: "dir", role: "mod", badge: "ติดตั้งที่นี่" },
+          { name: "winhttp.dll", type: "file", role: "mod", badge: "ติดตั้งที่นี่" },
+          { name: "doorstop_config.ini", type: "file", role: "mod", badge: "ติดตั้งที่นี่" },
+          { name: ".doorstop_version", type: "file", role: "mod", badge: "ติดตั้งที่นี่" },
+        ],
+      },
+    ],
+  },
 };

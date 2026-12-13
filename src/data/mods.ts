@@ -9,6 +9,219 @@ import type { ModEntry } from "./types";
  */
 export const MODS: ModEntry[] = [
   {
+    "slug": "we-were-here-tomorrow",
+    "gameTitle": "We Were Here Tomorrow",
+    "thaiTitle": "We Were Here Tomorrow ม็อดภาษาไทย (พรุ่งนี้ ที่เคยอยู่ด้วยกัน)",
+    "shortDescription": "We Were Here Tomorrow (พรุ่งนี้ ที่เคยอยู่ด้วยกัน) - ม็อดภาษาไทย 100% แปลครบ 2,113 รายการ + โลโก้ไทย | รองรับ : Steam (PC)",
+    "overview": "ม็อดแปลภาษาไทยฉบับสมบูรณ์ 100% สำหรับเกมผจญภัย Co-op ไขปริศนาข้ามเวลา We Were Here Tomorrow (พรุ่งนี้ ที่เคยอยู่ด้วยกัน) แปลครบทั้งหมด 2,113 รายการ (UI/เมนู เอกสาร แฟกซ์ อีเมล ปริศนา 905 รายการ และซับไตเติลบทพูดทั้ง 385 ไฟล์ 1,208 บล็อก) คงเอกลักษณ์สรรพนามและน้ำเสียงตัวละครหลักทุกตัว (อลาร์ด, ผู้อำนวยการนอร์เชก, ดร. เมอร์เรย์, ดร. โรดริเกซ, ดร. แคทลีน โบว์ และรามา) พร้อมฟอนต์ IBM Plex Sans Thai Looped ปรับ PUA และโลโก้ภาษาไทย “พรุ่งนี้ ที่เคยอยู่ด้วยกัน” ภายในเกม",
+    "features": [
+      "แปลภาษาไทยครบ 100% (2,113 รายการ): เมนูหลัก การตั้งค่า ระบบ Co-op เอกสาร แฟกซ์ อีเมล ปริศนา และซับไตเติลบทพูดตลอดทั้งเกม",
+      "สำนวนแปลธรรมชาติระดับ HoYoverse แยกน้ำเสียงและสรรพนามตรงตามบุคลิกของตัวละครหลักทุกตัว",
+      "ฟอนต์ภาษาไทย IBM Plex Sans Thai Looped ปรับแต่ง PUA สำหรับ Unity 6 พร้อมตัดคำอัตโนมัติ ไม่มีสระลอยหรือวรรณยุกต์ซ้อน",
+      "โลโก้เกมภาษาไทย “พรุ่งนี้ ที่เคยอยู่ด้วยกัน” สไตล์ Retro-Chrome แทนที่โลโก้เดิมในหน้าเมนูหลักและหน้าเข้าเกม",
+      "ติดตั้งง่ายแบบ Drag & Drop พร้อมตราประทับ MaTaReaL ในเมนูหลักและเครดิตภาษาไทย"
+    ],
+    "installSteps": [
+      "ดาวน์โหลดและแตกไฟล์ WWHT_ThaiMod_v1.0.zip ออกมาให้เรียบร้อย",
+      "เปิดเข้าไปในโฟลเดอร์ WWHT_ThaiMod แล้วคัดลอกไฟล์และโฟลเดอร์ทั้งหมดข้างในไปวางทับในโฟลเดอร์หลักของเกม (ตำแหน่งเดียวกับ We Were Here Tomorrow.exe)",
+      "เปิดเข้าเกมตามปกติ — ครั้งแรกหลังติดตั้งจะใช้เวลาสร้าง Interop ประมาณ 20–40 วินาที และตั้งค่าภาษาในเกมเป็น English ตัวม็อดจะแสดงเป็นภาษาไทยทันที"
+    ],
+    "installPathExample": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\We Were Here Tomorrow\\",
+    "uninstallNote": "ลบไฟล์ winhttp.dll, .doorstop_version, doorstop_config.ini รวมถึงโฟลเดอร์ BepInEx และ dotnet ออกจากโฟลเดอร์เกม แล้วกด Verify integrity of game files ใน Steam",
+    "credits": [
+      {
+        "role": "Thai Localization & Modding",
+        "name": "MaTaReaL"
+      },
+      {
+        "role": "AI Translation Model",
+        "name": "Gemini 4 Hydrogen"
+      },
+      {
+        "role": "Thai Font",
+        "name": "IBM Plex Sans Thai Looped (SIL OFL 1.1)"
+      }
+    ],
+    "genres": [
+      "ผจญภัย",
+      "แคชชวล",
+      "อินดี้"
+    ],
+    "critics": {
+      "metacriticSlug": "we-were-here-tomorrow",
+      "metacriticScore": 70,
+      "openCriticScore": 74,
+      "openCriticTier": "Fair"
+    },
+    "releasedOrder": "2026-12-13",
+    "estimatedPriceThb": 369,
+    "tags": [
+      "แปลภาษาไทย 100%",
+      "โลโก้ไทยในเกม",
+      "Co-op ไขปริศนา",
+      "IBM Plex Sans Thai",
+      "Unity 6",
+      "Steam"
+    ],
+    "seoKeywords": [
+      "We Were Here Tomorrow ม็อดไทย",
+      "We Were Here Tomorrow ม็อดภาษาไทย",
+      "พรุ่งนี้ ที่เคยอยู่ด้วยกัน ม็อดไทย",
+      "We Were Here Tomorrow แปลไทย",
+      "MaTaReaL ม็อดไทย"
+    ],
+    "nexusModUrl": "https://www.nexusmods.com/wewereheretomorrow/mods/3",
+    "featured": true,
+    "media": {
+      "header": "/mods/we-were-here-tomorrow/header.webp",
+      "cover": "/mods/we-were-here-tomorrow/cover.webp",
+      "ogImage": "/mods/we-were-here-tomorrow/og-share.jpg",
+      "gallery": [
+        {
+          "src": "/mods/we-were-here-tomorrow/cover.webp",
+          "alt": "ภาพปกม็อดภาษาไทย We Were Here Tomorrow พรุ่งนี้ ที่เคยอยู่ด้วยกัน",
+          "caption": "ภาพปกม็อดภาษาไทย We Were Here Tomorrow — พรุ่งนี้ ที่เคยอยู่ด้วยกัน",
+          "tag": "Cover"
+        },
+        {
+          "src": "/mods/we-were-here-tomorrow/gallery/01.webp",
+          "alt": "หน้าเมนูหลักและโลโก้ภาษาไทย พรุ่งนี้ ที่เคยอยู่ด้วยกัน",
+          "caption": "หน้าเมนูหลักพร้อมโลโก้ภาษาไทย “พรุ่งนี้ ที่เคยอยู่ด้วยกัน” และเมนู Co-op ภาษาไทย",
+          "tag": "Main Menu"
+        },
+        {
+          "src": "/mods/we-were-here-tomorrow/gallery/02.webp",
+          "alt": "หน้าต่างรายชื่อเพื่อนภาษาไทยในเกม We Were Here Tomorrow",
+          "caption": "หน้าต่างรายชื่อเพื่อนและระบบชวนเล่นออนไลน์ภาษาไทย",
+          "tag": "Menu"
+        },
+        {
+          "src": "/mods/we-were-here-tomorrow/gallery/03.webp",
+          "alt": "หน้าเมนูตั้งค่าการเล่นภาษาไทย",
+          "caption": "เมนูตั้งค่าการเล่น ภาษา และขนาดคำบรรยายภาษาไทย",
+          "tag": "Settings"
+        },
+        {
+          "src": "/mods/we-were-here-tomorrow/gallery/04.webp",
+          "alt": "หน้าเมนูตั้งค่าวิดีโอภาษาไทย",
+          "caption": "เมนูตั้งค่าวิดีโอ ความละเอียดหน้าจอ และ DLSS ภาษาไทย",
+          "tag": "Settings"
+        },
+        {
+          "src": "/mods/we-were-here-tomorrow/gallery/05.webp",
+          "alt": "หน้าจอแจ้งเตือนระบบแชทเสียงภาษาไทย",
+          "caption": "หน้าจอแจ้งเตือนระบบแชทเสียงภายในเกมพร้อมฟอนต์ IBM Plex Sans Thai Looped",
+          "tag": "UI"
+        }
+      ]
+    },
+    "specs": {
+      "version": "v1.0",
+      "aiModel": "Gemini 4 Hydrogen",
+      "fontUsed": "IBM Plex Sans Thai Looped",
+      "translatedLines": "2,113 รายการ (100%)",
+      "coveragePercent": 100,
+      "engine": "Unity 6 (IL2CPP)",
+      "fileSize": "33.62 MB",
+      "releasedAt": "13 ธ.ค. 2026",
+      "updatedAt": "13 ธ.ค. 2026",
+      "supportedGamePlatform": "Steam (PC)"
+    },
+    "stores": [
+      {
+        "platform": "steam",
+        "label": "Steam (PC)",
+        "url": "https://store.steampowered.com/app/2315050/We_Were_Here_Tomorrow/",
+        "steamAppId": 2315050
+      }
+    ],
+    "files": [
+      {
+        "id": "we-were-here-tomorrow-v1-0",
+        "fileName": "WWHT_ThaiMod_v1.0.zip",
+        "label": "ม็อดแปลภาษาไทย 100% + โลโก้ไทย (Steam PC)",
+        "version": "v1.0",
+        "size": "33.62 MB",
+        "uploadedAt": "13 ธ.ค. 2026",
+        "sha256": "c62b2072a1caf0ec35b436b4766b83e08abbce4d1f903a59ebe3ebce00ecf1fc",
+        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/wwht-v1.0/WWHT_ThaiMod_v1.0.zip",
+        "primaryHost": "GitHub Releases",
+        "installNote": "แตกไฟล์แล้วเปิดโฟลเดอร์ WWHT_ThaiMod จากนั้นคัดลอกไฟล์และโฟลเดอร์ทั้งหมดข้างในไปวางทับในโฟลเดอร์หลักของเกม",
+        "backupUrl": "https://drive.google.com/file/d/1zwt3vpntugYlXPF49bNyJDGSoWy_LSNr/view?usp=sharing",
+        "backupHost": "Google Drive"
+      }
+    ],
+    "fallbackSteam": {
+      "name": "We Were Here Tomorrow",
+      "releaseDate": "20 ต.ค. 2026",
+      "developers": [
+        "Total Mayhem Games"
+      ],
+      "publishers": [
+        "Total Mayhem Games"
+      ],
+      "genres": [
+        "แอ็กชัน",
+        "ผจญภัย",
+        "แคชชวล",
+        "อินดี้"
+      ],
+      "shortDescription": "ก้าวเข้าสู่ศูนย์วิจัยกาลเวลานอร์เชกในแอนตาร์กติกา ร่วมมือกับคู่หูไขปริศนาข้ามเวลาด้วยอุปกรณ์ต้นแบบและวิทยุสื่อสารเพื่อหยุดยั้งภัยพิบัติควอนตัม",
+      "minimumSpecs": [
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 11 64-bit"
+        },
+        {
+          "label": "โปรเซสเซอร์",
+          "value": "AMD Ryzen 5 3600 or equivalent"
+        },
+        {
+          "label": "หน่วยความจำ",
+          "value": "แรม 8 GB"
+        },
+        {
+          "label": "กราฟิกส์",
+          "value": "Nvidia GTX 1660Ti 6 GB or equivalent"
+        },
+        {
+          "label": "DirectX",
+          "value": "เวอร์ชัน 12"
+        },
+        {
+          "label": "พื้นที่จัดเก็บข้อมูล",
+          "value": "พื้นที่ว่างที่พร้อมใช้งาน 25 GB"
+        }
+      ],
+      "recommendedSpecs": [
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 11 64-bit"
+        },
+        {
+          "label": "โปรเซสเซอร์",
+          "value": "AMD Ryzen 5 5600X or equivalent"
+        },
+        {
+          "label": "หน่วยความจำ",
+          "value": "แรม 16 GB"
+        },
+        {
+          "label": "กราฟิกส์",
+          "value": "Nvidia GeForce RTX 3060 or equivalent"
+        },
+        {
+          "label": "DirectX",
+          "value": "เวอร์ชัน 12"
+        },
+        {
+          "label": "พื้นที่จัดเก็บข้อมูล",
+          "value": "พื้นที่ว่างที่พร้อมใช้งาน 25 GB"
+        }
+      ]
+    }
+  },
+  {
     "slug": "waltz-and-jam",
     "gameTitle": "Waltz and Jam",
     "thaiTitle": "Waltz and Jam ม็อดภาษาไทย (วอลซ์กับแจม)",
