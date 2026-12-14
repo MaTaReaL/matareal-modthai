@@ -910,4 +910,11 @@ export const INSTALL_GUIDES: Record<string, ModInstallGuide> = {
       },
     ],
   },
+  "blind-descent": makeSingleFolderMergeGuide(
+    "BlindDescent",
+    "แตกไฟล์ BD_ThaiMod_v1.0.zip — ข้าม README.txt และ OFL_FONT_LICENSE.txt",
+    "BlindDescentSteam.exe",
+    false,
+    "วางรวมกับโฟลเดอร์ BlindDescent/ เดิมของเกม (ไฟล์ม็อด 3 ไฟล์จะไปอยู่ใน Content/Paks/~mods/)"
+  ),
 };

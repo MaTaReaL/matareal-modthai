@@ -9,6 +9,219 @@ import type { ModEntry } from "./types";
  */
 export const MODS: ModEntry[] = [
   {
+    "slug": "blind-descent",
+    "gameTitle": "Blind Descent",
+    "thaiTitle": "Blind Descent ม็อดภาษาไทย (ดิ่งลึก พิภพแดง)",
+    "shortDescription": "Blind Descent (ดิ่งลึก พิภพแดง) - ม็อดภาษาไทย 100% แปลครบ 5,703 รายการ | รองรับ : Steam / Epic / GOG",
+    "overview": "ม็อดแปลภาษาไทยฉบับสมบูรณ์ 100% สำหรับเกมเอาตัวรอดไซไฟใต้พิภพดาวอังคาร Blind Descent (ดิ่งลึก พิภพแดง) จากทีมพัฒนา Pokuch แปลครบทุกข้อความในเกมทั้งหมด 5,703 รายการ (5,192 ข้อความเฉพาะ) ครอบคลุมหน้าเมนูหลัก, ตั้งค่า, สารานุกรมโคเด็กซ์, บันทึกภารกิจ, ระบบคราฟต์, ไอเทม, มิวเทชันซิมไบโอซิส, เทปเสียง และซับไตเติลบทพูดทั้งเกม พร้อมคุมโทน AI โฮโลวอตช์ให้สื่อสารด้วยภาษาสุภาพ (ผม / คุณ / ครับ) แยกขาดจากบทสนทนาของลูกเรือ ใช้ชุดฟอนต์ไทย Hybrid (จักรเพชร + IBM Plex Sans Thai + มะลิ) พร้อมตัดคำอัตโนมัติ (ZWSP/WJ) และโลโก้ภาษาไทย ดิ่งลึก พิภพแดง สำหรับ Unreal Engine 5.6 IoStore",
+    "features": [
+      "แปลภาษาไทยครบ 100% ทั้งหมด 5,703 รายการ (5,192 ข้อความเฉพาะ): เมนูหลัก ตั้งค่า โคเด็กซ์ เควสต์ ระบบคราฟต์ ไอเทม มิวเทชัน เทปเสียง และซับไตเติล",
+      "แยกน้ำเสียงและสรรพนามตรงตามบทบาท — AI โฮโลวอตช์ใช้โทนสุภาพ (ผม / คุณ / ครับ) ส่วนลูกเรือสื่อสารเป็นธรรมชาติระดับ HoYoverse",
+      "ชุดฟอนต์ไทย Hybrid 3 ตระกูล: จักรเพชร (Chakra Petch) สำหรับหัวข้อ/HUD, IBM Plex Sans Thai สำหรับเนื้อหา/โคเด็กซ์/ซับไตเติล และ มะลิ (Mali) สำหรับโน้ตลายมือ",
+      "ผ่านการตรวจ QA 7 เสาหลัก 100% พร้อมฝัง Glyph ตัดคำอัตโนมัติ (U+200B / U+2060) รองรับหน้าจอ Ultrawide 21:9 โดยไม่สระลอยหรือคำขาดกลางบรรทัด",
+      "ออกแบบโลโก้เกมภาษาไทย 'ดิ่งลึก พิภพแดง' สไตล์ไซไฟบนพื้นหลังโปร่งแสงพร้อมตรา MaTaReaL และเครดิตม็อดไทยในหน้า End Credits"
+    ],
+    "installSteps": [
+      "ดาวน์โหลดและแตกไฟล์ BD_ThaiMod_v1.0.zip ออกมา จะได้โฟลเดอร์ BlindDescent/",
+      "คัดลอกโฟลเดอร์ BlindDescent/ ไปวางทับในโฟลเดอร์หลักของตัวเกม (ตำแหน่งเดียวกับ BlindDescentSteam.exe) แล้วกดผสาน/วางทับโฟลเดอร์",
+      "เปิดเกมและตั้งค่าภาษาในเกมเป็น English ตัวม็อดจะแสดงผลเป็นภาษาไทยทั้งหมดทันที"
+    ],
+    "installPathExample": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Blind Descent\\",
+    "uninstallNote": "เข้าไปที่โฟลเดอร์ BlindDescent\\Content\\Paks\\~mods\\ แล้วลบเฉพาะไฟล์ BlindDescent_TH_P.pak, BlindDescent_TH_P.utoc และ BlindDescent_TH_P.ucas ออก",
+    "credits": [
+      {
+        "role": "Thai Localization & Modding",
+        "name": "MaTaReaL"
+      },
+      {
+        "role": "AI Translation Model",
+        "name": "Gemini 4 Neon / Hydrogen"
+      },
+      {
+        "role": "Thai Fonts",
+        "name": "Chakra Petch, IBM Plex Sans Thai & Mali (SIL OFL 1.1)"
+      }
+    ],
+    "genres": [
+      "เอาชีวิตรอด",
+      "ไซไฟ",
+      "โอเพนเวิลด์",
+      "ผจญภัย"
+    ],
+    "releasedOrder": "2026-12-14",
+    "nexusDownloads": 0,
+    "estimatedPriceThb": 330,
+    "tags": [
+      "แปลภาษาไทย 100%",
+      "Blind Descent",
+      "ดิ่งลึก พิภพแดง",
+      "เอาชีวิตรอดไซไฟ",
+      "Chakra Petch",
+      "IBM Plex Sans Thai",
+      "Unreal Engine 5.6",
+      "Steam"
+    ],
+    "seoKeywords": [
+      "Blind Descent ม็อดไทย",
+      "Blind Descent ม็อดภาษาไทย",
+      "Blind Descent แปลไทย",
+      "ดิ่งลึก พิภพแดง ม็อดไทย",
+      "MaTaReaL ม็อดไทย"
+    ],
+    "nexusModUrl": "https://www.nexusmods.com/blinddescent/mods/10",
+    "featured": true,
+    "media": {
+      "header": "/mods/blind-descent/header.webp",
+      "cover": "/mods/blind-descent/cover.webp",
+      "ogImage": "/mods/blind-descent/og-share.jpg",
+      "gallery": [
+        {
+          "src": "/mods/blind-descent/cover.webp",
+          "alt": "ภาพปกม็อดภาษาไทย Blind Descent ดิ่งลึก พิภพแดง",
+          "caption": "ภาพปกม็อดภาษาไทย Blind Descent (ดิ่งลึก พิภพแดง)",
+          "tag": "Cover"
+        },
+        {
+          "src": "/mods/blind-descent/gallery-01.webp",
+          "alt": "หน้าเมนูหลักภาษาไทยในเกม Blind Descent",
+          "caption": "หน้าเมนูหลักภาษาไทย (เล่นคนเดียว, เล่นหลายคน, ตั้งค่า, เครดิต)",
+          "tag": "Main Menu"
+        },
+        {
+          "src": "/mods/blind-descent/gallery-02.webp",
+          "alt": "หน้าจอเลือกตัวละครภาษาไทยในเกม Blind Descent",
+          "caption": "หน้าจอเลือกตัวละครและประวัติผู้บุกเบิกภาษาไทย",
+          "tag": "Character"
+        },
+        {
+          "src": "/mods/blind-descent/gallery-03.webp",
+          "alt": "หน้าตั้งค่าวิดีโอและกราฟิกภาษาไทยในเกม Blind Descent",
+          "caption": "เมนูตั้งค่าวิดีโอและคุณภาพกราฟิกภาษาไทยครบทุกหัวข้อ",
+          "tag": "Settings"
+        },
+        {
+          "src": "/mods/blind-descent/gallery-04.webp",
+          "alt": "ซับไตเติลคัตซีนเปิดเรื่องภาษาไทยในเกม Blind Descent",
+          "caption": "ซับไตเติลคัตซีนบทพูดระหว่างทีมสำรวจดิ่งลงใต้พิภพดาวอังคาร",
+          "tag": "Cutscene"
+        },
+        {
+          "src": "/mods/blind-descent/gallery-05.webp",
+          "alt": "หน้าจอแผนที่และคำอธิบายสัญลักษณ์ภาษาไทยในเกม Blind Descent",
+          "caption": "หน้าจอแผนที่และคำอธิบายสัญลักษณ์ภาษาไทยคมชัดบนจอ Ultrawide 21:9",
+          "tag": "Map"
+        },
+        {
+          "src": "/mods/blind-descent/gallery-06.webp",
+          "alt": "เมนูหยุดชั่วคราวภาษาไทยในเกม Blind Descent",
+          "caption": "เมนูหยุดชั่วคราว (เล่นต่อ, แจ้งบั๊ก, แก้ติดค้าง, ตั้งค่า, คู่มือแนะนำ)",
+          "tag": "Pause Menu"
+        }
+      ]
+    },
+    "specs": {
+      "version": "v1.0",
+      "aiModel": "Gemini 4 Neon / Hydrogen",
+      "fontUsed": "Chakra Petch + IBM Plex Sans Thai + Mali",
+      "translatedLines": "5,703 รายการ (100%)",
+      "coveragePercent": 100,
+      "engine": "Unreal Engine 5.6 (IoStore)",
+      "fileSize": "3.75 MB",
+      "releasedAt": "14 ธ.ค. 2026",
+      "updatedAt": "14 ธ.ค. 2026",
+      "supportedGamePlatform": "Steam / Epic / GOG (PC)"
+    },
+    "stores": [
+      {
+        "platform": "steam",
+        "label": "Steam (PC)",
+        "url": "https://store.steampowered.com/app/1209970/Blind_Descent/",
+        "steamAppId": 1209970
+      },
+      {
+        "platform": "gog",
+        "label": "GOG (PC)",
+        "url": "https://www.gog.com/en/game/blind_descent"
+      }
+    ],
+    "files": [
+      {
+        "id": "blind-descent-v1-0",
+        "fileName": "BD_ThaiMod_v1.0.zip",
+        "label": "ม็อดแปลภาษาไทย 100% (Blind Descent)",
+        "version": "v1.0",
+        "size": "3.75 MB",
+        "uploadedAt": "14 ธ.ค. 2026",
+        "sha256": "88cd3a9164486d6216069d26d938c333ea505e6a126417593794af1d55a695fa",
+        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/blind-descent-v1.0/BD_ThaiMod_v1.0.zip",
+        "primaryHost": "GitHub Releases",
+        "installNote": "แตกไฟล์ ZIP แล้วคัดลอกโฟลเดอร์ BlindDescent ไปวางทับในโฟลเดอร์หลักของตัวเกม (ตั้งภาษาเกมเป็น English)",
+        "backupUrl": "https://drive.google.com/file/d/1baFVoijl14VVncvdVdyHLD6A9fHBWd-V/view?usp=sharing",
+        "backupHost": "Google Drive"
+      }
+    ],
+    "fallbackSteam": {
+      "name": "Blind Descent",
+      "releaseDate": "2 ธ.ค. 2026",
+      "developers": [
+        "Pokuch"
+      ],
+      "publishers": [
+        "META Publishing"
+      ],
+      "genres": [
+        "เอาชีวิตรอด",
+        "ไซไฟ",
+        "ผจญภัย"
+      ],
+      "shortDescription": "ผจญภัยเอาตัวรอดในโลกเปิดใต้พิภพดาวอังคารใน Blind Descent เล่นคนเดียวหรือร่วมทีมสูงสุด 4 คน เพื่อตามหาลูกเรือที่หายไป สร้างอุปกรณ์ อัปเกรดฐาน และกลายพันธุ์ปรับตัวสู่ระบบนิเวศต่างดาวสุดลึกลับ",
+      "minimumSpecs": [
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 11 (64-bit)"
+        },
+        {
+          "label": "โปรเซสเซอร์",
+          "value": "Intel Core i3"
+        },
+        {
+          "label": "หน่วยความจำ",
+          "value": "แรม 16 GB"
+        },
+        {
+          "label": "กราฟิกส์",
+          "value": "DirectX 12 GPU (VRAM 4 GB)"
+        },
+        {
+          "label": "พื้นที่จัดเก็บข้อมูล",
+          "value": "พื้นที่ว่าง 42 GB"
+        }
+      ],
+      "recommendedSpecs": [
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 11 (64-bit)"
+        },
+        {
+          "label": "โปรเซสเซอร์",
+          "value": "Intel Core i5 ขึ้นไป"
+        },
+        {
+          "label": "หน่วยความจำ",
+          "value": "แรม 32 GB"
+        },
+        {
+          "label": "กราฟิกส์",
+          "value": "DirectX 12 GPU (VRAM 6 GB)"
+        },
+        {
+          "label": "พื้นที่จัดเก็บข้อมูล",
+          "value": "พื้นที่ว่าง 42 GB"
+        }
+      ]
+    }
+  },
+  {
     "slug": "stage-tour",
     "gameTitle": "STAGE TOUR",
     "thaiTitle": "STAGE TOUR ม็อดภาษาไทย",
