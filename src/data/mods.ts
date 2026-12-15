@@ -9,6 +9,216 @@ import type { ModEntry } from "./types";
  */
 export const MODS: ModEntry[] = [
   {
+    "slug": "gearsmith",
+    "gameTitle": "GEARSMITH",
+    "thaiTitle": "GEARSMITH ม็อดภาษาไทย",
+    "shortDescription": "GEARSMITH - ม็อดภาษาไทย 100% แปลครบ 12,164 ข้อความ + เลือกฟอนต์ได้ 3 แบบ | รองรับ : Steam / PC",
+    "overview": "ม็อดแปลภาษาไทยฉบับสมบูรณ์ 100% สำหรับเกมแอ็กชันโร้กไลค์ตีเหล็ก GEARSMITH (รองรับเกมเวอร์ชัน v1.1.4) แปลครบทุกข้อความทั้งหมด 12,164 รายการ ครอบคลุมเนื้อเรื่อง บทสนทนาสไตล์ภาพยนตร์แฟนตาซียุคกลาง (ข้า/เจ้า) เมนูหลัก ตั้งค่า สารานุกรม สมุดบันทึกเตาหลอม คำอธิบายไอเทม รวมถึงป้ายชื่อแท่น/สถานที่ใน Hub และดันเจียน โดยคงชื่ออาวุธ สกิล และชื่อเฉพาะเป็นภาษาอังกฤษเดิม พร้อมระบบเปลี่ยนฟอนต์ไทย 3 รูปแบบ (พิกเซล TA 8 bit / สวยงาม Aksaramatee / อ่านง่าย IBM Plex Thai Looped) ปรับเปลี่ยนได้ทันทีจากหน้าม็อดและหน้าตั้งค่า และแก้ไขการเว้นวรรคชื่อบอสให้แสดงผลถูกต้องสวยงาม",
+    "features": [
+      "แปลภาษาไทยครบ 100% จำนวน 12,164 ข้อความ — ครอบคลุมบทสนทนา เมนู ตั้งค่า สารานุกรม สมุดบันทึกเตาหลอม คำอธิบายไอเทม และป้ายสถานที่ในเกม",
+      "สำนวนภาพยนตร์แฟนตาซียุคกลางอ่านง่าย — ปรับบทพูดช่างตีเหล็กเฒ่าและตัวละคร (ข้า/เจ้า) ให้อ่านลื่นไหล พร้อมคงชื่ออาวุธ สกิล และชื่อเฉพาะภาษาอังกฤษเดิม",
+      "ระบบเปลี่ยนฟอนต์ไทย 3 สไตล์ในตัวเกม — เลือกสลับระหว่าง 1. พิกเซล (TA 8 bit), 2. สวยงาม (Aksaramatee) และ 3. อ่านง่าย (IBM Plex) ได้ตลอดเวลาทั้งในหน้าม็อดและหน้าตั้งค่า",
+      "เพิ่มช่องภาษาไทยแยกต่างหาก (ลำดับที่ 11) และเปิดใช้งานอัตโนมัติ — คงภาษาต้นฉบับครบ 10 ภาษาและไม่กระทบระบบ Co-op",
+      "แก้ไขบั๊กช่องว่างชื่อบอสและชื่อพื้นที่ — ป้องกันตัวอักษรแยกจนขึ้นวงกลมประในหน้าแนะนำบอสและชื่อเขต"
+    ],
+    "installSteps": [
+      "ดาวน์โหลดและแตกไฟล์ GEARSMITH_ThaiMod_v1.0.zip ออกมาจะได้โฟลเดอร์ GEARSMITH/",
+      "เปิดโฟลเดอร์หลักของตัวเกม (ตำแหน่งเดียวกับ GEARSMITH.exe) และสำรองไฟล์ GEARSMITH.pck เดิมเก็บไว้ก่อน",
+      "คัดลอกไฟล์ GEARSMITH.pck จากในโฟลเดอร์ GEARSMITH/ ของม็อดไปวางทับในโฟลเดอร์หลักของตัวเกม",
+      "เปิดเกมได้ทันที ตัวเกมจะเปิดภาษาไทยให้อัตโนมัติ (สลับฟอนต์ได้ในหน้าม็อด หรือ Esc → ตั้งค่า → หน้าจอ)"
+    ],
+    "installPathExample": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\GEARSMITH\\",
+    "uninstallNote": "นำไฟล์ GEARSMITH.pck ต้นฉบับที่สำรองไว้กลับมาวางทับคืน หรือกด Verify integrity of game files บน Steam",
+    "credits": [
+      {
+        "role": "Thai Localization & Font Switcher",
+        "name": "MaTaReaL"
+      },
+      {
+        "role": "AI Translation Model",
+        "name": "Gemini 4 Neon / Hydrogen"
+      },
+      {
+        "role": "Thai Fonts",
+        "name": "TA 8 bit (TA Font), Aksaramatee & IBM Plex Sans Thai Looped (SIL OFL 1.1)"
+      }
+    ],
+    "genres": [
+      "แอ็กชัน",
+      "โร้กไลค์",
+      "สวมบทบาท",
+      "อินดี้"
+    ],
+    "releasedOrder": "2026-12-15",
+    "nexusDownloads": 0,
+    "estimatedPriceThb": 169,
+    "tags": [
+      "แปลภาษาไทย 100%",
+      "GEARSMITH",
+      "เลือกฟอนต์ 3 แบบ",
+      "TA 8 bit",
+      "Aksaramatee",
+      "IBM Plex Sans Thai Looped",
+      "Godot 4.6",
+      "Steam"
+    ],
+    "seoKeywords": [
+      "GEARSMITH ม็อดไทย",
+      "GEARSMITH ม็อดภาษาไทย",
+      "GEARSMITH แปลไทย",
+      "เกียร์สมิธ ม็อดไทย",
+      "MaTaReaL ม็อดไทย"
+    ],
+    "nexusModUrl": "https://www.nexusmods.com/mods/1?game_id=11571",
+    "featured": true,
+    "media": {
+      "header": "/mods/gearsmith/header.webp",
+      "cover": "/mods/gearsmith/cover.webp",
+      "ogImage": "/mods/gearsmith/og-share.jpg",
+      "gallery": [
+        {
+          "src": "/mods/gearsmith/cover.webp",
+          "alt": "ภาพปกม็อดภาษาไทย GEARSMITH",
+          "caption": "ภาพปกม็อดภาษาไทย GEARSMITH",
+          "tag": "Cover"
+        },
+        {
+          "src": "/mods/gearsmith/gallery-01.webp",
+          "alt": "หน้าเมนูหลักภาษาไทยในเกม GEARSMITH",
+          "caption": "หน้าเมนูหลักภาษาไทยพร้อมฟอนต์พิกเซล TA 8 bit บนจอ Ultrawide 21:9",
+          "tag": "Main Menu"
+        },
+        {
+          "src": "/mods/gearsmith/gallery-02.webp",
+          "alt": "หน้าม็อดพร้อมปุ่มเปลี่ยนฟอนต์ภาษาไทย 3 แบบในเกม GEARSMITH",
+          "caption": "หน้าเมนูม็อดแสดงปุ่มสลับฟอนต์ไทย 3 รูปแบบ (พิกเซล / สวยงาม / อ่านง่าย)",
+          "tag": "Font Switcher"
+        },
+        {
+          "src": "/mods/gearsmith/gallery-03.webp",
+          "alt": "หน้าตั้งค่าการแสดงผลและการเลือกฟอนต์ภาษาไทยในเกม GEARSMITH",
+          "caption": "หน้าตั้งค่าการแสดงผล ปรับเปลี่ยนฟอนต์และภาษาไทย-อังกฤษได้ตลอดเวลา",
+          "tag": "Settings"
+        },
+        {
+          "src": "/mods/gearsmith/gallery-04.webp",
+          "alt": "บทสนทนาช่างตีเหล็กเฒ่าและป้ายสถานที่ภาษาไทยใน Hub ของเกม GEARSMITH",
+          "caption": "บทสนทนาช่างตีเหล็กเฒ่าสไตล์แฟนตาซียุคกลาง พร้อมป้ายแท่นตีเหล็กและเตาหลอมภาษาไทยครบทุกจุด",
+          "tag": "Hub & Dialogue"
+        },
+        {
+          "src": "/mods/gearsmith/gallery-05.webp",
+          "alt": "คำอธิบายอาวุธและค่าพลังภาษาไทยในเกม GEARSMITH",
+          "caption": "หน้าต่างรายละเอียดอาวุธแปลค่าพลังเป็นภาษาไทย คงชื่ออาวุธและสกิลภาษาอังกฤษเดิม",
+          "tag": "Item Tooltip"
+        },
+        {
+          "src": "/mods/gearsmith/gallery-06.webp",
+          "alt": "บทพูดแนะนำบอสภาษาไทยในเกม GEARSMITH",
+          "caption": "ฉากแนะนำบอสและบทพูดภาษาไทย ช่องว่างและสระวรรณยุกต์เรียงตัวสวยงาม",
+          "tag": "Boss Intro"
+        }
+      ]
+    },
+    "specs": {
+      "version": "v1.0",
+      "aiModel": "Gemini 4 Neon / Hydrogen",
+      "fontUsed": "TA 8 bit / Aksaramatee / IBM Plex Thai",
+      "translatedLines": "12,164 รายการ (100%)",
+      "coveragePercent": 100,
+      "engine": "Godot 4.6 (PCK)",
+      "fileSize": "213.37 MB",
+      "releasedAt": "15 ธ.ค. 2026",
+      "updatedAt": "15 ธ.ค. 2026",
+      "supportedGamePlatform": "Steam / PC (v1.1.4)"
+    },
+    "stores": [
+      {
+        "platform": "steam",
+        "label": "Steam (PC)",
+        "url": "https://store.steampowered.com/app/5467120/GEARSMITH/",
+        "steamAppId": 5467120
+      }
+    ],
+    "files": [
+      {
+        "id": "gearsmith-thaimod-v1-0",
+        "fileName": "GEARSMITH_ThaiMod_v1.0.zip",
+        "label": "ม็อดแปลภาษาไทย 100% (GEARSMITH v1.1.4)",
+        "version": "v1.0",
+        "size": "213.37 MB",
+        "uploadedAt": "15 ธ.ค. 2026",
+        "sha256": "f89a51ae2879ff9369a1ba1953786680de2bb5bd45732fcc932620e5404fe7e7",
+        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/gearsmith-v1.0/GEARSMITH_ThaiMod_v1.0.zip",
+        "primaryHost": "GitHub Releases",
+        "installNote": "แตกไฟล์ ZIP สำรอง GEARSMITH.pck เดิมไว้ก่อน แล้วนำ GEARSMITH.pck ในโฟลเดอร์ GEARSMITH ไปวางทับในโฟลเดอร์หลักของตัวเกม",
+        "backupUrl": "https://drive.google.com/file/d/1-LJO_tnlZePLvBUpvtH6ao5ApjToO1ih/view?usp=sharing",
+        "backupHost": "Google Drive"
+      }
+    ],
+    "fallbackSteam": {
+      "name": "GEARSMITH",
+      "releaseDate": "11 ธ.ค. 2026",
+      "developers": [
+        "Starwick Studio"
+      ],
+      "publishers": [
+        "Starwick Studio"
+      ],
+      "genres": [
+        "แอ็กชัน",
+        "โร้กไลค์",
+        "สวมบทบาท",
+        "อินดี้"
+      ],
+      "shortDescription": "ผจญภัยเกมแอ็กชันโร้กไลค์ตีเหล็กใน GEARSMITH เล่นคนเดียวหรือร่วมทีม Co-op สูงสุด 4 คน ออกลุยจากห้องใต้ดินสู่ทะเลทรายพร้อมอาวุธกว่า 50 ชนิด นำเกียร์ที่หาได้มาหลอม ฝังรูน และอัปเกรดเป็นอาร์ติแฟกต์ระดับตำนาน",
+      "minimumSpecs": [
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 10 (64-bit)"
+        },
+        {
+          "label": "โปรเซสเซอร์",
+          "value": "Dual-core 2.0 GHz"
+        },
+        {
+          "label": "หน่วยความจำ",
+          "value": "แรม 4 GB"
+        },
+        {
+          "label": "กราฟิกส์",
+          "value": "OpenGL 3.3 (Intel HD Graphics 4000 ขึ้นไป)"
+        },
+        {
+          "label": "พื้นที่จัดเก็บข้อมูล",
+          "value": "พื้นที่ว่าง 1 GB"
+        }
+      ],
+      "recommendedSpecs": [
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 10/11 (64-bit)"
+        },
+        {
+          "label": "โปรเซสเซอร์",
+          "value": "Quad-core 3.0 GHz"
+        },
+        {
+          "label": "หน่วยความจำ",
+          "value": "แรม 8 GB"
+        },
+        {
+          "label": "กราฟิกส์",
+          "value": "GeForce GTX 750 / Radeon R7 260X ขึ้นไป"
+        },
+        {
+          "label": "พื้นที่จัดเก็บข้อมูล",
+          "value": "พื้นที่ว่าง 1 GB"
+        }
+      ]
+    }
+  },
+  {
     "slug": "blind-descent",
     "gameTitle": "Blind Descent",
     "thaiTitle": "Blind Descent ม็อดภาษาไทย (ดิ่งลึก พิภพแดง)",

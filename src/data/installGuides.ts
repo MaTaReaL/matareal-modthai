@@ -917,4 +917,27 @@ export const INSTALL_GUIDES: Record<string, ModInstallGuide> = {
     false,
     "วางรวมกับโฟลเดอร์ BlindDescent/ เดิมของเกม (ไฟล์ม็อด 3 ไฟล์จะไปอยู่ใน Content/Paks/~mods/)"
   ),
+  "gearsmith": {
+    zipSourceHint: "แตกไฟล์ GEARSMITH_ThaiMod_v1.0.zip แล้วเปิดเข้าไปในโฟลเดอร์ GEARSMITH/ (แนะนำให้สำรอง GEARSMITH.pck เดิมเก็บไว้ก่อน)",
+    platforms: [
+      {
+        platformLabel: "Steam / PC",
+        howToOpen: "คลิกขวาที่เกมใน Steam → จัดการ (Manage) → เปิดหาไฟล์ภายในเครื่อง (Browse local files)",
+        rootFolderHint: "โฟลเดอร์หลักของเกม — ตำแหน่งเดียวกับ GEARSMITH.exe",
+        dragSummary: "1 ไฟล์ — GEARSMITH.pck",
+        dragItems: [{ name: "GEARSMITH.pck", type: "file" }],
+        tree: [
+          { name: "GEARSMITH.exe", type: "file", role: "anchor", badge: "จุดสังเกต" },
+          { name: "Licenses/", type: "dir", role: "anchor", note: "โฟลเดอร์ต้นฉบับของเกม" },
+          {
+            name: "GEARSMITH.pck",
+            type: "file",
+            role: "mod",
+            badge: "วางทับที่นี่",
+            note: "วางทับไฟล์ GEARSMITH.pck เดิมในโฟลเดอร์หลักของเกม (สำรองไฟล์เดิมไว้ก่อน)",
+          },
+        ],
+      },
+    ],
+  },
 };
