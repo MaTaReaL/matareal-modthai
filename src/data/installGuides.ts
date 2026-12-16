@@ -940,4 +940,26 @@ export const INSTALL_GUIDES: Record<string, ModInstallGuide> = {
       },
     ],
   },
+  "citystate-metropolis": {
+    zipSourceHint: "แตกไฟล์ CSM_ThaiFix_v1.0.zip ออกมา จะได้โฟลเดอร์ CitystateMetropolis_TH/ (ข้าม README.txt และ OFL_FONT_LICENSE.txt)",
+    platforms: [
+      {
+        platformLabel: "Steam / PC",
+        howToOpen: "กดปุ่ม Win + R แล้ววาง %USERPROFILE%\\AppData\\LocalLow\\Andy Sztark\\Citystate Metropolis\\Mods\\ หรือกด Open Folder จากหน้า Mods ในเกม",
+        rootFolderHint: "โฟลเดอร์ Mods ใน AppData ของเกม — แยกจากโฟลเดอร์ติดตั้งเกมบน Steam",
+        dragSummary: "1 โฟลเดอร์ — CitystateMetropolis_TH/",
+        dragItems: [{ name: "CitystateMetropolis_TH/", type: "dir" }],
+        tree: [
+          { name: "disabled.txt", type: "file", role: "anchor", badge: "จุดสังเกต", note: "ไฟล์สถานะเปิด-ปิดม็อดในโฟลเดอร์ Mods\\" },
+          {
+            name: "CitystateMetropolis_TH/",
+            type: "dir",
+            role: "mod",
+            badge: "ติดตั้งที่นี่",
+            note: "วางทั้งโฟลเดอร์ CitystateMetropolis_TH/ ลงในโฟลเดอร์ Mods\\ (เข้าเกมแล้วเป็นภาษาไทยทันที)",
+          },
+        ],
+      },
+    ],
+  },
 };

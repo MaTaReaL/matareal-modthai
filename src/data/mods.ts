@@ -9,6 +9,214 @@ import type { ModEntry } from "./types";
  */
 export const MODS: ModEntry[] = [
   {
+    "slug": "citystate-metropolis",
+    "gameTitle": "Citystate Metropolis",
+    "thaiTitle": "Citystate Metropolis ม็อดแก้ภาษาไทย (ThaiFix)",
+    "shortDescription": "Citystate Metropolis (ThaiFix) - ม็อดแก้ภาษาไทย 100% เปิดไทยทันที + แก้สระลอย PUA 1,592 บรรทัด | PC",
+    "overview": "ม็อดแก้ภาษาไทยสมบูรณ์แบบ (ThaiFix) สำหรับเกมสร้างเมือง Citystate Metropolis (รองรับ Early Access Patch 1.2) ตัวเกมต้นฉบับมีไฟล์ภาษาไทยแฝงอยู่แต่ไม่มีเมนูให้เปิดใช้งาน อีกทั้งยังมีปัญหาสระลอย/วรรณยุกต์ซ้อน (ใช้แท็ก <voffset> แก้ขัด), ตัดคำฉีกกลางพยางค์ และตกหล่นข้อความใหม่ของ Patch 1.1–1.2 ม็อดนี้จึงปลดล็อกให้เข้าเกมเป็นภาษาไทยทันที พร้อมแก้ฟอนต์ Chakra Petch ฝัง PUA แท้ แปลและเกลาสำนวนใหม่ครบทุก 1,592 ข้อความ และจัดตัดคำไทยตามพจนานุกรมอย่างถูกต้อง",
+    "features": [
+      "เปิดภาษาไทยอัตโนมัติทันทีที่เข้าเกม — ไม่ต้องตั้งค่า Steam หรือแก้ไฟล์หลักของเกม (เปิด-ปิดแยกส่วนได้ในหน้า Mods > Installed > Options)",
+      "แก้สระลอยและวรรณยุกต์ซ้อน 100% — สร้างฟอนต์ Chakra Petch ฝังรูปสระและวรรณยุกต์ 4 ชั้น (PUA) ลงในตัวฟอนต์โดยตรง คงอารมณ์ฟอนต์เดิมของเกมแต่อ่านคมชัดทุกขนาด",
+      "แปลและเกลาสำนวนใหม่ครบ 100% (1,592 ข้อความ) — เติมข้อความ Patch 1.1–1.2 ที่ตกหล่น 27 รายการ ปรับศัพท์บริหารเมืองเป็นมาตรฐานเดียวกัน เกลาข่าวปั่นและคำแนะนำให้อ่านลื่นหู",
+      "ตัดคำภาษาไทยตามพจนานุกรม — แก้ปัญหาคำฉีกกลางพยางค์ และกันเครื่องหมายวรรคตอนหลุดไปขึ้นบรรทัดใหม่"
+    ],
+    "installSteps": [
+      "ดาวน์โหลดและแตกไฟล์ CSM_ThaiFix_v1.0.zip ออกมาจะได้โฟลเดอร์ CitystateMetropolis_TH/",
+      "เปิดโฟลเดอร์ม็อดของเกมที่ %USERPROFILE%\\AppData\\LocalLow\\Andy Sztark\\Citystate Metropolis\\Mods\\ (หรือกด Open Folder จากหน้า Mods ในเกม)",
+      "นำโฟลเดอร์ CitystateMetropolis_TH/ ไปวางไว้ในโฟลเดอร์ Mods\\",
+      "เปิดเกมใหม่ ตัวเกมจะสลับเป็นภาษาไทยให้อัตโนมัติทันที"
+    ],
+    "installPathExample": "%USERPROFILE%\\AppData\\LocalLow\\Andy Sztark\\Citystate Metropolis\\Mods\\",
+    "uninstallNote": "ปิดการใช้งานในหน้า Mods > Installed ของเกม แล้วรีสตาร์ตเกม หรือลบเฉพาะโฟลเดอร์ CitystateMetropolis_TH ออกจาก Mods\\",
+    "credits": [
+      {
+        "role": "ThaiFix Code Mod & Localization",
+        "name": "MaTaReaL"
+      },
+      {
+        "role": "AI Translation Model",
+        "name": "Gemini 4 Neon / Hydrogen"
+      },
+      {
+        "role": "Thai Font",
+        "name": "Chakra Petch PUA (Cadson Demak — SIL OFL 1.1)"
+      }
+    ],
+    "genres": [
+      "จำลองสถานการณ์",
+      "กลยุทธ์",
+      "อินดี้"
+    ],
+    "releasedOrder": "2026-12-16",
+    "nexusDownloads": 0,
+    "estimatedPriceThb": 499,
+    "tags": [
+      "ThaiFix",
+      "แปลภาษาไทย 100%",
+      "Citystate Metropolis",
+      "แก้สระลอย PUA",
+      "Chakra Petch",
+      "Unity Mono",
+      "Steam"
+    ],
+    "seoKeywords": [
+      "Citystate Metropolis ม็อดไทย",
+      "Citystate Metropolis ThaiFix",
+      "Citystate Metropolis ภาษาไทย",
+      "Citystate Metropolis แก้สระลอย",
+      "MaTaReaL ม็อดไทย"
+    ],
+    "nexusModUrl": "https://www.nexusmods.com/citystatemetropolis/mods/1",
+    "featured": true,
+    "media": {
+      "header": "/mods/citystate-metropolis/header.webp",
+      "cover": "/mods/citystate-metropolis/cover.webp",
+      "ogImage": "/mods/citystate-metropolis/og-share.jpg",
+      "gallery": [
+        {
+          "src": "/mods/citystate-metropolis/cover.webp",
+          "alt": "ภาพปกม็อดแก้ภาษาไทย Citystate Metropolis ThaiFix",
+          "caption": "ภาพปกม็อดแก้ภาษาไทย Citystate Metropolis (ThaiFix)",
+          "tag": "Cover"
+        },
+        {
+          "src": "/mods/citystate-metropolis/gallery-01.webp",
+          "alt": "หน้าต่างบทสอนการคลังสาธารณะภาษาไทยใน Citystate Metropolis",
+          "caption": "หน้าต่างบทสอนและระบบการคลังสาธารณะ ฟอนต์ Chakra Petch PUA สระ-วรรณยุกต์เรียง 4 ชั้นคมชัด",
+          "tag": "Tutorial & HUD"
+        },
+        {
+          "src": "/mods/citystate-metropolis/gallery-02.webp",
+          "alt": "แผงเครื่องมือจัดโซนภาษาไทยใน Citystate Metropolis",
+          "caption": "แผงเครื่องมือจัดโซนและคำอธิบายภาษาไทยบนจอ Ultrawide 21:9",
+          "tag": "Zoning UI"
+        },
+        {
+          "src": "/mods/citystate-metropolis/gallery-03.webp",
+          "alt": "หน้าตั้งค่ากราฟิกภาษาไทยครบทุกตัวเลือกใน Citystate Metropolis",
+          "caption": "หน้าตั้งค่ากราฟิกแปลครบทุกตัวเลือก รวมคีย์ใหม่ Patch 1.2 อย่าง จำกัด FPS",
+          "tag": "Settings"
+        },
+        {
+          "src": "/mods/citystate-metropolis/gallery-04.webp",
+          "alt": "เครื่องมือออกแบบถนนและทางเท้าภาษาไทยใน Citystate Metropolis",
+          "caption": "หน้าต่างเครื่องมือออกแบบถนนและคำแนะนำการวางถนนสายหลักภาษาไทย",
+          "tag": "Road Designer"
+        },
+        {
+          "src": "/mods/citystate-metropolis/gallery-05.webp",
+          "alt": "วิวเมืองและแถบเครื่องมือภาษาไทยใน Citystate Metropolis",
+          "caption": "แถบสถิติและเมนูเครื่องมือสร้างเมืองภาษาไทยอ่านง่ายชัดเจน",
+          "tag": "Gameplay"
+        }
+      ]
+    },
+    "specs": {
+      "version": "v1.0",
+      "aiModel": "Gemini 4 Neon / Hydrogen",
+      "fontUsed": "Chakra Petch PUA",
+      "translatedLines": "1,592 รายการ (100%)",
+      "coveragePercent": 100,
+      "engine": "Unity Mono (SGCodeMod + Harmony)",
+      "fileSize": "336 KB",
+      "releasedAt": "16 ธ.ค. 2026",
+      "updatedAt": "16 ธ.ค. 2026",
+      "supportedGamePlatform": "Steam / PC (Early Access v1.2)"
+    },
+    "stores": [
+      {
+        "platform": "steam",
+        "label": "Steam (PC)",
+        "url": "https://store.steampowered.com/app/2828020/Citystate_Metropolis/",
+        "steamAppId": 2828020
+      }
+    ],
+    "files": [
+      {
+        "id": "citystate-metropolis-thaifix-v1-0",
+        "fileName": "CSM_ThaiFix_v1.0.zip",
+        "label": "ม็อดแก้ภาษาไทย ThaiFix 100% (Early Access v1.2)",
+        "version": "v1.0",
+        "size": "336 KB",
+        "uploadedAt": "16 ธ.ค. 2026",
+        "sha256": "cab57c8b507b2c73d9381f1ae78b6b1614efb8e7196d8d3fdf216ef0c461940b",
+        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/citystate-metropolis-v1.0/CSM_ThaiFix_v1.0.zip",
+        "primaryHost": "GitHub Releases",
+        "installNote": "แตกไฟล์ ZIP แล้วนำโฟลเดอร์ CitystateMetropolis_TH ไปวางใน AppData\\LocalLow\\Andy Sztark\\Citystate Metropolis\\Mods\\ แล้วเข้าเกมได้เลย",
+        "backupUrl": "https://drive.google.com/file/d/1m65awh5P6zb2Tef34CXdr4uIb7MQKwBz/view?usp=sharing",
+        "backupHost": "Google Drive"
+      }
+    ],
+    "fallbackSteam": {
+      "name": "Citystate Metropolis",
+      "releaseDate": "10 ธ.ค. 2026",
+      "developers": [
+        "Andy Sztark"
+      ],
+      "publishers": [
+        "Andy Sztark"
+      ],
+      "genres": [
+        "จำลองสถานการณ์",
+        "กลยุทธ์",
+        "อินดี้"
+      ],
+      "shortDescription": "เกมสร้างเมืองที่สร้างสรรค์ ใช้งานได้จริง และไร้ขีดจำกัด รังสรรค์ผลงานชิ้นเอกด้านการออกแบบเมือง เมืองเล็กๆ ที่ยั่งยืน หรือมหานครแห่งอนาคต ด้วยอาคารที่สร้างอัตโนมัติ การแบ่งโซนแบบไร้ตาราง และเครื่องมือแก้ไขที่ทรงพลัง",
+      "minimumSpecs": [
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 10 64 Bit / Windows 11"
+        },
+        {
+          "label": "โปรเซสเซอร์",
+          "value": "Intel i3-10300 / AMD Ryzen 5 3600"
+        },
+        {
+          "label": "หน่วยความจำ",
+          "value": "แรม 12 GB"
+        },
+        {
+          "label": "กราฟิกส์",
+          "value": "NVIDIA GTX 1060 (6GB) / AMD RX 5600XT (6GB)"
+        },
+        {
+          "label": "DirectX",
+          "value": "เวอร์ชัน 12"
+        },
+        {
+          "label": "พื้นที่จัดเก็บข้อมูล",
+          "value": "พื้นที่ว่าง 10 GB"
+        }
+      ],
+      "recommendedSpecs": [
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 10 64 Bit / Windows 11"
+        },
+        {
+          "label": "โปรเซสเซอร์",
+          "value": "Intel i5-12400 / AMD Ryzen 5 7600"
+        },
+        {
+          "label": "หน่วยความจำ",
+          "value": "แรม 16 GB"
+        },
+        {
+          "label": "กราฟิกส์",
+          "value": "NVIDIA RTX 3060ti (8GB) / AMD RX 6600 XT (8GB)"
+        },
+        {
+          "label": "DirectX",
+          "value": "เวอร์ชัน 12"
+        },
+        {
+          "label": "พื้นที่จัดเก็บข้อมูล",
+          "value": "พื้นที่ว่าง 10 GB"
+        }
+      ]
+    }
+  },
+  {
     "slug": "gearsmith",
     "gameTitle": "GEARSMITH",
     "thaiTitle": "GEARSMITH ม็อดภาษาไทย",
