@@ -134,6 +134,8 @@ export interface ModUpdateNotice {
 
 export type SeasonalThemeMode = "auto" | "festive" | "normal";
 
+export type HeroDisplayMode = "3d-parallax" | "veo-video" | "classic";
+
 export type HolidayPhase = "xmas" | "countdown" | "newyear";
 
 export interface SiteThemeSettings {
@@ -142,6 +144,8 @@ export interface SiteThemeSettings {
   autoStart: string;
   /** MM-DD inclusive end for auto festive mode (Bangkok time), default "01-07" */
   autoEnd: string;
+  /** Homepage hero presentation mode controlled from /admin & AdminBar */
+  heroMode?: HeroDisplayMode;
   updatedAt?: string;
 }
 

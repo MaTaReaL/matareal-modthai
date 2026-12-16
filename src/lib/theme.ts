@@ -1,9 +1,15 @@
-import type { HolidayPhase, SeasonalThemeMode, SiteThemeSettings } from "@/data/types";
+import type {
+  HeroDisplayMode,
+  HolidayPhase,
+  SeasonalThemeMode,
+  SiteThemeSettings,
+} from "@/data/types";
 
 export const DEFAULT_THEME_SETTINGS: SiteThemeSettings = {
   mode: "auto",
   autoStart: "12-01",
   autoEnd: "01-07",
+  heroMode: "3d-parallax",
 };
 
 export interface ResolvedThemeState {
@@ -43,10 +49,18 @@ export function sanitizeThemeSettings(
       ? raw.autoEnd.trim()
       : DEFAULT_THEME_SETTINGS.autoEnd;
 
+  const heroMode: HeroDisplayMode =
+    raw?.heroMode === "3d-parallax" ||
+    raw?.heroMode === "veo-video" ||
+    raw?.heroMode === "classic"
+      ? raw.heroMode
+      : "3d-parallax";
+
   return {
     mode,
     autoStart,
     autoEnd,
+    heroMode,
     updatedAt: raw?.updatedAt,
   };
 }

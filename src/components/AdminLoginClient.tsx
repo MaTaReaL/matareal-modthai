@@ -9,7 +9,10 @@ import {
   CalendarClock,
   CheckCircle2,
   Crown,
+  Film,
   KeyRound,
+  Layers,
+  LayoutGrid,
   Lock,
   LogOut,
   MessageSquarePlus,
@@ -21,6 +24,7 @@ import {
 import { MODS } from "@/data/mods";
 import type {
   AnalyticsDashboardData,
+  HeroDisplayMode,
   MusicPlaylistSettings,
   SeasonalThemeMode,
   SiteThemeSettings,
@@ -56,9 +60,15 @@ export function AdminLoginClient({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [themeMode, setThemeMode] = useState<SeasonalThemeMode>(initialThemeSettings.mode);
+  const [heroMode, setHeroMode] = useState<HeroDisplayMode>(
+    initialThemeSettings.heroMode ?? "3d-parallax"
+  );
   const [autoStart, setAutoStart] = useState(initialThemeSettings.autoStart);
   const [autoEnd, setAutoEnd] = useState(initialThemeSettings.autoEnd);
   const [themeSaving, setThemeSaving] = useState(false);
+  const [heroMessage, setHeroMessage] = useState<{ type: "ok" | "err"; text: string } | null>(
+    null
+  );
   const [themeMessage, setThemeMessage] = useState<{ type: "ok" | "err"; text: string } | null>(
     null
   );
@@ -102,9 +112,14 @@ export function AdminLoginClient({
     mode?: SeasonalThemeMode;
     autoStart?: string;
     autoEnd?: string;
+    heroMode?: HeroDisplayMode;
   }) => {
     setThemeSaving(true);
-    setThemeMessage(null);
+    if (patch.heroMode !== undefined) {
+      setHeroMessage(null);
+    } else {
+      setThemeMessage(null);
+    }
     try {
       const res = await fetch("/api/theme", {
         method: "PUT",
@@ -118,23 +133,41 @@ export function AdminLoginClient({
         resolved?: ResolvedThemeState;
       };
       if (!res.ok || !data.settings) {
-        setThemeMessage({ type: "err", text: data.error || "บันทึกธีมไม่สำเร็จ" });
+        const errObj = { type: "err" as const, text: data.error || "บันทึกการตั้งค่าไม่สำเร็จ" };
+        if (patch.heroMode !== undefined) setHeroMessage(errObj);
+        else setThemeMessage(errObj);
         return;
       }
       setThemeMode(data.settings.mode);
+      setHeroMode(data.settings.heroMode ?? "3d-parallax");
       setAutoStart(data.settings.autoStart);
       setAutoEnd(data.settings.autoEnd);
       applyServerTheme(data.settings, data.resolved);
-      setThemeMessage({
-        type: "ok",
-        text:
-          data.resolved?.isFestive
-            ? "บันทึกเรียบร้อย — หน้าเว็บแสดงผลเป็นธีมเทศกาลสิ้นปีแล้ว"
-            : "บันทึกเรียบร้อย — หน้าเว็บกลับเป็นโหมดปกติแล้ว",
-      });
+      if (patch.heroMode !== undefined) {
+        const label =
+          data.settings.heroMode === "veo-video"
+            ? "วิดีโอ Veo 3.1 (เวอร์ชันเดิม)"
+            : data.settings.heroMode === "classic"
+              ? "หน้าแรกแบบเดิม (Classic)"
+              : "3D Parallax 4K (ภาพนิ่ง 10 เลเยอร์)";
+        setHeroMessage({
+          type: "ok",
+          text: `สลับโหมดหน้าแรกเป็น "${label}" เรียบร้อยแล้ว`,
+        });
+      } else {
+        setThemeMessage({
+          type: "ok",
+          text:
+            data.resolved?.isFestive
+              ? "บันทึกเรียบร้อย — หน้าเว็บแสดงผลเป็นธีมเทศกาลสิ้นปีแล้ว"
+              : "บันทึกเรียบร้อย — หน้าเว็บกลับเป็นโหมดปกติแล้ว",
+        });
+      }
       router.refresh();
     } catch {
-      setThemeMessage({ type: "err", text: "ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้" });
+      const errObj = { type: "err" as const, text: "ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้" };
+      if (patch.heroMode !== undefined) setHeroMessage(errObj);
+      else setThemeMessage(errObj);
     } finally {
       setThemeSaving(false);
     }
@@ -280,6 +313,88 @@ export function AdminLoginClient({
       {/* Tab 3: Seasonal Theme & Admin Shortcuts */}
       {activeTab === "controls" && (
         <div className="space-y-6">
+          {/* Homepage Hero Animation Switcher (3D Parallax 4K vs Veo 3.1 Video vs Classic) */}
+          <div className="glass-panel rounded-2xl p-5 sm:p-6 space-y-4 border border-[#f5c469]/25">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="space-y-1">
+                <h2 className="font-display text-base font-bold text-white inline-flex items-center gap-2">
+                  <Layers className="w-4 h-4 text-[#f5c469]" />
+                  โหมดแอนิเมชันหน้าแรก (Hero Display Mode)
+                </h2>
+                <p className="text-xs text-[#9c94a6]">
+                  สลับระหว่างเวอร์ชัน 3D Parallax 4K, เวอร์ชันวิดีโอ Veo 3.1 เดิม หรือหน้าแรกแบบคลาสสิกได้ทันทีโดยไม่ต้อง Deploy ใหม่
+                </p>
+              </div>
+
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border bg-[#ff4d8d]/15 text-[#ff9ec2] border-[#ff4d8d]/40">
+                {heroMode === "veo-video"
+                  ? "กำลังแสดง: วิดีโอ Veo 3.1"
+                  : heroMode === "classic"
+                    ? "กำลังแสดง: หน้าแรกแบบเดิม"
+                    : "กำลังแสดง: 3D Parallax 4K"}
+              </span>
+            </div>
+
+            <div className="grid sm:grid-cols-3 gap-2.5">
+              {(
+                [
+                  {
+                    id: "3d-parallax",
+                    title: "3D Parallax 4K (แนะนำ)",
+                    desc: "ภาพนิ่ง Nano Banana 10 เลเยอร์โปร่งใส + วงแหวน Vector 4K ลื่น 120fps เบา 170 KB",
+                    icon: <Layers className="w-4 h-4 text-[#f5c469]" />,
+                  },
+                  {
+                    id: "veo-video",
+                    title: "วิดีโอ Veo 3.1 (เวอร์ชันเดิม)",
+                    desc: "คลิปสโครลสายฟ้าทองประกอบดาวเคราะห์จาก Veo 3.1 เต็มจอแบบ Full-Bleed",
+                    icon: <Film className="w-4 h-4 text-[#ff77a9]" />,
+                  },
+                  {
+                    id: "classic",
+                    title: "หน้าแรกแบบเดิม (Classic)",
+                    desc: "ปิด Hero สโครลด้านบน แสดงคลังม็อดและสไลด์เกมทันทีเหมือนต้นฉบับ",
+                    icon: <LayoutGrid className="w-4 h-4 text-sky-300" />,
+                  },
+                ] as const
+              ).map((opt) => {
+                const active = heroMode === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    disabled={themeSaving}
+                    onClick={() => saveThemeSettings({ heroMode: opt.id })}
+                    className={`text-left rounded-xl p-3.5 border transition cursor-pointer disabled:opacity-60 ${
+                      active
+                        ? "bg-[#ff4d8d]/16 border-[#ff4d8d]/55 text-white"
+                        : "bg-white/[0.03] border-white/10 text-[#cbc5d0] hover:border-white/25 hover:bg-white/[0.05]"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-2 text-xs font-bold text-white">
+                        {opt.icon}
+                        {opt.title}
+                      </span>
+                      {active && <CheckCircle2 className="w-4 h-4 text-[#ff77a9] shrink-0" />}
+                    </div>
+                    <p className="text-[11px] text-[#9c94a6] mt-1.5 leading-relaxed">{opt.desc}</p>
+                  </button>
+                );
+              })}
+            </div>
+
+            {heroMessage && (
+              <div
+                className={`text-xs font-medium ${
+                  heroMessage.type === "ok" ? "text-emerald-300" : "text-rose-300"
+                }`}
+              >
+                {heroMessage.text}
+              </div>
+            )}
+          </div>
+
           {/* Seasonal Theme Switcher (Live Redis Control + Auto Date Window) */}
           <div className="glass-panel rounded-2xl p-5 sm:p-6 space-y-4 border border-white/12">
             <div className="flex flex-wrap items-center justify-between gap-3">

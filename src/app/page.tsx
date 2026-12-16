@@ -1,7 +1,7 @@
 import { MODS } from "@/data/mods";
 import { SITE_CONFIG } from "@/data/site";
 import { fetchBatchSteamSummary } from "@/lib/steam";
-import { getHomePageStats } from "@/lib/store";
+import { getHomePageStats, getSiteThemeSettings } from "@/lib/store";
 import { ShowcasePageClient } from "@/components/scrollable/ShowcasePageClient";
 
 export const dynamic = "force-dynamic";
@@ -9,9 +9,10 @@ export const dynamic = "force-dynamic";
 export default async function HomePage() {
   const slugs = MODS.map((m) => m.slug);
 
-  const [{ counts, stats: initialStats }, steamMap] = await Promise.all([
+  const [{ counts, stats: initialStats }, steamMap, themeSettings] = await Promise.all([
     getHomePageStats(slugs),
     fetchBatchSteamSummary(MODS),
+    getSiteThemeSettings(),
   ]);
 
   // Long-term SEO Knowledge Graph: WebSite + Creator Entity (sameAs) + Mod Hub ItemList
@@ -61,6 +62,7 @@ export default async function HomePage() {
         downloadCounts={counts}
         steamMap={steamMap}
         initialStats={initialStats}
+        initialHeroMode={themeSettings.heroMode ?? "3d-parallax"}
       />
     </>
   );

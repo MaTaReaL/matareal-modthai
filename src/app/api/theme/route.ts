@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
-import type { SeasonalThemeMode } from "@/data/types";
+import type { HeroDisplayMode, SeasonalThemeMode } from "@/data/types";
 import { isCurrentUserAdmin } from "@/lib/admin";
 import { getSiteThemeSettings, setSiteThemeSettings } from "@/lib/store";
 import { isValidMonthDay, resolveThemeState } from "@/lib/theme";
@@ -29,12 +29,14 @@ export async function PUT(req: NextRequest) {
     mode?: string;
     autoStart?: string;
     autoEnd?: string;
+    heroMode?: string;
   };
   try {
     body = (await req.json()) as {
       mode?: string;
       autoStart?: string;
       autoEnd?: string;
+      heroMode?: string;
     };
   } catch {
     return NextResponse.json({ error: "ข้อมูลคำขอไม่ถูกต้อง" }, { status: 400 });
@@ -44,6 +46,7 @@ export async function PUT(req: NextRequest) {
     mode?: SeasonalThemeMode;
     autoStart?: string;
     autoEnd?: string;
+    heroMode?: HeroDisplayMode;
   } = {};
 
   if (body.mode !== undefined) {
@@ -71,6 +74,17 @@ export async function PUT(req: NextRequest) {
       );
     }
     patch.autoEnd = body.autoEnd.trim();
+  }
+
+  if (body.heroMode !== undefined) {
+    if (
+      body.heroMode !== "3d-parallax" &&
+      body.heroMode !== "veo-video" &&
+      body.heroMode !== "classic"
+    ) {
+      return NextResponse.json({ error: "โหมด Hero ไม่ถูกต้อง" }, { status: 400 });
+    }
+    patch.heroMode = body.heroMode;
   }
 
   const settings = await setSiteThemeSettings(patch);
