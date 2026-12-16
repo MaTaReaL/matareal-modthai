@@ -139,8 +139,9 @@ export function sanitizeMusicSettings(
     };
   }
 
+  const isLegacySeed = !input.updatedAt && input.defaultVolume === 0.1;
   const rawVol =
-    typeof input.defaultVolume === "number"
+    !isLegacySeed && typeof input.defaultVolume === "number"
       ? input.defaultVolume
       : DEFAULT_MUSIC_SETTINGS.defaultVolume;
   const defaultVolume = Number.isFinite(rawVol)
