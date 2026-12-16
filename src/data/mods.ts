@@ -2118,7 +2118,7 @@ export const MODS: ModEntry[] = [
       "โลโก้หน้าไตเติลภาษาไทย “ผ่าพิภพไททัน 3” และป้ายแจ้งเตือนฉากรบภาษาไทยครบชุด"
     ],
     "installSteps": [
-      "ดาวน์โหลดและแตกไฟล์ AOT3_Full_ThaiMod_v1.4.1.zip",
+      "ดาวน์โหลดและแตกไฟล์ AOT3_Full_ThaiMod_v1.4.2_Kanit.zip (หรือไฟล์ Sarabun)",
       "นำโฟลเดอร์ asset และไฟล์ dinput8.dll ไปวางทับลงในโฟลเดอร์หลักของเกมที่มีไฟล์ AOT3.exe",
       "เข้าเกมไปที่ Option → Display Language แล้วเลือก “ภาษาไทย” ได้ทันที"
     ],
@@ -2241,7 +2241,7 @@ export const MODS: ModEntry[] = [
       ]
     },
     "specs": {
-      "version": "v1.4.1",
+      "version": "v1.4.2",
       "aiModel": "Gemini 4 Neon / Hydrogen",
       "fontUsed": "Kanit SDF / Sarabun SDF",
       "translatedLines": "42,013 ประโยค (100%)",
@@ -2249,15 +2249,15 @@ export const MODS: ModEntry[] = [
       "engine": "Katana Engine",
       "fileSize": "22.3 MB",
       "releasedAt": "8 ธ.ค. 2026",
-      "updatedAt": "14 ธ.ค. 2026",
+      "updatedAt": "16 ธ.ค. 2026",
       "supportedGamePlatform": "Steam (PC)"
     },
     "latestUpdate": {
-      "version": "v1.4.1",
-      "previousVersion": "v1.4",
-      "dateIso": "2026-12-14",
-      "dateLabel": "14 ธ.ค. 2026",
-      "summary": "เพิ่มเวอร์ชันทางเลือกฟอนต์ Sarabun (มีหัว อ่านง่าย) + แก้บทพูด NPC ไม่ระบุเพศ 450 บรรทัด และปรับคริสต้า ซาช่า มีน่า แทนตัวว่า “หนู” (317 บรรทัด)"
+      "version": "v1.4.2",
+      "previousVersion": "v1.4.1",
+      "dateIso": "2026-12-16",
+      "dateLabel": "16 ธ.ค. 2026",
+      "summary": "แก้ชื่อตัวละคร “ไมค์” → “มิเกะ ซาคาเรียส”, “ทอม ซาเวอร์” → “ทอม คูซาเวอร์” และรวบชื่อ-นามสกุลตัวละครทุกไฟล์ให้ตรงมาตรฐานเดียวกันทั้งเกม"
     },
     "stores": [
       {
@@ -2279,31 +2279,31 @@ export const MODS: ModEntry[] = [
     ],
     "files": [
       {
-        "id": "aot3-v1-4-1",
-        "fileName": "AOT3_Full_ThaiMod_v1.4.1_Kanit.zip",
+        "id": "aot3-v1-4-2-kanit",
+        "fileName": "AOT3_Full_ThaiMod_v1.4.2_Kanit.zip",
         "label": "ฟอนต์หลัก Kanit — ม็อดแปลไทย 100%",
-        "version": "v1.4.1",
+        "version": "v1.4.2",
         "size": "22.3 MB",
-        "uploadedAt": "12 ธ.ค. 2026",
-        "sha256": "83664d5348de2c9f3756b20ba37d015283f1a859d561d646cbe415fa5bae8098",
-        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/aot3-v1.4.1/AOT3_Full_ThaiMod_v1.4.1.zip",
+        "uploadedAt": "16 ธ.ค. 2026",
+        "sha256": "d360590f3f7ecd9c7cc69a59789466e7ed9b8dbe38e0d0cbbc14ce2e66a330cf",
+        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/aot3-v1.4.2/AOT3_Full_ThaiMod_v1.4.2_Kanit.zip",
         "primaryHost": "GitHub Releases",
-        "installNote": "v1.4.1: แก้บทพูด NPC ไม่ระบุเพศให้เป็นกลาง (450 บรรทัด) + ปรับคริสต้า ซาช่า มีน่า แทนตัวว่า “หนู” ตอนคุยกับตัวเอก (317 บรรทัด) พร้อมตัวแก้แครช dinput8.dll — แตกไฟล์นำ asset และ dinput8.dll วางทับในโฟลเดอร์เกมที่มี AOT3.exe",
-        "backupUrl": "https://drive.google.com/file/d/1Uq6XhrB4HaUbXcJVlp0unxcO3Nl-Afv7/view?usp=sharing",
+        "installNote": "v1.4.2: แก้ชื่อตัวละคร “ไมค์” → “มิเกะ ซาคาเรียส”, “ทอม ซาเวอร์” → “ทอม คูซาเวอร์” และปรับชื่อ-นามสกุลตัวละครให้ตรงมาตรฐานเดียวกันทั้งเกม — แตกไฟล์นำ asset และ dinput8.dll วางทับในโฟลเดอร์เกมที่มี AOT3.exe",
+        "backupUrl": "https://drive.google.com/open?id=1filXGBRoPIw5HNw5jf7oVFlneaDXV_am",
         "backupHost": "Google Drive"
       },
       {
-        "id": "aot3-v1-4-1-sarabun",
-        "fileName": "AOT3_Full_ThaiMod_v1.4.1_Sarabun.zip",
+        "id": "aot3-v1-4-2-sarabun",
+        "fileName": "AOT3_Full_ThaiMod_v1.4.2_Sarabun.zip",
         "label": "ทางเลือก ฟอนต์ Sarabun (มีหัว อ่านง่าย)",
-        "version": "v1.4.1",
+        "version": "v1.4.2",
         "size": "22.3 MB",
-        "uploadedAt": "14 ธ.ค. 2026",
-        "sha256": "82de4c6bdfcaf5d0e8624e35e7b1f8dd636e5064b0bea2f4bbef494b8f9ec198",
-        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/aot3-v1.4.1/AOT3_Full_ThaiMod_v1.4.1_Sarabun.zip",
+        "uploadedAt": "16 ธ.ค. 2026",
+        "sha256": "ed0b6d4c439339aeb249156f45c7954bc04e00097ef408295ce4d2017389fca8",
+        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/aot3-v1.4.2/AOT3_Full_ThaiMod_v1.4.2_Sarabun.zip",
         "primaryHost": "GitHub Releases",
-        "installNote": "เวอร์ชันทางเลือกฟอนต์ Sarabun (มีหัว อ่านง่ายขึ้น) เนื้อหาคำแปลและระบบเหมือนเวอร์ชันหลัก 100% ลงอันไหนก็ได้ — แตกไฟล์นำ asset และ dinput8.dll วางทับในโฟลเดอร์เกมที่มี AOT3.exe",
-        "backupUrl": "https://drive.google.com/open?id=1Zi0nQjyKuGW2338Jir6c2kdpP-WPQDmR",
+        "installNote": "v1.4.2 (ฟอนต์ Sarabun มีหัว อ่านง่ายขึ้น): เนื้อหาคำแปลและตัวแก้ชื่อตัวละครเดียวกับเวอร์ชันหลัก 100% ลงอันไหนก็ได้ — แตกไฟล์นำ asset และ dinput8.dll วางทับในโฟลเดอร์เกมที่มี AOT3.exe",
+        "backupUrl": "https://drive.google.com/open?id=1GgmTi19yAcdL09vdRPq8VIgN00zoDmkN",
         "backupHost": "Google Drive"
       }
     ],

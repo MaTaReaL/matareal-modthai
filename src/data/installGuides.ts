@@ -739,7 +739,7 @@ export const INSTALL_GUIDES: Record<string, ModInstallGuide> = {
     "Terrors to Unveil - Intrusion_Data/"
   ),
   "aot3": {
-    zipSourceHint: "แตกไฟล์ AOT3_Full_ThaiMod_v1.4.1.zip หรือ AOT3_Full_ThaiMod_v1.4.1_Sarabun.zip (ข้าม README.txt และ OFL_FONT_LICENSE.txt)",
+    zipSourceHint: "แตกไฟล์ AOT3_Full_ThaiMod_v1.4.2_Kanit.zip หรือ AOT3_Full_ThaiMod_v1.4.2_Sarabun.zip (ข้าม README.txt และ OFL_FONT_LICENSE.txt)",
     platforms: [
       {
         platformLabel: "Steam (PC)",
