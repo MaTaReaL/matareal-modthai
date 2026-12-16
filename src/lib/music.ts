@@ -23,7 +23,7 @@ export const DEFAULT_MUSIC_PLAYLIST: PlaylistQueueItem[] = [
 
 export const DEFAULT_MUSIC_SETTINGS: MusicPlaylistSettings = {
   enabled: true,
-  defaultVolume: 0.1,
+  defaultVolume: 0.05,
   loop: true,
   shuffle: false,
   library: DEFAULT_MUSIC_LIBRARY,

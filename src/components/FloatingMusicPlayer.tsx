@@ -24,7 +24,7 @@ interface FloatingMusicPlayerProps {
   initialSettings: MusicPlaylistSettings;
 }
 
-const LS_VOLUME_KEY = "mt_bgm_volume_v2";
+const LS_VOLUME_KEY = "mt_bgm_volume_v3";
 const LS_MUTED_KEY = "mt_bgm_muted";
 const LS_PAUSED_KEY = "mt_bgm_user_paused";
 
@@ -117,7 +117,7 @@ export function FloatingMusicPlayer({ initialSettings }: FloatingMusicPlayerProp
   const [externalAudioYield, setExternalAudioYield] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
-  const [volume, setVolume] = useState<number>(initialSettings.defaultVolume ?? 0.1);
+  const [volume, setVolume] = useState<number>(initialSettings.defaultVolume ?? 0.05);
   const [muted, setMuted] = useState(false);
   const [loopMode, setLoopMode] = useState<boolean>(initialSettings.loop !== false);
   const [shuffleMode, setShuffleMode] = useState<boolean>(Boolean(initialSettings.shuffle));

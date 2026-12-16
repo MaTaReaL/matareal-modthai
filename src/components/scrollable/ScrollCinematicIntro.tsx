@@ -462,73 +462,73 @@ export function ScrollCinematicIntro({
           reducedMotion ? "relative min-h-[84svh]" : "sticky top-0 h-[100svh]"
         } w-full overflow-hidden flex items-center`}
       >
-        <div className="relative max-w-[1480px] mx-auto w-full px-5 sm:px-8 pt-10 pb-8 grid lg:grid-cols-12 items-center gap-6 lg:gap-4">
+        <div className="relative max-w-[1480px] mx-auto w-full px-5 sm:px-8 pb-10 sm:pb-16 lg:-translate-y-8 xl:-translate-y-10 grid lg:grid-cols-12 items-center gap-6 lg:gap-4">
           {/* LEFT 5 COLS: Pure Clean Editorial Hero (Immediate at 0% scroll!) */}
           <div ref={heroTextRef} className="lg:col-span-5 relative z-30 space-y-5 sm:space-y-6">
-            <div className="inline-flex flex-wrap items-center gap-2 px-3 py-1.5 rounded-full bg-black/65 border border-[#f5c469]/35 backdrop-blur-md">
-              <ThaiFlagIcon className="w-4 h-3 shrink-0" />
-              <span className="text-[11px] sm:text-xs font-semibold text-[#fde68a]">
+            <div className="inline-flex flex-wrap items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-black/65 border border-[#f5c469]/35 backdrop-blur-md">
+              <ThaiFlagIcon className="w-4 h-3 sm:w-5 sm:h-3.5 shrink-0" />
+              <span className="text-xs sm:text-sm font-semibold text-[#fde68a]">
                 คลังม็อดภาษาไทยอย่างเป็นทางการ
               </span>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
+              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
                 แจกฟรี 100%
               </span>
             </div>
 
-            <div className="space-y-2">
-              <h1 className="font-display font-extrabold tracking-tight leading-[1.02]">
-                <span className="block text-4xl sm:text-6xl lg:text-[66px] text-white drop-shadow-[0_10px_34px_rgba(0,0,0,0.85)]">
+            <div className="space-y-2.5">
+              <h1 className="font-display font-extrabold tracking-tight leading-[1.0]">
+                <span className="block text-5xl sm:text-7xl lg:text-[74px] xl:text-[82px] text-white drop-shadow-[0_10px_34px_rgba(0,0,0,0.85)]">
                   MaTaReaL
                 </span>
-                <span className="block text-3xl sm:text-5xl lg:text-[54px] bg-gradient-to-r from-[#ff77a9] via-[#ff4d8d] to-[#f5c469] bg-clip-text text-transparent pb-1">
+                <span className="block text-4xl sm:text-6xl lg:text-[60px] xl:text-[68px] bg-gradient-to-r from-[#ff77a9] via-[#ff4d8d] to-[#f5c469] bg-clip-text text-transparent pb-1.5">
                   ม็อดภาษาไทย
                 </span>
               </h1>
-              <p className="text-sm sm:text-base text-[#d4cedb] leading-relaxed max-w-md">
+              <p className="text-base sm:text-lg text-[#dfd9e6] leading-relaxed max-w-lg">
                 {SITE_CONFIG.descriptionTh} — คัดฟอนต์ไทยแท้ แปลสำนวนธรรมชาติ ตรวจคุณภาพทุกบรรทัดเพื่อเกมเมอร์ไทย
               </p>
             </div>
 
             {/* Real-Time Server Stats Strip */}
-            <div className="grid grid-cols-3 gap-2 sm:gap-2.5 max-w-md">
-              <div className="rounded-xl px-3 py-2.5 bg-black/60 border border-white/10 backdrop-blur-md">
-                <div className="flex items-center gap-1.5 text-[10px] text-[#9c94a6]">
-                  <Gamepad2 className="w-3 h-3 text-[#f5c469]" />
+            <div className="grid grid-cols-3 gap-2.5 sm:gap-3.5 max-w-lg">
+              <div className="rounded-xl px-3.5 sm:px-4 py-3 bg-black/60 border border-white/12 backdrop-blur-md">
+                <div className="flex items-center gap-1.5 text-[11px] sm:text-xs text-[#a8a0b3]">
+                  <Gamepad2 className="w-3.5 h-3.5 text-[#f5c469]" />
                   <span>ม็อดไทยทั้งหมด</span>
                 </div>
-                <div className="font-display text-lg sm:text-xl font-bold text-white tabular-nums mt-0.5">
+                <div className="font-display text-xl sm:text-2xl font-bold text-white tabular-nums mt-1">
                   {totalMods.toLocaleString("en-US")}{" "}
-                  <span className="text-[11px] font-normal text-[#9c94a6]">เกม</span>
+                  <span className="text-xs sm:text-sm font-normal text-[#9c94a6]">เกม</span>
                 </div>
               </div>
 
-              <div className="rounded-xl px-3 py-2.5 bg-black/60 border border-white/10 backdrop-blur-md">
-                <div className="flex items-center gap-1.5 text-[10px] text-[#9c94a6]">
-                  <Download className="w-3 h-3 text-[#ff4d8d]" />
+              <div className="rounded-xl px-3.5 sm:px-4 py-3 bg-black/60 border border-white/12 backdrop-blur-md">
+                <div className="flex items-center gap-1.5 text-[11px] sm:text-xs text-[#a8a0b3]">
+                  <Download className="w-3.5 h-3.5 text-[#ff4d8d]" />
                   <span>ดาวน์โหลดรวม</span>
                 </div>
-                <div className="font-display text-lg sm:text-xl font-bold text-white tabular-nums mt-0.5">
+                <div className="font-display text-xl sm:text-2xl font-bold text-white tabular-nums mt-1">
                   {stats.totalDownloads.toLocaleString("en-US")}
                 </div>
               </div>
 
-              <div className="rounded-xl px-3 py-2.5 bg-black/60 border border-white/10 backdrop-blur-md">
-                <div className="flex items-center gap-1.5 text-[10px] text-[#9c94a6]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              <div className="rounded-xl px-3.5 sm:px-4 py-3 bg-black/60 border border-white/12 backdrop-blur-md">
+                <div className="flex items-center gap-1.5 text-[11px] sm:text-xs text-[#a8a0b3]">
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                   <span>ออนไลน์</span>
                 </div>
-                <div className="font-display text-lg sm:text-xl font-bold text-white tabular-nums mt-0.5 flex items-center gap-1">
+                <div className="font-display text-xl sm:text-2xl font-bold text-white tabular-nums mt-1 flex items-center gap-1.5">
                   {stats.onlineNow.toLocaleString("en-US")}
-                  <Users className="w-3.5 h-3.5 text-emerald-400/80" />
+                  <Users className="w-4 h-4 text-emerald-400/80" />
                 </div>
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
+            <div className="flex flex-wrap items-center gap-3 pt-1">
               <button
                 type="button"
                 onClick={onJumpToLibrary}
-                className="btn-pink-primary px-5 py-3 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer"
+                className="btn-pink-primary px-6 py-3.5 rounded-xl text-sm sm:text-base font-bold inline-flex items-center gap-2 cursor-pointer"
               >
                 <span>สำรวจคลังม็อดทั้งหมด</span>
                 <ArrowDown className="w-4 h-4" />
@@ -536,11 +536,11 @@ export function ScrollCinematicIntro({
 
               <Link
                 href="/requests"
-                className="px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold bg-black/55 hover:bg-[#ff4d8d]/18 border border-white/12 hover:border-[#ff4d8d]/45 text-white/90 backdrop-blur-md inline-flex items-center gap-1.5 transition"
+                className="px-5 py-3.5 rounded-xl text-sm sm:text-base font-semibold bg-black/55 hover:bg-[#ff4d8d]/18 border border-white/12 hover:border-[#ff4d8d]/45 text-white/90 backdrop-blur-md inline-flex items-center gap-2 transition"
               >
                 <MessageSquarePlus className="w-4 h-4 text-[#ff77a9]" />
                 <span>เสนอม็อด</span>
-                <ArrowRight className="w-3.5 h-3.5 opacity-75" />
+                <ArrowRight className="w-4 h-4 opacity-75" />
               </Link>
             </div>
           </div>

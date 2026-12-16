@@ -284,7 +284,7 @@ export function AdminMusicPanel({ initialSettings }: AdminMusicPanelProps) {
               }
               className="w-full accent-[#ff4d8d] cursor-pointer"
             />
-            <p className="text-[10px] text-[#8a8293]">แนะนำ 8%–15% กำลังนุ่มนวลไม่รบกวน</p>
+            <p className="text-[10px] text-[#8a8293]">แนะนำ 5%–10% กำลังนุ่มนวลไม่รบกวน</p>
           </div>
 
           {/* Loop */}
