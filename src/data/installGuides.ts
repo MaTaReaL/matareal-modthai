@@ -962,4 +962,9 @@ export const INSTALL_GUIDES: Record<string, ModInstallGuide> = {
       },
     ],
   },
+  "disturbing-fears-workplace": makeFtfGuide(
+    "DISTURBING FEARS - Workplace",
+    "DISTURBING FEARS - Workplace.exe",
+    "DISTURBING FEARS - Workplace_Data"
+  ),
 };

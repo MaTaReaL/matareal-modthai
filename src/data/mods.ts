@@ -9,6 +9,195 @@ import type { ModEntry } from "./types";
  */
 export const MODS: ModEntry[] = [
   {
+    "slug": "disturbing-fears-workplace",
+    "modType": "thaimod",
+    "gameTitle": "DISTURBING FEARS - Workplace",
+    "thaiTitle": "DISTURBING FEARS - Workplace ม็อดภาษาไทย",
+    "shortDescription": "DISTURBING FEARS - Workplace - ม็อดภาษาไทย 100% แปลครบ 407 ข้อความ (ฟอนต์สารบรรณ) | รองรับ : PC (Steam)",
+    "overview": "ม็อดแปลภาษาไทยสมบูรณ์แบบ 100% สำหรับเกมสยองขวัญเชิงจิตวิทยา DISTURBING FEARS - Workplace (ตอนที่ 1) แปลครบทุก 407 ข้อความ (2,575 คำ) ทั้งบทบรรยายเปิด-ปิดเรื่องของเอ็มม่า แชตมือถือ อีเมลจากหัวหน้า บทสนทนาเลือกตอบ ความคิดในใจ ปุ่มแอ็กชัน เมนู หน้าตั้งค่า Options และหน้าปรับเทียบไมโครโฟน/กล้อง ใช้ฟอนต์สารบรรณ (Sarabun PUA) พร้อมตัดคำภาษาไทยอัตโนมัติ ทำงานผ่าน Unity Doorstop + Harmony แบบไม่แก้ไขไฟล์ต้นฉบับของเกม",
+    "features": [
+      "แปลภาษาไทยครบ 100% (407 ข้อความ / 2,575 คำ) ครอบคลุมเนื้อเรื่อง แชตมือถือ อีเมล บทสนทนาเลือกตอบ ความคิดในใจ ปุ่มแอ็กชัน และหน้าตั้งค่าทั้งหมด",
+      "สำนวนสยองขวัญและบทแชตเพื่อนร่วมงานเป็นธรรมชาติ ผ่านการตรวจอักขรวิธีและแท็กครบ 7 เสาหลัก (0 Errors)",
+      "ฟอนต์ สารบรรณ (Sarabun PUA) แก้สระลอยและวรรณยุกต์ซ้อน 4 ชั้น พร้อมตัดคำภาษาไทยและจัดบรรทัดแชตอัตโนมัติ",
+      "ติดตั้งง่ายผ่าน Unity Doorstop + Harmony ไม่แตะไฟล์ต้นฉบับของเกม พร้อมเพิ่มตัวเลือก \"ภาษาไทย\" ใน Dropdown เมนูภาษา"
+    ],
+    "installSteps": [
+      "ดาวน์โหลดและแตกไฟล์ DFW_EP1_ThaiMod_v1.0.zip แล้วเปิดเข้าไปในโฟลเดอร์ DISTURBING FEARS - Workplace/",
+      "คัดลอกไฟล์ทั้งหมดภายในโฟลเดอร์ (winhttp.dll, doorstop_config.ini และโฟลเดอร์ ThaiMod/)",
+      "นำไปวางในโฟลเดอร์ติดตั้งเกมหลักของ DISTURBING FEARS - Workplace (ตำแหน่งเดียวกับ DISTURBING FEARS - Workplace.exe)",
+      "เข้าเล่นเกมตามปกติ ระบบจะเลือก \"ภาษาไทย\" ให้อัตโนมัติทันที"
+    ],
+    "installPathExample": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\DISTURBING FEARS - Workplace\\",
+    "uninstallNote": "ลบไฟล์ winhttp.dll, doorstop_config.ini และโฟลเดอร์ ThaiMod ออกจากโฟลเดอร์เกม (ไฟล์ต้นฉบับของเกมไม่ถูกแก้ไขใดๆ)",
+    "credits": [
+      {
+        "role": "Thai Localization & Runtime Hook",
+        "name": "MaTaReaL"
+      },
+      {
+        "role": "AI Translation Model",
+        "name": "Gemini 4 Neon / Hydrogen"
+      },
+      {
+        "role": "Thai Font",
+        "name": "Sarabun PUA (Cadson Demak — SIL OFL 1.1)"
+      },
+      {
+        "role": "Original Game",
+        "name": "Horribilia"
+      }
+    ],
+    "genres": [
+      "สยองขวัญ",
+      "ผจญภัย",
+      "อินดี้",
+      "เล่นฟรี"
+    ],
+    "releasedOrder": "2026-12-16",
+    "nexusDownloads": 0,
+    "estimatedPriceThb": 0,
+    "tags": [
+      "แปลภาษาไทย 100%",
+      "DISTURBING FEARS",
+      "สยองขวัญ",
+      "สารบรรณ PUA",
+      "Unity Mono",
+      "Doorstop",
+      "Steam"
+    ],
+    "seoKeywords": [
+      "DISTURBING FEARS Workplace ม็อดไทย",
+      "DISTURBING FEARS Workplace แปลไทย",
+      "DISTURBING FEARS ภาษาไทย",
+      "ม็อดภาษาไทย DISTURBING FEARS",
+      "MaTaReaL ม็อดไทย"
+    ],
+    "nexusModUrl": "https://www.nexusmods.com/mods/1?game_id=11591",
+    "featured": true,
+    "media": {
+      "header": "/mods/disturbing-fears-workplace/header.webp",
+      "cover": "/mods/disturbing-fears-workplace/cover.webp",
+      "ogImage": "/mods/disturbing-fears-workplace/og-share.jpg",
+      "gallery": [
+        {
+          "src": "/mods/disturbing-fears-workplace/cover.webp",
+          "alt": "ภาพปกม็อดภาษาไทย DISTURBING FEARS - Workplace",
+          "caption": "ภาพปกม็อดภาษาไทย DISTURBING FEARS - Workplace",
+          "tag": "Cover"
+        },
+        {
+          "src": "/mods/disturbing-fears-workplace/gallery-01.webp",
+          "alt": "หน้าเมนูหลักภาษาไทยใน DISTURBING FEARS - Workplace",
+          "caption": "หน้าเมนูหลักพร้อมตัวเลือก \"ภาษาไทย\" ใน Dropdown มุมซ้ายบน",
+          "tag": "Main Menu"
+        },
+        {
+          "src": "/mods/disturbing-fears-workplace/gallery-02.webp",
+          "alt": "หน้าเลือกตอนภาษาไทยใน DISTURBING FEARS - Workplace",
+          "caption": "หน้าเลือกตอนและคำอธิบายซีรีส์ DISTURBING FEARS ภาษาไทย",
+          "tag": "Episodes"
+        },
+        {
+          "src": "/mods/disturbing-fears-workplace/gallery-03.webp",
+          "alt": "คำบรรยายความคิดตัวละครในห้องทำงานภาษาไทย",
+          "caption": "ซับไตเติลความคิดตัวละครหน้าโต๊ะทำงาน ฟอนต์สารบรรณคมชัดบนจอ 21:9",
+          "tag": "Gameplay"
+        },
+        {
+          "src": "/mods/disturbing-fears-workplace/gallery-04.webp",
+          "alt": "ซับไตเติลระหว่างสำรวจห้องเก็บแฟ้มภาษาไทย",
+          "caption": "ซับไตเติลระหว่างสำรวจห้องเก็บแฟ้ม ฟอนต์สารบรรณ PUA สระ-วรรณยุกต์เรียงถูกต้อง",
+          "tag": "File Room"
+        }
+      ]
+    },
+    "specs": {
+      "version": "v1.0",
+      "aiModel": "Gemini 4 Neon / Hydrogen",
+      "fontUsed": "สารบรรณ PUA (Sarabun)",
+      "translatedLines": "407 ข้อความ (100%)",
+      "coveragePercent": 100,
+      "engine": "Unity 6 Mono (Doorstop + Harmony)",
+      "fileSize": "846 KB",
+      "releasedAt": "16 ธ.ค. 2026",
+      "updatedAt": "16 ธ.ค. 2026",
+      "supportedGamePlatform": "Steam / PC (Build 25288566)"
+    },
+    "stores": [
+      {
+        "platform": "steam",
+        "label": "Steam (PC — เล่นฟรี)",
+        "url": "https://store.steampowered.com/app/4540090/DISTURBING_FEARS__Workplace/",
+        "steamAppId": 4540090
+      }
+    ],
+    "files": [
+      {
+        "id": "dfw-ep1-thaimod-v1-0",
+        "fileName": "DFW_EP1_ThaiMod_v1.0.zip",
+        "label": "ม็อดภาษาไทย 100% — DISTURBING FEARS - Workplace",
+        "version": "v1.0",
+        "size": "846 KB",
+        "uploadedAt": "16 ธ.ค. 2026",
+        "sha256": "c337a076a8237eee5c3983522c8db609206d114486b90cb2c8e76b90cb2c246",
+        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/disturbing-fears-workplace-v1.0/DFW_EP1_ThaiMod_v1.0.zip",
+        "primaryHost": "GitHub Releases",
+        "installNote": "แตกไฟล์ ZIP แล้วคัดลอกไฟล์ทั้งหมดภายในโฟลเดอร์ DISTURBING FEARS - Workplace ไปวางในโฟลเดอร์เกมหลักได้เลย",
+        "backupUrl": "https://drive.google.com/file/d/1_XhE3PJz49bMPBW3vMMQLkr1VVC2LPLh/view?usp=sharing",
+        "backupHost": "Google Drive"
+      }
+    ],
+    "fallbackSteam": {
+      "name": "DISTURBING FEARS - Workplace",
+      "releaseDate": "4 ส.ค. 2026",
+      "developers": [
+        "Horribilia"
+      ],
+      "publishers": [
+        "Horribilia"
+      ],
+      "genres": [
+        "ผจญภัย",
+        "แคชชวล",
+        "อินดี้",
+        "เล่นฟรี"
+      ],
+      "shortDescription": "DISTURBING FEARS เป็นซีรีส์เกมสยองขวัญเชิงจิตวิทยาแบบแบ่งตอนที่สร้างจากเค้าโครงเรื่องจริง พาผู้เล่นดำดิ่งสู่เรื่องราวชวนขนลุกของผู้รอดชีวิต",
+      "minimumSpecs": [
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 10 64-bit"
+        },
+        {
+          "label": "โปรเซสเซอร์",
+          "value": "Intel i5 / AMD Ryzen 5"
+        },
+        {
+          "label": "หน่วยความจำ",
+          "value": "แรม 8 GB"
+        },
+        {
+          "label": "กราฟิกส์",
+          "value": "GeForce GTX 950 / Radeon HD 7970"
+        },
+        {
+          "label": "พื้นที่จัดเก็บข้อมูล",
+          "value": "พื้นที่ว่าง 4 GB"
+        },
+        {
+          "label": "หมายเหตุเพิ่มเติม",
+          "value": "รองรับไมโครโฟนและเว็บแคมเพื่อประสบการณ์ที่สมจริงยิ่งขึ้น"
+        }
+      ],
+      "recommendedSpecs": [
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 10 / 11 64-bit"
+        }
+      ]
+    }
+  },
+  {
     "slug": "citystate-metropolis",
     "modType": "thaifix",
     "gameTitle": "Citystate Metropolis",
