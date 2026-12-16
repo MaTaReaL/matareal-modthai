@@ -10,6 +10,7 @@ import type { ModEntry } from "./types";
 export const MODS: ModEntry[] = [
   {
     "slug": "citystate-metropolis",
+    "modType": "thaifix",
     "gameTitle": "Citystate Metropolis",
     "thaiTitle": "Citystate Metropolis ม็อดแก้ภาษาไทย (ThaiFix)",
     "shortDescription": "Citystate Metropolis (ThaiFix) - ม็อดแก้ภาษาไทย 100% เปิดไทยทันที + แก้สระลอย PUA 1,592 บรรทัด | PC",

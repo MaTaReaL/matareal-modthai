@@ -1,3 +1,5 @@
+export type ModCategory = "thaimod" | "thaifix";
+
 export type StorePlatform =
   | "steam"
   | "xbox"
@@ -151,6 +153,8 @@ export interface SiteThemeSettings {
 
 export interface ModEntry {
   slug: string;
+  /** Mod category: "thaimod" (full translation, default) or "thaifix" (fixes/unlocks existing Thai) */
+  modType?: ModCategory;
   gameTitle: string;
   thaiTitle: string;
   shortDescription: string;
@@ -311,6 +315,8 @@ export interface AnalyticsDailyPoint {
 
 export interface AnalyticsModSummary {
   slug: string;
+  /** Mod category: "thaimod" (full translation, default) or "thaifix" (fixes/unlocks existing Thai) */
+  modType?: ModCategory;
   gameTitle: string;
   thaiTitle: string;
   views: number;

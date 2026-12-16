@@ -20,6 +20,7 @@ import {
   Puzzle,
   Send,
   Trash2,
+  Wrench,
   X,
 } from "lucide-react";
 import type { BugReportItem, ModEntry, ModFileEntry } from "@/data/types";
@@ -54,7 +55,7 @@ interface ModDetailClientProps {
 
 /** Highlights file names, folder names, and paths inside install/uninstall text so players spot them instantly */
 const INSTALL_TOKEN_REGEX =
-  /((?:[A-Za-z]:\\)?(?:[A-Za-z0-9_~.-]+\\)+[A-Za-z0-9_~.*-]*|[A-Za-z0-9_.-]+\.(?:zip|7z|exe|dll|ini|pak|utoc|ucas|ttf|otf|csv|json|bin|lnk|fdata|rdb|txt|md)|\.doorstop_version|\b(?:MovingOut2_ThaiMod|SOS_ThaiMod|SeaOfSolitude_Data|Mod_Files|ThaiMod(?:_EP[1-5]|_ScratchCreek)?|BepInEx|dotnet|archive|fdata_package|media|PIO|Routine|Denshattack_Proto|GoriCuddlyCarnage|TerribleLizards_Thai_P|terrible_lizards|HopeInTheCity_ThaiMod|HITC_Data|PDW|Content|Paks)\b|~mods)/g;
+  /((?:[A-Za-z]:\\)?(?:[A-Za-z0-9_~.-]+\\)+[A-Za-z0-9_~.*-]*|[A-Za-z0-9_.-]+\.(?:zip|7z|exe|dll|ini|pak|utoc|ucas|ttf|otf|csv|json|bin|lnk|fdata|rdb|txt|md)|\.doorstop_version|\b(?:CitystateMetropolis_TH|MovingOut2_ThaiMod|SOS_ThaiMod|SeaOfSolitude_Data|Mod_Files|ThaiMod(?:_EP[1-5]|_ScratchCreek)?|BepInEx|dotnet|archive|fdata_package|media|PIO|Routine|Denshattack_Proto|GoriCuddlyCarnage|TerribleLizards_Thai_P|terrible_lizards|HopeInTheCity_ThaiMod|HITC_Data|PDW|Content|Paks)\b|~mods)/g;
 
 function renderHighlightedPaths(text: string): React.ReactNode {
   const parts = text.split(INSTALL_TOKEN_REGEX);
@@ -297,8 +298,14 @@ export function ModDetailClient({
         {/* Clean Formal Title + Series/Genre Chips + Tab Bar */}
         <div className="px-4 sm:px-6 py-3.5 sm:py-4 bg-[#0d0a11] border-t border-white/[0.08] space-y-3 sm:space-y-3.5">
           <div className="space-y-1.5">
-            {(mod.series || mod.genres.length > 0) && (
+            {(mod.modType === "thaifix" || mod.series || mod.genres.length > 0) && (
               <div className="flex flex-wrap items-center gap-1.5">
+                {mod.modType === "thaifix" && (
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-amber-400 text-black shadow-sm">
+                    <Wrench className="w-3 h-3" />
+                    ThaiFix — ม็อดแก้ภาษาไทย
+                  </span>
+                )}
                 {mod.series && (
                   <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#ff4d8d]/18 text-[#ff9ec2] border border-[#ff4d8d]/40">
                     <Layers className="w-3 h-3" />
