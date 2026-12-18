@@ -700,7 +700,7 @@ export const INSTALL_GUIDES: Record<string, ModInstallGuide> = {
     ],
   },
   "doki-doki-literature-club": {
-    zipSourceHint: "แตกไฟล์ DDLC_Original_ThaiMod_v1.0.zip (ข้าม README.txt และ OFL_FONT_LICENSE.txt)",
+    zipSourceHint: "แตกไฟล์ DDLC_Original_ThaiMod_v1.1.zip (ข้าม README.txt และ OFL_FONT_LICENSE.txt)",
     platforms: [
       {
         platformLabel: "Steam (PC)",
@@ -717,7 +717,7 @@ export const INSTALL_GUIDES: Record<string, ModInstallGuide> = {
     ],
   },
   "doki-doki-literature-club-plus": {
-    zipSourceHint: "แตกไฟล์ DDLC_Plus_Epic_ThaiMod_v1.0.zip (ข้าม README.txt และ OFL_FONT_LICENSE.txt)",
+    zipSourceHint: "แตกไฟล์ DDLC_Plus_Epic_ThaiMod_v1.1.zip (ข้าม README.txt และ OFL_FONT_LICENSE.txt)",
     platforms: [
       {
         platformLabel: "Epic Games (PC)",
@@ -966,5 +966,12 @@ export const INSTALL_GUIDES: Record<string, ModInstallGuide> = {
     "DISTURBING FEARS - Workplace",
     "DISTURBING FEARS - Workplace.exe",
     "DISTURBING FEARS - Workplace_Data"
+  ),
+  "fate-extra-record-demo": makeSingleFolderMergeGuide(
+    "Record",
+    "แตกไฟล์ FateEXTRARecord_Demo_TH_v1.0.zip ออกมา จะได้โฟลเดอร์ Record/ (ข้าม README.txt และ OFL_FONT_LICENSE.txt)",
+    "Record.exe",
+    false,
+    "วางรวมกับโฟลเดอร์ Record/ เดิมของเกม (มีแค่ไฟล์ FateEXTRARecord_TH_P.pak ใน ~mods — ไม่มี .dll)"
   ),
 };

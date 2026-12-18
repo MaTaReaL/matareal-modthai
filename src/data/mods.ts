@@ -9,6 +9,182 @@ import type { ModEntry } from "./types";
  */
 export const MODS: ModEntry[] = [
   {
+    "slug": "fate-extra-record-demo",
+    "modType": "thaimod",
+    "gameTitle": "Fate/EXTRA Record DEMO ver.",
+    "thaiTitle": "Fate/EXTRA Record DEMO ver. ม็อดภาษาไทย",
+    "shortDescription": "Fate/EXTRA Record DEMO - ม็อดภาษาไทย 100% แปลครบ 18,512 บรรทัด (ญี่ปุ่นล้วน) | รองรับ : Steam",
+    "overview": "ม็อดแปลภาษาไทยสำหรับ Fate/EXTRA Record DEMO ver. แปลตรงจากต้นฉบับภาษาญี่ปุ่น (ja/Game.locres) สไตล์อนิเมะไทย ครอบคลุมทุกส่วนที่เล่นได้ในตัวเดโมรวม 18,512 คีย์ (16,969 ข้อความ) ทั้งเมนู UI ระบบต่อสู้ สกิล ไอเทม บทนำ เนื้อเรื่องรอบแรก บทสนทนา NPC และซับเสียงพากย์ อิงชื่อและศัพท์ทางการของซีรีส์ Fate พร้อมคำเรียกญี่ปุ่น ใช้ฟอนต์ IBM Plex Sans Thai แบบ Precomposed GPOS PUA ให้สระและวรรณยุกต์ไทย 4 ชั้นคมชัดสมบูรณ์ และปรับลด LetterSpacing ในฉากกวีและบทสนทนาให้อ่านสบายตา มาในรูปแบบไฟล์ .pak เดียว ไม่มีไฟล์ .dll หรือไฟล์แก้ระบบเกม",
+    "features": [
+      "แปลครบทุกส่วนที่เล่นได้ในตัวเดโม 18,512 คีย์ / 16,969 ข้อความ — เมนู UI, ระบบต่อสู้, สกิล, ไอเทม, บทนำ, เนื้อเรื่องรอบแรก, บทสนทนา NPC และซับเสียงพากย์",
+      "แปลตรงจากต้นฉบับภาษาญี่ปุ่นสไตล์อนิเมะไทย อิงชื่อและศัพท์ทางการของซีรีส์ Fate พร้อมคงคำเรียกญี่ปุ่น ซัง / จัง / คุง / ท่าน / รุ่นพี่ / อาจารย์",
+      "ฟอนต์ IBM Plex Sans Thai แบบ Precomposed GPOS PUA ทำให้สระและวรรณยุกต์ไทยทั้ง 4 ชั้นแสดงผลคมชัดสมบูรณ์",
+      "ปรับลด LetterSpacing ในฉากกวีและบทสนทนา 81 จุด จาก 9 วิดเจ็ต ให้อ่านง่ายเป็นธรรมชาติ",
+      "แพ็กเป็นไฟล์ .pak ไฟล์เดียว ไม่มีไฟล์ .dll ปลอดภัยไม่กระทบเซฟเกม และไม่เผยแพร่ข้อความเนื้อเรื่องส่วนเกมเต็ม"
+    ],
+    "installSteps": [
+      "ดาวน์โหลดและแตกไฟล์ FateEXTRARecord_Demo_TH_v1.0.zip",
+      "คัดลอกโฟลเดอร์ Record จากไฟล์ที่แตกออกมา ไปวางรวมในโฟลเดอร์หลักของตัวเกม (ตำแหน่งเดียวกับ Record.exe)",
+      "ตรวจสอบว่าไฟล์อยู่ที่ Record\\Content\\Paks\\~mods\\FateEXTRARecord_TH_P.pak",
+      "เปิดเกม เลือกภาษาเป็น English หรือ ภาษาไทย ในหน้าตั้งค่า แล้วเล่นได้เลย"
+    ],
+    "installPathExample": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Fate EXTRA Record Demo\\",
+    "uninstallNote": "ลบเฉพาะไฟล์ FateEXTRARecord_TH_P.pak ออกจากโฟลเดอร์ Record\\Content\\Paks\\~mods\\ (ไม่ควรลบทั้งโฟลเดอร์ ~mods หากมีม็อดอื่นติดตั้งร่วมด้วย)",
+    "credits": [
+      {
+        "role": "Thai Localization & Packaging",
+        "name": "MaTaReaL"
+      },
+      {
+        "role": "AI Translation Model",
+        "name": "Gemini Helium / Neon"
+      },
+      {
+        "role": "Thai Font",
+        "name": "IBM Plex Sans Thai (SIL OFL 1.1)"
+      },
+      {
+        "role": "Original Game",
+        "name": "TYPE-MOON / studio BB / Bandai Namco"
+      }
+    ],
+    "genres": [
+      "RPG",
+      "ผจญภัย",
+      "เล่นฟรี"
+    ],
+    "releasedOrder": "2026-12-19",
+    "nexusDownloads": 0,
+    "estimatedPriceThb": 0,
+    "tags": [
+      "แปลภาษาไทย 100%",
+      "Fate/EXTRA Record",
+      "DEMO",
+      "อนิเมะ",
+      "แปลจากญี่ปุ่น",
+      "IBM Plex Sans Thai",
+      "Unreal Engine 4",
+      "ไม่มี .dll",
+      "Steam"
+    ],
+    "seoKeywords": [
+      "Fate EXTRA Record ม็อดไทย",
+      "Fate EXTRA Record DEMO ม็อดภาษาไทย",
+      "Fate/EXTRA Record แปลไทย",
+      "ม็อดภาษาไทย Fate EXTRA Record",
+      "MaTaReaL ม็อดไทย"
+    ],
+    "nexusModUrl": "https://www.nexusmods.com/mods/2?game_id=11620",
+    "featured": true,
+    "media": {
+      "header": "/mods/fate-extra-record-demo/header.webp",
+      "cover": "/mods/fate-extra-record-demo/cover.webp",
+      "ogImage": "/mods/fate-extra-record-demo/og-share.jpg",
+      "gallery": [
+        {
+          "src": "/mods/fate-extra-record-demo/cover.webp",
+          "alt": "ภาพปกม็อดภาษาไทย Fate/EXTRA Record DEMO ver.",
+          "caption": "ภาพปกม็อดภาษาไทย Fate/EXTRA Record DEMO ver.",
+          "tag": "Cover"
+        },
+        {
+          "src": "/mods/fate-extra-record-demo/gallery-01.webp",
+          "alt": "หน้าเมนูหลักภาษาไทยใน Fate/EXTRA Record DEMO ver.",
+          "caption": "หน้าไตเติลและเมนูหลักภาษาไทย ฟอนต์ IBM Plex Sans Thai คมชัด",
+          "tag": "Title"
+        },
+        {
+          "src": "/mods/fate-extra-record-demo/gallery-02.webp",
+          "alt": "หน้าปรับความสว่างภาษาไทยใน Fate/EXTRA Record DEMO ver.",
+          "caption": "หน้าปรับความสว่าง 3D แสดงสระและวรรณยุกต์ไทย 4 ชั้นสมบูรณ์บนจอ 21:9",
+          "tag": "Settings"
+        },
+        {
+          "src": "/mods/fate-extra-record-demo/gallery-03.webp",
+          "alt": "ฉากข้อความกวีเปิดตัวภาษาไทยใน Fate/EXTRA Record DEMO ver.",
+          "caption": "ฉากบทนำและคำอ่าน <ruby> พร้อมระยะห่างตัวอักษรที่ปรับให้อ่านสบายตา",
+          "tag": "Prologue"
+        },
+        {
+          "src": "/mods/fate-extra-record-demo/gallery-04.webp",
+          "alt": "ฉากคัตซีนเนื้อเรื่องภาษาไทยใน Fate/EXTRA Record DEMO ver.",
+          "caption": "ซับไตเติลคัตซีนเนื้อเรื่อง แปลตรงจากญี่ปุ่นสไตล์อนิเมะไทย",
+          "tag": "Cutscene"
+        },
+        {
+          "src": "/mods/fate-extra-record-demo/gallery-05.webp",
+          "alt": "หน้าจอการต่อสู้ภาษาไทยใน Fate/EXTRA Record DEMO ver.",
+          "caption": "UI การต่อสู้ การ์ดสกิล และปุ่มคำสั่งภาษาไทยครบทุกจุด",
+          "tag": "Battle"
+        }
+      ]
+    },
+    "specs": {
+      "version": "v1.0",
+      "aiModel": "Gemini Helium / Neon",
+      "fontUsed": "IBM Plex Sans Thai (PUA)",
+      "translatedLines": "18,512 คีย์ / 16,969 ข้อความ (เดโม 100%)",
+      "coveragePercent": 100,
+      "engine": "Unreal Engine 4.27 (.pak เดียว ไม่มี .dll)",
+      "fileSize": "2.76 MB",
+      "releasedAt": "19 ธ.ค. 2026",
+      "updatedAt": "19 ธ.ค. 2026",
+      "supportedGamePlatform": "Steam / PC (Build 26911277)"
+    },
+    "stores": [
+      {
+        "platform": "steam",
+        "label": "Steam (PC — เดโมเล่นฟรี)",
+        "url": "https://store.steampowered.com/app/4379410/",
+        "steamAppId": 4379410
+      }
+    ],
+    "files": [
+      {
+        "id": "fate-extra-record-demo-v1-0",
+        "fileName": "FateEXTRARecord_Demo_TH_v1.0.zip",
+        "label": "ม็อดภาษาไทยเดโม 100% — Fate/EXTRA Record DEMO ver.",
+        "version": "v1.0",
+        "size": "2.76 MB",
+        "uploadedAt": "19 ธ.ค. 2026",
+        "sha256": "f32aa912435f86aad7c25dcaceecfd93d153d35469532b51c62556d8c9e6fde1",
+        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/fate-extra-record-demo-v1.0/FateEXTRARecord_Demo_TH_v1.0.zip",
+        "primaryHost": "GitHub Releases",
+        "installNote": "แตกไฟล์ ZIP แล้ววางโฟลเดอร์ Record รวมในโฟลเดอร์เกมหลักได้เลย (.pak เดียว ไม่มี .dll)",
+        "knownNotice": "ชื่อตอน 0. segment / L.the.L เป็นชื่อสไตล์ต้นฉบับ ส่วนอาการค้างเมื่อเข้าแล้วออกจากหน้า Prepare บนจอ Game Over เป็นบั๊กดั้งเดิมของตัวเกมเดโม"
+      }
+    ],
+    "fallbackSteam": {
+      "name": "Fate/EXTRA Record DEMO ver.",
+      "releaseDate": "18 ธ.ค. 2026",
+      "developers": [
+        "TYPE-MOON studio BB"
+      ],
+      "publishers": [
+        "TYPE-MOON",
+        "Bandai Namco Entertainment"
+      ],
+      "genres": [
+        "RPG",
+        "ผจญภัย",
+        "เล่นฟรี"
+      ],
+      "shortDescription": "เวอร์ชันทดลองเล่นของ Fate/EXTRA Record เกม RPG ฉบับรีเมกที่สร้างโลกใหม่ด้วย Unreal Engine ให้ผู้เล่นได้สัมผัสเนื้อเรื่องบทนำและการต่อสู้รอบแรก",
+      "minimumSpecs": [
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 10 / 11 64-bit"
+        }
+      ],
+      "recommendedSpecs": [
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 10 / 11 64-bit"
+        }
+      ]
+    }
+  },
+  {
     "slug": "disturbing-fears-workplace",
     "modType": "thaimod",
     "gameTitle": "DISTURBING FEARS - Workplace",
@@ -2776,7 +2952,7 @@ export const MODS: ModEntry[] = [
       "แก้ปัญหา ANGLE2 บน Epic Games ได้ง่าย: หากเมาส์ครึ่งบนกดไม่ติด ให้เปิดตรงผ่าน DDLC.exe หรือกด Shift+G แล้วเปลี่ยนเป็น OpenGL ก่อน 1 ครั้ง"
     ],
     "installSteps": [
-      "ดาวน์โหลดและแตกไฟล์ DDLC_Plus_Epic_ThaiMod_v1.0.zip",
+      "ดาวน์โหลดและแตกไฟล์ DDLC_Plus_Epic_ThaiMod_v1.1.zip",
       "เปิดโฟลเดอร์หลักของเกม Doki Doki Literature Club Plus! บน Epic Games (ตำแหน่งเดียวกับไฟล์ DDLC.exe)",
       "คัดลอกโฟลเดอร์ game/ จากไฟล์ที่แตกออกมา ไปวางรวมกับโฟลเดอร์ game/ เดิมของตัวเกม",
       "เข้าเกมผ่าน DDLC.exe เพื่อเล่นทันที หรือสลับตัวเรนเดอร์เป็น OpenGL 1 ครั้ง (Shift+G) หากต้องการเปิดเล่นผ่าน Epic Games Launcher"
@@ -2852,15 +3028,15 @@ export const MODS: ModEntry[] = [
       ]
     },
     "specs": {
-      "version": "v1.0",
+      "version": "v1.1",
       "aiModel": "Gemini 4 Hydrogen",
       "fontUsed": "FC Lamoon Bold + ฟอนต์ลายมือ 4 ตัวละคร + Chakra Petch",
       "translatedLines": "16,719 รายการ (100%)",
       "coveragePercent": 100,
       "engine": "Ren'Py 8.3.4 (HarfBuzz OpenType)",
-      "fileSize": "2.18 MB",
+      "fileSize": "2.20 MB",
       "releasedAt": "7 ธ.ค. 2026",
-      "updatedAt": "7 ธ.ค. 2026",
+      "updatedAt": "19 ธ.ค. 2026",
       "supportedGamePlatform": "Epic Games (PC)"
     },
     "stores": [
@@ -2878,17 +3054,15 @@ export const MODS: ModEntry[] = [
     ],
     "files": [
       {
-        "id": "ddlc-plus-epic-v1-0",
-        "fileName": "DDLC_Plus_Epic_ThaiMod_v1.0.zip",
-        "label": "Epic Games PC (v1.0)",
-        "version": "v1.0",
-        "size": "2.18 MB",
-        "uploadedAt": "7 ธ.ค. 2026",
-        "sha256": "0ECC3C98D4DABD42D8A59C9E90D8E65DF062076E1B531704DDB3026484E80328",
-        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/ddlc-plus-epic-v1.0/DDLC_Plus_Epic_ThaiMod_v1.0.zip",
+        "id": "ddlc-plus-epic-v1-1",
+        "fileName": "DDLC_Plus_Epic_ThaiMod_v1.1.zip",
+        "label": "Epic Games PC (v1.1)",
+        "version": "v1.1",
+        "size": "2.20 MB",
+        "uploadedAt": "19 ธ.ค. 2026",
+        "sha256": "9017FF333E7D8BF01519F3699A7781ED8B1E573960CC0EDD2975DCD719DFBCE5",
+        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/ddlc-plus-epic-v1.1/DDLC_Plus_Epic_ThaiMod_v1.1.zip",
         "primaryHost": "GitHub Releases",
-        "backupUrl": "https://drive.google.com/open?id=17lFh9Nc-fyI5nQ1qhTR8_BCpt-Pm_Jkm",
-        "backupHost": "Google Drive",
         "installNote": "แตกไฟล์ ZIP แล้วนำโฟลเดอร์ game/ ไปวางรวมลงในโฟลเดอร์หลักของเกมที่มีไฟล์ DDLC.exe ได้เลย",
         "knownNotice": "รองรับเฉพาะเวอร์ชัน Epic Games (Ren'Py 8.3.4) ในขณะนี้ — เวอร์ชัน Steam (Unity รุ่นเก่า) พักการพัฒนาชั่วคราวระหว่างรอผู้พัฒนาย้ายมาใช้ Ren'Py เหมือน Epic; หากเปิดผ่าน Epic แล้วเมาส์ครึ่งบนกดตั้งค่าไม่ได้ ให้เปิดตรงผ่าน DDLC.exe หรือกด Shift+G เปลี่ยนเป็น OpenGL ก่อน 1 ครั้ง"
       }
@@ -2958,17 +3132,17 @@ export const MODS: ModEntry[] = [
     "slug": "doki-doki-literature-club",
     "gameTitle": "Doki Doki Literature Club!",
     "thaiTitle": "Doki Doki Literature Club! ม็อดภาษาไทย (ชมรมวรรณกรรมตึกตัก!)",
-    "shortDescription": "Doki Doki Literature Club! (ชมรมวรรณกรรมตึกตัก!) - ม็อดภาษาไทย 100% แปลครบ 12,270 รายการ + โลโก้ไทย | รองรับ : Steam",
-    "overview": "ม็อดแปลภาษาไทยฉบับสมบูรณ์ 100% สำหรับเกม Doki Doki Literature Club! (ชมรมวรรณกรรมตึกตัก!) ภาคหลักดั้งเดิม (Steam / Ren'Py 6.99) แปลภาษาไทยครบทั้งเกมจำนวน 12,270 รายการ จากต้นฉบับภาษาญี่ปุ่นเพื่อคงคาแร็กเตอร์ น้ำเสียง และเอกลักษณ์การพูดคุยของ ซาโยริ, นัตสึกิ, ยูริ และโมนิก้า อย่างเที่ยงตรง ครอบคลุมเนื้อเรื่องหลักทุกองก์, เกมแต่งบทกวี, อีสเตอร์เอ็กไฟล์ตัวละคร, ข้อความลับ และหน้าเมนูตั้งค่าทั้งหมด แก้ปัญหาสระลอย-วรรณยุกต์ซ้อนของ Ren'Py รุ่นเก่าด้วยฟอนต์ PUA ที่จัดตำแหน่งสระ-วรรณยุกต์โดยเฉพาะ พร้อมฟอนต์ลายมือแยก 4 ตัวละคร รองรับการพิมพ์ตั้งชื่อตัวเอกเป็นภาษาไทยเต็มรูปแบบ และไม่แก้ไขไฟล์ scripts.rpa เดิมของตัวเกม",
+    "shortDescription": "Doki Doki Literature Club! (ชมรมวรรณกรรมตึกตัก!) - ม็อดภาษาไทย 100% แปลครบ 12,328 รายการ + โลโก้ไทย | รองรับ : Steam",
+    "overview": "ม็อดแปลภาษาไทยฉบับสมบูรณ์ 100% สำหรับเกม Doki Doki Literature Club! (ชมรมวรรณกรรมตึกตัก!) ภาคหลักดั้งเดิม (Steam / Ren'Py 6.99) แปลภาษาไทยครบทั้งเกมจำนวน 12,328 รายการ จากต้นฉบับภาษาญี่ปุ่นเพื่อคงคาแร็กเตอร์ น้ำเสียง และเอกลักษณ์การพูดคุยของ ซาโยริ, นัตสึกิ, ยูริ และโมนิก้า อย่างเที่ยงตรง ครอบคลุมเนื้อเรื่องหลักทุกองก์, เกมแต่งบทกวี, อีสเตอร์เอ็กไฟล์ตัวละคร, ข้อความลับ และหน้าเมนูตั้งค่าทั้งหมด แก้ปัญหาสระลอย-วรรณยุกต์ซ้อนของ Ren'Py รุ่นเก่าด้วยฟอนต์ PUA ที่จัดตำแหน่งสระ-วรรณยุกต์โดยเฉพาะ พร้อมฟอนต์ลายมือแยก 4 ตัวละคร รองรับการพิมพ์ตั้งชื่อตัวเอกเป็นภาษาไทยเต็มรูปแบบ คงการเปลี่ยนสีหน้า-ท่าทางตัวละครครบทุกฉาก และไม่แก้ไขไฟล์ scripts.rpa เดิมของตัวเกม",
     "features": [
-      "แปลภาษาไทยครบ 100% จำนวน 12,270 รายการ — เนื้อเรื่องหลักทุกองก์, เกมแต่งบทกวี, ข้อความเตือนเข้าเกม, อีสเตอร์เอ็ก และระบบเกมทั้งหมด",
+      "แปลภาษาไทยครบ 100% จำนวน 12,328 รายการ — เนื้อเรื่องหลักทุกองก์, เกมแต่งบทกวี, ข้อความเตือนเข้าเกม, อีสเตอร์เอ็ก และระบบเกมทั้งหมด",
       "แก้ปัญหาสระลอย-วรรณยุกต์ซ้อนใน Ren'Py 6.99 ด้วยชุดฟอนต์ FC Lamoon Bold (PUA ปรับจูนสระตรงตำแหน่ง) อ่านสบายตาทุกบรรทัด",
       "รองรับฟอนต์ลายมือภาษาไทยแยกตามคาแร็กเตอร์ทั้ง 4 สาว — ซาโยริ (Itim), นัตสึกิ (Mali), ยูริ (Charm), โมนิก้า (Playpen Sans Thai) และฟอนต์สยองขวัญช่วงท้ายเกม",
       "รองรับการพิมพ์ตั้งชื่อตัวเอกเป็นภาษาไทยผ่านระบบ Input Hook ของ Ren'Py พร้อมโลโก้เกมภาษาไทย 'ชมรมวรรณกรรมตึกตัก!' และตราประทับ MaTaReaL",
       "ติดตั้งแบบ Zero Overwrite ไม่ทับไฟล์ scripts.rpa เดิมของตัวเกม"
     ],
     "installSteps": [
-      "ดาวน์โหลดและแตกไฟล์ DDLC_Original_ThaiMod_v1.0.zip",
+      "ดาวน์โหลดและแตกไฟล์ DDLC_Original_ThaiMod_v1.1.zip",
       "เปิดโฟลเดอร์หลักของเกม Doki Doki Literature Club! ใน Steam (ตำแหน่งเดียวกับไฟล์ DDLC.exe)",
       "คัดลอกโฟลเดอร์ game/ จากไฟล์ที่แตกออกมา ไปวางรวมกับโฟลเดอร์ game/ เดิมของตัวเกม",
       "เปิดเล่นเกมผ่าน Steam หรือ DDLC.exe เป็นภาษาไทยได้ทันที"
@@ -3012,7 +3186,7 @@ export const MODS: ModEntry[] = [
     "estimatedPriceThb": 0,
     "tags": [
       "แปลภาษาไทย 100%",
-      "12,270 รายการ",
+      "12,328 รายการ",
       "ฟอนต์ PUA ตรงสระ",
       "โลโก้ภาษาไทย",
       "Ren'Py 6.99",
@@ -3040,15 +3214,15 @@ export const MODS: ModEntry[] = [
       ]
     },
     "specs": {
-      "version": "v1.0",
+      "version": "v1.1",
       "aiModel": "Gemini 4 Hydrogen",
       "fontUsed": "FC Lamoon Bold (PUA) + ฟอนต์ลายมือ 4 ตัวละคร + Chakra Petch",
-      "translatedLines": "12,270 รายการ (100%)",
+      "translatedLines": "12,328 รายการ (100%)",
       "coveragePercent": 100,
       "engine": "Ren'Py 6.99.12.4 (Python 2)",
-      "fileSize": "1.70 MB",
+      "fileSize": "1.71 MB",
       "releasedAt": "7 ธ.ค. 2026",
-      "updatedAt": "7 ธ.ค. 2026",
+      "updatedAt": "19 ธ.ค. 2026",
       "supportedGamePlatform": "Steam (PC)"
     },
     "stores": [
@@ -3061,17 +3235,15 @@ export const MODS: ModEntry[] = [
     ],
     "files": [
       {
-        "id": "ddlc-original-v1-0",
-        "fileName": "DDLC_Original_ThaiMod_v1.0.zip",
-        "label": "Steam / PC Original (v1.0)",
-        "version": "v1.0",
-        "size": "1.70 MB",
-        "uploadedAt": "7 ธ.ค. 2026",
-        "sha256": "C8BA7FCF9A42C739E28DCD42CF809B494B350D16CC7133F1BA605EF94B4D2696",
-        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/ddlc-original-v1.0/DDLC_Original_ThaiMod_v1.0.zip",
+        "id": "ddlc-original-v1-1",
+        "fileName": "DDLC_Original_ThaiMod_v1.1.zip",
+        "label": "Steam / PC Original (v1.1)",
+        "version": "v1.1",
+        "size": "1.71 MB",
+        "uploadedAt": "19 ธ.ค. 2026",
+        "sha256": "00B59548443F99529EF9F9BAB390A736087CD47487C92CA4897343575100BFAF",
+        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/ddlc-original-v1.1/DDLC_Original_ThaiMod_v1.1.zip",
         "primaryHost": "GitHub Releases",
-        "backupUrl": "https://drive.google.com/open?id=1BC9APK5WUp1aYRIEEMqTJPrJbIox9GYD",
-        "backupHost": "Google Drive",
         "installNote": "แตกไฟล์ ZIP แล้วนำโฟลเดอร์ game/ ไปวางรวมลงในโฟลเดอร์หลักของเกมที่มีไฟล์ DDLC.exe ได้เลย (รองรับพิมพ์ตั้งชื่อตัวเอกเป็นภาษาไทย)"
       }
     ],
