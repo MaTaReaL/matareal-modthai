@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Sans_Thai, Plus_Jakarta_Sans } from "next/font/google";
 import localFont from "next/font/local";
 import { SITE_CONFIG } from "@/data/site";
 import { Navbar } from "@/components/Navbar";
@@ -14,9 +13,13 @@ import { getMusicPlaylistSettings, getSiteThemeSettings } from "@/lib/store";
 import { resolveThemeState } from "@/lib/theme";
 import "./globals.css";
 
-const ibmThai = IBM_Plex_Sans_Thai({
-  subsets: ["thai", "latin"],
-  weight: ["400", "500", "600", "700"],
+const ibmThai = localFont({
+  src: [
+    { path: "./fonts/IBMPlexSansThai-400.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/IBMPlexSansThai-500.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/IBMPlexSansThai-600.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/IBMPlexSansThai-700.woff2", weight: "700", style: "normal" },
+  ],
   variable: "--font-ibm-thai",
   display: "swap",
 });
@@ -31,9 +34,10 @@ const anuphan = localFont({
   display: "swap",
 });
 
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
+const jakarta = localFont({
+  src: "./fonts/PlusJakartaSans-Latin.woff2",
+  weight: "200 800",
+  style: "normal",
   variable: "--font-jakarta",
   display: "swap",
 });
