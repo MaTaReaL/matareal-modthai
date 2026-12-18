@@ -150,8 +150,7 @@ export const MODS: ModEntry[] = [
         "sha256": "f32aa912435f86aad7c25dcaceecfd93d153d35469532b51c62556d8c9e6fde1",
         "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/fate-extra-record-demo-v1.0/FateEXTRARecord_Demo_TH_v1.0.zip",
         "primaryHost": "GitHub Releases",
-        "installNote": "แตกไฟล์ ZIP แล้ววางโฟลเดอร์ Record รวมในโฟลเดอร์เกมหลักได้เลย (.pak เดียว ไม่มี .dll)",
-        "knownNotice": "ชื่อตอน 0. segment / L.the.L เป็นชื่อสไตล์ต้นฉบับ ส่วนอาการค้างเมื่อเข้าแล้วออกจากหน้า Prepare บนจอ Game Over เป็นบั๊กดั้งเดิมของตัวเกมเดโม"
+        "installNote": "แตกไฟล์ ZIP แล้ววางโฟลเดอร์ Record รวมในโฟลเดอร์เกมหลักได้เลย (.pak เดียว ไม่มี .dll)"
       }
     ],
     "fallbackSteam": {
