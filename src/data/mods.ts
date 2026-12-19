@@ -9,6 +9,192 @@ import type { ModEntry } from "./types";
  */
 export const MODS: ModEntry[] = [
   {
+    "slug": "escape-simulator-2",
+    "modType": "thaimod",
+    "gameTitle": "Escape Simulator 2",
+    "thaiTitle": "Escape Simulator 2 ม็อดภาษาไทย",
+    "shortDescription": "Escape Simulator 2 - ม็อดภาษาไทย 100% แปลครบ 1,918 คีย์ + ภาพปริศนา 201 ใบ | รองรับ : Steam",
+    "overview": "ม็อดแปลภาษาไทยสำหรับเกม Escape Simulator 2 โดย MaTaReaL ครอบคลุมทั้งข้อความระบบหลัก 1,918 คีย์ และภาพปริศนา โน้ต ไดอารี ป้าย รวมถึงหน้าจอคอมภายในห้องอีก 201 ใบ (Tutorial, Lobby, Dracula 1–4, Pirate 1–4, Space 1–3, Extra 1–2 และ Arctic) แสดงผลด้วยฟอนต์ IBM Plex Sans Thai แบบ SDFAA คมชัด สระและวรรณยุกต์วางถูกตำแหน่งครบถ้วน ไม่แก้ไขไฟล์ต้นฉบับของเกม (ทำงานผ่าน Unity Doorstop + Harmony)",
+    "features": [
+      "แปลข้อความเกมหลักครบ 100% (1,918 คีย์) — เมนูหลัก, ตั้งค่า, ปุ่มควบคุม, ล็อบบี้, ชื่อไอเทม, ข้อความหน้าโหลด และบทสอนเล่น",
+      "แปลภาพปริศนาและโน้ตในห้อง 201 ใบ — ครอบคลุม Tutorial, Lobby, Dracula 1–4, Pirate 1–4, Space 1–3, Extra 1–2 และ Arctic (Extra 3)",
+      "คงรหัสปริศนา ชื่อเฉพาะ ตัวเลข บาร์โค้ด และสัญลักษณ์ต้นฉบับครบ ไม่กระทบการไขปริศนา",
+      "ฟอนต์ IBM Plex Sans Thai แบบ TextCore SDFAA คมชัดทุกความละเอียด พร้อมปรับขนาดอัตโนมัติกันข้อความตกบรรทัดกลางคำ",
+      "คุมกรอบ UV และความสว่างของหน้าจอไม่ให้ Bloom ฟุ้งเบลอ ผ่านการทดสอบในเกมจริงครบทุกห้อง",
+      "ไม่แก้ไขไฟล์ต้นฉบับของเกม ติดตั้งและถอนการติดตั้งได้สะอาด 100%"
+    ],
+    "installSteps": [
+      "ดาวน์โหลดและแตกไฟล์ ES2_ThaiMod_v1.0.zip",
+      "เปิดเข้าไปในโฟลเดอร์ ES2_ThaiMod แล้วลากไฟล์และโฟลเดอร์ทั้งหมดข้างใน (winhttp.dll, doorstop_config.ini และโฟลเดอร์ ThaiMod) ไปวางไว้ในโฟลเดอร์หลักของเกม (ที่เดียวกับ Escape Simulator 2.exe)",
+      "เปิดเกมตามปกติแล้วตั้งภาษาในเกมเป็น English ตัวเกมจะแสดงภาษาไทยให้อัตโนมัติ"
+    ],
+    "installPathExample": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Escape Simulator 2\\\\",
+    "uninstallNote": "ม็อดนี้ไม่แก้ไขไฟล์ต้นฉบับของเกม สามารถลบแค่ winhttp.dll, doorstop_config.ini และโฟลเดอร์ ThaiMod เพื่อคืนค่าเดิมได้ทันที",
+    "credits": [
+      {
+        "role": "Thai Localization & Packaging",
+        "name": "MaTaReaL"
+      },
+      {
+        "role": "AI Translation Model",
+        "name": "Gemini Helium"
+      },
+      {
+        "role": "Thai Font",
+        "name": "IBM Plex Sans Thai (SIL OFL 1.1)"
+      },
+      {
+        "role": "Loader",
+        "name": "Unity Doorstop & Harmony (MIT License)"
+      },
+      {
+        "role": "Original Game",
+        "name": "Pine Studio"
+      }
+    ],
+    "genres": [
+      "ปริศนา",
+      "ผจญภัย",
+      "Co-op"
+    ],
+    "releasedOrder": "2026-12-19",
+    "nexusDownloads": 0,
+    "estimatedPriceThb": 329,
+    "tags": [
+      "แปลภาษาไทย 100%",
+      "Escape Simulator 2",
+      "แปลภาพปริศนา",
+      "IBM Plex Sans Thai",
+      "Unity 6",
+      "Steam"
+    ],
+    "seoKeywords": [
+      "Escape Simulator 2 ม็อดไทย",
+      "Escape Simulator 2 แปลไทย",
+      "Escape Simulator 2 ม็อดภาษาไทย",
+      "ม็อดภาษาไทย Escape Simulator 2",
+      "MaTaReaL ม็อดไทย"
+    ],
+    "nexusModUrl": "https://www.nexusmods.com/escapesimulator2/mods/2",
+    "featured": true,
+    "media": {
+      "header": "/mods/escape-simulator-2/header.webp",
+      "cover": "/mods/escape-simulator-2/cover.webp",
+      "ogImage": "/mods/escape-simulator-2/og-share.jpg",
+      "gallery": [
+        {
+          "src": "/mods/escape-simulator-2/cover.webp",
+          "alt": "ภาพปกม็อดภาษาไทย Escape Simulator 2",
+          "caption": "ภาพปกม็อดภาษาไทย Escape Simulator 2 โดย MaTaReaL",
+          "tag": "Cover"
+        },
+        {
+          "src": "/mods/escape-simulator-2/gallery-01.webp",
+          "alt": "หน้าเมนูหลักภาษาไทย Escape Simulator 2",
+          "caption": "หน้าไตเติลและเมนูหลักภาษาไทย คมชัดด้วยฟอนต์ IBM Plex Sans Thai SDFAA",
+          "tag": "Title"
+        },
+        {
+          "src": "/mods/escape-simulator-2/gallery-02.webp",
+          "alt": "หน้าตั้งค่าภาษาไทย Escape Simulator 2",
+          "caption": "หน้าตั้งค่ากราฟิก เสียง และการควบคุมภาษาไทยครบทุกหัวข้อบนจอ 21:9",
+          "tag": "Settings"
+        },
+        {
+          "src": "/mods/escape-simulator-2/gallery-03.webp",
+          "alt": "หน้าเลือกห้องปริศนาภาษาไทย Escape Simulator 2",
+          "caption": "หน้าเลือกห้องปริศนา แปลครบทั้งชื่อห้องและป้ายภาพปกห้อง",
+          "tag": "Rooms"
+        },
+        {
+          "src": "/mods/escape-simulator-2/gallery-04.webp",
+          "alt": "กล่องปริศนาในห้อง Tutorial ภาษาไทย",
+          "caption": "ป้ายไม้บนกล่องปริศนาในห้อง Tutorial แปลเป็นภาษาไทยกลมกลืนกับเนื้อไม้เดิม",
+          "tag": "Puzzle Box"
+        },
+        {
+          "src": "/mods/escape-simulator-2/gallery-05.webp",
+          "alt": "หน้าจอคอมพิวเตอร์ยานอวกาศภาษาไทย Escape Simulator 2",
+          "caption": "หน้าจอควบคุมยานอวกาศภาษาไทย คมชัดไม่ฟุ้งเบลอ คงชื่อดวงดาวต้นฉบับครบ",
+          "tag": "Terminal"
+        },
+        {
+          "src": "/mods/escape-simulator-2/gallery-06.webp",
+          "alt": "ใบปลิวคำใบ้ภาษาไทย Escape Simulator 2",
+          "caption": "ใบปลิวและไอเทมคำใบ้ในห้องแปลเป็นภาษาไทยพร้อมคงรหัสหมายเลขปริศนา",
+          "tag": "Item Clue"
+        }
+      ]
+    },
+    "specs": {
+      "version": "v1.0",
+      "aiModel": "Gemini Helium",
+      "fontUsed": "IBM Plex Sans Thai (SDFAA PUA)",
+      "translatedLines": "1,918 คีย์ + ภาพปริศนา 201 ใบ (100%)",
+      "coveragePercent": 100,
+      "engine": "Unity 6000.3.13f1 Mono (Doorstop + Harmony)",
+      "fileSize": "161.21 MB",
+      "releasedAt": "19 ธ.ค. 2026",
+      "updatedAt": "19 ธ.ค. 2026",
+      "supportedGamePlatform": "Steam / PC (Arctic Update)"
+    },
+    "critics": {
+      "metacriticScore": 80,
+      "openCriticScore": 83,
+      "openCriticTier": "Strong"
+    },
+    "stores": [
+      {
+        "platform": "steam",
+        "label": "Steam (PC)",
+        "url": "https://store.steampowered.com/app/2879840/",
+        "steamAppId": 2879840
+      }
+    ],
+    "files": [
+      {
+        "id": "es2-thaimod-v1-0",
+        "fileName": "ES2_ThaiMod_v1.0.zip",
+        "label": "ม็อดภาษาไทยครบชุด v1.0 — Escape Simulator 2",
+        "version": "v1.0",
+        "size": "161.21 MB",
+        "uploadedAt": "19 ธ.ค. 2026",
+        "sha256": "3c16468c1f5a6bc1f891e10cd31d5b0bec33e4ae183e6823b33fbf665bc06ce6",
+        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/escape-simulator-2-v1.0/ES2_ThaiMod_v1.0.zip",
+        "primaryHost": "GitHub Releases",
+        "installNote": "เข้าไปในโฟลเดอร์ ES2_ThaiMod แล้วลาก winhttp.dll, doorstop_config.ini และโฟลเดอร์ ThaiMod ไปวางที่โฟลเดอร์หลักของเกมได้เลย"
+      }
+    ],
+    "fallbackSteam": {
+      "name": "Escape Simulator 2",
+      "releaseDate": "2026",
+      "developers": [
+        "Pine Studio"
+      ],
+      "publishers": [
+        "Pine Studio"
+      ],
+      "genres": [
+        "ปริศนา",
+        "ผจญภัย",
+        "Co-op"
+      ],
+      "shortDescription": "ภาคต่อของเกมไขปริศนาห้องหลบหนีสุดฮิตจาก Pine Studio มาพร้อมห้องปริศนาใหม่ทั้งแบบเล่นเดี่ยวและ Co-op พร้อมตัวสร้างห้อง",
+      "minimumSpecs": [
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 10 / 11 64-bit"
+        }
+      ],
+      "recommendedSpecs": [
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 10 / 11 64-bit"
+        }
+      ]
+    }
+  },
+  {
     "slug": "fate-extra-record-demo",
     "modType": "thaimod",
     "gameTitle": "Fate/EXTRA Record DEMO ver.",

@@ -974,4 +974,9 @@ export const INSTALL_GUIDES: Record<string, ModInstallGuide> = {
     false,
     "วางรวมกับโฟลเดอร์ Record/ เดิมของเกม (มีแค่ไฟล์ FateEXTRARecord_TH_P.pak ใน ~mods — ไม่มี .dll)"
   ),
+  "escape-simulator-2": makeFtfGuide(
+    "ES2_ThaiMod",
+    "Escape Simulator 2.exe",
+    "Escape Simulator 2_Data"
+  ),
 };
