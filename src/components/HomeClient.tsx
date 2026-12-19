@@ -1239,20 +1239,6 @@ export function HomeClient({
                 <span>อัปเดตล่าสุด ({updatedModCount})</span>
               </button>
             )}
-            {modTypeCounts.thaifix > 0 && (
-              <button
-                type="button"
-                onClick={() => setSelectedModType((v) => (v === "thaifix" ? "all" : "thaifix"))}
-                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-extrabold border transition cursor-pointer whitespace-nowrap shrink-0 ${
-                  selectedModType === "thaifix"
-                    ? "bg-amber-400 border-amber-200 text-black shadow-sm"
-                    : "bg-amber-400/10 border-amber-300/35 text-amber-200 hover:bg-amber-400/20"
-                }`}
-              >
-                <Wrench className="w-3 h-3" />
-                <span>THAIFIX ({modTypeCounts.thaifix})</span>
-              </button>
-            )}
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
@@ -1530,19 +1516,19 @@ export function HomeClient({
                     <button
                       type="button"
                       onClick={() => setSelectedModType(selectedModType === "thaifix" ? "all" : "thaifix")}
-                      className={`px-2.5 py-1 rounded-lg text-[11px] font-extrabold border transition cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap ${
+                      className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap ${
                         selectedModType === "thaifix"
-                          ? "bg-amber-400 border-amber-200 text-black shadow-sm"
-                          : "bg-amber-400/10 border-amber-300/35 text-amber-200 hover:bg-amber-400/20 hover:border-amber-300/60"
+                          ? "bg-amber-400/20 border-amber-300/50 text-amber-100 shadow-sm"
+                          : "bg-white/[0.04] border-white/10 text-[#e2dce8] hover:border-white/25 hover:text-white"
                       }`}
                     >
-                      <Wrench className="w-3 h-3" />
+                      <Wrench className="w-3 h-3 text-[#9c94a6]" />
                       <span>THAIFIX — ม็อดแก้ภาษาไทย</span>
                       <span
                         className={`px-1.5 py-0.2 rounded text-[10px] font-mono ${
                           selectedModType === "thaifix"
-                            ? "bg-black/20 text-black"
-                            : "bg-black/40 text-amber-200"
+                            ? "bg-black/30 text-amber-200"
+                            : "bg-black/40 text-[#b4acc0]"
                         }`}
                       >
                         {modTypeCounts.thaifix}
