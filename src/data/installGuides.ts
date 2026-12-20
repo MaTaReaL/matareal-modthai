@@ -700,7 +700,7 @@ export const INSTALL_GUIDES: Record<string, ModInstallGuide> = {
     ],
   },
   "doki-doki-literature-club": {
-    zipSourceHint: "แตกไฟล์ DDLC_Original_ThaiMod_v1.1.zip (ข้าม README.txt และ OFL_FONT_LICENSE.txt)",
+    zipSourceHint: "แตกไฟล์ DDLC_Original_ThaiMod_v1.1.1.zip (ข้าม README.txt และ OFL_FONT_LICENSE.txt)",
     platforms: [
       {
         platformLabel: "Steam (PC)",
@@ -978,5 +978,12 @@ export const INSTALL_GUIDES: Record<string, ModInstallGuide> = {
     "ES2_ThaiMod",
     "Escape Simulator 2.exe",
     "Escape Simulator 2_Data"
+  ),
+  "enotria-the-last-song": makeSingleFolderMergeGuide(
+    "Enotria",
+    "แตกไฟล์ EnotriaTheLastSong_ThaiMod_v1.0_MaTaReaL.zip ออกมา จะได้โฟลเดอร์ Enotria/ (ข้าม README_TH.txt และ OFL_Maitree.txt)",
+    "Enotria.exe",
+    false,
+    "วางรวมกับโฟลเดอร์ Enotria/ เดิมของเกม (มีครบ 3 ไฟล์ IoStore: .pak + .utoc + .ucas ใน ~mods — ไม่มี .dll)"
   ),
 };

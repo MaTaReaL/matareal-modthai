@@ -3327,7 +3327,7 @@ export const MODS: ModEntry[] = [
       "ติดตั้งแบบ Zero Overwrite ไม่ทับไฟล์ scripts.rpa เดิมของตัวเกม"
     ],
     "installSteps": [
-      "ดาวน์โหลดและแตกไฟล์ DDLC_Original_ThaiMod_v1.1.zip",
+      "ดาวน์โหลดและแตกไฟล์ DDLC_Original_ThaiMod_v1.1.1.zip",
       "เปิดโฟลเดอร์หลักของเกม Doki Doki Literature Club! ใน Steam (ตำแหน่งเดียวกับไฟล์ DDLC.exe)",
       "คัดลอกโฟลเดอร์ game/ จากไฟล์ที่แตกออกมา ไปวางรวมกับโฟลเดอร์ game/ เดิมของตัวเกม",
       "เปิดเล่นเกมผ่าน Steam หรือ DDLC.exe เป็นภาษาไทยได้ทันที"
@@ -3399,15 +3399,15 @@ export const MODS: ModEntry[] = [
       ]
     },
     "specs": {
-      "version": "v1.1",
+      "version": "v1.1.1",
       "aiModel": "Gemini 4 Hydrogen",
       "fontUsed": "FC Lamoon Bold (PUA) + ฟอนต์ลายมือ 4 ตัวละคร + Chakra Petch",
       "translatedLines": "12,328 รายการ (100%)",
       "coveragePercent": 100,
       "engine": "Ren'Py 6.99.12.4 (Python 2)",
-      "fileSize": "1.71 MB",
+      "fileSize": "1.73 MB",
       "releasedAt": "7 ธ.ค. 2026",
-      "updatedAt": "19 ธ.ค. 2026",
+      "updatedAt": "20 ธ.ค. 2026",
       "supportedGamePlatform": "Steam (PC)"
     },
     "stores": [
@@ -3420,14 +3420,14 @@ export const MODS: ModEntry[] = [
     ],
     "files": [
       {
-        "id": "ddlc-original-v1-1",
-        "fileName": "DDLC_Original_ThaiMod_v1.1.zip",
-        "label": "Steam / PC Original (v1.1)",
-        "version": "v1.1",
-        "size": "1.71 MB",
-        "uploadedAt": "19 ธ.ค. 2026",
-        "sha256": "00B59548443F99529EF9F9BAB390A736087CD47487C92CA4897343575100BFAF",
-        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/ddlc-original-v1.1/DDLC_Original_ThaiMod_v1.1.zip",
+        "id": "ddlc-original-v1-1-1",
+        "fileName": "DDLC_Original_ThaiMod_v1.1.1.zip",
+        "label": "Steam / PC Original (v1.1.1)",
+        "version": "v1.1.1",
+        "size": "1.73 MB",
+        "uploadedAt": "20 ธ.ค. 2026",
+        "sha256": "8A21D3E29DF07C52B53B0C79C68C58805F3160AB0977A90C50A547933296390F",
+        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/ddlc-original-v1.1.1/DDLC_Original_ThaiMod_v1.1.1.zip",
         "primaryHost": "GitHub Releases",
         "installNote": "แตกไฟล์ ZIP แล้วนำโฟลเดอร์ game/ ไปวางรวมลงในโฟลเดอร์หลักของเกมที่มีไฟล์ DDLC.exe ได้เลย (รองรับพิมพ์ตั้งชื่อตัวเอกเป็นภาษาไทย)"
       }
@@ -10004,6 +10004,202 @@ export const MODS: ModEntry[] = [
         {
           "label": "พื้นที่จัดเก็บข้อมูล",
           "value": "พื้นที่ว่างที่พร้อมใช้งาน 8 GB"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "enotria-the-last-song",
+    "modType": "thaimod",
+    "gameTitle": "Enotria: The Last Song",
+    "thaiTitle": "Enotria: The Last Song ม็อดภาษาไทย (เอโนเทรีย: บทเพลงสุดท้าย)",
+    "shortDescription": "Enotria: The Last Song (เอโนเทรีย: บทเพลงสุดท้าย) - ม็อดภาษาไทย 100% แปลครบ 3,858 บรรทัด | รองรับ : Steam / PC",
+    "overview": "ม็อดแปลภาษาไทยสมบูรณ์ 100% สำหรับเกมแอ็กชัน RPG สไตล์ Soulslike ธีมอิตาลีเรอเนสซองซ์ Enotria: The Last Song (รองรับ Update 1.011+ บน Unreal Engine 5.7.4) แปลครบทั้ง 3,858 บรรทัดใน 12 หมวดหมู่ ทั้งบทสนทนา สารานุกรม ไอเทม หน้ากาก อาวุธ บทหน้ากาก วิถีแห่งผู้ริเริ่ม บทสอน การตั้งค่า อินเทอร์เฟซ ชื่อตัวละคร/สถานที่ และค่าสถานะ คงศัพท์เฉพาะสำคัญอย่าง Ardore, Canovaccio, Memoria, Vis, Gratia, Malanno, Fatuo ไว้อย่างเป็นระบบ พร้อมโลโก้หน้า Title ภาษาไทยลายหินอ่อนสีเงินแทรกทอง และฟอนต์ Maitree ครบ 5 น้ำหนักที่ปรับระยะบรรทัดให้พอดีกรอบ UI เกม ไม่ซ้อนทับกัน",
+    "features": [
+      "แปลครบ 100% ทั้งเกม 3,858 บรรทัด (12 หมวดหมู่: บทสนทนา, สารานุกรม, ไอเทม/หน้ากาก, วิถีแห่งผู้ริเริ่ม, บทสอน, ตั้งค่า, UI, ชื่อตัวละคร และค่าสถานะ)",
+      "โลโก้หน้า Title ภาษาไทยออกแบบใหม่ — เอโนเทรีย: บทเพลงสุดท้าย ลายหินอ่อนสีเงินแทรกทอง พร้อมตรา MaTaReaL",
+      "ฟอนต์ไทย Maitree ครบ 5 น้ำหนัก ปรับ vertical metrics จาก 1650 เป็น 1230 UPM เทียบเท่าฟอนต์ต้นฉบับ Simoncini Garamond แก้ปัญหากล่องข้อความขยายซ้อนทับกัน",
+      "ตัดคำภาษาไทยอัตโนมัติ (U+200B / U+2060) ปลอดภัยนอกแท็ก/ตัวแปร พร้อมฉีด Glyph กว้าง 0 ครบทุกไฟล์ฟอนต์รวมถึงหน้าโหลดเกม",
+      "ผ่านการตรวจคุณภาพ 7 เสาหลัก — Coverage 100%, Error 0, Warning 0 และแพ็กครบ 3 ไฟล์ UE5.7 IoStore (.pak / .utoc / .ucas) ไม่มีไฟล์ .dll"
+    ],
+    "installSteps": [
+      "ดาวน์โหลดและแตกไฟล์ EnotriaTheLastSong_ThaiMod_v1.0_MaTaReaL.zip",
+      "คัดลอกโฟลเดอร์ Enotria/ จากไฟล์ที่แตกออกมา ไปวางรวมในโฟลเดอร์หลักของเกม (ตำแหน่งเดียวกับไฟล์ Enotria.exe)",
+      "ตรวจสอบว่าไฟล์ทั้ง 3 ไฟล์อยู่ใน Enotria\\Content\\Paks\\~mods\\ ได้แก่ Enotria_Thai_Full_P.pak, Enotria_Thai_Full_P.utoc และ Enotria_Thai_Full_P.ucas",
+      "เปิดเกมเล่นเป็นภาษาไทยได้ทันที (แทนที่ภาษาอังกฤษ en-US อัตโนมัติ)"
+    ],
+    "installPathExample": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Enotria The Last Song\\",
+    "uninstallNote": "ลบเฉพาะไฟล์ Enotria_Thai_Full_P.pak, Enotria_Thai_Full_P.utoc และ Enotria_Thai_Full_P.ucas ออกจากโฟลเดอร์ Enotria\\Content\\Paks\\~mods\\ (ไม่ควรลบทั้งโฟลเดอร์ ~mods หากมีม็อดอื่นติดตั้งอยู่)",
+    "credits": [
+      {
+        "role": "Thai Localization, Logo & Packaging",
+        "name": "MaTaReaL"
+      },
+      {
+        "role": "AI Translation Model",
+        "name": "Gemini Helium / Neon"
+      },
+      {
+        "role": "Thai Font",
+        "name": "Maitree (Cadson Demak — SIL OFL 1.1)"
+      },
+      {
+        "role": "Original Game",
+        "name": "Jyamma Games"
+      }
+    ],
+    "genres": [
+      "แอ็กชัน",
+      "RPG",
+      "ผจญภัย",
+      "อินดี้"
+    ],
+    "releasedOrder": "2026-12-20",
+    "nexusDownloads": 0,
+    "estimatedPriceThb": 719,
+    "critics": {
+      "metacriticScore": 69,
+      "openCriticScore": 69,
+      "openCriticTier": "Fair"
+    },
+    "tags": [
+      "แปลภาษาไทย 100%",
+      "Enotria",
+      "Soulslike",
+      "โลโก้ภาษาไทย",
+      "Maitree",
+      "Unreal Engine 5",
+      "IoStore",
+      "Steam"
+    ],
+    "seoKeywords": [
+      "Enotria The Last Song ม็อดไทย",
+      "Enotria แปลไทย",
+      "เอโนเทรีย บทเพลงสุดท้าย ม็อดภาษาไทย",
+      "ม็อดภาษาไทย Enotria The Last Song",
+      "MaTaReaL ม็อดไทย"
+    ],
+    "nexusModUrl": "https://www.nexusmods.com/enotriathelastsong/mods/25",
+    "featured": true,
+    "media": {
+      "header": "/mods/enotria-the-last-song/header.webp",
+      "cover": "/mods/enotria-the-last-song/cover.webp",
+      "ogImage": "/mods/enotria-the-last-song/og-share.jpg",
+      "gallery": [
+        {
+          "src": "/mods/enotria-the-last-song/cover.webp",
+          "alt": "ภาพปกม็อดภาษาไทย Enotria: The Last Song เอโนเทรีย: บทเพลงสุดท้าย",
+          "caption": "ภาพปกม็อดภาษาไทย Enotria: The Last Song โดย MaTaReaL",
+          "tag": "Cover"
+        },
+        {
+          "src": "/mods/enotria-the-last-song/shot-01.webp",
+          "alt": "หน้าไตเติลและโลโก้ภาษาไทย เอโนเทรีย: บทเพลงสุดท้าย",
+          "caption": "หน้าไตเติลโลโก้ไทยลายหินอ่อนสีเงินแทรกทอง พร้อมเมนูหลักและกล่องแจ้งเตือนระยะบรรทัดพอดีไม่ซ้อนทับ",
+          "tag": "Title"
+        },
+        {
+          "src": "/mods/enotria-the-last-song/shot-02.webp",
+          "alt": "ซับไตเติลคัตซีนเปิดเรื่องภาษาไทย Enotria: The Last Song",
+          "caption": "ซับไตเติลคัตซีนเปิดเรื่อง ฟอนต์ Maitree คมชัดกลมกลืนกับงานศิลป์เรอเนสซองซ์",
+          "tag": "Cutscene"
+        },
+        {
+          "src": "/mods/enotria-the-last-song/shot-03.webp",
+          "alt": "ซับไตเติลตำนานทวยเทพภาษาไทย Enotria: The Last Song",
+          "caption": "คำบรรยายตำนานและบทเกริ่นนำสำนวนวรรณกรรม Soulslike บนจอ 21:9",
+          "tag": "Lore"
+        },
+        {
+          "src": "/mods/enotria-the-last-song/shot-04.webp",
+          "alt": "หน้าตั้งค่าระบบและกราฟิกภาษาไทย Enotria: The Last Song",
+          "caption": "หน้าตั้งค่ากราฟิกและระบบภาษาไทยครบทุกหัวข้อบนจอ Ultrawide 21:9",
+          "tag": "Settings"
+        },
+        {
+          "src": "/mods/enotria-the-last-song/shot-05.webp",
+          "alt": "หน้าสถานะตัวละครภาษาไทย Enotria: The Last Song",
+          "caption": "หน้าตัวละคร คุณธรรม ค่าสถานะหลัก ธาตุ (Vis/Fatuo/Gratia/Malanno) และ Memoria",
+          "tag": "Character"
+        },
+        {
+          "src": "/mods/enotria-the-last-song/shot-06.webp",
+          "alt": "หน้าบทสอนระบบ ARDORE ตื่นรู้ ภาษาไทย Enotria: The Last Song",
+          "caption": "หน้าบทสอนระบบ Ardore และการคลี่คลายในเกมจริง อ่านง่ายสระและวรรณยุกต์คมชัด",
+          "tag": "Tutorial"
+        }
+      ]
+    },
+    "specs": {
+      "version": "v1.0",
+      "aiModel": "Gemini Helium / Neon",
+      "fontUsed": "Maitree (5 น้ำหนัก — 1230 UPM)",
+      "translatedLines": "3,858 บรรทัด (100%)",
+      "coveragePercent": 100,
+      "engine": "Unreal Engine 5.7.4 (IoStore .pak/.utoc/.ucas)",
+      "fileSize": "2.75 MB",
+      "releasedAt": "20 ธ.ค. 2026",
+      "updatedAt": "20 ธ.ค. 2026",
+      "supportedGamePlatform": "Steam / PC (Update 1.011+)"
+    },
+    "stores": [
+      {
+        "platform": "steam",
+        "label": "Steam (PC)",
+        "url": "https://store.steampowered.com/app/2102450/",
+        "steamAppId": 2102450
+      }
+    ],
+    "files": [
+      {
+        "id": "enotria-the-last-song-v1-0",
+        "fileName": "EnotriaTheLastSong_ThaiMod_v1.0_MaTaReaL.zip",
+        "label": "ม็อดภาษาไทย 100% — Enotria: The Last Song (v1.0)",
+        "version": "v1.0",
+        "size": "2.75 MB",
+        "uploadedAt": "20 ธ.ค. 2026",
+        "sha256": "7A354B2B48E564A56C112BB4D0B1C510CC25AE709E202D039F300130EDC28DCB",
+        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/enotria-the-last-song-v1.0/EnotriaTheLastSong_ThaiMod_v1.0_MaTaReaL.zip",
+        "primaryHost": "GitHub Releases",
+        "backupUrl": "https://drive.google.com/open?id=1phqLCyOQlYrX8bBhBIeQOGYZAUogqB4I",
+        "backupHost": "Google Drive",
+        "installNote": "แตกไฟล์ ZIP แล้ววางโฟลเดอร์ Enotria/ รวมลงในโฟลเดอร์หลักของเกมที่มีไฟล์ Enotria.exe ได้เลย"
+      }
+    ],
+    "fallbackSteam": {
+      "name": "Enotria: The Last Song",
+      "releaseDate": "16 ก.ย. 2024",
+      "developers": [
+        "Jyamma Games"
+      ],
+      "publishers": [
+        "Jyamma Games"
+      ],
+      "genres": [
+        "แอ็กชัน",
+        "RPG",
+        "ผจญภัย",
+        "อินดี้"
+      ],
+      "shortDescription": "เกมแอ็กชัน RPG สไตล์ Soulslike ท่ามกลางแสงแดดเจิดจ้าของดินแดนเรอเนสซองซ์อิตาลี สวมหน้ากากหลากหลายบทบาทและปลดปล่อยพลัง Ardore เพื่อทำลาย Canovaccio อันไร้ที่สิ้นสุด",
+      "minimumSpecs": [
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 10 64-bit"
+        },
+        {
+          "label": "หน่วยความจำ",
+          "value": "แรม 16 GB"
+        }
+      ],
+      "recommendedSpecs": [
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 10 / 11 64-bit"
+        },
+        {
+          "label": "หน่วยความจำ",
+          "value": "แรม 16 GB"
         }
       ]
     }
