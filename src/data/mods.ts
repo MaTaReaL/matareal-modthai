@@ -3127,23 +3127,23 @@ export const MODS: ModEntry[] = [
     "slug": "doki-doki-literature-club-plus",
     "gameTitle": "Doki Doki Literature Club Plus!",
     "thaiTitle": "Doki Doki Literature Club Plus! ม็อดภาษาไทย (ชมรมวรรณกรรมตึกตัก! พลัส)",
-    "shortDescription": "Doki Doki Literature Club Plus! (ชมรมวรรณกรรมตึกตัก! พลัส) - ม็อดภาษาไทย 100% แปลครบ 16,719 รายการ + เดสก์ท็อปและเมล | รองรับ : Epic Games",
-    "overview": "ม็อดแปลภาษาไทยฉบับสมบูรณ์ 100% สำหรับเกม Doki Doki Literature Club Plus! (ชมรมวรรณกรรมตึกตัก! พลัส) เวอร์ชัน Epic Games (Ren'Py 8.3.4) แปลภาษาไทยครบทั้งเกมจำนวน 16,719 รายการ จากต้นฉบับภาษาญี่ปุ่นเพื่อรักษาคาแร็กเตอร์และระดับความสนิทสนมของ ซาโยริ, นัตสึกิ, ยูริ และโมนิก้า ได้แม่นยำ ครอบคลุมเนื้อเรื่องหลักทุกองก์, Side Stories ทั้ง 6 ตอน (+ ตอนลับ), เมลในเดสก์ท็อปจำลอง, หน้าไฟล์ตัวละคร, แกลเลอรี, เพลงประกอบ, เคล็ดลับบทกวี และเมนูตั้งค่าทั้งหมด ใช้ฟอนต์ FC Lamoon Bold คู่กับฟอนต์ลายมือเฉพาะตัวทั้ง 4 ตัวละครและปลดล็อกการพิมพ์ตั้งชื่อตัวเอกเป็นภาษาไทย พร้อมระบบเรนเดอร์ HarfBuzz และแก้บั๊กสระ-วรรณยุกต์แยกตัวอัตโนมัติ ติดตั้งแบบ Zero Overwrite ไม่ทับไฟล์หลักของเกม",
+    "shortDescription": "Doki Doki Literature Club Plus! (ชมรมวรรณกรรมตึกตัก! พลัส) - ม็อดภาษาไทย 100% ครบเนื้อเรื่องเสริม บทกวีพิเศษ เพลงจบ และจดหมาย | รองรับ : Epic Games",
+    "overview": "ม็อดแปลภาษาไทยฉบับสมบูรณ์ 100% สำหรับเกม Doki Doki Literature Club Plus! (ชมรมวรรณกรรมตึกตัก! พลัส) เวอร์ชัน Epic Games (Ren'Py 8.3.4) แปลภาษาไทยครบทั้งเกมจำนวน 16,735 รายการ จากต้นฉบับภาษาญี่ปุ่นเพื่อรักษาคาแร็กเตอร์และระดับความสนิทสนมของ ซาโยริ, นัตสึกิ, ยูริ และโมนิก้า ได้แม่นยำ ครอบคลุมเนื้อเรื่องหลักทุกองก์, Side Stories ทั้ง 6 ตอน และตอนลับ, ภาพบทกวีพิเศษและจดหมายความละเอียด 1080p ครบ 25 ไฟล์, เนื้อเพลง Your Reality พร้อมซับไตเติลบทพูดโมนิก้า 41 วินาที, เมลในเดสก์ท็อปจำลอง, แกลเลอรี และเมนูตั้งค่าทั้งหมด ใช้ฟอนต์ FC Lamoon Bold คู่กับฟอนต์ลายมือเฉพาะตัวทั้ง 4 ตัวละครและปลดล็อกการพิมพ์ตั้งชื่อตัวเอกเป็นภาษาไทย พร้อมระบบเรนเดอร์ HarfBuzz และแก้บั๊กสระ-วรรณยุกต์แยกตัวอัตโนมัติ ติดตั้งแบบ Zero Overwrite ไม่ทับไฟล์หลักของเกม",
     "features": [
-      "แปลภาษาไทยครบ 100% จำนวน 16,719 รายการ — เนื้อเรื่องหลักทุกองก์, Side Stories ทั้ง 6 ตอน, เมลลับเดสก์ท็อปจำลอง, บทกวี และระบบเกมทั้งหมด",
+      "แปลภาษาไทยครบ 100% จำนวน 16,735 รายการ — เนื้อเรื่องหลักทุกองก์, Side Stories ทั้ง 6 ตอน, เมลลับเดสก์ท็อปจำลอง, บทกวี และระบบเกมทั้งหมด",
+      "จัดทำภาพภาษาไทย 1080p พร้อมภาพย่อแกลเลอรีครบ 25 ไฟล์ — บทกวีพิเศษทุกแผ่น, จดหมายโมนิก้าและ Dan Salvato, จอฟ้า BSOD รวมถึงแปลเนื้อเพลง Your Reality และซับไตเติลบทพูดโมนิก้าครบถ้วน (v1.2)",
       "รองรับฟอนต์ลายมือภาษาไทยแยกตามคาแร็กเตอร์ทั้ง 4 สาว — ซาโยริ (Itim), นัตสึกิ (Mali), ยูริ (Charm), โมนิก้า (Playpen Sans Thai) และฟอนต์สยองขวัญช่วงท้ายเกม",
       "พิมพ์ตั้งชื่อตัวเอกเป็นภาษาไทยได้ทันที พร้อมปลดล็อกตัวเลือก 'ภาษาไทย' ในเมนูตั้งค่าและตั้งค่าเริ่มต้นเป็นภาษาไทยอัตโนมัติ",
-      "ออกแบบโลโก้เกมภาษาไทย 'ชมรมวรรณกรรมตึกตัก! พลัส +' ทั้งบนปกเมนู, เดสก์ท็อปจำลอง และหน้าลันเชอร์ พร้อมตราประทับ MaTaReaL",
       "แก้ปัญหา ANGLE2 บน Epic Games ได้ง่าย: หากเมาส์ครึ่งบนกดไม่ติด ให้เปิดตรงผ่าน DDLC.exe หรือกด Shift+G แล้วเปลี่ยนเป็น OpenGL ก่อน 1 ครั้ง"
     ],
     "installSteps": [
-      "ดาวน์โหลดและแตกไฟล์ DDLC_Plus_Epic_ThaiMod_v1.1.zip",
+      "ดาวน์โหลดและแตกไฟล์ DDLC_Plus_Epic_ThaiMod_v1.2.zip",
       "เปิดโฟลเดอร์หลักของเกม Doki Doki Literature Club Plus! บน Epic Games (ตำแหน่งเดียวกับไฟล์ DDLC.exe)",
       "คัดลอกโฟลเดอร์ game/ จากไฟล์ที่แตกออกมา ไปวางรวมกับโฟลเดอร์ game/ เดิมของตัวเกม",
       "เข้าเกมผ่าน DDLC.exe เพื่อเล่นทันที หรือสลับตัวเรนเดอร์เป็น OpenGL 1 ครั้ง (Shift+G) หากต้องการเปิดเล่นผ่าน Epic Games Launcher"
     ],
     "installPathExample": "C:\\Program Files\\Epic Games\\DokiDokiLiteratureClubPlus\\",
-    "uninstallNote": "เข้าไปในโฟลเดอร์ game/ ของตัวเกม แล้วลบโฟลเดอร์ game/tl/thai/, game/fonts_th/, ไฟล์ game/zz_thai_activate.rpy (รวม .rpyc ถ้ามี) และรูปโลโก้ใน game/gui/ และ game/images/ ออก ตัวเกมจะกลับเป็นต้นฉบับ 100%",
+    "uninstallNote": "เข้าไปในโฟลเดอร์ game/ ของตัวเกม แล้วลบโฟลเดอร์ game/tl/thai/ (รวมภาพบทกวีพิเศษทั้งหมด), game/fonts_th/, ไฟล์ game/zz_thai_activate.rpy (รวม .rpyc ถ้ามี) และรูปโลโก้ใน game/gui/ และ game/images/ ออก ตัวเกมจะกลับเป็นต้นฉบับ 100%",
     "credits": [
       {
         "role": "Thai Localization, Font Shaping & Packaging",
@@ -3151,7 +3151,7 @@ export const MODS: ModEntry[] = [
       },
       {
         "role": "AI Translation Model",
-        "name": "Gemini 4 Hydrogen"
+        "name": "Gemini Helium / Neon"
       },
       {
         "role": "Thai Fonts",
@@ -3185,9 +3185,9 @@ export const MODS: ModEntry[] = [
     "estimatedPriceThb": 355,
     "tags": [
       "แปลภาษาไทย 100%",
-      "16,719 รายการ",
+      "16,735 รายการ",
+      "25 ภาพบทกวีพิเศษ",
       "ฟอนต์ลายมือ 4 ตัวละคร",
-      "โลโก้ภาษาไทย",
       "Ren'Py 8.3.4",
       "Epic Games"
     ],
@@ -3213,15 +3213,15 @@ export const MODS: ModEntry[] = [
       ]
     },
     "specs": {
-      "version": "v1.1",
-      "aiModel": "Gemini 4 Hydrogen",
+      "version": "v1.2",
+      "aiModel": "Gemini Helium / Neon",
       "fontUsed": "FC Lamoon Bold + ฟอนต์ลายมือ 4 ตัวละคร + Chakra Petch",
-      "translatedLines": "16,719 รายการ (100%)",
+      "translatedLines": "16,735 รายการ + 25 ภาพ (100%)",
       "coveragePercent": 100,
       "engine": "Ren'Py 8.3.4 (HarfBuzz OpenType)",
-      "fileSize": "2.20 MB",
+      "fileSize": "9.87 MB",
       "releasedAt": "7 ธ.ค. 2026",
-      "updatedAt": "19 ธ.ค. 2026",
+      "updatedAt": "20 ธ.ค. 2026",
       "supportedGamePlatform": "Epic Games (PC)"
     },
     "stores": [
@@ -3239,14 +3239,14 @@ export const MODS: ModEntry[] = [
     ],
     "files": [
       {
-        "id": "ddlc-plus-epic-v1-1",
-        "fileName": "DDLC_Plus_Epic_ThaiMod_v1.1.zip",
-        "label": "Epic Games PC (v1.1)",
-        "version": "v1.1",
-        "size": "2.20 MB",
-        "uploadedAt": "19 ธ.ค. 2026",
-        "sha256": "9017FF333E7D8BF01519F3699A7781ED8B1E573960CC0EDD2975DCD719DFBCE5",
-        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/ddlc-plus-epic-v1.1/DDLC_Plus_Epic_ThaiMod_v1.1.zip",
+        "id": "ddlc-plus-epic-v1-2",
+        "fileName": "DDLC_Plus_Epic_ThaiMod_v1.2.zip",
+        "label": "Epic Games PC (v1.2)",
+        "version": "v1.2",
+        "size": "9.87 MB",
+        "uploadedAt": "20 ธ.ค. 2026",
+        "sha256": "FDDCA4D3AA0EB669B58BCF66E2DDD55D15D77FC9F9FFA210C92F10267516FDC3",
+        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/ddlc-plus-epic-v1.2/DDLC_Plus_Epic_ThaiMod_v1.2.zip",
         "primaryHost": "GitHub Releases",
         "installNote": "แตกไฟล์ ZIP แล้วนำโฟลเดอร์ game/ ไปวางรวมลงในโฟลเดอร์หลักของเกมที่มีไฟล์ DDLC.exe ได้เลย",
         "knownNotice": "รองรับเฉพาะเวอร์ชัน Epic Games (Ren'Py 8.3.4) ในขณะนี้ — เวอร์ชัน Steam (Unity รุ่นเก่า) พักการพัฒนาชั่วคราวระหว่างรอผู้พัฒนาย้ายมาใช้ Ren'Py เหมือน Epic; หากเปิดผ่าน Epic แล้วเมาส์ครึ่งบนกดตั้งค่าไม่ได้ ให้เปิดตรงผ่าน DDLC.exe หรือกด Shift+G เปลี่ยนเป็น OpenGL ก่อน 1 ครั้ง"
@@ -3317,23 +3317,23 @@ export const MODS: ModEntry[] = [
     "slug": "doki-doki-literature-club",
     "gameTitle": "Doki Doki Literature Club!",
     "thaiTitle": "Doki Doki Literature Club! ม็อดภาษาไทย (ชมรมวรรณกรรมตึกตัก!)",
-    "shortDescription": "Doki Doki Literature Club! (ชมรมวรรณกรรมตึกตัก!) - ม็อดภาษาไทย 100% แปลครบ 12,328 รายการ + โลโก้ไทย | รองรับ : Steam",
-    "overview": "ม็อดแปลภาษาไทยฉบับสมบูรณ์ 100% สำหรับเกม Doki Doki Literature Club! (ชมรมวรรณกรรมตึกตัก!) ภาคหลักดั้งเดิม (Steam / Ren'Py 6.99) แปลภาษาไทยครบทั้งเกมจำนวน 12,328 รายการ จากต้นฉบับภาษาญี่ปุ่นเพื่อคงคาแร็กเตอร์ น้ำเสียง และเอกลักษณ์การพูดคุยของ ซาโยริ, นัตสึกิ, ยูริ และโมนิก้า อย่างเที่ยงตรง ครอบคลุมเนื้อเรื่องหลักทุกองก์, เกมแต่งบทกวี, อีสเตอร์เอ็กไฟล์ตัวละคร, ข้อความลับ และหน้าเมนูตั้งค่าทั้งหมด แก้ปัญหาสระลอย-วรรณยุกต์ซ้อนของ Ren'Py รุ่นเก่าด้วยฟอนต์ PUA ที่จัดตำแหน่งสระ-วรรณยุกต์โดยเฉพาะ พร้อมฟอนต์ลายมือแยก 4 ตัวละคร รองรับการพิมพ์ตั้งชื่อตัวเอกเป็นภาษาไทยเต็มรูปแบบ คงการเปลี่ยนสีหน้า-ท่าทางตัวละครครบทุกฉาก และไม่แก้ไขไฟล์ scripts.rpa เดิมของตัวเกม",
+    "shortDescription": "Doki Doki Literature Club! (ชมรมวรรณกรรมตึกตัก!) - ม็อดภาษาไทย 100% ครบเนื้อเรื่อง บทกวีพิเศษ เพลงจบ และจดหมาย | รองรับ : Steam",
+    "overview": "ม็อดแปลภาษาไทยฉบับสมบูรณ์ 100% สำหรับเกม Doki Doki Literature Club! (ชมรมวรรณกรรมตึกตัก!) ภาคหลักดั้งเดิม (Steam / Ren'Py 6.99) แปลภาษาไทยครบทั้งเกมจำนวน 12,348 รายการ จากต้นฉบับภาษาญี่ปุ่นเพื่อคงคาแร็กเตอร์ น้ำเสียง และเอกลักษณ์การพูดคุยของ ซาโยริ, นัตสึกิ, ยูริ และโมนิก้า อย่างเที่ยงตรง ครอบคลุมเนื้อเรื่องหลักทุกองก์, เกมแต่งบทกวี, ภาพบทกวีพิเศษและจดหมายตอนจบครบ 18 ไฟล์, เนื้อเพลง Your Reality พร้อมเพิ่มซับไตเติลภาษาไทยให้บทพูด 41 วินาทีของโมนิก้าก่อนเพลงจบ และหน้าเมนูตั้งค่าทั้งหมด แก้ปัญหาสระลอย-วรรณยุกต์ซ้อนของ Ren'Py รุ่นเก่าด้วยฟอนต์ PUA ที่จัดตำแหน่งสระ-วรรณยุกต์โดยเฉพาะ พร้อมฟอนต์ลายมือแยก 4 ตัวละคร รองรับการพิมพ์ตั้งชื่อตัวเอกเป็นภาษาไทยเต็มรูปแบบ คงการเปลี่ยนสีหน้า-ท่าทางตัวละครครบทุกฉาก และไม่แก้ไขไฟล์ scripts.rpa เดิมของตัวเกม",
     "features": [
-      "แปลภาษาไทยครบ 100% จำนวน 12,328 รายการ — เนื้อเรื่องหลักทุกองก์, เกมแต่งบทกวี, ข้อความเตือนเข้าเกม, อีสเตอร์เอ็ก และระบบเกมทั้งหมด",
-      "แก้ปัญหาสระลอย-วรรณยุกต์ซ้อนใน Ren'Py 6.99 ด้วยชุดฟอนต์ FC Lamoon Bold (PUA ปรับจูนสระตรงตำแหน่ง) อ่านสบายตาทุกบรรทัด",
-      "รองรับฟอนต์ลายมือภาษาไทยแยกตามคาแร็กเตอร์ทั้ง 4 สาว — ซาโยริ (Itim), นัตสึกิ (Mali), ยูริ (Charm), โมนิก้า (Playpen Sans Thai) และฟอนต์สยองขวัญช่วงท้ายเกม",
+      "แปลภาษาไทยครบ 100% จำนวน 12,348 รายการ — เนื้อเรื่องหลักทุกองก์, บทกวีครบทั้ง 21 บท, เมนูเลือกให้บทกวี, อีสเตอร์เอ็ก และระบบเกมทั้งหมด",
+      "จัดทำภาพภาษาไทยครบ 18 ไฟล์ — บทกวีพิเศษทุกแผ่นรวมบทกวีซาโยริก่อนฉากแขวนคอ, จดหมายโมนิก้าและ Dan Salvato, จอฟ้า BSOD พร้อมแปลเนื้อเพลง Your Reality และเพิ่มซับไตเติลบทพูดโมนิก้า 41 วินาที (v1.2)",
+      "แก้ปัญหาสระลอย-วรรณยุกต์ซ้อนใน Ren'Py 6.99 ด้วยชุดฟอนต์ FC Lamoon Bold (PUA ปรับจูนสระตรงตำแหน่ง) และฟอนต์ลายมือแยก 4 ตัวละคร",
       "รองรับการพิมพ์ตั้งชื่อตัวเอกเป็นภาษาไทยผ่านระบบ Input Hook ของ Ren'Py พร้อมโลโก้เกมภาษาไทย 'ชมรมวรรณกรรมตึกตัก!' และตราประทับ MaTaReaL",
       "ติดตั้งแบบ Zero Overwrite ไม่ทับไฟล์ scripts.rpa เดิมของตัวเกม"
     ],
     "installSteps": [
-      "ดาวน์โหลดและแตกไฟล์ DDLC_Original_ThaiMod_v1.1.1.zip",
+      "ดาวน์โหลดและแตกไฟล์ DDLC_Original_ThaiMod_v1.2.zip",
       "เปิดโฟลเดอร์หลักของเกม Doki Doki Literature Club! ใน Steam (ตำแหน่งเดียวกับไฟล์ DDLC.exe)",
       "คัดลอกโฟลเดอร์ game/ จากไฟล์ที่แตกออกมา ไปวางรวมกับโฟลเดอร์ game/ เดิมของตัวเกม",
       "เปิดเล่นเกมผ่าน Steam หรือ DDLC.exe เป็นภาษาไทยได้ทันที"
     ],
     "installPathExample": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Doki Doki Literature Club\\",
-    "uninstallNote": "เข้าไปในโฟลเดอร์ game/ ของตัวเกม แล้วลบโฟลเดอร์ game/tl/thai/, game/fonts_th/, ไฟล์ game/zz_thai_activate.rpy (รวม .rpyc ถ้ามี) และรูปโลโก้ใน game/gui/ ออก ตัวเกมจะกลับเป็นต้นฉบับ 100%",
+    "uninstallNote": "เข้าไปในโฟลเดอร์ game/ ของตัวเกม แล้วลบโฟลเดอร์ game/tl/thai/, game/fonts_th/, game/images/poem_special/, ไฟล์ game/zz_thai_activate.rpy (รวม .rpyc ถ้ามี) และไฟล์ภาพของม็อดใน game/gui/ และ game/images/ ออก ตัวเกมจะกลับเป็นต้นฉบับ 100%",
     "credits": [
       {
         "role": "Thai Localization, PUA Font Shaping & Packaging",
@@ -3341,7 +3341,7 @@ export const MODS: ModEntry[] = [
       },
       {
         "role": "AI Translation Model",
-        "name": "Gemini 4 Hydrogen"
+        "name": "Gemini Helium / Neon"
       },
       {
         "role": "Thai Fonts",
@@ -3371,9 +3371,9 @@ export const MODS: ModEntry[] = [
     "estimatedPriceThb": 0,
     "tags": [
       "แปลภาษาไทย 100%",
-      "12,328 รายการ",
+      "12,348 รายการ",
+      "18 ภาพบทกวีพิเศษ",
       "ฟอนต์ PUA ตรงสระ",
-      "โลโก้ภาษาไทย",
       "Ren'Py 6.99",
       "Steam"
     ],
@@ -3399,13 +3399,13 @@ export const MODS: ModEntry[] = [
       ]
     },
     "specs": {
-      "version": "v1.1.1",
-      "aiModel": "Gemini 4 Hydrogen",
+      "version": "v1.2",
+      "aiModel": "Gemini Helium / Neon",
       "fontUsed": "FC Lamoon Bold (PUA) + ฟอนต์ลายมือ 4 ตัวละคร + Chakra Petch",
-      "translatedLines": "12,328 รายการ (100%)",
+      "translatedLines": "12,348 รายการ + 18 ภาพ (100%)",
       "coveragePercent": 100,
       "engine": "Ren'Py 6.99.12.4 (Python 2)",
-      "fileSize": "1.73 MB",
+      "fileSize": "7.41 MB",
       "releasedAt": "7 ธ.ค. 2026",
       "updatedAt": "20 ธ.ค. 2026",
       "supportedGamePlatform": "Steam (PC)"
@@ -3420,16 +3420,16 @@ export const MODS: ModEntry[] = [
     ],
     "files": [
       {
-        "id": "ddlc-original-v1-1-1",
-        "fileName": "DDLC_Original_ThaiMod_v1.1.1.zip",
-        "label": "Steam / PC Original (v1.1.1)",
-        "version": "v1.1.1",
-        "size": "1.73 MB",
+        "id": "ddlc-original-v1-2",
+        "fileName": "DDLC_Original_ThaiMod_v1.2.zip",
+        "label": "Steam / PC Original (v1.2)",
+        "version": "v1.2",
+        "size": "7.41 MB",
         "uploadedAt": "20 ธ.ค. 2026",
-        "sha256": "8A21D3E29DF07C52B53B0C79C68C58805F3160AB0977A90C50A547933296390F",
-        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/ddlc-original-v1.1.1/DDLC_Original_ThaiMod_v1.1.1.zip",
+        "sha256": "2DBFAE83E11BC999977792B75736BFC976079A2BC60FA362A2206D77FC825306",
+        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/ddlc-original-v1.2/DDLC_Original_ThaiMod_v1.2.zip",
         "primaryHost": "GitHub Releases",
-        "installNote": "แตกไฟล์ ZIP แล้วนำโฟลเดอร์ game/ ไปวางรวมลงในโฟลเดอร์หลักของเกมที่มีไฟล์ DDLC.exe ได้เลย (รองรับพิมพ์ตั้งชื่อตัวเอกเป็นภาษาไทย)"
+        "installNote": "แตกไฟล์ ZIP แล้วนำโฟลเดอร์ game/ ไปวางรวมลงในโฟลเดอร์หลักของเกมที่มีไฟล์ DDLC.exe ได้เลย"
       }
     ],
     "fallbackSteam": {
@@ -10190,6 +10190,191 @@ export const MODS: ModEntry[] = [
         {
           "label": "หน่วยความจำ",
           "value": "แรม 16 GB"
+        }
+      ],
+      "recommendedSpecs": [
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 10 / 11 64-bit"
+        },
+        {
+          "label": "หน่วยความจำ",
+          "value": "แรม 16 GB"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "hachishaku",
+    "modType": "thaimod",
+    "gameTitle": "Hachishaku",
+    "thaiTitle": "Hachishaku ม็อดภาษาไทย (ฮาจิชาคุซามะ)",
+    "shortDescription": "Hachishaku (ฮาจิชาคุซามะ) - ม็อดภาษาไทย 100% แปลครบ 634 ข้อความ | รองรับ : Steam",
+    "overview": "ม็อดแปลภาษาไทยสมบูรณ์ 100% สำหรับเกมสยองขวัญญี่ปุ่น Hachishaku (ฮาจิชาคุซามะ) โดย MaTaReaL แปลครบ 634 ข้อความ ครอบคลุมทั้งเมนูหลัก หน้าตั้งค่า วิธีเล่น บันทึกผู้เฒ่าและชาวบ้าน คำสั่งเสีย บทพูดทุกโหมด (Story Mode, Gravure Mode และ Chado's Nightmare) เทียบต้นฉบับอังกฤษและญี่ปุ่นพร้อมคงคำเรียก ซัง / จัง / คุง / ซามะ และปรับทำโลโก้เกมภาษาไทย 八尺様 — ฮาจิชาคุซามะ — แสดงผลด้วยฟอนต์ Noto Serif Thai คมชัดครบ 4 ชั้น ไม่ลอย ไม่ตกขอบ แพ็กครบชุด Unreal Engine 5.6 IoStore (.pak / .utoc / .ucas)",
+    "features": [
+      "แปลครบ 100% ทั้งเกม 634 ข้อความ — เมนูหลัก, ตั้งค่า, วิธีเล่น, บันทึกตำนานหมู่บ้าน, จดหมายชาวบ้าน และบทสนทนาทุกโหมด",
+      "เทียบต้นฉบับอังกฤษและญี่ปุ่น คงคำเรียก ซัง / จัง / คุง / ซามะ แยกโทนขลังหลอนในบันทึกผู้เฒ่าและสำนวนเป็นธรรมชาติในบทพูด",
+      "โลโก้หน้า Title ภาษาไทยออกแบบใหม่ — 八尺様 — ฮาจิชาคุซามะ — สไตล์พู่กันหลอนสีขาวพร้อมตรา MaTaReaL",
+      "ฟอนต์ Noto Serif Thai ปรับระยะบรรทัดและฉีด Glyph กว้าง 0 (U+200B / U+2060) สระและวรรณยุกต์คมชัดไม่ซ้อนลอย",
+      "ผ่านการตรวจคุณภาพ 7 เสาหลัก — Coverage 100%, Error 0, Warning 0 และแพ็กครบ 3 ไฟล์ UE5.6 IoStore (.pak / .utoc / .ucas) ไม่มีไฟล์ .dll"
+    ],
+    "installSteps": [
+      "ดาวน์โหลดและแตกไฟล์ Hachishaku_TH_v1.0.zip",
+      "นำโฟลเดอร์ Hachishaku/ จากไฟล์ที่แตกออกมา ไปวางรวมในโฟลเดอร์หลักของตัวเกม (ตำแหน่งเดียวกับไฟล์ Hachishaku.exe)",
+      "ตรวจสอบว่ามีไฟล์ครบทั้ง 3 ไฟล์ใน Hachishaku\\Content\\Paks\\~mods\\ ได้แก่ Hachishaku_TH_P.pak, Hachishaku_TH_P.utoc และ Hachishaku_TH_P.ucas",
+      "เปิดเกมเล่นเป็นภาษาไทยได้ทันที (แทนที่ช่องภาษาอังกฤษอัตโนมัติ)"
+    ],
+    "installPathExample": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Hachishaku\\",
+    "uninstallNote": "ลบเฉพาะไฟล์ Hachishaku_TH_P.pak, Hachishaku_TH_P.utoc และ Hachishaku_TH_P.ucas ออกจากโฟลเดอร์ Hachishaku\\Content\\Paks\\~mods\\ (ไม่ควรลบทั้งโฟลเดอร์ ~mods หากมีม็อดอื่นติดตั้งอยู่)",
+    "credits": [
+      {
+        "role": "Thai Localization, Logo & Packaging",
+        "name": "MaTaReaL"
+      },
+      {
+        "role": "AI Translation Model",
+        "name": "Gemini Hydrogen / Neon"
+      },
+      {
+        "role": "Thai Font",
+        "name": "Noto Serif Thai (SIL OFL 1.1)"
+      },
+      {
+        "role": "Original Game",
+        "name": "Trash Panda Games"
+      }
+    ],
+    "genres": [
+      "สยองขวัญ",
+      "ผจญภัย",
+      "ตลก",
+      "อินดี้"
+    ],
+    "releasedOrder": "2026-12-21",
+    "nexusDownloads": 0,
+    "estimatedPriceThb": 220,
+    "tags": [
+      "แปลภาษาไทย 100%",
+      "Hachishaku",
+      "ฮาจิชาคุซามะ",
+      "สยองขวัญญี่ปุ่น",
+      "โลโก้ภาษาไทย",
+      "Noto Serif Thai",
+      "Unreal Engine 5",
+      "Steam"
+    ],
+    "seoKeywords": [
+      "Hachishaku ม็อดไทย",
+      "Hachishaku แปลไทย",
+      "ฮาจิชาคุซามะ ม็อดภาษาไทย",
+      "ม็อดภาษาไทย Hachishaku",
+      "MaTaReaL ม็อดไทย"
+    ],
+    "nexusModUrl": "https://www.nexusmods.com/hachishaku/mods/7",
+    "featured": true,
+    "media": {
+      "header": "/mods/hachishaku/header.webp",
+      "cover": "/mods/hachishaku/cover.webp",
+      "ogImage": "/mods/hachishaku/og-share.jpg",
+      "gallery": [
+        {
+          "src": "/mods/hachishaku/cover.webp",
+          "alt": "ภาพปกม็อดภาษาไทย Hachishaku ฮาจิชาคุซามะ",
+          "caption": "ภาพปกม็อดภาษาไทย Hachishaku (ฮาจิชาคุซามะ) โดย MaTaReaL",
+          "tag": "Cover"
+        },
+        {
+          "src": "/mods/hachishaku/shot-01.webp",
+          "alt": "หน้าเมนูหลักและโลโก้ภาษาไทย Hachishaku",
+          "caption": "หน้าไตเติลและเมนูหลักภาษาไทย พร้อมโลโก้ 八尺様 — ฮาจิชาคุซามะ — บนจอ Ultrawide 21:9",
+          "tag": "Title"
+        },
+        {
+          "src": "/mods/hachishaku/shot-02.webp",
+          "alt": "หน้าตั้งค่ากราฟิกภาษาไทย Hachishaku",
+          "caption": "หน้าตั้งค่ากราฟิกและระบบภาษาไทยครบทุกหัวข้อ ฟอนต์ Noto Serif Thai คมชัด",
+          "tag": "Settings"
+        },
+        {
+          "src": "/mods/hachishaku/shot-03.webp",
+          "alt": "ซับไตเติลคัตซีนคอมิกเปิดเรื่องภาษาไทย Hachishaku",
+          "caption": "คัตซีนคอมิกเปิดเรื่องภาษาไทย อ่านง่าย สระและวรรณยุกต์วางถูกตำแหน่ง",
+          "tag": "Story"
+        },
+        {
+          "src": "/mods/hachishaku/shot-04.webp",
+          "alt": "หน้าอ่านจดหมายและบันทึกภาษาไทย Hachishaku",
+          "caption": "หน้าอ่านบันทึกและจดหมายในเกม จัดเรียงย่อหน้าอ่านสบายตา",
+          "tag": "Notes"
+        },
+        {
+          "src": "/mods/hachishaku/shot-05.webp",
+          "alt": "หน้าแผนที่และเป้าหมายภารกิจภาษาไทย Hachishaku",
+          "caption": "หน้าแผนที่ เป้าหมายภารกิจ เงินเยน และปุ่มห้องแต่งตัวฮาจิชาคุภาษาไทย",
+          "tag": "Map & HUD"
+        }
+      ]
+    },
+    "specs": {
+      "version": "v1.0",
+      "aiModel": "Gemini Hydrogen / Neon",
+      "fontUsed": "Noto Serif Thai (SIL OFL 1.1)",
+      "translatedLines": "634 ข้อความ (100%)",
+      "coveragePercent": 100,
+      "engine": "Unreal Engine 5.6 (IoStore .pak/.utoc/.ucas)",
+      "fileSize": "2.60 MB",
+      "releasedAt": "21 ธ.ค. 2026",
+      "updatedAt": "21 ธ.ค. 2026",
+      "supportedGamePlatform": "Steam / PC (Build ver 3.0+)"
+    },
+    "stores": [
+      {
+        "platform": "steam",
+        "label": "Steam (PC)",
+        "url": "https://store.steampowered.com/app/3572580/",
+        "steamAppId": 3572580
+      }
+    ],
+    "files": [
+      {
+        "id": "hachishaku-thaimod-v1-0",
+        "fileName": "Hachishaku_TH_v1.0.zip",
+        "label": "ม็อดภาษาไทย 100% — Hachishaku (v1.0)",
+        "version": "v1.0",
+        "size": "2.60 MB",
+        "uploadedAt": "21 ธ.ค. 2026",
+        "sha256": "D038B25436FC5603CFC9B6C24EEFE4F305CEE769FA42A9D708A0542DD417D7E2",
+        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/hachishaku-v1.0/Hachishaku_TH_v1.0.zip",
+        "primaryHost": "GitHub Releases",
+        "backupUrl": "https://drive.google.com/open?id=1w8vJWHeRQ-yuKLZ9cmPbEBwCH4PfRkOS",
+        "backupHost": "Google Drive",
+        "installNote": "แตกไฟล์ ZIP แล้วนำโฟลเดอร์ Hachishaku/ ไปวางรวมในโฟลเดอร์หลักของตัวเกมที่มีไฟล์ Hachishaku.exe ได้เลย"
+      }
+    ],
+    "fallbackSteam": {
+      "name": "Hachishaku",
+      "releaseDate": "1 พ.ค. 2025",
+      "developers": [
+        "Trash Panda Games"
+      ],
+      "publishers": [
+        "Trash Panda Games"
+      ],
+      "genres": [
+        "สยองขวัญ",
+        "ผจญภัย",
+        "ตลก",
+        "อินดี้"
+      ],
+      "shortDescription": "เกมสยองขวัญเอาชีวิตรอดที่ได้แรงบันดาลใจจากตำนานเมืองญี่ปุ่น ฮาจิชาคุซามะ สำรวจหมู่บ้านร้าง ค้นหาพระรูปจิโซศักดิ์สิทธิ์ทั้ง 5 องค์ และไขความลับเบื้องหลังคำสาป",
+      "minimumSpecs": [
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 10 64-bit"
+        },
+        {
+          "label": "หน่วยความจำ",
+          "value": "แรม 8 GB"
         }
       ],
       "recommendedSpecs": [

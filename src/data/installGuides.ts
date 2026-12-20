@@ -700,7 +700,7 @@ export const INSTALL_GUIDES: Record<string, ModInstallGuide> = {
     ],
   },
   "doki-doki-literature-club": {
-    zipSourceHint: "แตกไฟล์ DDLC_Original_ThaiMod_v1.1.1.zip (ข้าม README.txt และ OFL_FONT_LICENSE.txt)",
+    zipSourceHint: "แตกไฟล์ DDLC_Original_ThaiMod_v1.2.zip (ข้าม README.txt และ OFL_FONT_LICENSE.txt)",
     platforms: [
       {
         platformLabel: "Steam (PC)",
@@ -717,7 +717,7 @@ export const INSTALL_GUIDES: Record<string, ModInstallGuide> = {
     ],
   },
   "doki-doki-literature-club-plus": {
-    zipSourceHint: "แตกไฟล์ DDLC_Plus_Epic_ThaiMod_v1.1.zip (ข้าม README.txt และ OFL_FONT_LICENSE.txt)",
+    zipSourceHint: "แตกไฟล์ DDLC_Plus_Epic_ThaiMod_v1.2.zip (ข้าม README.txt และ OFL_FONT_LICENSE.txt)",
     platforms: [
       {
         platformLabel: "Epic Games (PC)",
@@ -985,5 +985,12 @@ export const INSTALL_GUIDES: Record<string, ModInstallGuide> = {
     "Enotria.exe",
     false,
     "วางรวมกับโฟลเดอร์ Enotria/ เดิมของเกม (มีครบ 3 ไฟล์ IoStore: .pak + .utoc + .ucas ใน ~mods — ไม่มี .dll)"
+  ),
+  "hachishaku": makeSingleFolderMergeGuide(
+    "Hachishaku",
+    "แตกไฟล์ Hachishaku_TH_v1.0.zip ออกมา จะได้โฟลเดอร์ Hachishaku/ (ข้าม README_TH.txt และ OFL_FONT_LICENSE.txt)",
+    "Hachishaku.exe",
+    false,
+    "วางรวมกับโฟลเดอร์ Hachishaku/ เดิมของเกม (มีครบ 3 ไฟล์ IoStore: .pak + .utoc + .ucas ใน ~mods — ไม่มี .dll)"
   ),
 };
