@@ -10252,7 +10252,7 @@ export const MODS: ModEntry[] = [
     ],
     "series": {
       "id": "hachishaku",
-      "name": "Hachishakusama",
+      "name": "Hachishaku",
       "thaiName": "ฮาจิชาคุซามะ",
       "order": 1,
       "badgeLabel": "ภาค 1",
@@ -10445,7 +10445,7 @@ export const MODS: ModEntry[] = [
     ],
     "series": {
       "id": "hachishaku",
-      "name": "Hachishakusama",
+      "name": "Hachishaku",
       "thaiName": "ฮาจิชาคุซามะ",
       "order": 2,
       "badgeLabel": "ภาค 2",
