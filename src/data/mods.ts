@@ -9,6 +9,162 @@ import type { ModEntry } from "./types";
  */
 export const MODS: ModEntry[] = [
   {
+    "slug": "potato-please",
+    "modType": "thaimod",
+    "gameTitle": "Potato Please",
+    "thaiTitle": "Potato Please ม็อดภาษาไทย (ขอมันฝรั่งหน่อย!)",
+    "shortDescription": "Potato Please (ขอมันฝรั่งหน่อย!) - ม็อดภาษาไทย 100% แปลครบ 1,588 รายการ พร้อมโลโก้ไทย | รองรับ : Steam",
+    "overview": "ม็อดแปลภาษาไทย 100% สำหรับเกม Potato Please (ขอมันฝรั่งหน่อย!) โดย MaTaReaL รองรับเวอร์ชันล่าสุด v1.1.1 (Steam Build 27472095 — รวมอัปเดต Co-op และอีเวนต์หัวหอมแล้ว) แปลครบทั้ง 1,588 รายการ (12,302 คำ) ครอบคลุม UI, ตั้งค่า, อัปเกรดกรมพลาธิการ, เควสต์, สมุดแรงงาน, กะอิสระ, Co-op, จดหมายทั้งหมด 93 ฉบับ, ซับไตเติล และฉากจบ พร้อมโลโก้ไทย \"ขอมันฝรั่งหน่อย!\" สไตล์กระดาษ/ปูนโซเวียตผุพัง ฟอนต์ไทยปรีดี (Pridi) ปรับแต่ง PUA ไม่ลอยไม่ซ้อน และแก้บั๊กปุ่มคำแนะนำคีย์บอร์ดไทยเกษมณี ติดตั้งแบบไม่แก้ไขไฟล์ต้นฉบับของเกม (Non-Destructive ผ่าน BepInEx 6 IL2CPP)",
+    "features": [
+      "แปลครบ 100% (1,588 รายการ / 12,302 คำ) — ทั้งตาราง UI และ Subtitles ครอบคลุมจดหมายทั้ง 93 ฉบับ ประกาศกระทรวง และฉากจบทั้งหมด",
+      "สำนวนแยกตามบริบทและบุคลิก: จดหมายจากลูกชาย (พาเวล) เน้นความอบอุ่นกินใจ ส่วนประกาศกรมกองคงความเสียดสีหน้าตายสไตล์ค่ายโซเวียต",
+      "โลโก้หน้าเมนูหลักภาษาไทย \"ขอมันฝรั่งหน่อย!\" ทำพื้นผิวกระดาษและปูนผุพังกลมกลืนกับสไตล์ดั้งเดิมของเกม",
+      "ฟอนต์ไทยปรีดี (Pridi) ปรับแต่ง PUA แก้สระลอย/วรรณยุกต์ซ้อนและตัดคำไทยอัตโนมัติ พร้อมระบบ Proxy สำหรับปุ่มเมนูหลัก",
+      "แก้บั๊กคำแนะนำปุ่มคีย์บอร์ดไทยเกษมณี (ไม่ต้องสลับภาษาคีย์บอร์ด Windows ปุ่ม E / W / A / S / D แสดงถูกต้องทันที)",
+      "ติดตั้งแบบ Non-Destructive ไม่แก้ไขไฟล์ต้นฉบับของเกม ถอนการติดตั้งได้สะอาด 100%"
+    ],
+    "installSteps": [
+      "ดาวน์โหลดและแตกไฟล์ PotatoPlease_TH_v1.0.zip",
+      "เปิดเข้าไปในโฟลเดอร์ Potato Please ที่อยู่ข้างใน แล้วลากไฟล์และโฟลเดอร์ทั้งหมด (winhttp.dll, doorstop_config.ini, .doorstop_version, BepInEx, dotnet) ไปวางในโฟลเดอร์หลักของตัวเกมที่มีไฟล์ PotatoPlease.exe",
+      "เปิดเกมตามปกติ (การเข้าเกมครั้งแรกจะใช้เวลาโหลดประมาณ 15–30 วินาทีเพื่อสร้างแคชอัตโนมัติ จากนั้นจะเข้าเกมได้เร็วตามปกติ)"
+    ],
+    "installPathExample": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Potato Please\\\\",
+    "uninstallNote": "ลบไฟล์ winhttp.dll, doorstop_config.ini, .doorstop_version และโฟลเดอร์ BepInEx, dotnet ออกจากโฟลเดอร์หลักของเกมเพื่อคืนค่าเดิมทันที",
+    "credits": [
+      {
+        "role": "Thai Localization, Logo & Plugin",
+        "name": "MaTaReaL"
+      },
+      {
+        "role": "AI Translation Model",
+        "name": "Gemini Helium / Neon"
+      },
+      {
+        "role": "Thai Font",
+        "name": "Pridi Medium — Cadson Demak (SIL OFL 1.1)"
+      },
+      {
+        "role": "Runtime Loader",
+        "name": "BepInEx 6 IL2CPP, HarmonyX & Unity Doorstop"
+      },
+      {
+        "role": "Original Game",
+        "name": "Golden Horn Studios"
+      }
+    ],
+    "genres": [
+      "จำลองสถานการณ์",
+      "อินดี้",
+      "Co-op"
+    ],
+    "releasedOrder": "2026-12-22",
+    "nexusDownloads": 0,
+    "estimatedPriceThb": 189,
+    "tags": [
+      "แปลภาษาไทย 100%",
+      "Potato Please",
+      "ขอมันฝรั่งหน่อย!",
+      "โลโก้ภาษาไทย",
+      "Pridi",
+      "Unity 6 IL2CPP",
+      "Steam"
+    ],
+    "seoKeywords": [
+      "Potato Please ม็อดไทย",
+      "Potato Please แปลไทย",
+      "Potato Please ม็อดภาษาไทย",
+      "ขอมันฝรั่งหน่อย ม็อดไทย",
+      "MaTaReaL ม็อดไทย"
+    ],
+    "nexusModUrl": "https://www.nexusmods.com/potatoplease/mods/10",
+    "featured": true,
+    "media": {
+      "header": "/mods/potato-please/header.webp",
+      "cover": "/mods/potato-please/cover.webp",
+      "ogImage": "/mods/potato-please/og-share.jpg",
+      "gallery": [
+        {
+          "src": "/mods/potato-please/cover.webp",
+          "alt": "ภาพปกม็อดภาษาไทย Potato Please (ขอมันฝรั่งหน่อย!)",
+          "caption": "ภาพปกม็อดภาษาไทย Potato Please (ขอมันฝรั่งหน่อย!) โดย MaTaReaL",
+          "tag": "Cover"
+        },
+        {
+          "src": "/mods/potato-please/gallery-01.webp",
+          "alt": "หน้าเมนูหลักภาษาไทย Potato Please พร้อมโลโก้ขอมันฝรั่งหน่อย!",
+          "caption": "หน้าเมนูหลักภาษาไทยพร้อมโลโก้ \"ขอมันฝรั่งหน่อย!\" และตรา MaTaReaL",
+          "tag": "Title"
+        },
+        {
+          "src": "/mods/potato-please/gallery-02.webp",
+          "alt": "ฉากปอกมันฝรั่งพร้อมซับไตเติลลำโพงประกาศภาษาไทย",
+          "caption": "ฉากปอกมันฝรั่งจริงพร้อมซับไตเติลลำโพงประกาศภาษาไทยและปุ่มคำแนะนำ E/R/F/T",
+          "tag": "Gameplay"
+        },
+        {
+          "src": "/mods/potato-please/gallery-03.webp",
+          "alt": "หน้าทะเบียนประวัติแรงงานและภารกิจภาษาไทย",
+          "caption": "หน้าทะเบียนประวัติแรงงานและภารกิจภาษาไทย ฟอนต์ปรีดีคมชัดอ่านง่าย",
+          "tag": "Journal"
+        },
+        {
+          "src": "/mods/potato-please/gallery-04.webp",
+          "alt": "เอกสารคำสั่งมอบหมายหน้าที่บุคลากรภาษาไทย",
+          "caption": "เอกสารราชการในเกมแปลไทยด้วยโทนเสียดสีหน้าตายสไตล์โซเวียต",
+          "tag": "Document"
+        },
+        {
+          "src": "/mods/potato-please/gallery-05.webp",
+          "alt": "หน้าเลือกกะเนื้อเรื่องและระดับความยากภาษาไทย",
+          "caption": "หน้าเข้ากะใหม่ เลือกกะเนื้อเรื่องและระดับความยากภาษาไทยครบทุกช่อง",
+          "tag": "New Shift"
+        },
+        {
+          "src": "/mods/potato-please/gallery-06.webp",
+          "alt": "หน้าตั้งค่าภาษาไทย Potato Please",
+          "caption": "หน้าตั้งค่าภาษาไทยครบทุกแท็บบนหน้าจอ Ultrawide 21:9",
+          "tag": "Settings"
+        }
+      ]
+    },
+    "specs": {
+      "version": "v1.0",
+      "aiModel": "Gemini Helium / Neon",
+      "fontUsed": "Pridi Medium (PUA SDFAA)",
+      "translatedLines": "1,588 รายการ / 12,302 คำ (100%)",
+      "coveragePercent": 100,
+      "engine": "Unity 6000.3.11f1 IL2CPP (BepInEx 6)",
+      "fileSize": "33.35 MB",
+      "releasedAt": "22 ธ.ค. 2026",
+      "updatedAt": "22 ธ.ค. 2026",
+      "supportedGamePlatform": "Steam (v1.1.1 / Build 27472095)"
+    },
+    "stores": [
+      {
+        "platform": "steam",
+        "label": "Steam (PC)",
+        "url": "https://store.steampowered.com/app/5266240/",
+        "steamAppId": 5266240
+      }
+    ],
+    "files": [
+      {
+        "id": "potato-please-v1-0",
+        "fileName": "PotatoPlease_TH_v1.0.zip",
+        "label": "ม็อดภาษาไทยครบชุด v1.0 — Potato Please",
+        "version": "v1.0",
+        "size": "33.35 MB",
+        "uploadedAt": "22 ธ.ค. 2026",
+        "sha256": "90e2034fea054dede2b0d273c61bbc955fc9be64c4d7454630858353c9781b00",
+        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/potato-please-v1.0/PotatoPlease_TH_v1.0.zip",
+        "primaryHost": "GitHub Releases",
+        "backupUrl": "https://drive.google.com/open?id=1fY9EBIcHHFd1VCTQcuAMmfSTbVyjE-vr",
+        "backupHost": "Google Drive",
+        "installNote": "แตกไฟล์ ZIP แล้วนำไฟล์และโฟลเดอร์ทั้งหมดข้างในโฟลเดอร์ Potato Please ไปวางทับในโฟลเดอร์หลักของตัวเกมที่มีไฟล์ PotatoPlease.exe จากนั้นเปิดเกมตามปกติ"
+      }
+    ]
+  },
+  {
     "slug": "escape-simulator-2",
     "modType": "thaimod",
     "gameTitle": "Escape Simulator 2",

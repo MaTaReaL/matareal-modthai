@@ -99,6 +99,83 @@ function makeSingleFolderMergeGuide(
 }
 
 export const INSTALL_GUIDES: Record<string, ModInstallGuide> = {
+  "potato-please": {
+    "zipSourceHint": "แตกไฟล์ ZIP แล้วเปิดโฟลเดอร์ Potato Please/",
+    "platforms": [
+      {
+        "platformLabel": "Steam (PC)",
+        "howToOpen": "คลิกขวาที่เกมใน Steam → จัดการ → เปิดหาไฟล์ภายในเครื่อง",
+        "rootFolderHint": "โฟลเดอร์หลักของเกม — ตำแหน่งเดียวกับ PotatoPlease.exe",
+        "dragSummary": "2 โฟลเดอร์ + 3 ไฟล์",
+        "dragItems": [
+          {
+            "name": "BepInEx/",
+            "type": "dir"
+          },
+          {
+            "name": "dotnet/",
+            "type": "dir"
+          },
+          {
+            "name": "winhttp.dll",
+            "type": "file"
+          },
+          {
+            "name": "doorstop_config.ini",
+            "type": "file"
+          },
+          {
+            "name": ".doorstop_version",
+            "type": "file"
+          }
+        ],
+        "tree": [
+          {
+            "name": "PotatoPlease.exe",
+            "type": "file",
+            "role": "anchor",
+            "badge": "จุดสังเกต"
+          },
+          {
+            "name": "PotatoPlease_Data/",
+            "type": "dir",
+            "role": "anchor",
+            "note": "โฟลเดอร์ต้นฉบับของเกม"
+          },
+          {
+            "name": "BepInEx/",
+            "type": "dir",
+            "role": "mod",
+            "badge": "ติดตั้งที่นี่"
+          },
+          {
+            "name": "dotnet/",
+            "type": "dir",
+            "role": "mod",
+            "badge": "ติดตั้งที่นี่"
+          },
+          {
+            "name": "winhttp.dll",
+            "type": "file",
+            "role": "mod",
+            "badge": "ติดตั้งที่นี่"
+          },
+          {
+            "name": "doorstop_config.ini",
+            "type": "file",
+            "role": "mod",
+            "badge": "ติดตั้งที่นี่"
+          },
+          {
+            "name": ".doorstop_version",
+            "type": "file",
+            "role": "mod",
+            "badge": "ติดตั้งที่นี่"
+          }
+        ]
+      }
+    ]
+  },
   "moving-out-2": {
     zipSourceHint: "แตกไฟล์ ZIP แล้วเปิดโฟลเดอร์ MovingOut2_ThaiMod/",
     platforms: [
