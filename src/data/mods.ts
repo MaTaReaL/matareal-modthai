@@ -10388,6 +10388,192 @@ export const MODS: ModEntry[] = [
         }
       ]
     }
+  },
+  {
+    "slug": "hachishakusama",
+    "modType": "thaimod",
+    "gameTitle": "Hachishakusama",
+    "thaiTitle": "Hachishakusama ม็อดภาษาไทย (ฮาจิชาคุซามะ — ฤดูร้อนที่มีเธออยู่)",
+    "shortDescription": "Hachishakusama (ฮาจิชาคุซามะ — ฤดูร้อนที่มีเธออยู่) - ม็อดภาษาไทย 100% แปลครบ 1,336 ข้อความ | รองรับ : Steam",
+    "overview": "ม็อดแปลภาษาไทยสมบูรณ์ 100% สำหรับเกมสยองขวัญญี่ปุ่น Hachishakusama | 八尺様がいた夏休み (ฮาจิชาคุซามะ — ฤดูร้อนที่มีเธออยู่) โดย MaTaReaL แปลครบ 1,336 ข้อความ ครอบคลุมเนื้อเรื่องหลักทั้งหมด บทสนทนาครบ 87 ฉาก ภารกิจเนื้อเรื่อง หนังสือและบันทึกตำนานหมู่บ้านคิบุเสะ หน้าเมนูหลัก การตั้งค่า ระบบเซฟ/โหลด และฉากจบทุกแบบ เทียบต้นฉบับอังกฤษและญี่ปุ่นพร้อมคงคำเรียก ซัง / จัง / คุง / ท่าน และปรับทำโลโก้เกมภาษาไทย 八尺様がいた夏休み — ฮาจิชาคุซามะ ฤดูร้อนที่มีเธออยู่ แสดงผลด้วยฟอนต์ IBM Plex Sans Thai Looped แบบมีหัว คมชัดครบ 4 ชั้น ไม่ลอย ไม่ตกขอบ แพ็กครบชุด Unreal Engine 5.4 IoStore (.pak / .utoc / .ucas)",
+    "features": [
+      "แปลครบ 100% เนื้อเรื่องหลักทั้งหมด 1,336 ข้อความ — บทสนทนา 87 ฉาก, ภารกิจ, บันทึกตำนานหมู่บ้านคิบุเสะ, เมนู, ตั้งค่า และฉากจบทุกแบบ",
+      "เทียบต้นฉบับอังกฤษและญี่ปุ่น คงคำเรียก ซัง / จัง / คุง / ท่าน และศัพท์เฉพาะต่อเนื่อง (ฮาจิชาคุซามะ, จิโซ, โอะฟุดะ, โอนิ)",
+      "โลโก้หน้า Title ภาษาไทยออกแบบใหม่ — 八尺様がいた夏休み ฮาจิชาคุซามะ ฤดูร้อนที่มีเธออยู่ พร้อมตรา MaTaReaL",
+      "ฟอนต์ IBM Plex Sans Thai Looped แบบมีหัว ปรับระยะบรรทัดและฉีด Glyph กว้าง 0 (U+200B / U+2060) สระและวรรณยุกต์คมชัดไม่ซ้อนลอย",
+      "รองรับ Windows ภาษาไทยอัตโนมัติ (เพิ่มภาษา th / th-TH ใน .locmeta พร้อมรองรับทั้ง en / ja) แพ็กครบ 3 ไฟล์ UE5.4 IoStore (.pak / .utoc / .ucas) ไม่มีไฟล์ .dll"
+    ],
+    "installSteps": [
+      "ดาวน์โหลดและแตกไฟล์ Hachishakusama_TH_v1.0.zip",
+      "นำโฟลเดอร์ Hassyakusama/ จากไฟล์ที่แตกออกมา ไปวางรวมในโฟลเดอร์หลักของตัวเกม (ตำแหน่งเดียวกับไฟล์ Hassyakusama.exe)",
+      "ตรวจสอบว่ามีไฟล์ครบทั้ง 3 ไฟล์ใน Hassyakusama\\Content\\Paks\\~mods\\ ได้แก่ Hassyakusama_TH_P.pak, Hassyakusama_TH_P.utoc และ Hassyakusama_TH_P.ucas",
+      "เปิดเกมเล่นภาษาไทยได้ทันที (รองรับ Windows ภาษาไทยและภาษาอังกฤษอัตโนมัติ)"
+    ],
+    "installPathExample": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Hachishakusama\\",
+    "uninstallNote": "ลบเฉพาะไฟล์ Hassyakusama_TH_P.pak, Hassyakusama_TH_P.utoc และ Hassyakusama_TH_P.ucas ออกจากโฟลเดอร์ Hassyakusama\\Content\\Paks\\~mods\\ (ไม่ควรลบทั้งโฟลเดอร์ ~mods หากมีม็อดอื่นติดตั้งอยู่)",
+    "credits": [
+      {
+        "role": "Thai Localization, Logo & Packaging",
+        "name": "MaTaReaL"
+      },
+      {
+        "role": "AI Translation Model",
+        "name": "Gemini Helium / Neon"
+      },
+      {
+        "role": "Thai Fonts",
+        "name": "IBM Plex Sans Thai Looped & Maitree (SIL OFL 1.1)"
+      },
+      {
+        "role": "Original Game",
+        "name": "Fukachi World"
+      }
+    ],
+    "genres": [
+      "สยองขวัญ",
+      "ผจญภัย",
+      "แคชชวล",
+      "อินดี้"
+    ],
+    "releasedOrder": "2026-12-21",
+    "nexusDownloads": 0,
+    "estimatedPriceThb": 237,
+    "tags": [
+      "แปลภาษาไทย 100%",
+      "Hachishakusama",
+      "ฮาจิชาคุซามะ",
+      "สยองขวัญญี่ปุ่น",
+      "โลโก้ภาษาไทย",
+      "IBM Plex Sans Thai",
+      "Unreal Engine 5",
+      "Steam"
+    ],
+    "seoKeywords": [
+      "Hachishakusama ม็อดไทย",
+      "Hachishakusama แปลไทย",
+      "ฮาจิชาคุซามะ ม็อดภาษาไทย",
+      "八尺様がいた夏休み แปลไทย",
+      "MaTaReaL ม็อดไทย"
+    ],
+    "nexusModUrl": "https://www.nexusmods.com/mods/1?game_id=11674",
+    "featured": true,
+    "media": {
+      "header": "/mods/hachishakusama/header.webp",
+      "cover": "/mods/hachishakusama/cover.webp",
+      "ogImage": "/mods/hachishakusama/og-share.jpg",
+      "gallery": [
+        {
+          "src": "/mods/hachishakusama/cover.webp",
+          "alt": "ภาพปกม็อดภาษาไทย Hachishakusama ฮาจิชาคุซามะ ฤดูร้อนที่มีเธออยู่",
+          "caption": "ภาพปกม็อดภาษาไทย Hachishakusama (ฮาจิชาคุซามะ — ฤดูร้อนที่มีเธออยู่) โดย MaTaReaL",
+          "tag": "Cover"
+        },
+        {
+          "src": "/mods/hachishakusama/shot-01.webp",
+          "alt": "หน้าไตเติลและโลโก้ภาษาไทย Hachishakusama",
+          "caption": "หน้าไตเติลภาษาไทยพร้อมโลโก้ 八尺様がいた夏休み ฮาจิชาคุซามะ ฤดูร้อนที่มีเธออยู่ และปุ่มกดปุ่มใดก็ได้",
+          "tag": "Title"
+        },
+        {
+          "src": "/mods/hachishakusama/shot-02.webp",
+          "alt": "หน้าเมนูหลักภาษาไทย Hachishakusama",
+          "caption": "หน้าเมนูหลักภาษาไทย ฟอนต์ IBM Plex Sans Thai Looped คมชัดอ่านง่ายบนจอ Ultrawide 21:9",
+          "tag": "Main Menu"
+        },
+        {
+          "src": "/mods/hachishakusama/shot-03.webp",
+          "alt": "หน้าตั้งค่าภาษาไทย Hachishakusama",
+          "caption": "หน้าตั้งค่าวิดีโอ กราฟิก เกมเพลย์ การควบคุม และเสียงภาษาไทยครบทุกหัวข้อ",
+          "tag": "Settings"
+        },
+        {
+          "src": "/mods/hachishakusama/shot-04.webp",
+          "alt": "เมนูหยุดเกมและเป้าหมายภารกิจภาษาไทย Hachishakusama",
+          "caption": "หน้าเมนูหยุดเกมและป้ายเป้าหมายภารกิจมุมขวาบนภาษาไทยในฉากเล่นจริง",
+          "tag": "Gameplay"
+        }
+      ]
+    },
+    "specs": {
+      "version": "v1.0",
+      "aiModel": "Gemini Helium / Neon",
+      "fontUsed": "IBM Plex Sans Thai Looped (SIL OFL 1.1)",
+      "translatedLines": "1,336 ข้อความ (100%)",
+      "coveragePercent": 100,
+      "engine": "Unreal Engine 5.4 (IoStore .pak/.utoc/.ucas)",
+      "fileSize": "1.75 MB",
+      "releasedAt": "21 ธ.ค. 2026",
+      "updatedAt": "21 ธ.ค. 2026",
+      "supportedGamePlatform": "Steam / PC (v1.02+)"
+    },
+    "stores": [
+      {
+        "platform": "steam",
+        "label": "Steam (PC)",
+        "url": "https://store.steampowered.com/app/4689420/",
+        "steamAppId": 4689420
+      }
+    ],
+    "files": [
+      {
+        "id": "hachishakusama-thaimod-v1-0",
+        "fileName": "Hachishakusama_TH_v1.0.zip",
+        "label": "ม็อดภาษาไทย 100% — Hachishakusama (v1.0)",
+        "version": "v1.0",
+        "size": "1.75 MB",
+        "uploadedAt": "21 ธ.ค. 2026",
+        "sha256": "6DDBAE486BE7FEC6291A35E03012D5B3994DE12EDBC40F8E3C74FAC5C2A5FB74",
+        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/hachishakusama-v1.0/Hachishakusama_TH_v1.0.zip",
+        "primaryHost": "GitHub Releases",
+        "backupUrl": "https://drive.google.com/open?id=1I69c1h4cusALkj3f5IHzw4QzsI75Wncm",
+        "backupHost": "Google Drive",
+        "installNote": "แตกไฟล์ ZIP แล้วนำโฟลเดอร์ Hassyakusama/ ไปวางรวมในโฟลเดอร์หลักของตัวเกมที่มีไฟล์ Hassyakusama.exe ได้เลย"
+      }
+    ],
+    "fallbackSteam": {
+      "name": "Hachishakusama | 八尺様がいた夏休み",
+      "releaseDate": "29 ก.ค. 2026",
+      "developers": [
+        "Fukachi World"
+      ],
+      "publishers": [
+        "Fukachi World"
+      ],
+      "genres": [
+        "ผจญภัย",
+        "แคชชวล",
+        "อินดี้"
+      ],
+      "shortDescription": "ชะตากรรมของฤดูร้อนหนึ่งครั้งกับเด็กชายที่ตกเป็นที่หมายปองของฮาจิชาคุซามะ เกมสยองขวัญญี่ปุ่นที่ทั้งหลอนระทึกและอบอุ่นหัวใจไปพร้อมกัน",
+      "minimumSpecs": [
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 10 64-bit"
+        },
+        {
+          "label": "หน่วยความจำ",
+          "value": "แรม 4 GB"
+        },
+        {
+          "label": "การ์ดจอ",
+          "value": "NVIDIA GeForce GTX 1060"
+        }
+      ],
+      "recommendedSpecs": [
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 11 64-bit"
+        },
+        {
+          "label": "หน่วยความจำ",
+          "value": "แรม 16 GB"
+        },
+        {
+          "label": "การ์ดจอ",
+          "value": "NVIDIA GeForce RTX 2070"
+        }
+      ]
+    }
   }
 ];
 

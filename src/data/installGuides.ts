@@ -993,4 +993,11 @@ export const INSTALL_GUIDES: Record<string, ModInstallGuide> = {
     false,
     "วางรวมกับโฟลเดอร์ Hachishaku/ เดิมของเกม (มีครบ 3 ไฟล์ IoStore: .pak + .utoc + .ucas ใน ~mods — ไม่มี .dll)"
   ),
+  "hachishakusama": makeSingleFolderMergeGuide(
+    "Hassyakusama",
+    "แตกไฟล์ Hachishakusama_TH_v1.0.zip ออกมา จะได้โฟลเดอร์ Hassyakusama/ (ข้าม README_TH.txt และ OFL_FONT_LICENSE.txt)",
+    "Hassyakusama.exe",
+    false,
+    "วางรวมกับโฟลเดอร์ Hassyakusama/ เดิมของเกม (มีครบ 3 ไฟล์ IoStore: .pak + .utoc + .ucas ใน ~mods — ไม่มี .dll)"
+  ),
 };
