@@ -10250,6 +10250,14 @@ export const MODS: ModEntry[] = [
       "ตลก",
       "อินดี้"
     ],
+    "series": {
+      "id": "hachishaku",
+      "name": "Hachishakusama",
+      "thaiName": "ฮาจิชาคุซามะ",
+      "order": 1,
+      "badgeLabel": "ภาค 1",
+      "description": "รวมม็อดภาษาไทยเกมสยองขวัญตำนานเมืองญี่ปุ่น ฮาจิชาคุซามะ (八尺様) ครบทั้ง 2 ภาค"
+    },
     "releasedOrder": "2026-12-21",
     "nexusDownloads": 0,
     "estimatedPriceThb": 220,
@@ -10435,6 +10443,14 @@ export const MODS: ModEntry[] = [
       "แคชชวล",
       "อินดี้"
     ],
+    "series": {
+      "id": "hachishaku",
+      "name": "Hachishakusama",
+      "thaiName": "ฮาจิชาคุซามะ",
+      "order": 2,
+      "badgeLabel": "ภาค 2",
+      "description": "รวมม็อดภาษาไทยเกมสยองขวัญตำนานเมืองญี่ปุ่น ฮาจิชาคุซามะ (八尺様) ครบทั้ง 2 ภาค"
+    },
     "releasedOrder": "2026-12-21",
     "nexusDownloads": 0,
     "estimatedPriceThb": 237,
