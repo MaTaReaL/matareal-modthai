@@ -1084,4 +1084,9 @@ export const INSTALL_GUIDES: Record<string, ModInstallGuide> = {
     false,
     "วางรวมกับโฟลเดอร์ Subliminal/ เดิมของเกม (มีครบ 3 ไฟล์ IoStore: .pak + .utoc + .ucas ใน ~mods — ไม่มี .dll)"
   ),
+  "cato-buttered-cat": makeFtfGuide(
+    "CATO_ThaiMod",
+    "CATO.exe",
+    "CATO_Data"
+  ),
 };

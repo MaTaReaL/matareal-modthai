@@ -9,6 +9,168 @@ import type { ModEntry } from "./types";
  */
 export const MODS: ModEntry[] = [
   {
+    "slug": "cato-buttered-cat",
+    "modType": "thaimod",
+    "gameTitle": "CATO: Buttered Cat",
+    "thaiTitle": "CATO: Buttered Cat ม็อดภาษาไทย (แคทโตะ: แมวขนมปังเนย)",
+    "shortDescription": "CATO: Buttered Cat (แคทโตะ: แมวขนมปังเนย) - ม็อดภาษาไทย 100% แปลครบ 565 ข้อความ พร้อมโลโก้ไทย | รองรับ : Steam",
+    "overview": "ม็อดแปลภาษาไทย 100% สำหรับเกม CATO: Buttered Cat (แคทโตะ: แมวขนมปังเนย) โดย MaTaReaL รองรับเวอร์ชันล่าสุด v1.3.913 (Steam) แปลครบทุกข้อความ 565/565 ข้อความ (4,136 คำ) ครอบคลุมเมนูหลัก หน้าตั้งค่า ปุ่มควบคุม วิธีเล่น บทสนทนาในเกม คำอธิบายสกิน ความสำเร็จ และระบบรหัสย้ายเซฟ อ้างอิงทั้งต้นฉบับภาษาอังกฤษและภาษาจีนเพื่อให้มุกตลกและน้ำเสียงตัวละครเป็นธรรมชาติ มาพร้อมโลโก้หน้าหลักภาษาไทย \"แคทโตะ\" สไตล์พิกเซล 3 มิติสีเหลือง-ส้มตรงตามต้นฉบับ ใช้ฟอนต์พิกเซลไทย ZF #2ndPixelus ปรับแต่ง PUA ครบ 27 ตัว หมดปัญหาสระลอยหรือวรรณยุกต์ซ้อน และทำงานแบบ Runtime Hook (Unity Doorstop + Harmony) ไม่แก้ไขไฟล์ต้นฉบับของเกมแม้แต่ไฟล์เดียว",
+    "features": [
+      "แปลภาษาไทยครบ 100% (565/565 ข้อความ / 4,136 คำ) — ทั้งเมนูหลัก ตั้งค่า ปุ่มควบคุม วิธีเล่น บทสนทนา คำอธิบายสกิน ความสำเร็จ และรหัสย้ายเซฟ",
+      "อ้างอิงทั้งต้นฉบับภาษาอังกฤษและภาษาจีน เพื่อคงมุกตลกและอารมณ์ตัวละครอย่างเป็นธรรมชาติ",
+      "เปลี่ยนโลโก้หน้าหลักเป็นภาษาไทย \"แคทโตะ\" สไตล์พิกเซล 3 มิติสีเหลือง-ส้ม พร้อมหูแมวตรงตามต้นฉบับ",
+      "ใช้ฟอนต์พิกเซลไทย ZF #2ndPixelus ปรับแต่ง PUA ครบ 27 ตัว + 0-width ZWSP อ่านคมชัดเข้ากับงานภาพ Pixel Art",
+      "รองรับตัวเกม CATO: Buttered Cat เวอร์ชัน v1.3.913 (Steam)",
+      "ติดตั้งแบบ Non-Destructive (Unity Doorstop + Harmony) ไม่แก้ไขไฟล์ต้นฉบับของเกม ถอนการติดตั้งได้สะอาด 100%"
+    ],
+    "installSteps": [
+      "ดาวน์โหลดและแตกไฟล์ CATO_ThaiMod_v1.0.zip",
+      "เปิดโฟลเดอร์ CATO_ThaiMod ข้างใน แล้วนำไฟล์และโฟลเดอร์ทั้งหมด (winhttp.dll, doorstop_config.ini และโฟลเดอร์ ThaiMod) ไปวางในโฟลเดอร์หลักของตัวเกมที่มีไฟล์ CATO.exe",
+      "เปิดเกมเข้าเล่นได้ทันที (ใช้ช่องภาษา English ซึ่งถูกเปลี่ยนเป็น ภาษาไทย (Thai) เรียบร้อยแล้ว)"
+    ],
+    "installPathExample": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\CATO\\",
+    "uninstallNote": "ลบเฉพาะไฟล์ winhttp.dll, doorstop_config.ini และโฟลเดอร์ ThaiMod ออกจากโฟลเดอร์หลักของตัวเกมเพื่อคืนค่าเดิมทันที",
+    "credits": [
+      {
+        "role": "Thai Localization, Logo & Plugin",
+        "name": "MaTaReaL"
+      },
+      {
+        "role": "AI Translation Model",
+        "name": "Gemini Helium / Neon"
+      },
+      {
+        "role": "Thai Pixel Font",
+        "name": "ZF #2ndPixelus (f0nt.com)"
+      },
+      {
+        "role": "Logo Base Font",
+        "name": "Mitr — Cadson Demak (SIL OFL 1.1)"
+      },
+      {
+        "role": "Original Game",
+        "name": "Team Woll"
+      }
+    ],
+    "genres": [
+      "ไขปริศนา",
+      "แพลตฟอร์มเมอร์",
+      "อินดี้"
+    ],
+    "releasedOrder": "2026-12-22",
+    "nexusDownloads": 0,
+    "estimatedPriceThb": 239,
+    "tags": [
+      "แปลภาษาไทย 100%",
+      "CATO: Buttered Cat",
+      "แคทโตะ: แมวขนมปังเนย",
+      "โลโก้ภาษาไทย",
+      "ZF #2ndPixelus",
+      "Unity",
+      "Steam"
+    ],
+    "seoKeywords": [
+      "CATO ม็อดไทย",
+      "CATO Buttered Cat ม็อดไทย",
+      "CATO แปลไทย",
+      "แคทโตะ แมวขนมปังเนย ม็อดไทย",
+      "MaTaReaL ม็อดไทย"
+    ],
+    "nexusModUrl": "https://www.nexusmods.com/mods/1?game_id=11684",
+    "featured": true,
+    "media": {
+      "header": "/mods/cato-buttered-cat/header.webp",
+      "cover": "/mods/cato-buttered-cat/cover.webp",
+      "ogImage": "/mods/cato-buttered-cat/og-share.jpg",
+      "gallery": [
+        {
+          "src": "/mods/cato-buttered-cat/cover.webp",
+          "alt": "ภาพปกม็อดภาษาไทย CATO: Buttered Cat (แคทโตะ: แมวขนมปังเนย)",
+          "caption": "ภาพปกม็อดภาษาไทย CATO: Buttered Cat (แคทโตะ: แมวขนมปังเนย) โดย MaTaReaL",
+          "tag": "Cover"
+        },
+        {
+          "src": "/mods/cato-buttered-cat/ss-01.webp",
+          "alt": "หน้าเมนูหลักภาษาไทย CATO พร้อมโลโก้แคทโตะ",
+          "caption": "หน้าเมนูหลักพร้อมโลโก้พิกเซล \"แคทโตะ\" และปุ่มภาษาไทยครบทุกเมนู",
+          "tag": "Main Menu"
+        },
+        {
+          "src": "/mods/cato-buttered-cat/ss-02.webp",
+          "alt": "หน้าตั้งค่าภาษาไทย CATO",
+          "caption": "หน้าตั้งค่าภาษาไทย ฟอนต์พิกเซล ZF #2ndPixelus อ่านง่ายคมชัด",
+          "tag": "Settings"
+        },
+        {
+          "src": "/mods/cato-buttered-cat/ss-03.webp",
+          "alt": "หน้าตั้งค่าปุ่มกดภาษาไทย CATO",
+          "caption": "หน้าตั้งค่าปุ่มควบคุมคีย์บอร์ดและจอยเกมแปลไทยครบทุกปุ่ม",
+          "tag": "Controls"
+        },
+        {
+          "src": "/mods/cato-buttered-cat/ss-04.webp",
+          "alt": "หน้าสอนเล่นแมวเดินภาษาไทย CATO",
+          "caption": "ข้อความสอนการบังคับในเกม (แมวเดิน) พร้อมไอคอนปุ่มกดต้นฉบับ",
+          "tag": "Tutorial"
+        },
+        {
+          "src": "/mods/cato-buttered-cat/ss-05.webp",
+          "alt": "หน้าสอนเล่นขนมปังโดดภาษาไทย CATO",
+          "caption": "ข้อความสอนการกระโดดขนมปังเนย อ่านชัดเจนเข้ากับบรรยากาศเกม",
+          "tag": "Gameplay"
+        },
+        {
+          "src": "/mods/cato-buttered-cat/ss-06.webp",
+          "alt": "บทสนทนาภาษาไทยเปิดเกม CATO",
+          "caption": "บทสนทนาภาษาไทยสำนวนธรรมชาติ น่ารัก กวน ขี้เล่น ไร้สระลอย",
+          "tag": "Dialogue"
+        },
+        {
+          "src": "/mods/cato-buttered-cat/ss-07.webp",
+          "alt": "บทสนทนาภาษาไทยฉากรูปปั้น CATO",
+          "caption": "ตัวอย่างบทพูดระหว่างการผจญภัย คมชัดทุกสระและวรรณยุกต์",
+          "tag": "Dialogue"
+        }
+      ]
+    },
+    "specs": {
+      "version": "v1.0",
+      "aiModel": "Gemini Helium / Neon",
+      "fontUsed": "ZF #2ndPixelus (f0nt.com)",
+      "translatedLines": "565 ข้อความ / 4,136 คำ (100%)",
+      "coveragePercent": 100,
+      "engine": "Unity Mono (Doorstop + Harmony)",
+      "fileSize": "823 KB",
+      "releasedAt": "22 ธ.ค. 2026",
+      "updatedAt": "22 ธ.ค. 2026",
+      "supportedGamePlatform": "Steam (v1.3.913)"
+    },
+    "stores": [
+      {
+        "platform": "steam",
+        "label": "Steam (PC)",
+        "url": "https://store.steampowered.com/app/1999520/",
+        "steamAppId": 1999520
+      }
+    ],
+    "files": [
+      {
+        "id": "cato-buttered-cat-v1-0",
+        "fileName": "CATO_ThaiMod_v1.0.zip",
+        "label": "ม็อดภาษาไทย 100% — CATO: Buttered Cat (v1.0)",
+        "version": "v1.0",
+        "size": "823 KB",
+        "uploadedAt": "22 ธ.ค. 2026",
+        "sha256": "d85ac43e2cda082e630747fce49fdb3169631fa790c68e4da3561a70c7e624fb",
+        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/cato-buttered-cat-v1.0/CATO_ThaiMod_v1.0.zip",
+        "primaryHost": "GitHub Releases",
+        "backupUrl": "https://drive.google.com/open?id=1n8iINSG0v2R0lvWste83fyNloiPdGEbU",
+        "backupHost": "Google Drive",
+        "installNote": "แตกไฟล์ ZIP แล้วนำไฟล์ทั้งหมดในโฟลเดอร์ CATO_ThaiMod ไปวางในโฟลเดอร์หลักของตัวเกมที่มีไฟล์ CATO.exe"
+      }
+    ]
+  },
+  {
     "slug": "subliminal",
     "modType": "thaimod",
     "gameTitle": "Subliminal",
