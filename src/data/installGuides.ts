@@ -99,6 +99,57 @@ function makeSingleFolderMergeGuide(
 }
 
 export const INSTALL_GUIDES: Record<string, ModInstallGuide> = {
+  "loan-shark": {
+    "zipSourceHint": "แตกไฟล์ ZIP แล้วเปิดโฟลเดอร์ Loan Shark/",
+    "platforms": [
+      {
+        "platformLabel": "Steam (PC)",
+        "howToOpen": "คลิกขวาที่เกมใน Steam → จัดการ (Manage) → เปิดหาไฟล์ภายในเครื่อง (Browse local files)",
+        "rootFolderHint": "โฟลเดอร์หลักของเกม — ตำแหน่งเดียวกับ Loan Shark.exe",
+        "dragSummary": "3 ไฟล์",
+        "dragItems": [
+          {
+            "name": "LoanShark_TH.pck",
+            "type": "file"
+          },
+          {
+            "name": "thai_loader.gd",
+            "type": "file"
+          },
+          {
+            "name": "override.cfg",
+            "type": "file"
+          }
+        ],
+        "tree": [
+          {
+            "name": "Loan Shark.exe",
+            "type": "file",
+            "role": "anchor",
+            "badge": "จุดสังเกต"
+          },
+          {
+            "name": "LoanShark_TH.pck",
+            "type": "file",
+            "role": "mod",
+            "badge": "ติดตั้งที่นี่"
+          },
+          {
+            "name": "thai_loader.gd",
+            "type": "file",
+            "role": "mod",
+            "badge": "ติดตั้งที่นี่"
+          },
+          {
+            "name": "override.cfg",
+            "type": "file",
+            "role": "mod",
+            "badge": "ติดตั้งที่นี่"
+          }
+        ]
+      }
+    ]
+  },
   "potato-please": {
     "zipSourceHint": "แตกไฟล์ ZIP แล้วเปิดโฟลเดอร์ Potato Please/",
     "platforms": [

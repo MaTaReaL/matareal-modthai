@@ -9,6 +9,158 @@ import type { ModEntry } from "./types";
  */
 export const MODS: ModEntry[] = [
   {
+    "slug": "loan-shark",
+    "modType": "thaimod",
+    "gameTitle": "Loan Shark",
+    "thaiTitle": "Loan Shark ม็อดภาษาไทย (โลน ชาร์ก)",
+    "shortDescription": "Loan Shark (โลน ชาร์ก) - ม็อดภาษาไทย 100% แปลครบ 2,398 ข้อความ | รองรับ : Steam",
+    "overview": "ม็อดแปลภาษาไทย 100% สำหรับเกม Loan Shark (โลน ชาร์ก) โดย MaTaReaL แปลครบทั้ง 37 ไฟล์บทสนทนาและเมนู (2,398 ข้อความ / 2,090 ข้อความไม่ซ้ำ) ครอบคลุมทุกฉากจบ รวมถึงอัปเดต Hooked Edition (ฉากจบ Cruciani ทั้ง 3 แบบ, กัปตัน และมาร์กิพลายเออร์) และแปลข้อความ UI ที่ฝังตายตัวในเกมครบถ้วน (Pause / Resume, ตั้งค่า, หน้าโหลดฉาก, สมุดบันทึกปลา และเครดิต) สำนวนไทยสไตล์ซับหนังมาเฟีย-สยองขวัญ เป็นธรรมชาติ มาพร้อมโลโก้เกมภาษาไทยทับศัพท์ \"โลน ชาร์ก\" ฟอนต์ Maitree Bold ที่ปรับจูนระยะวรรณยุกต์ชั้น 2 (90 UPM) ไม่ซ้อนทับกัน ฝังจุดตัดคำไทย (ZWSP/WJ) ป้องกันคำขาดกลางบรรทัด และแก้บั๊กกล่องข้อความ Dialogic ค้างทับหน้าเมนูหลัก ทำงานแบบ Overlay ไม่แก้ไขไฟล์ Loan Shark.exe ต้นฉบับ ถอนการติดตั้งได้สะอาด 100%",
+    "features": [
+      "แปลภาษาไทยครบ 100% ทั้ง 37 ไฟล์บทสนทนาและเมนู (2,398 ข้อความ / 2,090 ข้อความไม่ซ้ำ) — สำนวนซับหนังมาเฟีย-สยองขวัญเป็นธรรมชาติ",
+      "ครอบคลุมครบทุกฉากจบ รวมถึงอัปเดต Hooked Edition (Cruciani 3 ฉากจบ, กัปตัน และมาร์กิพลายเออร์)",
+      "แปลข้อความ UI ที่ฝังตายตัวในเกมครบ (Pause, Resume, Restart, Options, Loading Screen, Fish Catch และ Credits)",
+      "เปลี่ยนโลโก้หน้าหลักเป็นภาษาไทยทับศัพท์ \"โลน ชาร์ก\" สไตล์ลายเส้นหยาบคู่หัวฉลามต้นฉบับ",
+      "ฟอนต์ไทย Maitree Bold ปรับจูนระยะวรรณยุกต์ชั้น 2 (90 UPM) + ฝัง ZWSP/WJ ตัดคำไทยไม่ฉีกกลางคำ",
+      "แก้บั๊กกล่องข้อความ Dialogic ค้างทับหน้าเมนูหลักเมื่อกดออกระหว่างฉากเปิดเรื่อง",
+      "ติดตั้งแบบ Non-Destructive Overlay ไม่แก้ไขไฟล์ Loan Shark.exe ต้นฉบับ ปลอดภัยข้ามแพตช์ย่อย"
+    ],
+    "installSteps": [
+      "ดาวน์โหลดและแตกไฟล์ LoanShark_TH_v1.0.zip",
+      "เปิดโฟลเดอร์ Loan Shark ข้างใน แล้วนำไฟล์ทั้ง 3 ไฟล์ (LoanShark_TH.pck, thai_loader.gd และ override.cfg) ไปวางในโฟลเดอร์หลักของตัวเกมที่มีไฟล์ Loan Shark.exe",
+      "เปิดเกมเข้าเล่นได้ทันที ม็อดจะโหลดภาษาไทยแทนที่ช่องภาษาอังกฤษให้อัตโนมัติ"
+    ],
+    "installPathExample": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Loan Shark\\",
+    "uninstallNote": "ลบเฉพาะไฟล์ LoanShark_TH.pck, thai_loader.gd และ override.cfg ออกจากโฟลเดอร์หลักของตัวเกมเพื่อคืนค่าเดิมทันที",
+    "credits": [
+      {
+        "role": "Thai Localization, Logo & Loader",
+        "name": "MaTaReaL"
+      },
+      {
+        "role": "AI Translation Model",
+        "name": "Gemini Helium / Neon"
+      },
+      {
+        "role": "Thai Font",
+        "name": "Maitree — Cadson Demak (SIL OFL 1.1)"
+      },
+      {
+        "role": "Original Game",
+        "name": "Studio Ortica"
+      }
+    ],
+    "genres": [
+      "สยองขวัญ",
+      "ผจญภัย",
+      "อินดี้"
+    ],
+    "releasedOrder": "2026-12-22",
+    "nexusDownloads": 0,
+    "estimatedPriceThb": 95,
+    "tags": [
+      "แปลภาษาไทย 100%",
+      "Loan Shark",
+      "โลน ชาร์ก",
+      "โลโก้ภาษาไทย",
+      "Maitree",
+      "Godot 4",
+      "Steam"
+    ],
+    "seoKeywords": [
+      "Loan Shark ม็อดไทย",
+      "Loan Shark แปลไทย",
+      "โลน ชาร์ก ม็อดไทย",
+      "MaTaReaL ม็อดไทย"
+    ],
+    "nexusModUrl": "https://www.nexusmods.com/mods/3?game_id=11545",
+    "featured": true,
+    "media": {
+      "header": "/mods/loan-shark/header.webp",
+      "cover": "/mods/loan-shark/cover.webp",
+      "ogImage": "/mods/loan-shark/og-share.jpg",
+      "gallery": [
+        {
+          "src": "/mods/loan-shark/cover.webp",
+          "alt": "ภาพปกม็อดภาษาไทย Loan Shark (โลน ชาร์ก)",
+          "caption": "ภาพปกม็อดภาษาไทย Loan Shark (โลน ชาร์ก) โดย MaTaReaL",
+          "tag": "Cover"
+        },
+        {
+          "src": "/mods/loan-shark/ss-01.webp",
+          "alt": "หน้าเมนูหลักภาษาไทย Loan Shark พร้อมโลโก้โลน ชาร์ก",
+          "caption": "หน้าเมนูหลักพร้อมโลโก้ \"โลน ชาร์ก\" ปุ่มภาษาไทย และตรา MaTaReaL",
+          "tag": "Main Menu"
+        },
+        {
+          "src": "/mods/loan-shark/ss-02.webp",
+          "alt": "หน้าตั้งค่าภาษาไทย Loan Shark",
+          "caption": "หน้าตั้งค่าภาษาไทยครบทุกหัวข้อ ฟอนต์ Maitree Bold อ่านคมชัด",
+          "tag": "Settings"
+        },
+        {
+          "src": "/mods/loan-shark/ss-03.webp",
+          "alt": "ฉากเปิดเรื่องภาษาไทย Loan Shark",
+          "caption": "ฉากเปิดเรื่องสีแดง-ขาว ตัดบรรทัดไทยสมดุล สระและวรรณยุกต์ไม่ซ้อนทับ",
+          "tag": "Intro"
+        },
+        {
+          "src": "/mods/loan-shark/ss-04.webp",
+          "alt": "หน้าจอบนเรือและหนี้สินภาษาไทย Loan Shark",
+          "caption": "หน้าจอในเรือแสดงหนี้สินและสถานะเครื่องยนต์ปกติภาษาไทยครบถ้วน",
+          "tag": "HUD"
+        },
+        {
+          "src": "/mods/loan-shark/ss-05.webp",
+          "alt": "บันทึกการตกปลาภาษาไทย Loan Shark",
+          "caption": "ข้อความบรรยายและบันทึกการตกปลาภาษาไทย อ่านง่ายเข้ากับบรรยากาศเกม",
+          "tag": "Gameplay"
+        },
+        {
+          "src": "/mods/loan-shark/ss-06.webp",
+          "alt": "บทสนทนาและตัวเลือกภาษาไทยกับปลาพูดได้ใน Loan Shark",
+          "caption": "บทสนทนาและตัวเลือกภาษาไทยสำนวนซับหนังมาเฟีย-สยองขวัญ",
+          "tag": "Dialogue"
+        }
+      ]
+    },
+    "specs": {
+      "version": "v1.0",
+      "aiModel": "Gemini Helium / Neon",
+      "fontUsed": "Maitree Bold (SIL OFL 1.1)",
+      "translatedLines": "2,398 ข้อความ / 14,196 คำ (100%)",
+      "coveragePercent": 100,
+      "engine": "Godot 4.4.1 (PCK Overlay)",
+      "fileSize": "286 KB",
+      "releasedAt": "22 ธ.ค. 2026",
+      "updatedAt": "22 ธ.ค. 2026",
+      "supportedGamePlatform": "Steam (Build 20370506)"
+    },
+    "stores": [
+      {
+        "platform": "steam",
+        "label": "Steam (PC)",
+        "url": "https://store.steampowered.com/app/3751730/",
+        "steamAppId": 3751730
+      }
+    ],
+    "files": [
+      {
+        "id": "loan-shark-v1-0",
+        "fileName": "LoanShark_TH_v1.0.zip",
+        "label": "ม็อดภาษาไทย 100% — Loan Shark (v1.0)",
+        "version": "v1.0",
+        "size": "286 KB",
+        "uploadedAt": "22 ธ.ค. 2026",
+        "sha256": "05272408d08add85117d038aad67fec8edc0ad61a7dd9ce505d797dfb359e7f1",
+        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/loan-shark-v1.0/LoanShark_TH_v1.0.zip",
+        "primaryHost": "GitHub Releases",
+        "backupUrl": "https://drive.google.com/open?id=1PBvYrFhUikhpiKdo8XuWK7cLt6pTsMUw",
+        "backupHost": "Google Drive",
+        "installNote": "แตกไฟล์ ZIP แล้วนำไฟล์ 3 ไฟล์ในโฟลเดอร์ Loan Shark ไปวางในโฟลเดอร์หลักของตัวเกมที่มีไฟล์ Loan Shark.exe"
+      }
+    ]
+  },
+  {
     "slug": "cato-buttered-cat",
     "modType": "thaimod",
     "gameTitle": "CATO: Buttered Cat",
