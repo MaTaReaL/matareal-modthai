@@ -9,6 +9,140 @@ import type { ModEntry } from "./types";
  */
 export const MODS: ModEntry[] = [
   {
+    "slug": "subliminal",
+    "modType": "thaimod",
+    "gameTitle": "Subliminal",
+    "thaiTitle": "Subliminal ม็อดภาษาไทย (ใต้จิตสำนึก)",
+    "shortDescription": "Subliminal (ใต้จิตสำนึก) - ม็อดภาษาไทย 100% แปลครบ 835 ข้อความ พร้อมโลโก้ไทย | รองรับ : Steam",
+    "overview": "ม็อดแปลภาษาไทย 100% สำหรับเกม Subliminal: Episode 1 (ใต้จิตสำนึก) โดย MaTaReaL รองรับเวอร์ชันล่าสุด v1.0.9.3 (Steam Build 27485210) แปลครบทุกข้อความ 835/835 ข้อความ (7,301 คำ) ครอบคลุมหน้า Title, เมนูหลัก, การตั้งค่า, คำอธิบายกราฟิก, Achievement, ของสะสม และคำบรรยาย/ซับไตเติลทั้งเกม พร้อมเปลี่ยนโลโก้หน้า Title และหน้า Pause เป็นภาษาไทย \"ใต้จิตสำนึก\" ที่ยังคงเอฟเฟกต์ CRT และ Glitch ครบถ้วน ใช้ฟอนต์ IBM Plex Sans Thai ผสานอักษรละตินต้นฉบับ (SixCaps / Oswald / Spot / Akshar) อ่านง่าย สระไม่ลอย ข้อความอังกฤษไม่ซ้อน และติดตั้งแบบไม่แก้ไขไฟล์ต้นฉบับของเกม (Non-Destructive ผ่าน ~mods)",
+    "features": [
+      "แปลข้อความในเกมครบ 100% (835/835 ข้อความ / 7,301 คำ) — ครอบคลุมหน้า Title, เมนูหลัก, การตั้งค่า, คำอธิบายกราฟิก, Achievement, ของสะสม และคำบรรยาย/ซับไตเติลทั้งเกม",
+      "ปรับสำนวนภาษาไทยให้เข้ากับบรรยากาศสยองขวัญจิตวิทยาและลิมินัลสเปซ ถ่ายทอดโทนเสียงบรรยายมโนธรรมได้อย่างเป็นธรรมชาติ",
+      "เปลี่ยนโลโก้หน้า Title และหน้า Pause เป็นภาษาไทย \"ใต้จิตสำนึก\" พร้อมคงเอฟเฟกต์ CRT และ Glitch ทีละตัวอักษรครบถ้วน",
+      "ใช้ฟอนต์ IBM Plex Sans Thai ผสานกับอักษรละตินต้นฉบับ (SixCaps / Oswald / Spot / Akshar) อ่านง่าย สระและวรรณยุกต์ไม่ลอย ข้อความอังกฤษไม่ซ้อน",
+      "รองรับตัวเกม Subliminal: Episode 1 เวอร์ชัน v1.0.9.3 (Steam Build 27485210) และไม่แก้ไขไฟล์ต้นฉบับของเกม",
+      "ติดตั้งและถอนการติดตั้งได้สะอาด 100% ผ่านโฟลเดอร์ ~mods (UE5 IoStore ครบชุด 3 ไฟล์)"
+    ],
+    "installSteps": [
+      "ดาวน์โหลดและแตกไฟล์ Subliminal_EP1_ThaiMod_v1.0.zip",
+      "นำโฟลเดอร์ Subliminal ไปวางทับในโฟลเดอร์หลักของตัวเกมที่มีไฟล์ Subliminal.exe (ข้ามไฟล์ README.txt และ OFL_FONT_LICENSE.txt)",
+      "เปิดเกมและใช้งานภาษาข้อความเริ่มต้น (English ซึ่งถูกแปลเป็นภาษาไทยแล้ว) ได้ทันที"
+    ],
+    "installPathExample": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Subliminal\\\\",
+    "uninstallNote": "ลบเฉพาะไฟล์ Subliminal_TH_Full_P.pak, Subliminal_TH_Full_P.utoc และ Subliminal_TH_Full_P.ucas ออกจากโฟลเดอร์ Subliminal\\Content\\Paks\\~mods เพื่อคืนค่าเดิมทันที",
+    "credits": [
+      {
+        "role": "Thai Localization, Logo & Font Modding",
+        "name": "MaTaReaL"
+      },
+      {
+        "role": "AI Translation Model",
+        "name": "Gemini Helium / Neon"
+      },
+      {
+        "role": "Thai Font",
+        "name": "IBM Plex Sans Thai (SIL OFL 1.1)"
+      },
+      {
+        "role": "Original Game",
+        "name": "Accidental Studios"
+      }
+    ],
+    "genres": [
+      "สยองขวัญ",
+      "ผจญภัย",
+      "อินดี้"
+    ],
+    "releasedOrder": "2026-12-22",
+    "nexusDownloads": 0,
+    "estimatedPriceThb": 220,
+    "tags": [
+      "แปลภาษาไทย 100%",
+      "Subliminal",
+      "ใต้จิตสำนึก",
+      "โลโก้ภาษาไทย",
+      "IBM Plex Sans Thai",
+      "Unreal Engine 5",
+      "Steam"
+    ],
+    "seoKeywords": [
+      "Subliminal ม็อดไทย",
+      "Subliminal แปลไทย",
+      "Subliminal ม็อดภาษาไทย",
+      "ใต้จิตสำนึก ม็อดไทย",
+      "MaTaReaL ม็อดไทย"
+    ],
+    "nexusModUrl": "https://www.nexusmods.com/subliminal/mods/15",
+    "featured": true,
+    "media": {
+      "header": "/mods/subliminal/header.webp",
+      "cover": "/mods/subliminal/cover.webp",
+      "ogImage": "/mods/subliminal/og-share.jpg",
+      "gallery": [
+        {
+          "src": "/mods/subliminal/cover.webp",
+          "alt": "ภาพปกม็อดภาษาไทย Subliminal (ใต้จิตสำนึก)",
+          "caption": "ภาพปกม็อดภาษาไทย Subliminal (ใต้จิตสำนึก) โดย MaTaReaL",
+          "tag": "Cover"
+        },
+        {
+          "src": "/mods/subliminal/ss-01.webp",
+          "alt": "หน้า Title ภาษาไทย Subliminal พร้อมโลโก้ใต้จิตสำนึก",
+          "caption": "หน้า Title ภาษาไทยพร้อมโลโก้ \"ใต้จิตสำนึก\" และเอฟเฟกต์ CRT ครบถ้วน",
+          "tag": "Title"
+        },
+        {
+          "src": "/mods/subliminal/ss-02.webp",
+          "alt": "หน้าตั้งค่าภาษาไทย Subliminal",
+          "caption": "หน้าตั้งค่าภาษาไทยครบทุกแท็บ ฟอนต์ IBM Plex Sans Thai คมชัดอ่านง่าย",
+          "tag": "Settings"
+        },
+        {
+          "src": "/mods/subliminal/ss-03.webp",
+          "alt": "หน้าความสำเร็จ Achievements ภาษาไทย Subliminal",
+          "caption": "หน้าความสำเร็จ (Achievements) แปลไทยครบทุกรายการ",
+          "tag": "Achievements"
+        }
+      ]
+    },
+    "specs": {
+      "version": "v1.0",
+      "aiModel": "Gemini Helium / Neon",
+      "fontUsed": "IBM Plex Sans Thai (SIL OFL 1.1)",
+      "translatedLines": "835 ข้อความ / 7,301 คำ (100%)",
+      "coveragePercent": 100,
+      "engine": "Unreal Engine 5 (IoStore .pak/.utoc/.ucas)",
+      "fileSize": "2.32 MB",
+      "releasedAt": "22 ธ.ค. 2026",
+      "updatedAt": "22 ธ.ค. 2026",
+      "supportedGamePlatform": "Steam (v1.0.9.3 / Build 27485210)"
+    },
+    "stores": [
+      {
+        "platform": "steam",
+        "label": "Steam (PC)",
+        "url": "https://store.steampowered.com/app/2300840/",
+        "steamAppId": 2300840
+      }
+    ],
+    "files": [
+      {
+        "id": "subliminal-v1-0",
+        "fileName": "Subliminal_EP1_ThaiMod_v1.0.zip",
+        "label": "ม็อดภาษาไทย 100% — Subliminal (v1.0)",
+        "version": "v1.0",
+        "size": "2.32 MB",
+        "uploadedAt": "22 ธ.ค. 2026",
+        "sha256": "1e7c0a2a2961ecec1e52189f0a249ba449fe1e9d2dc5083e4b7de1a490a7b8ec",
+        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/subliminal-v1.0/Subliminal_EP1_ThaiMod_v1.0.zip",
+        "primaryHost": "GitHub Releases",
+        "backupUrl": "https://drive.google.com/open?id=15mpPB9MfidNYBqCQiYWwNcHliSyVcMre",
+        "backupHost": "Google Drive",
+        "installNote": "แตกไฟล์ ZIP แล้วนำโฟลเดอร์ Subliminal ไปวางทับในโฟลเดอร์หลักของตัวเกมที่มีไฟล์ Subliminal.exe จากนั้นเปิดเกมได้เลย"
+      }
+    ]
+  },
+  {
     "slug": "potato-please",
     "modType": "thaimod",
     "gameTitle": "Potato Please",

@@ -1077,4 +1077,11 @@ export const INSTALL_GUIDES: Record<string, ModInstallGuide> = {
     false,
     "วางรวมกับโฟลเดอร์ Hassyakusama/ เดิมของเกม (มีครบ 3 ไฟล์ IoStore: .pak + .utoc + .ucas ใน ~mods — ไม่มี .dll)"
   ),
+  "subliminal": makeSingleFolderMergeGuide(
+    "Subliminal",
+    "แตกไฟล์ Subliminal_EP1_ThaiMod_v1.0.zip ออกมา จะได้โฟลเดอร์ Subliminal/ (ข้าม README.txt และ OFL_FONT_LICENSE.txt)",
+    "Subliminal.exe",
+    false,
+    "วางรวมกับโฟลเดอร์ Subliminal/ เดิมของเกม (มีครบ 3 ไฟล์ IoStore: .pak + .utoc + .ucas ใน ~mods — ไม่มี .dll)"
+  ),
 };
