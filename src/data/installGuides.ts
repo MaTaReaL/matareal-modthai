@@ -152,6 +152,108 @@ export const INSTALL_GUIDES: Record<string, ModInstallGuide> = {
             "badge": "ติดตั้งที่นี่"
           }
         ]
+      },
+      {
+        "platformLabel": "Epic Games (PC)",
+        "howToOpen": "ใน Epic Games Launcher กด ... ที่เกม → จัดการ (Manage) → ไอคอนโฟลเดอร์ (Installation)",
+        "rootFolderHint": "โฟลเดอร์หลักของเกม — ตำแหน่งเดียวกับ WrestleQuest.exe",
+        "dragSummary": "2 ไฟล์ + 1 โฟลเดอร์",
+        "dragItems": [
+          {
+            "name": "winhttp.dll",
+            "type": "file"
+          },
+          {
+            "name": "doorstop_config.ini",
+            "type": "file"
+          },
+          {
+            "name": "ThaiMod",
+            "type": "dir"
+          }
+        ],
+        "tree": [
+          {
+            "name": "WrestleQuest.exe",
+            "type": "file",
+            "role": "anchor",
+            "badge": "จุดสังเกต"
+          },
+          {
+            "name": "WrestleQuest_Data",
+            "type": "dir",
+            "role": "anchor"
+          },
+          {
+            "name": "winhttp.dll",
+            "type": "file",
+            "role": "mod",
+            "badge": "ติดตั้งที่นี่"
+          },
+          {
+            "name": "doorstop_config.ini",
+            "type": "file",
+            "role": "mod",
+            "badge": "ติดตั้งที่นี่"
+          },
+          {
+            "name": "ThaiMod",
+            "type": "dir",
+            "role": "mod",
+            "badge": "ติดตั้งที่นี่"
+          }
+        ]
+      },
+      {
+        "platformLabel": "GOG (PC)",
+        "howToOpen": "ใน GOG Galaxy กดปุ่มตั้งค่าข้าง Play → จัดการการติดตั้ง (Manage installation) → แสดงโฟลเดอร์ (Show folder)",
+        "rootFolderHint": "โฟลเดอร์หลักของเกม — ตำแหน่งเดียวกับ WrestleQuest.exe",
+        "dragSummary": "2 ไฟล์ + 1 โฟลเดอร์",
+        "dragItems": [
+          {
+            "name": "winhttp.dll",
+            "type": "file"
+          },
+          {
+            "name": "doorstop_config.ini",
+            "type": "file"
+          },
+          {
+            "name": "ThaiMod",
+            "type": "dir"
+          }
+        ],
+        "tree": [
+          {
+            "name": "WrestleQuest.exe",
+            "type": "file",
+            "role": "anchor",
+            "badge": "จุดสังเกต"
+          },
+          {
+            "name": "WrestleQuest_Data",
+            "type": "dir",
+            "role": "anchor"
+          },
+          {
+            "name": "winhttp.dll",
+            "type": "file",
+            "role": "mod",
+            "badge": "ติดตั้งที่นี่"
+          },
+          {
+            "name": "doorstop_config.ini",
+            "type": "file",
+            "role": "mod",
+            "badge": "ติดตั้งที่นี่"
+          },
+          {
+            "name": "ThaiMod",
+            "type": "dir",
+            "role": "mod",
+            "badge": "ติดตั้งที่นี่"
+          }
+        ]
       }
     ]
   },
