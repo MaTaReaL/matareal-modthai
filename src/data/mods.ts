@@ -10795,7 +10795,7 @@ export const MODS: ModEntry[] = [
     "modType": "thaimod",
     "gameTitle": "Enotria: The Last Song",
     "thaiTitle": "Enotria: The Last Song ม็อดภาษาไทย (เอโนเทรีย: บทเพลงสุดท้าย)",
-    "shortDescription": "Enotria: The Last Song (เอโนเทรีย: บทเพลงสุดท้าย) - ม็อดภาษาไทย 100% แปลครบ 3,858 บรรทัด | รองรับ : Steam / PC",
+    "shortDescription": "Enotria: The Last Song (เอโนเทรีย: บทเพลงสุดท้าย) - ม็อดภาษาไทย 100% แปลครบ 3,858 บรรทัด | รองรับ : Steam, Epic Games",
     "overview": "ม็อดแปลภาษาไทยสมบูรณ์ 100% สำหรับเกมแอ็กชัน RPG สไตล์ Soulslike ธีมอิตาลีเรอเนสซองซ์ Enotria: The Last Song (รองรับ Update 1.011+ บน Unreal Engine 5.7.4) แปลครบทั้ง 3,858 บรรทัดใน 12 หมวดหมู่ ทั้งบทสนทนา สารานุกรม ไอเทม หน้ากาก อาวุธ บทหน้ากาก วิถีแห่งผู้ริเริ่ม บทสอน การตั้งค่า อินเทอร์เฟซ ชื่อตัวละคร/สถานที่ และค่าสถานะ คงศัพท์เฉพาะสำคัญอย่าง Ardore, Canovaccio, Memoria, Vis, Gratia, Malanno, Fatuo ไว้อย่างเป็นระบบ พร้อมโลโก้หน้า Title ภาษาไทยลายหินอ่อนสีเงินแทรกทอง และฟอนต์ Maitree ครบ 5 น้ำหนักที่ปรับระยะบรรทัดให้พอดีกรอบ UI เกม ไม่ซ้อนทับกัน",
     "features": [
       "แปลครบ 100% ทั้งเกม 3,858 บรรทัด (12 หมวดหมู่: บทสนทนา, สารานุกรม, ไอเทม/หน้ากาก, วิถีแห่งผู้ริเริ่ม, บทสอน, ตั้งค่า, UI, ชื่อตัวละคร และค่าสถานะ)",
@@ -10922,7 +10922,7 @@ export const MODS: ModEntry[] = [
       "fileSize": "2.75 MB",
       "releasedAt": "20 ธ.ค. 2026",
       "updatedAt": "20 ธ.ค. 2026",
-      "supportedGamePlatform": "Steam / PC (Update 1.011+)"
+      "supportedGamePlatform": "Steam / Epic Games"
     },
     "stores": [
       {
@@ -10930,6 +10930,11 @@ export const MODS: ModEntry[] = [
         "label": "Steam (PC)",
         "url": "https://store.steampowered.com/app/2102450/",
         "steamAppId": 2102450
+      },
+      {
+        "platform": "epic",
+        "label": "Epic Games Store",
+        "url": "https://store.epicgames.com/p/enotria-the-last-song-e2e775"
       }
     ],
     "files": [
