@@ -9,6 +9,172 @@ import type { ModEntry } from "./types";
  */
 export const MODS: ModEntry[] = [
   {
+    "slug": "wrestlequest",
+    "modType": "thaimod",
+    "gameTitle": "WrestleQuest",
+    "thaiTitle": "WrestleQuest ม็อดภาษาไทย",
+    "shortDescription": "WrestleQuest - ม็อดภาษาไทย 100% แปลครบ 13,728 แถว ฟอนต์เรโทร 2 สไตล์ | รองรับ : Steam",
+    "overview": "ม็อดแปลภาษาไทย 100% สำหรับเกม WrestleQuest (เวอร์ชัน 1.2k / สายแพตช์ 1.2 บน Steam) โดย MaTaReaL แปลครบทั้งเกมรวม 13,728 แถว (ประมาณ 140,556 คำ / 13,177 คีย์ไม่ซ้ำ) ครอบคลุมบทสนทนาเนื้อเรื่องหลัก ภารกิจรอง โปรโมมวยปล้ำ เมนู UI ไอเทม อุปกรณ์ ท่าไม้ตาย และความสำเร็จ เก็บงานสำนวนละเอียดแยกตามคาแรกเตอร์จริง ทั้งเพศ อายุ ลำดับชั้นความสัมพันธ์ และคำพูดติดปาก ดัดมุกตลก โปรโมมวยปล้ำ คำคล้องจอง และฉากครอบครัวให้ได้อารมณ์ธรรมชาติแบบภาษาพูดไทยจริง จับคู่ฟอนต์ไทยเรโทร 2 สไตล์ให้ใกล้ต้นฉบับที่สุด: FC Friday Medium (ฟอนต์หลัก/บทพูด แทน Limerick-ExtraBold) และ TA 8 bit (ฟอนต์พิกเซล/ป้ายชื่อ แทน BUD Pixel / Upheaval TT) พร้อมปรับ PUA และ ZWSP/WJ สระและวรรณยุกต์ไม่ลอย ทำงานผ่าน Unity Doorstop + Harmony แบบไม่แก้ไขไฟล์ต้นฉบับของตัวเกมเลย",
+    "features": [
+      "แปลภาษาไทยครบ 100% ทั้งเกม (13,728 แถว / ~140,556 คำ / 13,177 คีย์ไม่ซ้ำ) ครอบคลุมเนื้อเรื่องหลัก เควสต์รอง โปรโม ไอเทม ท่าไม้ตาย UI และความสำเร็จ",
+      "เก็บงานคาแรกเตอร์ สรรพนาม เพศ อายุ และลำดับชั้นความสัมพันธ์แยกตามตัวละครจริง พร้อมอ้างอิงสคริปต์ญี่ปุ่นและบริบทฉากจริง",
+      "ดัดมุกตลก โปรโมมวยปล้ำ คำคล้องจอง และฉากดราม่าครอบครัวเป็นภาษาพูดไทยที่เป็นธรรมชาติ",
+      "ฟอนต์ไทยเรโทร 2 สไตล์ใกล้เคียงต้นฉบับ: FC Friday Medium (แทน Limerick-ExtraBold) และ TA 8 bit (แทน BUD Pixel / Upheaval TT)",
+      "ปรับจูน PUA + ZWSP/WJ และความสูงบรรทัดป้องกันสระลอย วรรณยุกต์ซ้อน หรือตัดขอบบน",
+      "ทำงานผ่าน Unity Doorstop + Harmony แบบ Non-Destructive ไม่แก้ไขไฟล์ต้นฉบับของเกม ถอนการติดตั้งได้สะอาด 100%"
+    ],
+    "installSteps": [
+      "ดาวน์โหลดและแตกไฟล์ WQ_ThaiMod_v1.0.zip",
+      "เปิดโฟลเดอร์ WrestleQuest ด้านใน แล้วคัดลอกไฟล์และโฟลเดอร์ทั้งหมดข้างใน (winhttp.dll, doorstop_config.ini และ ThaiMod) ไปวางในโฟลเดอร์หลักของตัวเกมที่มีไฟล์ WrestleQuest.exe",
+      "เปิดเกมเข้าเล่นตามปกติ ตัวเกมจะแสดงผลเป็นภาษาไทยอัตโนมัติ"
+    ],
+    "installPathExample": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\WrestleQuest\\",
+    "uninstallNote": "ลบไฟล์ winhttp.dll, doorstop_config.ini และโฟลเดอร์ ThaiMod ออกจากโฟลเดอร์หลักของตัวเกมเพื่อคืนค่าเดิมทันที",
+    "credits": [
+      {
+        "role": "Thai Localization & Runtime Loader",
+        "name": "MaTaReaL"
+      },
+      {
+        "role": "AI Translation Model",
+        "name": "Gemini Helium / Neon"
+      },
+      {
+        "role": "Primary Thai Font",
+        "name": "FC Friday — Fontcraft (Jutipong Poosumas, Non-Commercial Free)"
+      },
+      {
+        "role": "Pixel Thai Font",
+        "name": "TA 8 bit — TA Font (Taweechai Assawarangsitsang, Non-Commercial Free)"
+      },
+      {
+        "role": "Runtime Mod Loader",
+        "name": "Unity Doorstop & Harmony (MIT License)"
+      },
+      {
+        "role": "Original Game",
+        "name": "Mega Cat Studios / Skybound Games"
+      }
+    ],
+    "genres": [
+      "RPG",
+      "ผจญภัย",
+      "อินดี้"
+    ],
+    "critics": {
+      "metacriticSlug": "wrestlequest",
+      "metacriticScore": 69,
+      "openCriticScore": 69,
+      "openCriticTier": "Fair"
+    },
+    "releasedOrder": "2026-12-23",
+    "nexusDownloads": 0,
+    "estimatedPriceThb": 590,
+    "tags": [
+      "แปลภาษาไทย 100%",
+      "WrestleQuest",
+      "RPG",
+      "มวยปล้ำ",
+      "FC Friday",
+      "TA 8 bit",
+      "Unity Mono",
+      "Steam"
+    ],
+    "seoKeywords": [
+      "WrestleQuest ม็อดไทย",
+      "WrestleQuest แปลไทย",
+      "WrestleQuest ภาษาไทย",
+      "MaTaReaL ม็อดไทย"
+    ],
+    "nexusModUrl": "https://www.nexusmods.com/mods/1?game_id=11714",
+    "featured": true,
+    "media": {
+      "header": "/mods/wrestlequest/header.webp",
+      "cover": "/mods/wrestlequest/cover.webp",
+      "ogImage": "/mods/wrestlequest/og-share.jpg",
+      "gallery": [
+        {
+          "src": "/mods/wrestlequest/cover.webp",
+          "alt": "ภาพปกม็อดภาษาไทย WrestleQuest โดย MaTaReaL",
+          "caption": "ภาพปกม็อดภาษาไทย WrestleQuest โดย MaTaReaL",
+          "tag": "Cover"
+        },
+        {
+          "src": "/mods/wrestlequest/shot-01.webp",
+          "alt": "หน้าเมนูหลักภาษาไทย WrestleQuest",
+          "caption": "หน้าเมนูหลักภาษาไทยครบทุกปุ่ม ฟอนต์ FC Friday Medium คมชัดเรืองแสงเข้าธีมเกม",
+          "tag": "Main Menu"
+        },
+        {
+          "src": "/mods/wrestlequest/shot-02.webp",
+          "alt": "บทบรรยายเปิดเรื่องภาษาไทย WrestleQuest",
+          "caption": "กล่องบทสนทนาจับคู่ฟอนต์พิกเซล TA 8 bit (ชื่อผู้พูด) + FC Friday Medium (บทพูด)",
+          "tag": "Dialogue"
+        },
+        {
+          "src": "/mods/wrestlequest/shot-03.webp",
+          "alt": "ฉากตำนานเจฟฟ์ แจร์เร็ตต์ ภาษาไทย WrestleQuest",
+          "caption": "ฉากรูปปั้นตำนานมวยปล้ำ สระและวรรณยุกต์เรียงสวยไม่ลอย ไม่ซ้อนทับ",
+          "tag": "Cutscene"
+        },
+        {
+          "src": "/mods/wrestlequest/shot-04.webp",
+          "alt": "ฉากสตูดิโอพอดแคสต์ภาษาไทย WrestleQuest",
+          "caption": "บทบรรยายและจังหวะสำนวนภาษาไทยที่เข้ากับเนื้อเรื่องเกม",
+          "tag": "Story"
+        },
+        {
+          "src": "/mods/wrestlequest/shot-05.webp",
+          "alt": "แรนดี้ ซานโตส ในห้องล็อกเกอร์ภาษาไทย WrestleQuest",
+          "caption": "คาแรกเตอร์และคำพูดติดปากเฉพาะตัวละครในเกม",
+          "tag": "Character"
+        },
+        {
+          "src": "/mods/wrestlequest/shot-06.webp",
+          "alt": "แผนที่โลกและป้ายชื่อสถานที่ภาษาไทย WrestleQuest",
+          "caption": "ป้ายสถานที่และปุ่มควบคุมแผนที่ภาษาไทยครบถ้วน",
+          "tag": "World Map"
+        }
+      ]
+    },
+    "specs": {
+      "version": "v1.0",
+      "aiModel": "Gemini Helium / Neon",
+      "fontUsed": "FC Friday Medium + TA 8 bit",
+      "translatedLines": "13,728 แถว / ~140,556 คำ (100%)",
+      "coveragePercent": 100,
+      "engine": "Unity 2021.3 Mono (Doorstop + Harmony)",
+      "fileSize": "1.60 MB",
+      "releasedAt": "23 ธ.ค. 2026",
+      "updatedAt": "23 ธ.ค. 2026",
+      "supportedGamePlatform": "Steam (v1.2 / v1.2k)"
+    },
+    "stores": [
+      {
+        "platform": "steam",
+        "label": "Steam (PC)",
+        "url": "https://store.steampowered.com/app/1867510/",
+        "steamAppId": 1867510
+      }
+    ],
+    "files": [
+      {
+        "id": "wrestlequest-v1-0",
+        "fileName": "WQ_ThaiMod_v1.0.zip",
+        "label": "ม็อดภาษาไทย 100% — WrestleQuest (v1.0)",
+        "version": "v1.0",
+        "size": "1.60 MB",
+        "uploadedAt": "23 ธ.ค. 2026",
+        "sha256": "3d6c4bd9cac617eb71483375b347baad5d96b23bb90ced9bf54302032d60cee4",
+        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/wrestlequest-v1.0/WQ_ThaiMod_v1.0.zip",
+        "primaryHost": "GitHub Releases",
+        "backupUrl": "https://drive.google.com/open?id=1C_iyD_NY_1dVz_3kDKPr24wWEVasp9Aa",
+        "backupHost": "Google Drive",
+        "installNote": "เปิดโฟลเดอร์ WrestleQuest ด้านใน แล้วนำไฟล์ทั้งหมดไปวางในโฟลเดอร์หลักของตัวเกมที่มีไฟล์ WrestleQuest.exe"
+      }
+    ]
+  },
+  {
     "slug": "loan-shark",
     "modType": "thaimod",
     "gameTitle": "Loan Shark",

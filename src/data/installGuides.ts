@@ -99,6 +99,62 @@ function makeSingleFolderMergeGuide(
 }
 
 export const INSTALL_GUIDES: Record<string, ModInstallGuide> = {
+  "wrestlequest": {
+    "zipSourceHint": "แตกไฟล์ ZIP แล้วเปิดโฟลเดอร์ WrestleQuest/",
+    "platforms": [
+      {
+        "platformLabel": "Steam (PC)",
+        "howToOpen": "คลิกขวาที่เกมใน Steam → จัดการ (Manage) → เปิดหาไฟล์ภายในเครื่อง (Browse local files)",
+        "rootFolderHint": "โฟลเดอร์หลักของเกม — ตำแหน่งเดียวกับ WrestleQuest.exe",
+        "dragSummary": "2 ไฟล์ + 1 โฟลเดอร์",
+        "dragItems": [
+          {
+            "name": "winhttp.dll",
+            "type": "file"
+          },
+          {
+            "name": "doorstop_config.ini",
+            "type": "file"
+          },
+          {
+            "name": "ThaiMod",
+            "type": "dir"
+          }
+        ],
+        "tree": [
+          {
+            "name": "WrestleQuest.exe",
+            "type": "file",
+            "role": "anchor",
+            "badge": "จุดสังเกต"
+          },
+          {
+            "name": "WrestleQuest_Data",
+            "type": "dir",
+            "role": "anchor"
+          },
+          {
+            "name": "winhttp.dll",
+            "type": "file",
+            "role": "mod",
+            "badge": "ติดตั้งที่นี่"
+          },
+          {
+            "name": "doorstop_config.ini",
+            "type": "file",
+            "role": "mod",
+            "badge": "ติดตั้งที่นี่"
+          },
+          {
+            "name": "ThaiMod",
+            "type": "dir",
+            "role": "mod",
+            "badge": "ติดตั้งที่นี่"
+          }
+        ]
+      }
+    ]
+  },
   "loan-shark": {
     "zipSourceHint": "แตกไฟล์ ZIP แล้วเปิดโฟลเดอร์ Loan Shark/",
     "platforms": [
