@@ -9,6 +9,172 @@ import type { ModEntry } from "./types";
  */
 export const MODS: ModEntry[] = [
   {
+    "slug": "s4u-citypunk-2011-and-love-punch",
+    "modType": "thaimod",
+    "gameTitle": "S4U: CITYPUNK 2011 AND LOVE PUNCH",
+    "thaiTitle": "S4U: CITYPUNK 2011 AND LOVE PUNCH ม็อดภาษาไทย (ซิตี้พังก์ 2011 แอนด์ เลิฟพันช์)",
+    "shortDescription": "S4U: CITYPUNK 2011 AND LOVE PUNCH (ซิตี้พังก์ 2011 แอนด์ เลิฟพันช์) - ม็อดภาษาไทย 100% แปลครบ 15,568 ข้อความ | รองรับ : Steam",
+    "overview": "ม็อดแปลภาษาไทย 100% สำหรับเกม S4U: CITYPUNK 2011 AND LOVE PUNCH เวอร์ชันม็อด v1.0 โดย MaTaReaL แปลครบทั้งเกมรวม 15,568 ข้อความ (ประมาณ 104,103 คำ ครบทั้ง 291 ไฟล์) โดยแปลจากต้นฉบับภาษาอังกฤษควบคู่ต้นฉบับภาษาจีน (zh-cn) เพื่อเก็บมุกตลก จังหวะบทพูด และอารมณ์แชทออนไลน์ยุค 2011 ให้ครบถ้วน ใช้ฟอนต์ไทย Chakra Petch Medium ปรับตาราง PUA ครบ 27 ตัวพร้อมระบบตัดคำอัตโนมัติและปรับความคมชัด SDFAA ให้สระ/วรรณยุกต์ไม่ลอย ไม่ซ้อนทับ แถมฟอนต์สำรองสลับใช้ได้ใน ThaiMod\\config.json ทั้ง IBM Plex Sans Thai (ไร้หัว) และ IBM Plex Sans Thai Looped (มีหัว) ทำงานผ่าน Unity Doorstop + Harmony แบบ Non-Destructive ไม่แก้ไขไฟล์ต้นฉบับของตัวเกมเลย",
+    "features": [
+      "แปลภาษาไทยครบ 100% ทั้งเกม (15,568 ข้อความ / ~104,103 คำ ครบทั้ง 291 ไฟล์) ครอบคลุมบทแชท เนื้อเรื่องทุกเส้นทาง โพสต์ Tico รายชื่อติดต่อ สมุดโน้ต เมนู และความสำเร็จ",
+      "เทียบต้นฉบับอังกฤษ (EN) ควบคู่ต้นฉบับจีน (ZH-CN) เพื่อเก็บมุกตลก ศัพท์เฉพาะ และน้ำเสียงตัวละครอย่างเป็นธรรมชาติ",
+      "ฟอนต์หลัก Chakra Petch Medium ปรับ PUA ครบ 27 ตัว + ตัดคำ ZWSP สระและวรรณยุกต์ไม่ลอย อ่านคมชัดสบายตา",
+      "แถมฟอนต์สำรองเลือกสลับได้ใน ThaiMod\\config.json (IBMPlexSansThai_S4U.ttf และ IBMPlexLooped_S4U.ttf)",
+      "เปลี่ยนปุ่มเลือกภาษาจาก English เป็น ภาษาไทย ทั้งหน้าเปิดเกมและหน้าตั้งค่า พร้อมแก้ป้ายไอคอนเดสก์ท็อปครบทุกโปรแกรม",
+      "ทำงานผ่าน Unity Doorstop + Harmony แบบผูกตาม Key ไม่แก้ไขไฟล์ต้นฉบับของเกม ถอนการติดตั้งได้สะอาด 100%"
+    ],
+    "installSteps": [
+      "ดาวน์โหลดและแตกไฟล์ S4U_Citypunk2011_ThaiMod_v1.0.zip",
+      "เปิดโฟลเดอร์ S4U_ThaiMod ด้านใน แล้วคัดลอกไฟล์และโฟลเดอร์ทั้งหมดข้างใน (winhttp.dll, doorstop_config.ini และ ThaiMod) ไปวางในโฟลเดอร์หลักของตัวเกมที่มีไฟล์ SpeakForYou.exe",
+      "เปิดเกมเข้าเล่นตามปกติ แล้วเลือกภาษา ภาษาไทย (แทนช่องภาษา English เดิม)"
+    ],
+    "installPathExample": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\S4U\\",
+    "uninstallNote": "ลบไฟล์ winhttp.dll, doorstop_config.ini และโฟลเดอร์ ThaiMod ออกจากโฟลเดอร์หลักของตัวเกมเพื่อคืนค่าเดิมทันที",
+    "credits": [
+      {
+        "role": "Thai Localization & Runtime Loader",
+        "name": "MaTaReaL"
+      },
+      {
+        "role": "AI Translation Model",
+        "name": "Gemini Helium / Neon"
+      },
+      {
+        "role": "Primary Thai Font",
+        "name": "Chakra Petch — Cadson Demak (SIL Open Font License 1.1)"
+      },
+      {
+        "role": "Optional Thai Fonts",
+        "name": "IBM Plex Sans Thai / Looped — IBM Corp. (SIL Open Font License 1.1)"
+      },
+      {
+        "role": "Runtime Mod Loader",
+        "name": "Unity Doorstop & Lib.Harmony (MIT License)"
+      },
+      {
+        "role": "Original Game",
+        "name": "U0U Games / GCORES PUBLISHING"
+      }
+    ],
+    "genres": [
+      "นิยายภาพ",
+      "จำลองสถานการณ์",
+      "อินดี้"
+    ],
+    "critics": {
+      "metacriticSlug": "s4u-citypunk-2011-and-love-punch",
+      "metacriticScore": 78
+    },
+    "releasedOrder": "2026-12-24",
+    "nexusDownloads": 0,
+    "estimatedPriceThb": 295,
+    "tags": [
+      "แปลภาษาไทย 100%",
+      "S4U",
+      "นิยายภาพ",
+      "ไซเบอร์พังก์",
+      "Chakra Petch",
+      "IBM Plex Sans Thai",
+      "Unity Mono",
+      "Steam"
+    ],
+    "seoKeywords": [
+      "S4U ม็อดไทย",
+      "S4U CITYPUNK 2011 ม็อดไทย",
+      "S4U แปลไทย",
+      "S4U ภาษาไทย",
+      "ซิตี้พังก์ 2011 ม็อดไทย",
+      "MaTaReaL ม็อดไทย"
+    ],
+    "nexusModUrl": "https://www.nexusmods.com/mods/1?game_id=11734",
+    "featured": true,
+    "media": {
+      "header": "/mods/s4u-citypunk-2011-and-love-punch/header.webp",
+      "cover": "/mods/s4u-citypunk-2011-and-love-punch/cover.webp",
+      "ogImage": "/mods/s4u-citypunk-2011-and-love-punch/og-share.jpg",
+      "gallery": [
+        {
+          "src": "/mods/s4u-citypunk-2011-and-love-punch/cover.webp",
+          "alt": "ภาพปกม็อดภาษาไทย S4U: CITYPUNK 2011 AND LOVE PUNCH โดย MaTaReaL",
+          "caption": "ภาพปกม็อดภาษาไทย S4U: CITYPUNK 2011 AND LOVE PUNCH โดย MaTaReaL",
+          "tag": "Cover"
+        },
+        {
+          "src": "/mods/s4u-citypunk-2011-and-love-punch/shot-01.webp",
+          "alt": "หน้าเดสก์ท็อปหลักภาษาไทย S4U",
+          "caption": "หน้าเดสก์ท็อปหลักพร้อมป้ายชื่อโปรแกรมภาษาไทยครบทุกไอคอน",
+          "tag": "Desktop"
+        },
+        {
+          "src": "/mods/s4u-citypunk-2011-and-love-punch/shot-02.webp",
+          "alt": "หน้าต่างตั้งค่าภาษาไทย S4U",
+          "caption": "หน้าตั้งค่าภาษาไทยคมชัดครบทุกตัวเลือก เปลี่ยนปุ่มภาษาเป็น ภาษาไทย",
+          "tag": "Settings"
+        },
+        {
+          "src": "/mods/s4u-citypunk-2011-and-love-punch/shot-03.webp",
+          "alt": "บทบรรยายเปิดเรื่องภาษาไทย S4U",
+          "caption": "กล่องซับเปิดเรื่องพร้อมไฮไลต์สีส้มและสระ/วรรณยุกต์เรียงสวยไม่ลอย",
+          "tag": "Story"
+        },
+        {
+          "src": "/mods/s4u-citypunk-2011-and-love-punch/shot-04.webp",
+          "alt": "กล่องแชทสอนพิมพ์กับนิลภาษาไทย S4U",
+          "caption": "หน้าต่างแชทพร้อมไอคอนคีย์บอร์ด/Enter และระบบตัดคำอัตโนมัติ",
+          "tag": "Chat"
+        },
+        {
+          "src": "/mods/s4u-citypunk-2011-and-love-punch/shot-05.webp",
+          "alt": "หน้าต่างสมุดโน้ตย้อนอ่านบทคิดในใจ S4U",
+          "caption": "สมุดโน้ตย้อนอ่านบทคิดในใจ ฟอนต์ Chakra Petch อ่านลื่นสบายตา",
+          "tag": "Notepad"
+        },
+        {
+          "src": "/mods/s4u-citypunk-2011-and-love-punch/shot-06.webp",
+          "alt": "แชทรับงานลูกค้าฮอลลี่และดยุคภาษาไทย S4U",
+          "caption": "สำนวนแชทภาษาไทยเป็นธรรมชาติตรงคาแรกเตอร์และอารมณ์ยุค 2011",
+          "tag": "Dialogue"
+        }
+      ]
+    },
+    "specs": {
+      "version": "v1.0",
+      "aiModel": "Gemini Helium / Neon",
+      "fontUsed": "Chakra Petch Medium (+ สำรอง IBM Plex Sans Thai)",
+      "translatedLines": "15,568 ข้อความ / ~104,103 คำ (100%)",
+      "coveragePercent": 100,
+      "engine": "Unity 2022.3 Mono (Doorstop + Harmony)",
+      "fileSize": "1.26 MB",
+      "releasedAt": "24 ธ.ค. 2026",
+      "updatedAt": "24 ธ.ค. 2026",
+      "supportedGamePlatform": "Steam"
+    },
+    "stores": [
+      {
+        "platform": "steam",
+        "label": "Steam (PC)",
+        "url": "https://store.steampowered.com/app/2612700/",
+        "steamAppId": 2612700
+      }
+    ],
+    "files": [
+      {
+        "id": "s4u-citypunk-2011-and-love-punch-v1-0",
+        "fileName": "S4U_Citypunk2011_ThaiMod_v1.0.zip",
+        "label": "ม็อดภาษาไทย 100% — S4U: CITYPUNK 2011 AND LOVE PUNCH (v1.0)",
+        "version": "v1.0",
+        "size": "1.26 MB",
+        "uploadedAt": "24 ธ.ค. 2026",
+        "sha256": "a7ada305ac00129fe523fbd050e6b8a5a5c652f4eee45d0c911df720ff97d76f",
+        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/s4u-citypunk-2011-and-love-punch-v1.0/S4U_Citypunk2011_ThaiMod_v1.0.zip",
+        "primaryHost": "GitHub Releases",
+        "backupUrl": "https://drive.google.com/open?id=1RX2ZPCNMCoRUREnE2gxbZg31Wa6WM9H8",
+        "backupHost": "Google Drive",
+        "installNote": "เปิดโฟลเดอร์ S4U_ThaiMod ด้านใน แล้วนำไฟล์ทั้งหมดไปวางในโฟลเดอร์หลักของตัวเกมที่มีไฟล์ SpeakForYou.exe จากนั้นเลือกภาษา ภาษาไทย"
+      }
+    ]
+  },
+  {
     "slug": "wrestlequest",
     "modType": "thaimod",
     "gameTitle": "WrestleQuest",

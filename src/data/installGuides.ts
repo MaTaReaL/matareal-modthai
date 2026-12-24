@@ -1298,4 +1298,9 @@ export const INSTALL_GUIDES: Record<string, ModInstallGuide> = {
     "CATO.exe",
     "CATO_Data"
   ),
+  "s4u-citypunk-2011-and-love-punch": makeFtfGuide(
+    "S4U_ThaiMod",
+    "SpeakForYou.exe",
+    "SpeakForYou_Data"
+  ),
 };
