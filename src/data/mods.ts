@@ -49,6 +49,7 @@ export const MODS: ModEntry[] = [
       }
     ],
     "genres": [
+      "NSFW",
       "ผจญภัย",
       "RPG",
       "จำลองสถานการณ์"
