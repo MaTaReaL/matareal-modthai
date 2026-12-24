@@ -9,6 +9,200 @@ import type { ModEntry } from "./types";
  */
 export const MODS: ModEntry[] = [
   {
+    "slug": "summer-memories-plus",
+    "modType": "thaimod",
+    "gameTitle": "Summer Memories+",
+    "thaiTitle": "Summer Memories+ ม็อดภาษาไทย (ความทรงจำฤดูร้อน+)",
+    "shortDescription": "Summer Memories+ (ความทรงจำฤดูร้อน+) - ม็อดภาษาไทย 100% แปลครบ 14,415 รายการ (ตัวหลัก + DLC) | รองรับ : Steam, GOG",
+    "overview": "ม็อดแปลภาษาไทย 100% สำหรับเกม Summer Memories+ (ความทรงจำฤดูร้อน+) เวอร์ชันม็อด v1.0 โดย MaTaReaL ครอบคลุมทั้งตัวเกมหลัก (Map001–065) และ Expansion DLC Summer Memories+ (Map066–119) รวม 14,415 รายการไม่ซ้ำ (24,831 บรรทัด/ตำแหน่งข้อความ) พร้อมข้อความแจ้งเตือนซ้ายบน ShowInfo และ Log ต่อสู้เมนโคครบ 324 รายการ เปลี่ยนชื่อ HUD Gauges หน้าต่าง Skill Tree ป๊อปอัปไอเทม วันภาษาไทยในไดอารี่ และหน้าไตเติลภาษาไทยครบชุด ใช้ฟอนต์ Kodchasan (คชสาร) เรนเดอร์สระ/วรรณยุกต์ไทย 4 ชั้นผ่าน HarfBuzz ไม่ลอย ไม่ซ้อนทับ แก้ขอบ Bubble และสีหมึกหน้าไดอารี่ให้อ่านง่าย ทำงานผ่าน Runtime Plugin แบบไม่แก้ไขไฟล์ Map*.json / CommonEvents.json เดิมของเกม พร้อมม็อดเสริม (ไม่บังคับ) สำหรับแก้สีจอ HDR และโหมดภาพคมชัด (F6: ON / OFF)",
+    "features": [
+      "แปลภาษาไทยครบ 100% ทั้งตัวเกมหลัก (Map001–065) และ Expansion DLC Summer Memories+ (Map066–119) รวม 14,415 รายการ / 24,831 บรรทัด",
+      "แปลข้อความแจ้งเตือนซ้ายบน ShowInfo และ Log ต่อสู้เมนโคครบ 324 รายการ พร้อมชื่อ HUD Gauges, Skill Tree และป๊อปอัปไอเทม",
+      "เปลี่ยนโลโก้และปุ่มหน้าไตเติลเป็นภาษาไทยครบชุด: ความทรงจำฤดูร้อน+",
+      "ฟอนต์ไทย Kodchasan (คชสาร) เรนเดอร์สระและวรรณยุกต์ 4 ชั้นตรงตำแหน่ง พร้อมแก้ขอบ Bubble, วันภาษาไทยในไดอารี่ และสีหมึกน้ำตาลเข้มบนกระดาษไดอารี่",
+      "ระบบ Runtime Plugin ไม่แก้ทับไฟล์แผนที่หรือเนื้อเรื่องเดิมของเกม บรรจุเฉพาะไฟล์ภาษาไทย ฟอนต์ และปุ่มหน้าไตเติล (ไม่มีไฟล์เกมต้นฉบับหรือไฟล์ปลดเซ็นเซอร์)",
+      "มีไฟล์ม็อดเสริม (ไม่บังคับ) แยกให้เลือกโหลด: HDR & GPU Fix (แก้สีซีดบนจอ HDR) และ Crisp Upscale Mod (กด F6 สลับ ON / OFF)"
+    ],
+    "installSteps": [
+      "ดาวน์โหลดและแตกไฟล์ SMPlus_ThaiMod_v1.0.zip (สำรองไฟล์ www/js/plugins.js เดิมไว้ก่อน)",
+      "นำโฟลเดอร์ www ไปวางในโฟลเดอร์หลักของตัวเกม (ตำแหน่งเดียวกับ Game.exe) แล้วกด Replace เมื่อระบบถาม",
+      "เปิด Game.exe เล่นได้ทันที (กด F4 สลับเต็มจอ)"
+    ],
+    "installPathExample": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Summer Memories\\",
+    "uninstallNote": "ลบไฟล์ www/data/thai_dict.json, www/fonts/Kodchasan-Medium.ttf, www/js/plugins/MaTaReaL_ThaiMod.js และคืนค่าไฟล์สำรอง www/js/plugins.js, gamefont.css และรูปหน้าไตเติลเดิม (หรือกด Verify Files บน Steam/GOG)",
+    "credits": [
+      {
+        "role": "Thai Localization & Runtime Plugin",
+        "name": "MaTaReaL"
+      },
+      {
+        "role": "AI Translation Model",
+        "name": "Gemini Helium / Neon"
+      },
+      {
+        "role": "Thai Font",
+        "name": "Kodchasan — Cadson Demak (SIL Open Font License 1.1)"
+      },
+      {
+        "role": "Original Game",
+        "name": "Dojin Otome / Kagura Games"
+      }
+    ],
+    "genres": [
+      "ผจญภัย",
+      "RPG",
+      "จำลองสถานการณ์"
+    ],
+    "releasedOrder": "2026-12-24",
+    "nexusDownloads": 0,
+    "estimatedPriceThb": 289,
+    "tags": [
+      "NSFW",
+      "แปลภาษาไทย 100%",
+      "Summer Memories+",
+      "ตัวหลัก + DLC",
+      "Kodchasan",
+      "RPG Maker MV",
+      "Steam",
+      "GOG"
+    ],
+    "seoKeywords": [
+      "Summer Memories ม็อดไทย",
+      "Summer Memories+ ม็อดไทย",
+      "Summer Memories แปลไทย",
+      "ความทรงจำฤดูร้อน ม็อดไทย",
+      "MaTaReaL ม็อดไทย"
+    ],
+    "nexusModUrl": "https://www.nexusmods.com/mods/1?game_id=11746",
+    "featured": true,
+    "media": {
+      "header": "/mods/summer-memories-plus/header.webp",
+      "cover": "/mods/summer-memories-plus/cover.webp",
+      "ogImage": "/mods/summer-memories-plus/og-share.jpg",
+      "gallery": [
+        {
+          "src": "/mods/summer-memories-plus/cover.webp",
+          "alt": "ภาพปกม็อดภาษาไทย Summer Memories+ โดย MaTaReaL",
+          "caption": "ภาพปกม็อดภาษาไทย Summer Memories+ (ความทรงจำฤดูร้อน+) โดย MaTaReaL",
+          "tag": "Cover"
+        },
+        {
+          "src": "/mods/summer-memories-plus/shot-01.webp",
+          "alt": "หน้าไตเติลหลักภาษาไทย Summer Memories+",
+          "caption": "หน้าไตเติลหลักพร้อมโลโก้ ความทรงจำฤดูร้อน+ และปุ่มภาษาไทยครบชุด",
+          "tag": "Title"
+        },
+        {
+          "src": "/mods/summer-memories-plus/shot-02.webp",
+          "alt": "ฉากเปิดเรื่องบนรถภาษาไทย Summer Memories+",
+          "caption": "ฉากเปิดเรื่องระหว่างเดินทาง พร้อม Bubble ข้อความไทยคมชัด",
+          "tag": "Opening"
+        },
+        {
+          "src": "/mods/summer-memories-plus/shot-03.webp",
+          "alt": "ฉากพบคุณน้ามิยูกิภาษาไทย Summer Memories+",
+          "caption": "กล่องข้อความคำพูดและ HUD ด้านซ้ายแปลเป็นภาษาไทยครบถ้วน",
+          "tag": "Dialogue"
+        },
+        {
+          "src": "/mods/summer-memories-plus/shot-04.webp",
+          "alt": "ฉากสนทนากับพี่ริโอะภาษาไทย Summer Memories+",
+          "caption": "สำนวนบทพูดธรรมชาติตรงคาแรกเตอร์ พร้อมการจัดเรียงสระ/วรรณยุกต์ตรงตำแหน่ง",
+          "tag": "Dialogue"
+        },
+        {
+          "src": "/mods/summer-memories-plus/shot-05.webp",
+          "alt": "ฉากพบพี่ยูอิภาษาไทย Summer Memories+",
+          "caption": "Bubble คำพูดและชื่อเน้นสีอ่านง่ายไม่ล้นกรอบ",
+          "tag": "Story"
+        },
+        {
+          "src": "/mods/summer-memories-plus/shot-06.webp",
+          "alt": "ฉากแนะนำตัวละครหลักภาษาไทย Summer Memories+",
+          "caption": "บทบรรยายภาษาไทยฟอนต์ Kodchasan คมชัดสบายตา",
+          "tag": "Story"
+        },
+        {
+          "src": "/mods/summer-memories-plus/shot-07.webp",
+          "alt": "หน้าจอเล่นหลักภาษาไทย Summer Memories+",
+          "caption": "วันที่ภาษาไทย (01 ส.ค. จ.), ตัวเลือก, ทักษะ, และ HUD แปลครบทุกจุด",
+          "tag": "Gameplay"
+        }
+      ]
+    },
+    "specs": {
+      "version": "v1.0",
+      "aiModel": "Gemini Helium / Neon",
+      "fontUsed": "Kodchasan Medium (คชสาร)",
+      "translatedLines": "14,415 รายการ / 24,831 บรรทัด (100%)",
+      "coveragePercent": 100,
+      "engine": "RPG Maker MV (NW.js / HarfBuzz)",
+      "fileSize": "1.12 MB",
+      "releasedAt": "24 ธ.ค. 2026",
+      "updatedAt": "24 ธ.ค. 2026",
+      "supportedGamePlatform": "Steam, GOG"
+    },
+    "stores": [
+      {
+        "platform": "steam",
+        "label": "Steam (PC)",
+        "url": "https://store.steampowered.com/app/1227890/",
+        "steamAppId": 1227890
+      },
+      {
+        "platform": "gog",
+        "label": "GOG (PC)",
+        "url": "https://www.gog.com/en/game/summer_memories_deluxe_edition"
+      }
+    ],
+    "files": [
+      {
+        "id": "summer-memories-plus-v1-0",
+        "fileName": "SMPlus_ThaiMod_v1.0.zip",
+        "label": "ม็อดภาษาไทย 100% — Summer Memories+ ตัวหลัก + DLC (v1.0)",
+        "version": "v1.0",
+        "size": "1.12 MB",
+        "uploadedAt": "24 ธ.ค. 2026",
+        "sha256": "5a6288961eadf0835af49663b4b20ab2f248168f8fc9ea4b3420b551ff57b2e8",
+        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/summer-memories-plus-v1.0/SMPlus_ThaiMod_v1.0.zip",
+        "primaryHost": "GitHub Releases",
+        "backupUrl": "https://drive.google.com/open?id=19k-oAHNA0HGxWcUYFE1va0ZYqStO33zv",
+        "backupHost": "Google Drive",
+        "installNote": "นำโฟลเดอร์ www ไปวางในโฟลเดอร์หลักของตัวเกม (ที่มี Game.exe) แล้วกด Replace"
+      },
+      {
+        "id": "summer-memories-plus-hdrfix-v1-0",
+        "fileName": "SMPlus_HDRFix_v1.0.zip",
+        "label": "ม็อดเสริม (ไม่บังคับ) — HDR & GPU Fix (English)",
+        "optional": true,
+        "version": "v1.0",
+        "size": "1 KB",
+        "uploadedAt": "24 ธ.ค. 2026",
+        "sha256": "6810a9ff14e4cf809c37da6290e36384629ec54e0a24b3d09d3205a82b9d158b",
+        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/summer-memories-plus-v1.0/SMPlus_HDRFix_v1.0.zip",
+        "primaryHost": "GitHub Releases",
+        "backupUrl": "https://drive.google.com/open?id=1e11pESyKrB8bgC5gDHDxtgWDJqYtCGGZ",
+        "backupHost": "Google Drive",
+        "installNote": "นำไฟล์ package.json ไปวางทับในโฟลเดอร์หลักของตัวเกม (แก้สีซีดบนจอ HDR + เปิด GPU WebGL)"
+      },
+      {
+        "id": "summer-memories-plus-upscale-v1-0",
+        "fileName": "SMPlus_UpscaleMod_v1.0.zip",
+        "label": "ม็อดเสริม (ไม่บังคับ) — Crisp Upscale Mod F6: ON/OFF (English)",
+        "optional": true,
+        "version": "v1.0",
+        "size": "3 KB",
+        "uploadedAt": "24 ธ.ค. 2026",
+        "sha256": "5d90d4e3fb94410f7bbbf783c067c689e17193a2983964ba01c642b9b9eeb491",
+        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/summer-memories-plus-v1.0/SMPlus_UpscaleMod_v1.0.zip",
+        "primaryHost": "GitHub Releases",
+        "backupUrl": "https://drive.google.com/open?id=1PcERzZbllpZaQVMh_hwhT1NAPYsoD3xg",
+        "backupHost": "Google Drive",
+        "installNote": "นำโฟลเดอร์ www ไปวางในโฟลเดอร์เกม แล้วเพิ่มรายการ MaTaReaL_UpscaleMod ใน www/js/plugins.js — กด F6 สลับ ON / OFF"
+      }
+    ]
+  },
+  {
     "slug": "s4u-citypunk-2011-and-love-punch",
     "modType": "thaimod",
     "gameTitle": "S4U: CITYPUNK 2011 AND LOVE PUNCH",

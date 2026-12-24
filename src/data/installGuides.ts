@@ -99,6 +99,81 @@ function makeSingleFolderMergeGuide(
 }
 
 export const INSTALL_GUIDES: Record<string, ModInstallGuide> = {
+  "summer-memories-plus": {
+    "zipSourceHint": "แตกไฟล์ SMPlus_ThaiMod_v1.0.zip แล้วคัดลอกโฟลเดอร์ www/",
+    "platforms": [
+      {
+        "platformLabel": "Steam / GOG (PC)",
+        "howToOpen": "คลิกขวาที่เกมใน Steam → จัดการ (Manage) → เปิดหาไฟล์ภายในเครื่อง (Browse local files) หรือเปิดโฟลเดอร์เกมที่มี Game.exe",
+        "rootFolderHint": "โฟลเดอร์หลักของเกม — ตำแหน่งเดียวกับ Game.exe",
+        "dragSummary": "1 โฟลเดอร์ (วางทับไฟล์ที่ชื่อตรงกัน)",
+        "dragItems": [
+          {
+            "name": "www/",
+            "type": "dir"
+          }
+        ],
+        "tree": [
+          {
+            "name": "Game.exe",
+            "type": "file",
+            "role": "anchor",
+            "badge": "ต้นฉบับ"
+          },
+          {
+            "name": "package.json",
+            "type": "file",
+            "role": "mod",
+            "badge": "ม็อดเสริม HDR",
+            "note": "วางทับเฉพาะเมื่อลง HDR & GPU Fix"
+          },
+          {
+            "name": "www/data/thai_dict.json",
+            "type": "file",
+            "role": "mod",
+            "badge": "ม็อดไทย"
+          },
+          {
+            "name": "www/fonts/Kodchasan-Medium.ttf",
+            "type": "file",
+            "role": "mod",
+            "badge": "ฟอนต์ไทย"
+          },
+          {
+            "name": "www/fonts/gamefont.css",
+            "type": "file",
+            "role": "mod",
+            "badge": "ม็อดไทย"
+          },
+          {
+            "name": "www/js/plugins/MaTaReaL_ThaiMod.js",
+            "type": "file",
+            "role": "mod",
+            "badge": "ม็อดไทย"
+          },
+          {
+            "name": "www/js/plugins/MaTaReaL_UpscaleMod.js",
+            "type": "file",
+            "role": "mod",
+            "badge": "ม็อดเสริม Upscale",
+            "note": "F6 สลับ ON / OFF"
+          },
+          {
+            "name": "www/js/plugins.js",
+            "type": "file",
+            "role": "mod",
+            "badge": "ม็อดไทย"
+          },
+          {
+            "name": "www/img/pictures/title*.rpgmvp",
+            "type": "file",
+            "role": "mod",
+            "badge": "หน้าไตเติลไทย"
+          }
+        ]
+      }
+    ]
+  },
   "wrestlequest": {
     "zipSourceHint": "แตกไฟล์ ZIP แล้วเปิดโฟลเดอร์ WrestleQuest/",
     "platforms": [
