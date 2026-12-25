@@ -99,6 +99,82 @@ function makeSingleFolderMergeGuide(
 }
 
 export const INSTALL_GUIDES: Record<string, ModInstallGuide> = {
+  "the-quintessential-quintuplets-five-memories-spent-with-you": {
+    "zipSourceHint": "แตกไฟล์ TQQ_FMSWY_ThaiMod_v1.0.zip แล้วคัดลอกโฟลเดอร์ windata/",
+    "platforms": [
+      {
+        "platformLabel": "Steam (PC)",
+        "howToOpen": "คลิกขวาที่เกมใน Steam → จัดการ (Manage) → เปิดหาไฟล์ภายในเครื่อง (Browse local files)",
+        "rootFolderHint": "โฟลเดอร์หลักของเกม (goto02) — ตำแหน่งเดียวกับ 5toubun2_steam.exe",
+        "dragSummary": "1 โฟลเดอร์ (วางทับไฟล์ที่ชื่อตรงกัน)",
+        "dragItems": [
+          {
+            "name": "windata/",
+            "type": "dir"
+          }
+        ],
+        "tree": [
+          {
+            "name": "5toubun2_steam.exe",
+            "type": "file",
+            "role": "anchor",
+            "badge": "จุดสังเกต"
+          },
+          {
+            "name": "windata/image_body.bin",
+            "type": "file",
+            "role": "anchor",
+            "note": "ไฟล์ภาพต้นฉบับของเกม (ไม่ต้องแก้ไข)"
+          },
+          {
+            "name": "windata/",
+            "type": "dir",
+            "role": "mod",
+            "badge": "ติดตั้งที่นี่",
+            "note": "วางทับโฟลเดอร์ windata เดิม (10 ไฟล์: config, font, motion, patch, scenario)"
+          }
+        ]
+      }
+    ]
+  },
+  "the-quintessential-quintuplets-memories-of-a-quintessential-summer": {
+    "zipSourceHint": "แตกไฟล์ TQQ_MOQS_ThaiMod_v1.0.zip แล้วคัดลอกโฟลเดอร์ windata/",
+    "platforms": [
+      {
+        "platformLabel": "Steam (PC)",
+        "howToOpen": "คลิกขวาที่เกมใน Steam → จัดการ (Manage) → เปิดหาไฟล์ภายในเครื่อง (Browse local files)",
+        "rootFolderHint": "โฟลเดอร์หลักของเกม (goto01) — ตำแหน่งเดียวกับ 5toubun_steam.exe",
+        "dragSummary": "1 โฟลเดอร์ (วางทับไฟล์ที่ชื่อตรงกัน)",
+        "dragItems": [
+          {
+            "name": "windata/",
+            "type": "dir"
+          }
+        ],
+        "tree": [
+          {
+            "name": "5toubun_steam.exe",
+            "type": "file",
+            "role": "anchor",
+            "badge": "จุดสังเกต"
+          },
+          {
+            "name": "windata/image_body.bin",
+            "type": "file",
+            "role": "anchor",
+            "note": "ไฟล์ภาพต้นฉบับของเกม (ไม่ต้องแก้ไข)"
+          },
+          {
+            "name": "windata/",
+            "type": "dir",
+            "role": "mod",
+            "badge": "ติดตั้งที่นี่",
+            "note": "วางทับโฟลเดอร์ windata เดิม (10 ไฟล์: config, font, motion, patch, scenario)"
+          }
+        ]
+      }
+    ]
+  },
   "summer-memories-plus": {
     "zipSourceHint": "แตกไฟล์ SMPlus_ThaiMod_v1.0.zip แล้วคัดลอกโฟลเดอร์ www/",
     "platforms": [

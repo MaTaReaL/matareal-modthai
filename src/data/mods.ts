@@ -9,6 +9,366 @@ import type { ModEntry } from "./types";
  */
 export const MODS: ModEntry[] = [
   {
+    "slug": "the-quintessential-quintuplets-five-memories-spent-with-you",
+    "modType": "thaimod",
+    "gameTitle": "The Quintessential Quintuplets - Five Memories Spent With You",
+    "thaiTitle": "The Quintessential Quintuplets - Five Memories Spent With You ม็อดภาษาไทย (เจ้าสาวผมเป็นแฝดห้า ภาค 2)",
+    "shortDescription": "The Quintessential Quintuplets - Five Memories Spent With You (เจ้าสาวผมเป็นแฝดห้า 2) - ม็อดไทย 100% ครบ 22,450+ บรรทัด | รองรับ : Steam",
+    "overview": "ม็อดแปลภาษาไทย 100% สำหรับเกม The Quintessential Quintuplets - Five Memories Spent With You (เดอะ มูฟวี่ เจ้าสาวผมเป็นแฝดห้า ห้าความทรงจำที่ได้ใช้ร่วมกับเธอ) เวอร์ชันม็อด v1.0 โดย MaTaReaL แปลเนื้อเรื่องครบทั้งเกม 21,830 บรรทัด พร้อมตัวเลือก 624 รายการ ข้อความประกอบหน้าเลือกตัวเลือก 137 รายการ และดัชนีฉาก 629 รายการ เกลาสำนวนและคำเรียกตัวละครตรงตามลิขสิทธิ์ไทยแท้ แก้บั๊กสระและวรรณยุกต์ 2 ชั้นหายใน M2 Engine ด้วยฟอนต์ MiSans Thai แบบ Custom PUA จัดเต็มโลโก้เกมภาษาไทยสไตล์อนิเมะและแปล UI ครบทั้ง 18 หน้าจอ รวมถึงแผนที่โอกินาวา 14 จุด รายชื่อเพลง BGM 38 เพลง หัวข้อบท 21 ตอน คู่มือการควบคุม 24 จุด และการ์ดเปิดตัวรูท 7 รูท ผ่านระบบ patch archive ที่ไม่แก้ไขไฟล์ image_body.bin ขนาด 5.15 GB ของตัวเกม",
+    "features": [
+      "แปลเนื้อเรื่องและตัวเลือกครบ 100% ทั้งเกม — บทสนทนาหลัก 21,830 บรรทัด, ตัวเลือก 624 รายการ, ข้อความหน้าเลือกตัวเลือก 137 รายการ และดัชนีฉาก 629 รายการ",
+      "สำนวนตรงตามลิขสิทธิ์ไทยแท้ อ้างอิงชื่อตัวละคร คำเรียกสไตล์ญี่ปุ่น และคาแรกเตอร์จากอนิเมะและมังงะ (ฟูทาโร่คุง, ฟูคุง, อุเอสึงิซัง, อุเอสึงิคุง, พี่จ๋า)",
+      "แก้บั๊กสระและวรรณยุกต์ 2 ชั้นหายใน M2 Engine ด้วยฟอนต์ MiSans Thai แบบ Custom PUA แสดงผลคมชัดทุกชั้น",
+      "โลโก้เกมภาษาไทยสไตล์อนิเมะและแปล UI ครบทั้ง 18 หน้าจอ ทั้งเมนูหลัก, หน้าตั้งค่า, เซฟ/โหลด, หน้าเลือกคนสารภาพรัก, แผนที่โอกินาวา 14 จุด, แกลเลอรีพร้อมชื่อเพลง BGM 38 เพลง และหัวข้อบท 21 ตอน",
+      "แปลคู่มือการควบคุมคีย์บอร์ด/เมาส์ 24 จุด, การ์ดเปิดตัวรูท 7 รูท และหน้าคำเตือนตอนเปิดเกมผ่านระบบ patch archive โดยไม่แตะไฟล์ image_body.bin ขนาด 5.15 GB",
+      "ทำงานแทนที่ช่องภาษาอังกฤษ โดยยังคงช่องภาษาญี่ปุ่นและจีนตัวเต็มไว้ครบสมบูรณ์"
+    ],
+    "installSteps": [
+      "ดาวน์โหลดและแตกไฟล์ TQQ_FMSWY_ThaiMod_v1.0.zip จะได้โฟลเดอร์ windata",
+      "เปิดโฟลเดอร์หลักของตัวเกมบน Steam (คลิกขวาที่เกม → จัดการ → เปิดดูไฟล์ภายในเครื่อง จะอยู่ในโฟลเดอร์ goto02 ที่มีไฟล์ 5toubun2_steam.exe)",
+      "นำโฟลเดอร์ windata จากม็อดไปวางทับในโฟลเดอร์หลักของตัวเกม แล้วกดยืนยันการแทนที่ไฟล์ (Replace)",
+      "เข้าเกมแล้วเลือกภาษาเป็น ภาษาไทย (ช่องภาษาอังกฤษเดิม)"
+    ],
+    "installPathExample": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\goto02\\",
+    "uninstallNote": "ลบไฟล์ windata/patch_info.psb.m และ windata/patch_body.bin ออก แล้วกดตรวจสอบความสมบูรณ์ของไฟล์เกม (Verify integrity of game files) บน Steam เพื่อคืนค่าไฟล์เดิมทั้งหมด",
+    "credits": [
+      {
+        "role": "Thai Localization & M2 Engine Tooling",
+        "name": "MaTaReaL"
+      },
+      {
+        "role": "AI Translation Model",
+        "name": "Gemini Helium / Neon"
+      },
+      {
+        "role": "Primary Thai Font",
+        "name": "MiSans Thai — Xiaomi MiSans License"
+      },
+      {
+        "role": "UI Graphics Fonts",
+        "name": "Mitr & IBM Plex Sans Thai — SIL Open Font License 1.1"
+      },
+      {
+        "role": "Original Game",
+        "name": "MAGES. Inc. / Spike Chunsoft Co., Ltd."
+      }
+    ],
+    "genres": [
+      "นิยายภาพ",
+      "เนื้อเรื่อง",
+      "ผจญภัย"
+    ],
+    "series": {
+      "id": "the-quintessential-quintuplets",
+      "name": "The Quintessential Quintuplets",
+      "thaiName": "เจ้าสาวผมเป็นแฝดห้า",
+      "order": 2,
+      "badgeLabel": "ภาค 2",
+      "description": "ซีรีส์เกมวิชวลโนเวลอย่างเป็นทางการจากอนิเมะ เจ้าสาวผมเป็นแฝดห้า โดย MAGES. และ Spike Chunsoft"
+    },
+    "releasedOrder": "2026-12-26",
+    "nexusDownloads": 0,
+    "estimatedPriceThb": 1166,
+    "tags": [
+      "แปลภาษาไทย 100%",
+      "เจ้าสาวผมเป็นแฝดห้า",
+      "The Quintessential Quintuplets",
+      "โลโก้ไทย",
+      "MiSans Thai",
+      "M2 Engine",
+      "Steam"
+    ],
+    "seoKeywords": [
+      "The Quintessential Quintuplets Five Memories Spent With You ม็อดไทย",
+      "เจ้าสาวผมเป็นแฝดห้า ภาค 2 ม็อดภาษาไทย",
+      "เจ้าสาวผมเป็นแฝดห้า แปลไทย",
+      "Five Memories Spent With You Thai Mod",
+      "MaTaReaL ม็อดไทย"
+    ],
+    "nexusModUrl": "https://www.nexusmods.com/mods/1?game_id=11778",
+    "featured": true,
+    "media": {
+      "header": "/mods/the-quintessential-quintuplets-five-memories-spent-with-you/header.webp",
+      "cover": "/mods/the-quintessential-quintuplets-five-memories-spent-with-you/cover.webp",
+      "ogImage": "/mods/the-quintessential-quintuplets-five-memories-spent-with-you/og-share.jpg",
+      "gallery": [
+        {
+          "src": "/mods/the-quintessential-quintuplets-five-memories-spent-with-you/cover.webp",
+          "alt": "ภาพปกม็อดภาษาไทย The Quintessential Quintuplets - Five Memories Spent With You โดย MaTaReaL",
+          "caption": "ภาพปกม็อดภาษาไทย The Quintessential Quintuplets - Five Memories Spent With You โดย MaTaReaL",
+          "tag": "Cover"
+        },
+        {
+          "src": "/mods/the-quintessential-quintuplets-five-memories-spent-with-you/02_title_screen.webp",
+          "alt": "หน้าไตเติลหลักพร้อมโลโก้ภาษาไทย เจ้าสาวผมเป็นแฝดห้า ภาค 2",
+          "caption": "หน้าไตเติลหลักพร้อมโลโก้ภาษาไทยสไตล์อนิเมะและปุ่มกดปุ่มใดก็ได้",
+          "tag": "Title"
+        },
+        {
+          "src": "/mods/the-quintessential-quintuplets-five-memories-spent-with-you/03_lobby_menu.webp",
+          "alt": "หน้าเลือกโหมดเกมภาษาไทย เจ้าสาวผมเป็นแฝดห้า ภาค 2",
+          "caption": "เมนูหลักเลือกโหมดเกม ชื่อแฝดห้า ป้ายฉากจบปกติ/สมบูรณ์ และแถบช่วยเหลือภาษาไทย",
+          "tag": "Menu"
+        },
+        {
+          "src": "/mods/the-quintessential-quintuplets-five-memories-spent-with-you/04_settings_menu.webp",
+          "alt": "หน้าตั้งค่าภาษาไทย เจ้าสาวผมเป็นแฝดห้า ภาค 2",
+          "caption": "หน้าตั้งค่าเกมภาษาไทยครบทุกหัวข้อพร้อมตัวอย่างข้อความภาษาไทย",
+          "tag": "Settings"
+        },
+        {
+          "src": "/mods/the-quintessential-quintuplets-five-memories-spent-with-you/05_controls_guide.webp",
+          "alt": "หน้าคู่มือการควบคุมภาษาไทย เจ้าสาวผมเป็นแฝดห้า ภาค 2",
+          "caption": "หน้าคู่มือการควบคุมคีย์บอร์ดและเมาส์ภาษาไทยครบทั้ง 24 จุด",
+          "tag": "Controls"
+        },
+        {
+          "src": "/mods/the-quintessential-quintuplets-five-memories-spent-with-you/06_confession_itsuki.webp",
+          "alt": "หน้าเลือกคนที่จะสารภาพรัก นาคาโนะ อิตสึกิ ภาษาไทย",
+          "caption": "หน้าเลือกคนที่จะสารภาพรักภาษาไทย — นาคาโนะ อิตสึกิ",
+          "tag": "Confession"
+        },
+        {
+          "src": "/mods/the-quintessential-quintuplets-five-memories-spent-with-you/07_confession_miku.webp",
+          "alt": "หน้าเลือกคนที่จะสารภาพรัก นาคาโนะ มิคุ ภาษาไทย",
+          "caption": "หน้าเลือกคนที่จะสารภาพรักภาษาไทย — นาคาโนะ มิคุ",
+          "tag": "Confession"
+        }
+      ]
+    },
+    "specs": {
+      "version": "v1.0",
+      "aiModel": "Gemini Helium / Neon",
+      "fontUsed": "MiSans Thai (Custom PUA)",
+      "translatedLines": "21,830 บรรทัด + 624 ตัวเลือก (100%)",
+      "coveragePercent": 100,
+      "engine": "M2 Engine (PSB / MDF)",
+      "fileSize": "97.06 MB",
+      "releasedAt": "26 ธ.ค. 2026",
+      "updatedAt": "26 ธ.ค. 2026",
+      "supportedGamePlatform": "Steam"
+    },
+    "stores": [
+      {
+        "platform": "steam",
+        "label": "Steam (PC)",
+        "url": "https://store.steampowered.com/app/2507620/",
+        "steamAppId": 2507620
+      }
+    ],
+    "files": [
+      {
+        "id": "tqq-fmswy-v1-0",
+        "fileName": "TQQ_FMSWY_ThaiMod_v1.0.zip",
+        "label": "ม็อดภาษาไทย 100% — Five Memories Spent With You (v1.0)",
+        "version": "v1.0",
+        "size": "97.06 MB",
+        "uploadedAt": "26 ธ.ค. 2026",
+        "sha256": "192ce9086abe7794710be9f1b2eebf3ae4f07e684234e5b78bc685354d308062",
+        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/tqq-five-memories-spent-with-you-v1.0/TQQ_FMSWY_ThaiMod_v1.0.zip",
+        "primaryHost": "GitHub Releases",
+        "backupUrl": "https://drive.google.com/open?id=1TkWDwqdfkrD3cBvjsrMgB7iXD2JD65dW",
+        "backupHost": "Google Drive",
+        "installNote": "นำโฟลเดอร์ windata ไปวางทับในโฟลเดอร์หลักของตัวเกม (ตำแหน่งเดียวกับ 5toubun2_steam.exe) แล้วเลือกภาษาในเกมเป็นภาษาไทย"
+      }
+    ]
+  },
+  {
+    "slug": "the-quintessential-quintuplets-memories-of-a-quintessential-summer",
+    "modType": "thaimod",
+    "gameTitle": "The Quintessential Quintuplets - Memories of a Quintessential Summer",
+    "thaiTitle": "The Quintessential Quintuplets - Memories of a Quintessential Summer ม็อดภาษาไทย (เจ้าสาวผมเป็นแฝดห้า ภาค 1)",
+    "shortDescription": "The Quintessential Quintuplets - Memories of a Quintessential Summer (เจ้าสาวผมเป็นแฝดห้า) - ม็อดไทย 100% ครบ 20,370+ บรรทัด | รองรับ : Steam",
+    "overview": "ม็อดแปลภาษาไทย 100% สำหรับเกม The Quintessential Quintuplets - Memories of a Quintessential Summer (เจ้าสาวผมเป็นแฝดห้า ∬ ~ความทรงจำฤดูร้อนก็แบ่งเป็นห้าส่วน~) เวอร์ชันม็อด v1.0 โดย MaTaReaL แปลบทสนทนาครบทั้งเกม 20,147 บรรทัด พร้อมตัวเลือก 223 รายการ ข้อความหน้าเลือกตัวเลือก 75 รายการ และดัชนีฉาก 223 รายการ ครบทุกรูทของแฝดห้าและไรฮะ เกลาสำนวนและคำเรียกตัวละครตรงตามลิขสิทธิ์ไทยแท้ แก้บั๊กสระและวรรณยุกต์ 2 ชั้นหายใน M2 Engine ด้วยฟอนต์ MiSans Thai แบบ Custom PUA จัดเต็มโลโก้เกมภาษาไทยสไตล์อนิเมะ เมนูหลัก หน้าตั้งค่า แกลเลอรี การ์ดแนะนำตัวละครทั้ง 7 คน การ์ดเปิดตัวรูท 8 รูท หน้าสอนเล่น 7 หน้า และหน้าคำเตือน ผ่านระบบ patch archive โดยไม่แก้ไขไฟล์ image_body.bin ขนาด 3.26 GB ของตัวเกม",
+    "features": [
+      "แปลเนื้อเรื่องและตัวเลือกครบ 100% ทั้งเกม — บทสนทนาหลัก 20,147 บรรทัด และตัวเลือก 223 รายการ ครบทุกรูทของแฝดห้าและไรฮะ",
+      "สำนวนตรงตามลิขสิทธิ์ไทยแท้ อ้างอิงชื่อตัวละคร คำเรียกสไตล์ญี่ปุ่น และคาแรกเตอร์จากอนิเมะและมังงะ (ฟูทาโร่คุง, ฟูคุง, อุเอสึงิซัง, อุเอสึงิคุง, พี่จ๋า)",
+      "แก้บั๊กสระและวรรณยุกต์ 2 ชั้นหายใน M2 Engine ด้วยฟอนต์ MiSans Thai แบบ Custom PUA แสดงผลคมชัดทุกชั้น",
+      "โลโก้เกมภาษาไทยสไตล์อนิเมะและแปล UI ครบชุด ทั้งเมนูหลัก, หน้าตั้งค่า, เซฟ/โหลด, แกลเลอรี CG/ฉาก/วิดีโอ/เพลง และแถบปุ่มช่วยเหลือ",
+      "แปลการ์ดแนะนำตัวละครทั้ง 7 คน, การ์ดเปิดตัวรูท 8 รูท, หน้าสอนเล่น 7 หน้า และหน้าคำเตือนผ่านระบบ patch archive โดยไม่แตะไฟล์ image_body.bin ขนาด 3.26 GB",
+      "ทำงานแทนที่ช่องภาษาอังกฤษ โดยยังคงช่องภาษาญี่ปุ่นและจีนตัวเต็มไว้ครบสมบูรณ์"
+    ],
+    "installSteps": [
+      "ดาวน์โหลดและแตกไฟล์ TQQ_MOQS_ThaiMod_v1.0.zip จะได้โฟลเดอร์ windata",
+      "เปิดโฟลเดอร์หลักของตัวเกมบน Steam (คลิกขวาที่เกม → จัดการ → เปิดดูไฟล์ภายในเครื่อง จะอยู่ในโฟลเดอร์ goto01 ที่มีไฟล์ 5toubun_steam.exe)",
+      "นำโฟลเดอร์ windata จากม็อดไปวางทับในโฟลเดอร์หลักของตัวเกม แล้วกดยืนยันการแทนที่ไฟล์ (Replace)",
+      "เข้าเกมแล้วเลือกภาษาเป็น ภาษาไทย (ช่องภาษาอังกฤษเดิม)"
+    ],
+    "installPathExample": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\goto01\\",
+    "uninstallNote": "ลบไฟล์ windata/patch_info.psb.m และ windata/patch_body.bin ออก แล้วกดตรวจสอบความสมบูรณ์ของไฟล์เกม (Verify integrity of game files) บน Steam เพื่อคืนค่าไฟล์เดิมทั้งหมด",
+    "credits": [
+      {
+        "role": "Thai Localization & M2 Engine Tooling",
+        "name": "MaTaReaL"
+      },
+      {
+        "role": "AI Translation Model",
+        "name": "Gemini Helium / Neon"
+      },
+      {
+        "role": "Primary Thai Font",
+        "name": "MiSans Thai — Xiaomi MiSans License"
+      },
+      {
+        "role": "UI Graphics Fonts",
+        "name": "Mitr & IBM Plex Sans Thai — SIL Open Font License 1.1"
+      },
+      {
+        "role": "Original Game",
+        "name": "MAGES. Inc. / Spike Chunsoft Co., Ltd."
+      }
+    ],
+    "genres": [
+      "นิยายภาพ",
+      "เนื้อเรื่อง",
+      "ผจญภัย"
+    ],
+    "series": {
+      "id": "the-quintessential-quintuplets",
+      "name": "The Quintessential Quintuplets",
+      "thaiName": "เจ้าสาวผมเป็นแฝดห้า",
+      "order": 1,
+      "badgeLabel": "ภาค 1",
+      "description": "ซีรีส์เกมวิชวลโนเวลอย่างเป็นทางการจากอนิเมะ เจ้าสาวผมเป็นแฝดห้า โดย MAGES. และ Spike Chunsoft"
+    },
+    "releasedOrder": "2026-12-26",
+    "nexusDownloads": 0,
+    "estimatedPriceThb": 1166,
+    "tags": [
+      "แปลภาษาไทย 100%",
+      "เจ้าสาวผมเป็นแฝดห้า",
+      "The Quintessential Quintuplets",
+      "โลโก้ไทย",
+      "MiSans Thai",
+      "M2 Engine",
+      "Steam"
+    ],
+    "seoKeywords": [
+      "The Quintessential Quintuplets Memories of a Quintessential Summer ม็อดไทย",
+      "เจ้าสาวผมเป็นแฝดห้า ภาค 1 ม็อดภาษาไทย",
+      "เจ้าสาวผมเป็นแฝดห้า แปลไทย",
+      "Memories of a Quintessential Summer Thai Mod",
+      "MaTaReaL ม็อดไทย"
+    ],
+    "nexusModUrl": "https://www.nexusmods.com/mods/1?game_id=11776",
+    "featured": true,
+    "media": {
+      "header": "/mods/the-quintessential-quintuplets-memories-of-a-quintessential-summer/header.webp",
+      "cover": "/mods/the-quintessential-quintuplets-memories-of-a-quintessential-summer/cover.webp",
+      "ogImage": "/mods/the-quintessential-quintuplets-memories-of-a-quintessential-summer/og-share.jpg",
+      "gallery": [
+        {
+          "src": "/mods/the-quintessential-quintuplets-memories-of-a-quintessential-summer/cover.webp",
+          "alt": "ภาพปกม็อดภาษาไทย The Quintessential Quintuplets - Memories of a Quintessential Summer โดย MaTaReaL",
+          "caption": "ภาพปกม็อดภาษาไทย The Quintessential Quintuplets - Memories of a Quintessential Summer โดย MaTaReaL",
+          "tag": "Cover"
+        },
+        {
+          "src": "/mods/the-quintessential-quintuplets-memories-of-a-quintessential-summer/02_title_screen.webp",
+          "alt": "หน้าไตเติลหลักพร้อมโลโก้ภาษาไทย เจ้าสาวผมเป็นแฝดห้า ภาค 1",
+          "caption": "หน้าไตเติลหลักพร้อมโลโก้ภาษาไทยสไตล์อนิเมะและปุ่มกดปุ่มใดก็ได้",
+          "tag": "Title"
+        },
+        {
+          "src": "/mods/the-quintessential-quintuplets-memories-of-a-quintessential-summer/03_lobby_menu.webp",
+          "alt": "หน้าเลือกโหมดเกมภาษาไทย เจ้าสาวผมเป็นแฝดห้า ภาค 1",
+          "caption": "หน้าเลือกโหมดเกม ชื่อแฝดห้าและไรฮะ ป้ายฉากจบ และแถบช่วยเหลือภาษาไทย",
+          "tag": "Menu"
+        },
+        {
+          "src": "/mods/the-quintessential-quintuplets-memories-of-a-quintessential-summer/04_gameplay_01_futaro.webp",
+          "alt": "ตัวอย่างบทสนทนาภาษาไทย ฟูทาโร่ เจ้าสาวผมเป็นแฝดห้า ภาค 1",
+          "caption": "บทสนทนาภาษาไทยฟอนต์ MiSans Thai สระและวรรณยุกต์ 2 ชั้นคมชัดครบถ้วน",
+          "tag": "Dialogue"
+        },
+        {
+          "src": "/mods/the-quintessential-quintuplets-memories-of-a-quintessential-summer/05_gameplay_02_ichika.webp",
+          "alt": "ตัวอย่างบทสนทนาภาษาไทย อิจิกะ เจ้าสาวผมเป็นแฝดห้า ภาค 1",
+          "caption": "ฉากสนทนากับอิจิกะ สำนวนเป็นธรรมชาติตรงคาแรกเตอร์",
+          "tag": "Dialogue"
+        },
+        {
+          "src": "/mods/the-quintessential-quintuplets-memories-of-a-quintessential-summer/06_gameplay_03_nino.webp",
+          "alt": "ตัวอย่างบทสนทนาภาษาไทย นิโนะ เจ้าสาวผมเป็นแฝดห้า ภาค 1",
+          "caption": "ฉากสนทนากับนิโนะ คงคำเรียกและน้ำเสียงตามต้นฉบับ",
+          "tag": "Dialogue"
+        },
+        {
+          "src": "/mods/the-quintessential-quintuplets-memories-of-a-quintessential-summer/07_gameplay_04_itsuki.webp",
+          "alt": "ตัวอย่างบทสนทนาภาษาไทย อิตสึกิ เจ้าสาวผมเป็นแฝดห้า ภาค 1",
+          "caption": "ฉากสนทนากับอิตสึกิ สำนวนสุภาพตรงคาแรกเตอร์ต้นฉบับ",
+          "tag": "Dialogue"
+        },
+        {
+          "src": "/mods/the-quintessential-quintuplets-memories-of-a-quintessential-summer/08_heroine_01_ichika.webp",
+          "alt": "การ์ดแนะนำตัวละคร นาคาโนะ อิจิกะ ภาษาไทย",
+          "caption": "การ์ดแนะนำตัวละครภาษาไทย — นาคาโนะ อิจิกะ",
+          "tag": "Character"
+        },
+        {
+          "src": "/mods/the-quintessential-quintuplets-memories-of-a-quintessential-summer/09_heroine_02_nino.webp",
+          "alt": "การ์ดแนะนำตัวละคร นาคาโนะ นิโนะ ภาษาไทย",
+          "caption": "การ์ดแนะนำตัวละครภาษาไทย — นาคาโนะ นิโนะ",
+          "tag": "Character"
+        },
+        {
+          "src": "/mods/the-quintessential-quintuplets-memories-of-a-quintessential-summer/10_heroine_03_miku.webp",
+          "alt": "การ์ดแนะนำตัวละคร นาคาโนะ มิคุ ภาษาไทย",
+          "caption": "การ์ดแนะนำตัวละครภาษาไทย — นาคาโนะ มิคุ",
+          "tag": "Character"
+        },
+        {
+          "src": "/mods/the-quintessential-quintuplets-memories-of-a-quintessential-summer/11_heroine_04_yotsuba.webp",
+          "alt": "การ์ดแนะนำตัวละคร นาคาโนะ โยสึบะ ภาษาไทย",
+          "caption": "การ์ดแนะนำตัวละครภาษาไทย — นาคาโนะ โยสึบะ",
+          "tag": "Character"
+        },
+        {
+          "src": "/mods/the-quintessential-quintuplets-memories-of-a-quintessential-summer/12_heroine_05_itsuki.webp",
+          "alt": "การ์ดแนะนำตัวละคร นาคาโนะ อิตสึกิ ภาษาไทย",
+          "caption": "การ์ดแนะนำตัวละครภาษาไทย — นาคาโนะ อิตสึกิ",
+          "tag": "Character"
+        }
+      ]
+    },
+    "specs": {
+      "version": "v1.0",
+      "aiModel": "Gemini Helium / Neon",
+      "fontUsed": "MiSans Thai (Custom PUA)",
+      "translatedLines": "20,147 บรรทัด + 223 ตัวเลือก (100%)",
+      "coveragePercent": 100,
+      "engine": "M2 Engine (PSB / MDF)",
+      "fileSize": "150.72 MB",
+      "releasedAt": "26 ธ.ค. 2026",
+      "updatedAt": "26 ธ.ค. 2026",
+      "supportedGamePlatform": "Steam"
+    },
+    "stores": [
+      {
+        "platform": "steam",
+        "label": "Steam (PC)",
+        "url": "https://store.steampowered.com/app/2507610/",
+        "steamAppId": 2507610
+      }
+    ],
+    "files": [
+      {
+        "id": "tqq-moqs-v1-0",
+        "fileName": "TQQ_MOQS_ThaiMod_v1.0.zip",
+        "label": "ม็อดภาษาไทย 100% — Memories of a Quintessential Summer (v1.0)",
+        "version": "v1.0",
+        "size": "150.72 MB",
+        "uploadedAt": "26 ธ.ค. 2026",
+        "sha256": "2b3f99bd0c3c84839a530916c373064cebf1f48f8d4923a35463499bab4364f2",
+        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/tqq-memories-of-a-quintessential-summer-v1.0/TQQ_MOQS_ThaiMod_v1.0.zip",
+        "primaryHost": "GitHub Releases",
+        "backupUrl": "https://drive.google.com/open?id=1ufzons9RXXnW1CA2Zv42StiAhb1VOTQY",
+        "backupHost": "Google Drive",
+        "installNote": "นำโฟลเดอร์ windata ไปวางทับในโฟลเดอร์หลักของตัวเกม (ตำแหน่งเดียวกับ 5toubun_steam.exe) แล้วเลือกภาษาในเกมเป็นภาษาไทย"
+      }
+    ]
+  },
+  {
     "slug": "summer-memories-plus",
     "modType": "thaimod",
     "gameTitle": "Summer Memories+",
