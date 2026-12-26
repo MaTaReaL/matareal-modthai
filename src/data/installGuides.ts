@@ -1454,4 +1454,32 @@ export const INSTALL_GUIDES: Record<string, ModInstallGuide> = {
     "SpeakForYou.exe",
     "SpeakForYou_Data"
   ),
+  "big-walk": {
+    zipSourceHint: "แตกไฟล์ BigWalk_ThaiMod_v1.0.zip แล้วเปิดโฟลเดอร์ Big Walk/ (ข้าม README.txt และ OFL_FONT_LICENSE.txt)",
+    platforms: [
+      {
+        platformLabel: "Steam (PC)",
+        howToOpen: "คลิกขวาที่เกม Big Walk ใน Steam → จัดการ (Manage) → เปิดหาไฟล์ภายในเครื่อง (Browse local files)",
+        rootFolderHint: "โฟลเดอร์หลักของเกม — ตำแหน่งเดียวกับ Big Walk.exe",
+        dragSummary: "2 โฟลเดอร์ + 3 ไฟล์",
+        dragItems: [
+          { name: "BepInEx/", type: "dir" },
+          { name: "dotnet/", type: "dir" },
+          { name: "winhttp.dll", type: "file" },
+          { name: "doorstop_config.ini", type: "file" },
+          { name: ".doorstop_version", type: "file" },
+        ],
+        tree: [
+          { name: "Big Walk.exe", type: "file", role: "anchor", badge: "จุดสังเกต" },
+          { name: "Big Walk_Data/", type: "dir", role: "anchor", note: "โฟลเดอร์ต้นฉบับของเกม" },
+          { name: "GameAssembly.dll", type: "file", role: "anchor", note: "ไฟล์ต้นฉบับของเกม" },
+          { name: "BepInEx/", type: "dir", role: "mod", badge: "ติดตั้งที่นี่" },
+          { name: "dotnet/", type: "dir", role: "mod", badge: "ติดตั้งที่นี่" },
+          { name: "winhttp.dll", type: "file", role: "mod", badge: "ติดตั้งที่นี่" },
+          { name: "doorstop_config.ini", type: "file", role: "mod", badge: "ติดตั้งที่นี่" },
+          { name: ".doorstop_version", type: "file", role: "mod", badge: "ติดตั้งที่นี่" },
+        ],
+      },
+    ],
+  },
 };

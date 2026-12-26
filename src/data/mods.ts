@@ -9,6 +9,170 @@ import type { ModEntry } from "./types";
  */
 export const MODS: ModEntry[] = [
   {
+    "slug": "big-walk",
+    "modType": "thaimod",
+    "gameTitle": "Big Walk",
+    "thaiTitle": "Big Walk ม็อดภาษาไทย (บิ๊กวอล์ก)",
+    "shortDescription": "Big Walk (บิ๊กวอล์ก) - ม็อดภาษาไทย 100% แปลครบ 413 บรรทัด พร้อมโลโก้ไทย | รองรับ : Steam",
+    "overview": "ม็อดแปลภาษาไทย 100% สำหรับเกม Big Walk (บิ๊กวอล์ก) เกมผจญภัยเดินเล่นและไขปริศนาแบบ Co-op จากทีม House House เวอร์ชันม็อด v1.0 โดย MaTaReaL แปลข้อความในเกมครบทั้ง 413 บรรทัด ทั้งเมนูหลัก การตั้งค่าทั้งหมด หน้าสร้างและเข้าร่วมห้องเกม ป้ายสอนเล่นและป้ายคำแนะนำในโลกเกม การควบคุม ความสำเร็จ (Achievements) รายชื่อทีมงาน และข้อความสุดอบอุ่นท้ายเกม สำนวนภาษาไทยธรรมชาติ สดใส เป็นกันเอง ใช้ฟอนต์ภาษาไทย มิตร (Mitr) โค้งมนอบอุ่นเข้าธีมเกม พร้อมแก้สระลอยและวรรณยุกต์ซ้อน (Custom PUA) และระบบตัดคำภาษาไทยอัตโนมัติ (ZWSP) รวมถึงโลโก้เกมภาษาไทย บิ๊กวอล์ก สไตล์ตราไม้ปั๊มเหมือนต้นฉบับ ทำงานแบบ Runtime Plugin ผ่าน BepInEx 6 (IL2CPP) โดยไม่แก้ไขไฟล์ต้นฉบับของเกม",
+    "features": [
+      "แปลข้อความในเกมครบ 100% ทั้งหมด 413 บรรทัด — เมนูหลัก, ตั้งค่าทั้งหมด, สร้าง/เข้าร่วมห้อง, ป้ายสอนเล่นในโลกเกม, การควบคุม, ความสำเร็จ, เครดิต และข้อความท้ายเกม",
+      "สำนวนภาษาไทยธรรมชาติ สดใส เป็นกันเอง เข้ากับบรรยากาศการเดินเล่นคุยกับเพื่อนสไตล์ House House",
+      "ใช้ฟอนต์ภาษาไทย มิตร (Mitr) โค้งมนอบอุ่น อ่านง่ายสบายตา แก้ปัญหาสระลอยและวรรณยุกต์ซ้อน (Custom PUA) พร้อมตัดคำภาษาไทยอัตโนมัติ (ZWSP)",
+      "เปลี่ยนโลโก้หน้าเมนูหลักเป็นภาษาไทย บิ๊กวอล์ก สไตล์ตราไม้ปั๊มเหมือนต้นฉบับ พร้อมตรา MaTaReaL เนียนเข้าธีม",
+      "ทำงานแบบ Runtime Plugin (BepInEx 6 IL2CPP) ไม่แตะไฟล์ต้นฉบับของเกม ปลอดภัยและถอนการติดตั้งได้ง่าย",
+      "รองรับตัวเกมเวอร์ชัน 1.6.0 (Steam)"
+    ],
+    "installSteps": [
+      "ดาวน์โหลดและแตกไฟล์ BigWalk_ThaiMod_v1.0.zip จะได้โฟลเดอร์ Big Walk",
+      "เปิดโฟลเดอร์หลักของตัวเกมบน Steam (คลิกขวาที่เกม → จัดการ → เปิดดูไฟล์ภายในเครื่อง ที่มีไฟล์ Big Walk.exe)",
+      "เข้าไปในโฟลเดอร์ Big Walk จากม็อด แล้วคัดลอกไฟล์ทั้งหมดข้างใน (BepInEx, dotnet, winhttp.dll, doorstop_config.ini, .doorstop_version) ไปวางในโฟลเดอร์หลักของตัวเกม",
+      "เข้าเกมเล่นได้ทันที (การเปิดครั้งแรก BepInEx จะใช้เวลาสร้างไฟล์ระบบประมาณ 10–20 วินาที ครั้งถัดไปจะเข้าเกมได้เร็วปกติ)"
+    ],
+    "installPathExample": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Big Walk\\",
+    "uninstallNote": "ลบไฟล์ winhttp.dll, doorstop_config.ini, .doorstop_version รวมถึงโฟลเดอร์ BepInEx และ dotnet ออกจากโฟลเดอร์หลักของตัวเกม",
+    "credits": [
+      {
+        "role": "Thai Localization & Unity 6 IL2CPP Plugin",
+        "name": "MaTaReaL"
+      },
+      {
+        "role": "AI Translation Model",
+        "name": "Gemini Helium / Neon"
+      },
+      {
+        "role": "Primary Thai Font",
+        "name": "Mitr — Cadson Demak (SIL Open Font License 1.1)"
+      },
+      {
+        "role": "Thai Logo Display Font",
+        "name": "Chonburi — Cadson Demak (SIL Open Font License 1.1)"
+      },
+      {
+        "role": "Runtime Loader",
+        "name": "BepInEx 6 (IL2CPP) · Unity Doorstop · HarmonyX"
+      },
+      {
+        "role": "Original Game",
+        "name": "House House / Panic"
+      }
+    ],
+    "genres": [
+      "ผจญภัย",
+      "Co-op",
+      "ปริศนา",
+      "อินดี้"
+    ],
+    "critics": {
+      "metacriticSlug": "big-walk",
+      "metacriticScore": 91,
+      "metacriticUrl": "https://www.metacritic.com/game/big-walk/",
+      "openCriticScore": 91,
+      "openCriticTier": "Mighty"
+    },
+    "releasedOrder": "2026-12-26",
+    "nexusDownloads": 0,
+    "estimatedPriceThb": 399,
+    "tags": [
+      "แปลภาษาไทย 100%",
+      "Big Walk",
+      "บิ๊กวอล์ก",
+      "โลโก้ไทย",
+      "Mitr",
+      "Unity 6 IL2CPP",
+      "Steam"
+    ],
+    "seoKeywords": [
+      "Big Walk ม็อดไทย",
+      "Big Walk ม็อดภาษาไทย",
+      "Big Walk แปลไทย",
+      "บิ๊กวอล์ก ม็อดภาษาไทย",
+      "Big Walk Thai Mod",
+      "MaTaReaL ม็อดไทย"
+    ],
+    "nexusModUrl": "https://www.nexusmods.com/bigwalk/mods/66",
+    "featured": true,
+    "media": {
+      "header": "/mods/big-walk/header.webp",
+      "cover": "/mods/big-walk/cover.webp",
+      "ogImage": "/mods/big-walk/og-share.jpg",
+      "gallery": [
+        {
+          "src": "/mods/big-walk/cover.webp",
+          "alt": "ภาพปกม็อดภาษาไทย Big Walk (บิ๊กวอล์ก) โดย MaTaReaL",
+          "caption": "ภาพปกม็อดภาษาไทย Big Walk (บิ๊กวอล์ก) โดย MaTaReaL",
+          "tag": "Cover"
+        },
+        {
+          "src": "/mods/big-walk/shot-01.webp",
+          "alt": "หน้าเมนูหลักภาษาไทยและโลโก้ บิ๊กวอล์ก ในเกม Big Walk",
+          "caption": "หน้าเมนูหลักภาษาไทยพร้อมโลโก้ บิ๊กวอล์ก สไตล์ตราไม้ปั๊มและฟอนต์มิตร (Mitr)",
+          "tag": "Main Menu"
+        },
+        {
+          "src": "/mods/big-walk/shot-02.webp",
+          "alt": "หน้าตั้งค่าภาษาไทยในเกม Big Walk",
+          "caption": "หน้าตั้งค่าเกมภาษาไทยครบทุกหมวดหมู่ คมชัด สระและวรรณยุกต์ไม่ลอยไม่ซ้อน",
+          "tag": "Settings"
+        },
+        {
+          "src": "/mods/big-walk/shot-03.webp",
+          "alt": "ป้ายสอนการควบคุมภาษาไทยในโลกเกม Big Walk",
+          "caption": "ป้ายสอนหยิบและใช้งานไอเทมภาษาไทยพร้อมไอคอนปุ่มกดครบถ้วนในฉากเล่นจริง",
+          "tag": "Gameplay"
+        },
+        {
+          "src": "/mods/big-walk/shot-04.webp",
+          "alt": "ป้ายจุดรับของหายภาษาไทยตัดคำอัตโนมัติในเกม Big Walk",
+          "caption": "ป้ายคำแนะนำจุดรับของหายภาษาไทย ตัดคำอัตโนมัติ (ZWSP) อ่านง่ายไม่ขาดกลางคำ",
+          "tag": "Gameplay"
+        },
+        {
+          "src": "/mods/big-walk/shot-05.webp",
+          "alt": "ป้ายสอนท่าทางภาษาไทยบนผนังในเกม Big Walk",
+          "caption": "ป้ายสอนท่าทางนั่งลง ย่อตัว กระโดด และวิ่ง แสดงผลภาษาไทยคมชัดทุกจุด",
+          "tag": "Tutorial"
+        }
+      ]
+    },
+    "specs": {
+      "version": "v1.0",
+      "aiModel": "Gemini Helium / Neon",
+      "fontUsed": "Mitr (SIL OFL 1.1 · Custom PUA)",
+      "translatedLines": "413 บรรทัด (100%)",
+      "coveragePercent": 100,
+      "engine": "Unity 6 (IL2CPP · BepInEx 6)",
+      "fileSize": "35.77 MB",
+      "releasedAt": "26 ธ.ค. 2026",
+      "updatedAt": "26 ธ.ค. 2026",
+      "supportedGamePlatform": "Steam"
+    },
+    "stores": [
+      {
+        "platform": "steam",
+        "label": "Steam (PC)",
+        "url": "https://store.steampowered.com/app/1478500/",
+        "steamAppId": 1478500
+      }
+    ],
+    "files": [
+      {
+        "id": "big-walk-v1-0",
+        "fileName": "BigWalk_ThaiMod_v1.0.zip",
+        "label": "ม็อดภาษาไทย 100% — Big Walk (v1.0)",
+        "version": "v1.0",
+        "size": "35.77 MB",
+        "uploadedAt": "26 ธ.ค. 2026",
+        "sha256": "45f3920a865e8125edf83e8fbb3c7e8d3f7e01da86ec29728ae6622a4a96ec55",
+        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/big-walk-v1.0/BigWalk_ThaiMod_v1.0.zip",
+        "primaryHost": "GitHub Releases",
+        "backupUrl": "https://drive.google.com/open?id=1ztv9FdEfoRC8e66BhGFT-mGhNr7YOVO5",
+        "backupHost": "Google Drive",
+        "installNote": "แตกไฟล์แล้วนำไฟล์ทั้งหมดภายในโฟลเดอร์ Big Walk ไปวางในโฟลเดอร์หลักของตัวเกมที่มีไฟล์ Big Walk.exe อยู่"
+      }
+    ]
+  },
+  {
     "slug": "the-quintessential-quintuplets-five-memories-spent-with-you",
     "modType": "thaimod",
     "gameTitle": "The Quintessential Quintuplets - Five Memories Spent With You",
