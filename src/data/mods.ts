@@ -569,6 +569,21 @@ export const MODS: ModEntry[] = [
         "label": "Steam (PC)",
         "url": "https://store.steampowered.com/app/2367820/",
         "steamAppId": 2367820
+      },
+      {
+        "platform": "xbox",
+        "label": "Xbox Series X|S / One",
+        "url": "https://www.xbox.com/th-th/Search?q=despelote"
+      },
+      {
+        "platform": "playstation",
+        "label": "PlayStation Store (PS5 / PS4)",
+        "url": "https://store.playstation.com/th-th/search/despelote"
+      },
+      {
+        "platform": "nintendo",
+        "label": "Nintendo Switch",
+        "url": "https://www.nintendo.com/us/search/#q=despelote"
       }
     ],
     "files": [
@@ -733,6 +748,21 @@ export const MODS: ModEntry[] = [
         "label": "Steam (PC)",
         "url": "https://store.steampowered.com/app/1478500/",
         "steamAppId": 1478500
+      },
+      {
+        "platform": "playstation",
+        "label": "PlayStation Store (PS5)",
+        "url": "https://store.playstation.com/concept/10012373"
+      },
+      {
+        "platform": "epic",
+        "label": "Epic Games Store",
+        "url": "https://store.epicgames.com/th/browse?q=Big%20Walk"
+      },
+      {
+        "platform": "nintendo",
+        "label": "Nintendo Switch 2",
+        "url": "https://www.nintendo.com/us/search/#q=Big+Walk"
       }
     ],
     "files": [
@@ -898,6 +928,16 @@ export const MODS: ModEntry[] = [
         "label": "Steam (PC)",
         "url": "https://store.steampowered.com/app/2507620/",
         "steamAppId": 2507620
+      },
+      {
+        "platform": "playstation",
+        "label": "PlayStation Store (PS4 / PS5)",
+        "url": "https://store.playstation.com/en-th/search/Five%20Memories%20Spent%20With%20You"
+      },
+      {
+        "platform": "nintendo",
+        "label": "Nintendo Switch",
+        "url": "https://www.nintendo.com/us/search/#q=Five+Memories+Spent+With+You"
       }
     ],
     "files": [
@@ -1093,6 +1133,16 @@ export const MODS: ModEntry[] = [
         "label": "Steam (PC)",
         "url": "https://store.steampowered.com/app/2507610/",
         "steamAppId": 2507610
+      },
+      {
+        "platform": "playstation",
+        "label": "PlayStation Store (PS4 / PS5)",
+        "url": "https://store.playstation.com/en-th/search/Memories%20of%20a%20Quintessential%20Summer"
+      },
+      {
+        "platform": "nintendo",
+        "label": "Nintendo Switch",
+        "url": "https://www.nintendo.com/us/search/#q=Memories+of+a+Quintessential+Summer"
       }
     ],
     "files": [
@@ -1784,6 +1834,21 @@ export const MODS: ModEntry[] = [
         "label": "Steam (PC)",
         "url": "https://store.steampowered.com/app/3751730/",
         "steamAppId": 3751730
+      },
+      {
+        "platform": "xbox",
+        "label": "Xbox Series X|S / One",
+        "url": "https://www.xbox.com/th-th/Search?q=Loan%20Shark"
+      },
+      {
+        "platform": "playstation",
+        "label": "PlayStation Store (PS5)",
+        "url": "https://store.playstation.com/th-th/search/Loan%20Shark"
+      },
+      {
+        "platform": "nintendo",
+        "label": "Nintendo Switch",
+        "url": "https://www.nintendo.com/us/search/#q=Loan+Shark"
       }
     ],
     "files": [
@@ -1946,6 +2011,16 @@ export const MODS: ModEntry[] = [
         "label": "Steam (PC)",
         "url": "https://store.steampowered.com/app/1999520/",
         "steamAppId": 1999520
+      },
+      {
+        "platform": "playstation",
+        "label": "PlayStation Store (PS5)",
+        "url": "https://store.playstation.com/th-th/search/CATO%20Buttered%20Cat"
+      },
+      {
+        "platform": "nintendo",
+        "label": "Nintendo Switch",
+        "url": "https://www.nintendo.com/us/search/#q=CATO+Buttered+Cat"
       }
     ],
     "files": [
