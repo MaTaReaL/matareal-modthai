@@ -1562,4 +1562,40 @@ export const INSTALL_GUIDES: Record<string, ModInstallGuide> = {
       },
     ],
   },
+  "inscryption": {
+    zipSourceHint: "แตกไฟล์ Inscryption_ThaiMod_v1.0.zip จะได้โฟลเดอร์ Inscryption_Data/ (ข้าม README.txt และ OFL_FONT_LICENSE.txt)",
+    platforms: [
+      {
+        platformLabel: "Steam (PC)",
+        howToOpen: "คลิกขวาที่เกม Inscryption ใน Steam → จัดการ (Manage) → เปิดดูไฟล์ภายในเครื่อง (Browse local files)",
+        rootFolderHint: "โฟลเดอร์หลักของเกม — ตำแหน่งเดียวกับ Inscryption.exe",
+        dragSummary: "1 โฟลเดอร์",
+        dragItems: [{ name: "Inscryption_Data/", type: "dir" }],
+        tree: [
+          { name: "Inscryption.exe", type: "file", role: "anchor", badge: "จุดสังเกต" },
+          { name: "UnityPlayer.dll", type: "file", role: "anchor", note: "ไฟล์ต้นฉบับของเกม" },
+          { name: "Inscryption_Data/", type: "dir", role: "mod", badge: "ติดตั้งที่นี่", note: "วางทับและแทนที่ไฟล์ในโฟลเดอร์เดิม (Replace)" },
+        ],
+      },
+      {
+        platformLabel: "GOG (PC)",
+        howToOpen: "เปิด GOG Galaxy → เลือกเกม Inscryption → ไอคอนตั้งค่า → จัดการการติดตั้ง → แสดงโฟลเดอร์",
+        rootFolderHint: "โฟลเดอร์หลักของเกม — ตำแหน่งเดียวกับ Inscryption.exe",
+        dragSummary: "1 โฟลเดอร์",
+        dragItems: [{ name: "Inscryption_Data/", type: "dir" }],
+        tree: [
+          { name: "Inscryption.exe", type: "file", role: "anchor", badge: "จุดสังเกต" },
+          { name: "UnityPlayer.dll", type: "file", role: "anchor", note: "ไฟล์ต้นฉบับของเกม" },
+          { name: "Inscryption_Data/", type: "dir", role: "mod", badge: "ติดตั้งที่นี่", note: "วางทับและแทนที่ไฟล์ในโฟลเดอร์เดิม (Replace)" },
+        ],
+      },
+    ],
+  },
+  "abiotic-factor": makeSingleFolderMergeGuide(
+    "AbioticFactor",
+    "แตกไฟล์ ABF_ThaiMod_v1.0.zip จะได้โฟลเดอร์ AbioticFactor/ (ข้าม README.txt และ OFL_FONT_LICENSE.txt)",
+    "AbioticFactor.exe",
+    true,
+    "วางรวมกับโฟลเดอร์เดิมของเกม (Merge) — ไฟล์ม็อดจะลงใน Content/Paks/~mods/"
+  ),
 };

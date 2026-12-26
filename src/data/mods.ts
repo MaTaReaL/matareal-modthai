@@ -9,6 +9,484 @@ import type { ModEntry } from "./types";
  */
 export const MODS: ModEntry[] = [
   {
+    "slug": "inscryption",
+    "modType": "thaimod",
+    "gameTitle": "Inscryption",
+    "thaiTitle": "Inscryption ม็อดภาษาไทย (อินสคริปชัน)",
+    "shortDescription": "Inscryption (อินสคริปชัน) - ม็อดภาษาไทย 100% แปลครบ 5,377 บรรทัด + โลโก้ไทย | รองรับ : Steam, GOG",
+    "overview": "ม็อดแปลภาษาไทย 100% สำหรับเกม Inscryption (อินสคริปชัน) เกมการ์ดโร้กไลค์ผสมผสานปริศนาหลบหนีและสยองขวัญเชิงจิตวิทยาจาก Daniel Mullins Games และ Devolver Digital เวอร์ชันม็อด v1.0 โดย MaTaReaL แปลครบทั้งหมด 5,377 บรรทัด (100%) ครอบคลุม Act 1–3, Finale, คู่มือกฎ (Rulebook), ตราเวท, การ์ดพูดได้, บอสทุกตัว, ซับไตเติลวิดีโอ FMV ลุค คาร์เดอร์ และโหมด Kaycee's Mod สำนวนภาษาไทยธรรมชาติแยกบุคลิกและคู่สรรพนามตรงตามตัวละครทุกตัว ผ่าน QA 7 เสาหลัก (WTT 2.0 0 Error) มาพร้อมโลโก้เกมภาษาไทยทับศัพท์ อินสคริปชัน ทั้งหน้า Title Screen และ Act 2 ปุ่มเมนูพิกเซลภาษาไทยครบชุด และฟอนต์ IBM Plex Sans Thai (Looped สำหรับ 3D/การ์ด และ Medium 1-bit สำหรับหน้าจอพิกเซล) ฝัง PUA แก้สระลอยพร้อมตัดคำภาษาไทย (ZWSP) อัตโนมัติ",
+    "features": [
+      "แปลข้อความครบทั้งเกม 100% ทั้งหมด 5,377 บรรทัด ครอบคลุม Act 1–3, Finale, คู่มือกฎ (Rulebook), ตราเวท, การ์ดพูดได้, บอสทุกตัว, ซับไตเติล FMV และ Kaycee's Mod",
+      "สำนวนแปลธรรมชาติสไตล์ HoYoverse แยกบุคลิกและสรรพนามตรงตามตัวละคร (เลชี, สโตต / P03, กริมอรา, แมกนิฟิคัส, กูเบิร์ต, ลุค คาร์เดอร์ ฯลฯ) ผ่านการตรวจ QA 7 เสาหลัก",
+      "โลโก้เกมภาษาไทยทับศัพท์ อินสคริปชัน สไตล์ต้นฉบับทั้งหน้า Title Screen และ Act 2 พร้อมปุ่มเมนูพิกเซลภาษาไทยครบ 10 ปุ่ม",
+      "ฟอนต์ไทย IBM Plex Sans Thai (Looped สำหรับ 3D/การ์ด/บทพูด และ Medium 1-bit สำหรับหน้าจอพิกเซล) ฝัง PUA แก้สระลอย-วรรณยุกต์ซ้อน และตัดคำภาษาไทย (ZWSP) อัตโนมัติ",
+      "เปิดเกมเข้าเล่นเป็นภาษาไทยได้ทันที (รองรับ V1.10 / Build 8988081 บน Steam และ GOG)"
+    ],
+    "installSteps": [
+      "ดาวน์โหลดและแตกไฟล์ Inscryption_ThaiMod_v1.0.zip จะได้โฟลเดอร์ Inscryption_Data",
+      "เปิดโฟลเดอร์หลักของตัวเกม (Steam: คลิกขวาเกม → จัดการ → เปิดดูไฟล์ภายในเครื่อง ที่มีไฟล์ Inscryption.exe)",
+      "นำโฟลเดอร์ Inscryption_Data ไปวางทับในโฟลเดอร์หลักของตัวเกม แล้วกดแทนที่ไฟล์ทั้งหมด (Replace)",
+      "เปิดเกมเข้าเล่นได้ทันที ตัวเกมจะแสดงภาษาไทยอัตโนมัติ"
+    ],
+    "installPathExample": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Inscryption\\",
+    "uninstallNote": "ลบโฟลเดอร์ Inscryption_Data/ThaiMod และไฟล์ Inscryption_Data/Managed/InscryptionThai.dll จากนั้นใช้คำสั่ง Verify integrity of game files บน Steam (หรือ Repair บน GOG) เพื่อคืนไฟล์ต้นฉบับ",
+    "credits": [
+      {
+        "role": "Thai Localization, Logo & Patch",
+        "name": "MaTaReaL"
+      },
+      {
+        "role": "AI Translation Model",
+        "name": "Gemini Helium / Neon"
+      },
+      {
+        "role": "Primary Thai Fonts",
+        "name": "IBM Plex Sans Thai & IBM Plex Sans Thai Looped — IBM Corp. (SIL OFL 1.1)"
+      },
+      {
+        "role": "Thai Title Logo Font",
+        "name": "Maitree — Cadson Demak (SIL OFL 1.1)"
+      }
+    ],
+    "genres": [
+      "กลยุทธ์",
+      "โร้กไลค์",
+      "สยองขวัญ",
+      "จิตวิทยา",
+      "อินดี้"
+    ],
+    "critics": {
+      "metacriticSlug": "inscryption",
+      "metacriticScore": 85,
+      "metacriticUrl": "https://www.metacritic.com/game/inscryption/",
+      "openCriticScore": 86,
+      "openCriticTier": "Mighty",
+      "openCriticUrl": "https://opencritic.com/game/12163/inscryption"
+    },
+    "releasedOrder": "2026-12-27",
+    "nexusDownloads": 0,
+    "estimatedPriceThb": 389,
+    "tags": [
+      "Card Game",
+      "Deckbuilder",
+      "Roguelike",
+      "Psychological Horror",
+      "Thai Logo",
+      "Unity Mono"
+    ],
+    "seoKeywords": [
+      "Inscryption ม็อดภาษาไทย",
+      "Inscryption แปลไทย",
+      "อินสคริปชัน ม็อดไทย",
+      "Inscryption Thai Mod",
+      "ม็อดภาษาไทย Inscryption"
+    ],
+    "media": {
+      "header": "/mods/inscryption/header.webp",
+      "cover": "/mods/inscryption/cover.webp",
+      "ogImage": "/mods/inscryption/og-share.jpg",
+      "gallery": [
+        {
+          "src": "/mods/inscryption/cover.webp",
+          "alt": "Inscryption (อินสคริปชัน) ม็อดภาษาไทย Cover",
+          "caption": "Inscryption (อินสคริปชัน) — ม็อดแปลภาษาไทย 100%",
+          "tag": "Cover"
+        },
+        {
+          "src": "/mods/inscryption/01_options_thai.webp",
+          "alt": "หน้าตั้งค่าภาษาไทย Inscryption",
+          "caption": "หน้าตั้งค่าพิกเซลภาษาไทยคมชัด 1-bit พอดีกรอบทุกช่อง",
+          "tag": "Settings"
+        },
+        {
+          "src": "/mods/inscryption/02_leshy_intro.webp",
+          "alt": "บทพูดเปิดฉากเลชีภาษาไทย",
+          "caption": "บทพูดเปิดฉากในกระท่อมมืด สำนวนภาษาไทยเข้าถึงอารมณ์",
+          "tag": "Dialogue"
+        },
+        {
+          "src": "/mods/inscryption/03_cards_stoat_squirrel.webp",
+          "alt": "การ์ดสโตตและกระดานเล่นภาษาไทย",
+          "caption": "ชื่อการ์ดและคำแนะนำบนกระดานภาษาไทยคมชัด สระไม่ลอย",
+          "tag": "Gameplay"
+        },
+        {
+          "src": "/mods/inscryption/04_wolf_card_closeup.webp",
+          "alt": "รายละเอียดการ์ดหมาป่าภาษาไทย",
+          "caption": "การ์ดหมาป่าบนมือ ฟอนต์ IBM Plex Sans Thai Looped อ่านง่ายชัดเจน",
+          "tag": "Cards"
+        },
+        {
+          "src": "/mods/inscryption/05_sacrifice_dialogue.webp",
+          "alt": "คำอธิบายระบบสังเวยภาษาไทย",
+          "caption": "การตัดคำภาษาไทยอัตโนมัติ (ZWSP) บนบทพูดยาว",
+          "tag": "Gameplay"
+        },
+        {
+          "src": "/mods/inscryption/06_altar_sacrifice.webp",
+          "alt": "แท่นบูชาสังเวยตราเวทภาษาไทย",
+          "caption": "เหตุการณ์แท่นบูชาสังเวย ถ่ายทอดบรรยากาศลึกลับตรงต้นฉบับ",
+          "tag": "Event"
+        }
+      ]
+    },
+    "specs": {
+      "version": "v1.0",
+      "aiModel": "Gemini Helium / Neon",
+      "fontUsed": "IBM Plex Sans Thai Looped + Medium (SIL OFL 1.1)",
+      "translatedLines": "5,377 บรรทัด (100%)",
+      "coveragePercent": 100,
+      "engine": "Unity 2019.4 Mono",
+      "fileSize": "125.62 MB",
+      "releasedAt": "27 ธ.ค. 2026",
+      "updatedAt": "27 ธ.ค. 2026",
+      "supportedGamePlatform": "Steam / GOG (V1.10 · Build 8988081)"
+    },
+    "stores": [
+      {
+        "platform": "steam",
+        "label": "Steam (PC)",
+        "url": "https://store.steampowered.com/app/1092790/",
+        "steamAppId": 1092790
+      },
+      {
+        "platform": "xbox",
+        "label": "Xbox",
+        "url": "https://www.xbox.com/en-US/games/store/inscryption/9nxbk9z4w18m"
+      },
+      {
+        "platform": "playstation",
+        "label": "PlayStation",
+        "url": "https://store.playstation.com/en-us/concept/10004928"
+      },
+      {
+        "platform": "epic",
+        "label": "Epic Games (PC)",
+        "url": "https://store.epicgames.com/p/inscryption"
+      },
+      {
+        "platform": "gog",
+        "label": "GOG (PC)",
+        "url": "https://www.gog.com/en/game/inscryption"
+      },
+      {
+        "platform": "nintendo",
+        "label": "Nintendo Switch",
+        "url": "https://www.nintendo.com/store/products/inscryption-switch/"
+      }
+    ],
+    "files": [
+      {
+        "id": "inscryption-thaimod-v1-0",
+        "fileName": "Inscryption_ThaiMod_v1.0.zip",
+        "label": "ม็อดภาษาไทย 100% — Inscryption (v1.0)",
+        "version": "v1.0",
+        "size": "125.62 MB",
+        "uploadedAt": "27 ธ.ค. 2026",
+        "sha256": "16DCD724BC29BA1AAF41684F91522C50D8F0031C1215DE19372B21B17BAB3AF6",
+        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/inscryption-v1.0/Inscryption_ThaiMod_v1.0.zip",
+        "primaryHost": "GitHub Releases",
+        "backupUrl": "https://drive.google.com/open?id=1j4JLagtYfxpIl7A8FAoRqdoI5WXvNIrx",
+        "backupHost": "Google Drive",
+        "installNote": "แตกไฟล์แล้วนำโฟลเดอร์ Inscryption_Data ไปวางทับในโฟลเดอร์หลักของตัวเกม (ที่เดียวกับ Inscryption.exe)"
+      }
+    ],
+    "fallbackSteam": {
+      "name": "Inscryption",
+      "releaseDate": "19 ต.ค. 2021",
+      "developers": [
+        "Daniel Mullins Games"
+      ],
+      "publishers": [
+        "Devolver Digital"
+      ],
+      "genres": [
+        "กลยุทธ์",
+        "โร้กไลค์",
+        "สยองขวัญ",
+        "อินดี้"
+      ],
+      "shortDescription": "Inscryption คือมหากาพย์เกมการ์ดสุดมืดหม่นที่หลอมรวมเกมการ์ดโร้กไลค์ ปริศนาห้องปิดตาย และสยองขวัญเชิงจิตวิทยาเข้าไว้ด้วยกัน พร้อมความลับอันดำมืดที่จารึกไว้บนการ์ดทุกใบ",
+      "minimumSpecs": [
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 7"
+        },
+        {
+          "label": "โปรเซสเซอร์",
+          "value": "Intel Core i5-760 / AMD Athlon II X4 645"
+        },
+        {
+          "label": "หน่วยความจำ",
+          "value": "แรม 4 GB"
+        },
+        {
+          "label": "การ์ดจอ",
+          "value": "GeForce GTX 550 Ti / Radeon HD 6850"
+        },
+        {
+          "label": "พื้นที่จัดเก็บ",
+          "value": "3 GB"
+        }
+      ],
+      "recommendedSpecs": [
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 10"
+        },
+        {
+          "label": "โปรเซสเซอร์",
+          "value": "Intel Core i5-3470 / AMD FX-4350"
+        },
+        {
+          "label": "หน่วยความจำ",
+          "value": "แรม 8 GB"
+        },
+        {
+          "label": "การ์ดจอ",
+          "value": "GeForce GTX 1050 / Radeon RX 460"
+        },
+        {
+          "label": "พื้นที่จัดเก็บ",
+          "value": "3 GB"
+        }
+      ]
+    },
+    "nexusModUrl": "https://www.nexusmods.com/inscryption/mods/15",
+    "featured": true,
+    "trending": true
+  },
+  {
+    "slug": "abiotic-factor",
+    "modType": "thaimod",
+    "gameTitle": "Abiotic Factor",
+    "thaiTitle": "Abiotic Factor ม็อดภาษาไทย (อะไบโอติก แฟกเตอร์)",
+    "shortDescription": "Abiotic Factor (อะไบโอติก แฟกเตอร์) - ม็อดภาษาไทย 100% แปลครบ 11,765 รายการ + โลโก้ไทย | รองรับ : Steam, Xbox Game Pass",
+    "overview": "ม็อดแปลภาษาไทย 100% สำหรับเกม Abiotic Factor (อะไบโอติก แฟกเตอร์) เกมเอาชีวิตรอดคราฟต์ของสไตล์ Co-op 1–6 ผู้เล่นในศูนย์วิจัยใต้ดินลึกลับขององค์กร GATE เวอร์ชันม็อด v1.0 โดย MaTaReaL แปลครบทั้งหมด 11,765 รายการ (67 หมวดหมู่) รองรับตัวเกมเวอร์ชัน v1.6.0 (Modding Update + Festive Feast) ครอบคลุมบทพูดตัวละครและบันทึกเสียง 1,900 บรรทัด, อีเมลลับศูนย์วิจัย GATE 858 ฉบับ, สารานุกรม GATE Compendium 668 รายการ, เควสต์, สมุดบันทึก, ไอเทม, อาวุธ, สูตรคราฟต์, บัฟ/ดีบัฟ, สกิล, ตั้งค่าแซนด์บ็อกซ์ และหน้าจอ Mod Browser (mod.io) พร้อมโลโก้เกมภาษาไทย อะไบโอติก แฟกเตอร์ และฟอนต์ Prompt ครบ 8 น้ำหนัก ทำงานเป็นแพ็ก IoStore (~mods) ไม่ทับไฟล์เกม เปิดใช้คู่กับม็อดอื่นและเล่น Co-op กับเพื่อนได้ตามปกติ",
+    "features": [
+      "แปลภาษาไทยครบ 100% ทั้งเกม (11,765 รายการ / 67 หมวดหมู่) รองรับตัวเกม v1.6.0 (Modding Update + Festive Feast)",
+      "ครอบคลุมเนื้อเรื่องและระบบครบทุกส่วน: บทพูด/บันทึกเสียง 1,900 บรรทัด, อีเมลลับ GATE 858 ฉบับ, สารานุกรม GATE Compendium 668 รายการ, เควสต์, ไอเทม, สูตรคราฟต์, สกิล และ Mod Browser (mod.io)",
+      "สำนวนบทสนทนาลื่นไหลเป็นธรรมชาติ คุมคลังศัพท์องค์กร GATE สม่ำเสมอทั้งเกม ผ่านด่านตรวจอักขรวิธีไทย WTT 2.0 และตัดคำอัตโนมัติ",
+      "เปลี่ยนโลโก้เกมหน้าเมนูหลักเป็นภาษาไทย อะไบโอติก แฟกเตอร์ พร้อมฟอนต์ Prompt ครบ 8 น้ำหนัก อ่านง่ายคมชัดทุกหน้าจอ",
+      "ทำงานแบบ UE5 IoStore แยกใน ~mods ไม่ทับ Blueprint/DataTable จึงใช้ร่วมกับม็อดจาก Mod Browser (mod.io) และเล่น Co-op ได้ตามปกติ"
+    ],
+    "installSteps": [
+      "ดาวน์โหลดและแตกไฟล์ ABF_ThaiMod_v1.0.zip จะได้โฟลเดอร์ AbioticFactor",
+      "เปิดโฟลเดอร์หลักของตัวเกม (Steam: คลิกขวาเกม → จัดการ → เปิดดูไฟล์ภายในเครื่อง)",
+      "นำโฟลเดอร์ AbioticFactor ไปวางรวมกับโฟลเดอร์เดิมของเกม (Merge) เพื่อให้ครบ 3 ไฟล์ (AbioticFactor_TH_P.pak / .utoc / .ucas) ใน Content/Paks/~mods/",
+      "เข้าเกมตามปกติ (ตั้งภาษาในเกมเป็น English) ภาษาไทยจะทำงานทันที"
+    ],
+    "installPathExample": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\AbioticFactor\\",
+    "uninstallNote": "เข้าไปที่โฟลเดอร์ AbioticFactor/Content/Paks/~mods/ แล้วลบเฉพาะ 3 ไฟล์นี้: AbioticFactor_TH_P.pak, AbioticFactor_TH_P.utoc, AbioticFactor_TH_P.ucas (ไม่ต้องลบโฟลเดอร์ ~mods หากมีม็อดอื่นอยู่ด้วย)",
+    "credits": [
+      {
+        "role": "Thai Localization, Logo & UE5 IoStore Pack",
+        "name": "MaTaReaL"
+      },
+      {
+        "role": "AI Translation Model",
+        "name": "Gemini Helium / Neon"
+      },
+      {
+        "role": "Primary Thai Font",
+        "name": "Prompt — Cadson Demak (SIL Open Font License 1.1)"
+      }
+    ],
+    "genres": [
+      "เอาชีวิตรอด",
+      "Co-op",
+      "ไซไฟ",
+      "ผจญภัย",
+      "RPG"
+    ],
+    "critics": {
+      "metacriticSlug": "abiotic-factor",
+      "metacriticScore": 88,
+      "metacriticUrl": "https://www.metacritic.com/game/abiotic-factor/",
+      "openCriticScore": 84,
+      "openCriticTier": "Strong",
+      "openCriticUrl": "https://opencritic.com/game/18961/abiotic-factor"
+    },
+    "releasedOrder": "2026-12-27",
+    "nexusDownloads": 0,
+    "estimatedPriceThb": 680,
+    "tags": [
+      "Survival",
+      "Crafting",
+      "Co-op",
+      "Sci-Fi",
+      "Thai Logo",
+      "Unreal Engine 5"
+    ],
+    "seoKeywords": [
+      "Abiotic Factor ม็อดภาษาไทย",
+      "Abiotic Factor แปลไทย",
+      "อะไบโอติก แฟกเตอร์ ม็อดไทย",
+      "Abiotic Factor Thai Mod",
+      "ม็อดภาษาไทย Abiotic Factor"
+    ],
+    "media": {
+      "header": "/mods/abiotic-factor/header.webp",
+      "cover": "/mods/abiotic-factor/cover.webp",
+      "ogImage": "/mods/abiotic-factor/og-share.jpg",
+      "gallery": [
+        {
+          "src": "/mods/abiotic-factor/cover.webp",
+          "alt": "Abiotic Factor (อะไบโอติก แฟกเตอร์) ม็อดภาษาไทย Cover",
+          "caption": "Abiotic Factor (อะไบโอติก แฟกเตอร์) — ม็อดแปลภาษาไทย 100%",
+          "tag": "Cover"
+        },
+        {
+          "src": "/mods/abiotic-factor/01_settings.webp",
+          "alt": "หน้าตั้งค่าภาษาไทย Abiotic Factor",
+          "caption": "เมนูตั้งค่าด่วนและระบบเสียง/คำบรรยายภาษาไทยครบถ้วน",
+          "tag": "Settings"
+        },
+        {
+          "src": "/mods/abiotic-factor/02_customization.webp",
+          "alt": "หน้าสร้างตัวละครนักวิทยาศาสตร์ภาษาไทย",
+          "caption": "หน้าสร้างตัวละคร อาชีพ และคุณสมบัติภาษาไทย",
+          "tag": "Character"
+        },
+        {
+          "src": "/mods/abiotic-factor/03_tutorial_movement.webp",
+          "alt": "บทสอนเล่นและการเคลื่อนไหวภาษาไทย",
+          "caption": "บทสอนเล่นและคำแนะนำภายในศูนย์วิจัย GATE",
+          "tag": "Tutorial"
+        },
+        {
+          "src": "/mods/abiotic-factor/04_dialogue_subtitles.webp",
+          "alt": "บทสนทนาและซับไตเติลภาษาไทย",
+          "caption": "บทสนทนาเจ้าหน้าที่รักษาความปลอดภัย สำนวนธรรมชาติลื่นไหล",
+          "tag": "Dialogue"
+        },
+        {
+          "src": "/mods/abiotic-factor/05_inventory.webp",
+          "alt": "หน้ากระเป๋าไอเทมและคราฟต์ของภาษาไทย",
+          "caption": "หน้ากระเป๋าเก็บของ สถานะร่างกาย และไอเทมภาษาไทยชัดเจน",
+          "tag": "UI"
+        },
+        {
+          "src": "/mods/abiotic-factor/06_radiation_and_dialogue.webp",
+          "alt": "คู่มือกัมมันตภาพรังสีและบทสนทนาภาษาไทย",
+          "caption": "คำแนะนำระบบรังสีและบทสนทนา ฟอนต์ Prompt คมชัดสระไม่ลอย",
+          "tag": "Gameplay"
+        }
+      ]
+    },
+    "specs": {
+      "version": "v1.0",
+      "aiModel": "Gemini Helium / Neon",
+      "fontUsed": "Prompt — 8 Weights (SIL OFL 1.1)",
+      "translatedLines": "11,765 รายการ (100%)",
+      "coveragePercent": 100,
+      "engine": "Unreal Engine 5 (IoStore ~mods)",
+      "fileSize": "3.21 MB",
+      "releasedAt": "27 ธ.ค. 2026",
+      "updatedAt": "27 ธ.ค. 2026",
+      "supportedGamePlatform": "Steam / Xbox Game Pass (v1.6.0)"
+    },
+    "stores": [
+      {
+        "platform": "steam",
+        "label": "Steam (PC)",
+        "url": "https://store.steampowered.com/app/427410/",
+        "steamAppId": 427410
+      },
+      {
+        "platform": "xbox",
+        "label": "Xbox / Game Pass",
+        "url": "https://www.xbox.com/games/store/abiotic-factor/9nblggh4n0df"
+      },
+      {
+        "platform": "playstation",
+        "label": "PlayStation 5",
+        "url": "https://store.playstation.com/concept/10012586"
+      }
+    ],
+    "files": [
+      {
+        "id": "abiotic-factor-thaimod-v1-0",
+        "fileName": "ABF_ThaiMod_v1.0.zip",
+        "label": "ม็อดภาษาไทย 100% — Abiotic Factor (v1.0)",
+        "version": "v1.0",
+        "size": "3.21 MB",
+        "uploadedAt": "27 ธ.ค. 2026",
+        "sha256": "B9C123E7FE0898A600D8BF945DBD7282BD3750F3FBED4E60B4D4BFC2667B5A7F",
+        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/abiotic-factor-v1.0/ABF_ThaiMod_v1.0.zip",
+        "primaryHost": "GitHub Releases",
+        "backupUrl": "https://drive.google.com/open?id=15ZkjIParQC3cqlaCZwFXhA3O1PVSL8qO",
+        "backupHost": "Google Drive",
+        "installNote": "แตกไฟล์แล้วนำโฟลเดอร์ AbioticFactor ไปวางรวมในโฟลเดอร์หลักของตัวเกม (ที่เดียวกับ AbioticFactor.exe)"
+      }
+    ],
+    "fallbackSteam": {
+      "name": "Abiotic Factor",
+      "releaseDate": "22 ก.ค. 2025",
+      "developers": [
+        "Deep Field Games"
+      ],
+      "publishers": [
+        "Playstack"
+      ],
+      "genres": [
+        "เอาชีวิตรอด",
+        "Co-op",
+        "ไซไฟ",
+        "ผจญภัย",
+        "RPG"
+      ],
+      "shortDescription": "Abiotic Factor คือเกมเอาชีวิตรอดคราฟต์ของสำหรับ 1–6 ผู้เล่นในศูนย์วิจัยใต้ดินที่เกิดเหตุวิกฤตการกักกันสิ่งลี้ลับและภัยคุกคามจากต่างมิติ รวมพลังนักวิทยาศาสตร์ระดับหัวกะทิเพื่อเอาชีวิตรอดให้ได้",
+      "minimumSpecs": [
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 10 64-bit"
+        },
+        {
+          "label": "โปรเซสเซอร์",
+          "value": "Intel Core i5-9th Gen หรือเทียบเท่า"
+        },
+        {
+          "label": "หน่วยความจำ",
+          "value": "แรม 8 GB"
+        },
+        {
+          "label": "การ์ดจอ",
+          "value": "GeForce GTX 1660 / Radeon RX 5600 XT"
+        },
+        {
+          "label": "พื้นที่จัดเก็บ",
+          "value": "10 GB"
+        }
+      ],
+      "recommendedSpecs": [
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 10 64-bit"
+        },
+        {
+          "label": "โปรเซสเซอร์",
+          "value": "Intel Core i5-11th Gen หรือเทียบเท่า"
+        },
+        {
+          "label": "หน่วยความจำ",
+          "value": "แรม 16 GB"
+        },
+        {
+          "label": "การ์ดจอ",
+          "value": "GeForce RTX 3070 / Radeon RX 6700 XT"
+        },
+        {
+          "label": "พื้นที่จัดเก็บ",
+          "value": "10 GB"
+        }
+      ]
+    },
+    "nexusModUrl": "https://www.nexusmods.com/abioticfactor/mods/349",
+    "featured": true,
+    "trending": true
+  },
+  {
     "slug": "onirism",
     "modType": "thaimod",
     "gameTitle": "Onirism",
