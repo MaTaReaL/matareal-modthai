@@ -1510,4 +1510,56 @@ export const INSTALL_GUIDES: Record<string, ModInstallGuide> = {
       },
     ],
   },
+  "onirism": {
+    zipSourceHint: "แตกไฟล์ Onirism_ThaiMod_v1.0.zip แล้วเปิดโฟลเดอร์ Onirism/ (ข้าม README.txt และ OFL_FONT_LICENSE.txt)",
+    platforms: [
+      {
+        platformLabel: "Steam (PC)",
+        howToOpen: "คลิกขวาที่เกม Onirism ใน Steam → จัดการ (Manage) → เปิดดูไฟล์ภายในเครื่อง (Browse local files)",
+        rootFolderHint: "โฟลเดอร์หลักของเกม — ตำแหน่งเดียวกับ Onirism.exe",
+        dragSummary: "1 โฟลเดอร์ + 2 ไฟล์",
+        dragItems: [
+          { name: "ThaiMod/", type: "dir" },
+          { name: "winhttp.dll", type: "file" },
+          { name: "doorstop_config.ini", type: "file" },
+        ],
+        tree: [
+          { name: "Onirism.exe", type: "file", role: "anchor", badge: "จุดสังเกต" },
+          { name: "Onirism_Data/", type: "dir", role: "anchor", note: "โฟลเดอร์ต้นฉบับของเกม" },
+          { name: "UnityPlayer.dll", type: "file", role: "anchor", note: "ไฟล์ต้นฉบับของเกม" },
+          { name: "ThaiMod/", type: "dir", role: "mod", badge: "ติดตั้งที่นี่" },
+          { name: "winhttp.dll", type: "file", role: "mod", badge: "ติดตั้งที่นี่" },
+          { name: "doorstop_config.ini", type: "file", role: "mod", badge: "ติดตั้งที่นี่" },
+        ],
+      },
+    ],
+  },
+  "sandcastle": {
+    zipSourceHint: "แตกไฟล์ Sandcastle_ThaiMod_v1.0.zip แล้วเปิดโฟลเดอร์ Sandcastle/ (ข้าม README.txt และ OFL_FONT_LICENSE.txt)",
+    platforms: [
+      {
+        platformLabel: "Steam (PC)",
+        howToOpen: "คลิกขวาที่เกม Sandcastle ใน Steam → จัดการ (Manage) → เปิดดูไฟล์ภายในเครื่อง (Browse local files)",
+        rootFolderHint: "โฟลเดอร์หลักของเกม — ตำแหน่งเดียวกับ Sandcastle.exe",
+        dragSummary: "2 โฟลเดอร์ + 3 ไฟล์",
+        dragItems: [
+          { name: "BepInEx/", type: "dir" },
+          { name: "dotnet/", type: "dir" },
+          { name: "winhttp.dll", type: "file" },
+          { name: "doorstop_config.ini", type: "file" },
+          { name: ".doorstop_version", type: "file" },
+        ],
+        tree: [
+          { name: "Sandcastle.exe", type: "file", role: "anchor", badge: "จุดสังเกต" },
+          { name: "Sandcastle_Data/", type: "dir", role: "anchor", note: "โฟลเดอร์ต้นฉบับของเกม" },
+          { name: "GameAssembly.dll", type: "file", role: "anchor", note: "ไฟล์ต้นฉบับของเกม" },
+          { name: "BepInEx/", type: "dir", role: "mod", badge: "ติดตั้งที่นี่" },
+          { name: "dotnet/", type: "dir", role: "mod", badge: "ติดตั้งที่นี่" },
+          { name: "winhttp.dll", type: "file", role: "mod", badge: "ติดตั้งที่นี่" },
+          { name: "doorstop_config.ini", type: "file", role: "mod", badge: "ติดตั้งที่นี่" },
+          { name: ".doorstop_version", type: "file", role: "mod", badge: "ติดตั้งที่นี่" },
+        ],
+      },
+    ],
+  },
 };

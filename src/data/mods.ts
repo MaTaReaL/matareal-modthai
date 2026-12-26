@@ -9,6 +9,421 @@ import type { ModEntry } from "./types";
  */
 export const MODS: ModEntry[] = [
   {
+    "slug": "onirism",
+    "modType": "thaimod",
+    "gameTitle": "Onirism",
+    "thaiTitle": "Onirism ม็อดภาษาไทย (โอนิริซึม)",
+    "shortDescription": "Onirism (โอนิริซึม) - ม็อดภาษาไทย 100% แปลครบ 4,590 ข้อความ พร้อมโลโก้ไทย | รองรับ : Steam",
+    "overview": "ม็อดแปลภาษาไทย 100% สำหรับเกม Onirism (โอนิริซึม) เกมแอ็กชันผจญภัยยิงมุมมองบุคคลที่สามสไตล์คลาสสิกในโลกแห่งความฝันครีเอเรีย พาแครอลออกตามหาตุ๊กตาบันบันคู่ใจที่หายไปพร้อมอาวุธและอุปกรณ์สุดป่วนมากมาย เวอร์ชันม็อด v1.0 โดย MaTaReaL แปลครบทั้งหมด 4,590 ข้อความ (100%) ครอบคลุมหน้าเมนู, ตั้งค่า, อาวุธ, อุปกรณ์, น้ำยาวิเศษ, ชุด, ทรงผม, สีย้อม, บทคุยชาวบ้าน, โทรศัพท์จูลี่ และคัตซีนทั้งเกม (69 ผู้พูด) ผ่านการตรวจ QA 7 เสาหลัก (0 Error / 0 Warning) มาพร้อมฟอนต์ไทย Itim (ไอติม) ปรับแก้สระลอย/วรรณยุกต์ซ้อน (PUA) และโลโก้เกมภาษาไทย โอนิริซึม สไตล์เดียวกับต้นฉบับ ทำงานแบบ Runtime Hook ผ่าน Unity Doorstop + Harmony โดยไม่แก้ไขไฟล์ต้นฉบับของเกม",
+    "features": [
+      "แปลครบทุกส่วน 100% ทั้งหมด 4,590 ข้อความ — หน้าเมนู, ตั้งค่า, อาวุธ, อุปกรณ์, น้ำยาวิเศษ, ชุด, ทรงผม, สีย้อม, บทคุยชาวบ้าน, โทรศัพท์จูลี่ และคัตซีนทั้งเกม (69 ผู้พูด)",
+      "สำนวนแปลธรรมชาติสไตล์ HoYoverse / Petit Planet แยกบุคลิกและสรรพนามตรงกันทุกตัวละคร ผ่าน QA 7 เสาหลัก (0 Error / 0 Warning)",
+      "ใช้ฟอนต์ไทย Itim (ไอติม) ปรับแต่ง PUA ทั้งบน TextMeshPro และ Legacy UI.Text สระและวรรณยุกต์ไม่ลอย ไม่ซ้อนทับ คมชัดทุกหน้าจอ",
+      "เปลี่ยนโลโก้หน้า Title Screen และ Main Menu เป็นภาษาไทย โอนิริซึม สไตล์เดียวกับต้นฉบับเป๊ะ",
+      "ทำงานแบบ Runtime Hook (Unity Doorstop + Harmony) ไม่ทับไฟล์ต้นฉบับของเกม ปลอดภัยและรองรับแพตช์อนาคต (คีย์ใหม่ fallback เป็นอังกฤษอัตโนมัติ)"
+    ],
+    "installSteps": [
+      "ดาวน์โหลดและแตกไฟล์ Onirism_ThaiMod_v1.0.zip จะได้โฟลเดอร์ Onirism",
+      "เปิดโฟลเดอร์หลักของตัวเกมบน Steam (คลิกขวาที่เกม → จัดการ → เปิดดูไฟล์ภายในเครื่อง ที่มีไฟล์ Onirism.exe)",
+      "เข้าไปในโฟลเดอร์ Onirism แล้วคัดลอกไฟล์และโฟลเดอร์ทั้งหมดข้างใน (winhttp.dll, doorstop_config.ini, ThaiMod) ไปวางในโฟลเดอร์หลักของตัวเกม",
+      "เข้าเกมเล่นได้ทันที ตัวม็อดจะทำงานอัตโนมัติบนช่องภาษา English"
+    ],
+    "installPathExample": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Onirism\\",
+    "uninstallNote": "ลบไฟล์ winhttp.dll, doorstop_config.ini และโฟลเดอร์ ThaiMod ออกจากโฟลเดอร์หลักของตัวเกม",
+    "credits": [
+      {
+        "role": "Thai Localization, Logo & Unity Plugin",
+        "name": "MaTaReaL"
+      },
+      {
+        "role": "AI Translation Model",
+        "name": "Gemini Helium / Neon"
+      },
+      {
+        "role": "Primary Thai Font",
+        "name": "Itim — Cadson Demak (SIL Open Font License 1.1)"
+      },
+      {
+        "role": "Runtime Loader",
+        "name": "Unity Doorstop (MIT) & Harmony (0Harmony.dll)"
+      }
+    ],
+    "genres": [
+      "แอ็กชัน",
+      "ผจญภัย",
+      "อินดี้"
+    ],
+    "releasedOrder": "2026-12-27",
+    "nexusDownloads": 0,
+    "estimatedPriceThb": 269,
+    "tags": [
+      "Action",
+      "Adventure",
+      "Shooter",
+      "3D Platformer",
+      "Thai Logo",
+      "Unity Mono"
+    ],
+    "seoKeywords": [
+      "Onirism ม็อดภาษาไทย",
+      "Onirism แปลไทย",
+      "โอนิริซึม ม็อดไทย",
+      "Onirism Thai Mod",
+      "ม็อดภาษาไทย Onirism"
+    ],
+    "media": {
+      "header": "/mods/onirism/header.webp",
+      "cover": "/mods/onirism/cover.webp",
+      "ogImage": "/mods/onirism/og-share.jpg",
+      "gallery": [
+        {
+          "src": "/mods/onirism/cover.webp",
+          "alt": "Onirism (โอนิริซึม) ม็อดภาษาไทย Cover",
+          "caption": "Onirism (โอนิริซึม) — ม็อดแปลภาษาไทย 100%",
+          "tag": "Cover"
+        },
+        {
+          "src": "/mods/onirism/01_title_screen.webp",
+          "alt": "หน้า Title Screen โลโก้ภาษาไทย โอนิริซึม",
+          "caption": "โลโก้เกมภาษาไทย โอนิริซึม หน้า Title Screen",
+          "tag": "Title"
+        },
+        {
+          "src": "/mods/onirism/02_main_menu.webp",
+          "alt": "หน้าเมนูหลักภาษาไทย Onirism",
+          "caption": "เมนูหลักภาษาไทยคมชัด พอดีปุ่มทุกช่อง",
+          "tag": "Menu"
+        },
+        {
+          "src": "/mods/onirism/03_settings.webp",
+          "alt": "หน้าตั้งค่าภาษาไทย Onirism",
+          "caption": "หน้าตั้งค่ากราฟิกและระบบภาษาไทยครบถ้วน",
+          "tag": "Settings"
+        },
+        {
+          "src": "/mods/onirism/04_chapter_banner.webp",
+          "alt": "แบนเนอร์บทที่ 1 ภาษาไทย",
+          "caption": "บทที่ 1 — ยินดีต้อนรับสู่ครีเอเรีย",
+          "tag": "Gameplay"
+        },
+        {
+          "src": "/mods/onirism/05_cutscene_gatekeeper.webp",
+          "alt": "คัตซีนผู้เฝ้าประตูภาษาไทย",
+          "caption": "บทคัตซีนผู้เฝ้าประตู ฟอนต์ไอติมสระไม่ลอย",
+          "tag": "Cutscene"
+        },
+        {
+          "src": "/mods/onirism/06_cutscene_carol.webp",
+          "alt": "คัตซีนแครอลภาษาไทย",
+          "caption": "บทคัตซีนแครอล สำนวนธรรมชาติสไตล์การ์ตูนผจญภัย",
+          "tag": "Cutscene"
+        }
+      ]
+    },
+    "specs": {
+      "version": "v1.0",
+      "aiModel": "Gemini Helium / Neon",
+      "fontUsed": "Itim (SIL OFL 1.1)",
+      "translatedLines": "4,590 ข้อความ (100%)",
+      "coveragePercent": 100,
+      "engine": "Unity 6 Mono (Doorstop + Harmony)",
+      "fileSize": "3.93 MB",
+      "releasedAt": "27 ธ.ค. 2026",
+      "updatedAt": "27 ธ.ค. 2026",
+      "supportedGamePlatform": "Steam / PC (Build 27598743+)"
+    },
+    "stores": [
+      {
+        "platform": "steam",
+        "label": "Steam (PC)",
+        "url": "https://store.steampowered.com/app/1057640/",
+        "steamAppId": 1057640
+      }
+    ],
+    "files": [
+      {
+        "id": "onirism-thaimod-v1-0",
+        "fileName": "Onirism_ThaiMod_v1.0.zip",
+        "label": "ม็อดภาษาไทย 100% — Onirism (v1.0)",
+        "version": "v1.0",
+        "size": "3.93 MB",
+        "uploadedAt": "27 ธ.ค. 2026",
+        "sha256": "4F1A73FF210D3407DE6618C7460D213737035954AE3251D9DC1B39BAC8B257B9",
+        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/onirism-v1.0/Onirism_ThaiMod_v1.0.zip",
+        "primaryHost": "GitHub Releases",
+        "backupUrl": "https://drive.google.com/open?id=1_0trE0OM5NR5q5CCwkKh9vSzrbSxirE7",
+        "backupHost": "Google Drive",
+        "installNote": "นำไฟล์และโฟลเดอร์ข้างในโฟลเดอร์ Onirism (winhttp.dll, doorstop_config.ini, ThaiMod) ไปวางในโฟลเดอร์หลักของตัวเกมที่เดียวกับ Onirism.exe แล้วเปิดเกมเล่นได้ทันที"
+      }
+    ],
+    "fallbackSteam": {
+      "name": "Onirism",
+      "releaseDate": "23 ต.ค. 2025",
+      "developers": [
+        "Crimson Tales"
+      ],
+      "publishers": [
+        "Shoreline Games"
+      ],
+      "genres": [
+        "แอ็กชัน",
+        "ผจญภัย",
+        "อินดี้"
+      ],
+      "shortDescription": "ดำดิ่งสู่โลกแห่งความฝันครีเอเรียใน Onirism! ออกผจญภัยไปกับแครอลเพื่อตามหาตุ๊กตาบันบันที่หายไป พร้อมอาวุธและอุปกรณ์สุดป่วนมากมาย",
+      "minimumSpecs": [
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 10 or later"
+        },
+        {
+          "label": "โปรเซสเซอร์",
+          "value": "2.4 GHz"
+        },
+        {
+          "label": "หน่วยความจำ",
+          "value": "แรม 8 GB"
+        },
+        {
+          "label": "การ์ดจอ",
+          "value": "NVIDIA GeForce GTX 1060"
+        },
+        {
+          "label": "พื้นที่จัดเก็บ",
+          "value": "60 GB"
+        }
+      ],
+      "recommendedSpecs": [
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 10"
+        },
+        {
+          "label": "โปรเซสเซอร์",
+          "value": "3.50 GHz"
+        },
+        {
+          "label": "หน่วยความจำ",
+          "value": "แรม 32 GB"
+        },
+        {
+          "label": "การ์ดจอ",
+          "value": "NVIDIA GeForce RTX 3080"
+        },
+        {
+          "label": "พื้นที่จัดเก็บ",
+          "value": "60 GB"
+        }
+      ]
+    },
+    "nexusModUrl": "https://www.nexusmods.com/onirism/mods/22",
+    "featured": true,
+    "trending": true
+  },
+  {
+    "slug": "sandcastle",
+    "modType": "thaimod",
+    "gameTitle": "Sandcastle",
+    "thaiTitle": "Sandcastle ม็อดภาษาไทย (ปราสาททราย)",
+    "shortDescription": "Sandcastle (ปราสาททราย) - ม็อดภาษาไทย 100% แปลครบ 949 ข้อความ พร้อมโลโก้ปั้นทรายภาษาไทย | รองรับ : Steam",
+    "overview": "ม็อดแปลภาษาไทย 100% สำหรับเกม Sandcastle (ปราสาททราย) เกมสร้างปราสาททรายริมทะเลแสนผ่อนคลายจาก Bubblebird Studio เวอร์ชันม็อด v1.0 โดย MaTaReaL แปลครบทั้งหมด 949 ข้อความ (875 ข้อความหลักในระบบเกม + 74 ข้อความที่ฝังในหน้าต่าง UI และตัวเลือกกราฟิก) ครอบคลุมเมนูหลัก, ตั้งค่าทั้งหมด, คอลเลกชัน, ภารกิจ, บทสอนเล่นพร้อมไอคอนปุ่มกดครบถ้วน, จดหมายในขวดทั้ง 16 ฉบับ, โหมดถ่ายรูป, การตั้งค่าชายหาด, ไอเทมและพืชพรรณทุกชิ้น รวมถึงหน้าผู้จัดทำ มาพร้อมฟอนต์ลายมือไทย มะลิ (Mali) แก้ปัญหาสระลอยและวรรณยุกต์ซ้อน (PUA) พร้อมระบบตัดคำอัตโนมัติ (ZWSP) และโลโก้เกมภาษาไทย ปราสาททราย ทั้งโลโก้ UI และโลโก้ปั้นทราย 3 มิติบนชายหาดหน้าเมนูหลัก ทำงานแบบ Runtime Plugin ผ่าน BepInEx 6 (IL2CPP) โดยไม่แก้ไขไฟล์ต้นฉบับของเกม",
+    "features": [
+      "แปลครบทุกส่วน 100% ทั้งหมด 949 ข้อความ — เมนูหลัก, ตั้งค่าทั้งหมด, คอลเลกชัน, ภารกิจ, บทสอนเล่น, จดหมายในขวด 16 ฉบับ, โหมดถ่ายรูป, ตั้งค่าชายหาด และพืชพรรณทุกชิ้น",
+      "สำนวนภาษาไทยโคซี่อบอุ่น สดใสเป็นธรรมชาติ เข้ากับบรรยากาศการก่อปราสาททรายริมทะเล",
+      "ใช้ฟอนต์ไทย มะลิ (Mali) ลายมือน่ารักเข้าธีมต้นฉบับ แก้สระลอยและวรรณยุกต์ซ้อน (PUA) พร้อมตัดคำอัตโนมัติ (ZWSP)",
+      "เปลี่ยนโลโก้เกมเป็นภาษาไทย ปราสาททราย ทั้งโลโก้ UI และโลโก้ปั้นทราย 3 มิติบนชายหาดหน้าเมนูหลัก",
+      "ทำงานแบบ Runtime Plugin (BepInEx 6 IL2CPP) ไม่แก้ไขไฟล์ต้นฉบับของเกม พร้อมตัวแก้ Unity 6000.4 interop อัตโนมัติ"
+    ],
+    "installSteps": [
+      "ดาวน์โหลดและแตกไฟล์ Sandcastle_ThaiMod_v1.0.zip จะได้โฟลเดอร์ Sandcastle",
+      "เปิดโฟลเดอร์หลักของตัวเกมบน Steam (คลิกขวาที่เกม → จัดการ → เปิดดูไฟล์ภายในเครื่อง ที่มีไฟล์ Sandcastle.exe)",
+      "คัดลอกไฟล์และโฟลเดอร์ทั้งหมดข้างในโฟลเดอร์ Sandcastle (BepInEx, dotnet, winhttp.dll, doorstop_config.ini, .doorstop_version) ไปวางในโฟลเดอร์หลักของตัวเกม",
+      "เปิดเกมเข้าเล่นได้ทันที (การเปิดครั้งแรก BepInEx จะใช้เวลาสร้างไฟล์ระบบประมาณ 10–20 วินาที ครั้งถัดไปจะเข้าเกมเร็วตามปกติ)"
+    ],
+    "installPathExample": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Sandcastle\\",
+    "uninstallNote": "ลบไฟล์ winhttp.dll, doorstop_config.ini, .doorstop_version รวมถึงโฟลเดอร์ BepInEx และ dotnet ออกจากโฟลเดอร์หลักของตัวเกม",
+    "credits": [
+      {
+        "role": "Thai Localization, 3D Sand Logo & IL2CPP Plugin",
+        "name": "MaTaReaL"
+      },
+      {
+        "role": "AI Translation Model",
+        "name": "Gemini Helium / Neon"
+      },
+      {
+        "role": "Primary Thai Font",
+        "name": "Mali & Mitr — Cadson Demak (SIL Open Font License 1.1)"
+      },
+      {
+        "role": "Runtime Loader",
+        "name": "BepInEx 6 (IL2CPP) · Unity Doorstop · HarmonyX · AsmResolver"
+      }
+    ],
+    "genres": [
+      "จำลองสถานการณ์",
+      "แคชชวล",
+      "อินดี้"
+    ],
+    "releasedOrder": "2026-12-27",
+    "nexusDownloads": 0,
+    "estimatedPriceThb": 189,
+    "tags": [
+      "Cozy",
+      "Sandbox",
+      "Building",
+      "Thai Logo",
+      "Unity IL2CPP"
+    ],
+    "seoKeywords": [
+      "Sandcastle ม็อดภาษาไทย",
+      "Sandcastle แปลไทย",
+      "ปราสาททราย ม็อดไทย",
+      "Sandcastle Thai Mod",
+      "ม็อดภาษาไทย Sandcastle"
+    ],
+    "media": {
+      "header": "/mods/sandcastle/header.webp",
+      "cover": "/mods/sandcastle/cover.webp",
+      "ogImage": "/mods/sandcastle/og-share.jpg",
+      "gallery": [
+        {
+          "src": "/mods/sandcastle/cover.webp",
+          "alt": "Sandcastle (ปราสาททราย) ม็อดภาษาไทย Cover",
+          "caption": "Sandcastle (ปราสาททราย) — ม็อดแปลภาษาไทย 100%",
+          "tag": "Cover"
+        },
+        {
+          "src": "/mods/sandcastle/01_main_menu_3d_sand_logo.webp",
+          "alt": "หน้าเมนูหลักโลโก้ปั้นทราย 3 มิติภาษาไทย",
+          "caption": "โลโก้ปั้นทราย 3 มิติ ปราสาททราย บนชายหาดหน้าเมนูหลัก",
+          "tag": "Title"
+        },
+        {
+          "src": "/mods/sandcastle/02_gameplay_kingdom_objectives.webp",
+          "alt": "หน้าเล่นจริงและภารกิจภาษาไทย",
+          "caption": "ภารกิจและ UI ภาษาไทยฟอนต์มะลิอ่านสบายตา",
+          "tag": "Gameplay"
+        },
+        {
+          "src": "/mods/sandcastle/03_pause_menu.webp",
+          "alt": "หน้าหยุดเกมภาษาไทย",
+          "caption": "เมนูหยุดเกมภาษาไทยครบทุกคำสั่ง",
+          "tag": "Menu"
+        },
+        {
+          "src": "/mods/sandcastle/04_collection.webp",
+          "alt": "หน้าคอลเลกชันภาษาไทย",
+          "caption": "หน้าคอลเลกชันและของตกแต่งริมทะเลภาษาไทย",
+          "tag": "Collection"
+        },
+        {
+          "src": "/mods/sandcastle/05_settings.webp",
+          "alt": "หน้าตั้งค่าภาษาไทย",
+          "caption": "หน้าตั้งค่าและตัวเลือกกราฟิกภาษาไทยครบถ้วน",
+          "tag": "Settings"
+        },
+        {
+          "src": "/mods/sandcastle/06_building_castle.webp",
+          "alt": "การก่อปราสาททรายในเกม",
+          "caption": "บรรยากาศการสร้างปราสาททรายพร้อมเมนูภาษาไทย",
+          "tag": "Gameplay"
+        }
+      ]
+    },
+    "specs": {
+      "version": "v1.0",
+      "aiModel": "Gemini Helium / Neon",
+      "fontUsed": "Mali & Mitr (SIL OFL 1.1)",
+      "translatedLines": "949 ข้อความ (100%)",
+      "coveragePercent": 100,
+      "engine": "Unity 6000.4 IL2CPP (BepInEx 6)",
+      "fileSize": "32.89 MB",
+      "releasedAt": "27 ธ.ค. 2026",
+      "updatedAt": "27 ธ.ค. 2026",
+      "supportedGamePlatform": "Steam / PC (v1.0.2)"
+    },
+    "stores": [
+      {
+        "platform": "steam",
+        "label": "Steam (PC)",
+        "url": "https://store.steampowered.com/app/3216520/",
+        "steamAppId": 3216520
+      }
+    ],
+    "files": [
+      {
+        "id": "sandcastle-thaimod-v1-0",
+        "fileName": "Sandcastle_ThaiMod_v1.0.zip",
+        "label": "ม็อดภาษาไทย 100% — Sandcastle (v1.0)",
+        "version": "v1.0",
+        "size": "32.89 MB",
+        "uploadedAt": "27 ธ.ค. 2026",
+        "sha256": "7C194ED2AD94FE0FC19B8C7004F010962C2F7E9B970BE76D0579ABC7130A6965",
+        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/sandcastle-v1.0/Sandcastle_ThaiMod_v1.0.zip",
+        "primaryHost": "GitHub Releases",
+        "backupUrl": "https://drive.google.com/open?id=1LHdUKy7RPNVUp3mFfPuIIwinWD8dV-IG",
+        "backupHost": "Google Drive",
+        "installNote": "แตกไฟล์แล้วนำไฟล์ทั้งหมดในโฟลเดอร์ Sandcastle ไปวางในโฟลเดอร์หลักของตัวเกม (ที่มีไฟล์ Sandcastle.exe) จากนั้นเปิดเกมเล่นได้ทันที"
+      }
+    ],
+    "fallbackSteam": {
+      "name": "Sandcastle",
+      "releaseDate": "15 ธ.ค. 2026",
+      "developers": [
+        "Bubblebird Studio"
+      ],
+      "publishers": [
+        "Future Friends Games"
+      ],
+      "genres": [
+        "แคชชวล",
+        "อินดี้",
+        "จำลองสถานการณ์"
+      ],
+      "shortDescription": "สร้างปราสาททรายสุดอบอุ่นริมทะเลด้วยระบบฟิสิกส์ทรายสุดผ่อนคลาย ตกแต่งอาณาจักรชายหาดและค้นพบจดหมายในขวดที่ซ่อนอยู่",
+      "minimumSpecs": [
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 10+ 64-bit"
+        },
+        {
+          "label": "โปรเซสเซอร์",
+          "value": "Intel Core i5 / AMD Ryzen"
+        },
+        {
+          "label": "หน่วยความจำ",
+          "value": "แรม 3 GB"
+        },
+        {
+          "label": "การ์ดจอ",
+          "value": "NVIDIA GeForce GTX 950 / AMD Radeon RX 560"
+        },
+        {
+          "label": "พื้นที่จัดเก็บ",
+          "value": "400 MB"
+        }
+      ],
+      "recommendedSpecs": [
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 10+ 64-bit"
+        },
+        {
+          "label": "หน่วยความจำ",
+          "value": "แรม 4 GB"
+        },
+        {
+          "label": "พื้นที่จัดเก็บ",
+          "value": "400 MB"
+        }
+      ]
+    },
+    "nexusModUrl": "https://www.nexusmods.com/sandcastle/mods/4",
+    "featured": true,
+    "trending": true
+  },
+  {
     "slug": "despelote",
     "modType": "thaimod",
     "gameTitle": "despelote",
