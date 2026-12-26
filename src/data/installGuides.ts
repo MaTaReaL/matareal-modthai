@@ -1482,4 +1482,32 @@ export const INSTALL_GUIDES: Record<string, ModInstallGuide> = {
       },
     ],
   },
+  "despelote": {
+    zipSourceHint: "แตกไฟล์ Despelote_ThaiMod_v1.0.zip แล้วเปิดโฟลเดอร์ Despelote_ThaiMod/ (ข้าม README_TH.txt และ OFL_FONT_LICENSE.txt)",
+    platforms: [
+      {
+        platformLabel: "Steam (PC)",
+        howToOpen: "คลิกขวาที่เกม despelote ใน Steam → จัดการ (Manage) → เปิดหาไฟล์ภายในเครื่อง (Browse local files)",
+        rootFolderHint: "โฟลเดอร์หลักของเกม — ตำแหน่งเดียวกับ despelote.exe",
+        dragSummary: "2 โฟลเดอร์ + 3 ไฟล์",
+        dragItems: [
+          { name: "BepInEx/", type: "dir" },
+          { name: "dotnet/", type: "dir" },
+          { name: "winhttp.dll", type: "file" },
+          { name: "doorstop_config.ini", type: "file" },
+          { name: ".doorstop_version", type: "file" },
+        ],
+        tree: [
+          { name: "despelote.exe", type: "file", role: "anchor", badge: "จุดสังเกต" },
+          { name: "despelote_Data/", type: "dir", role: "anchor", note: "โฟลเดอร์ต้นฉบับของเกม" },
+          { name: "GameAssembly.dll", type: "file", role: "anchor", note: "ไฟล์ต้นฉบับของเกม" },
+          { name: "BepInEx/", type: "dir", role: "mod", badge: "ติดตั้งที่นี่" },
+          { name: "dotnet/", type: "dir", role: "mod", badge: "ติดตั้งที่นี่" },
+          { name: "winhttp.dll", type: "file", role: "mod", badge: "ติดตั้งที่นี่" },
+          { name: "doorstop_config.ini", type: "file", role: "mod", badge: "ติดตั้งที่นี่" },
+          { name: ".doorstop_version", type: "file", role: "mod", badge: "ติดตั้งที่นี่" },
+        ],
+      },
+    ],
+  },
 };

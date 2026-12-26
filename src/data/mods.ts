@@ -9,6 +9,171 @@ import type { ModEntry } from "./types";
  */
 export const MODS: ModEntry[] = [
   {
+    "slug": "despelote",
+    "modType": "thaimod",
+    "gameTitle": "despelote",
+    "thaiTitle": "despelote ม็อดภาษาไทย (เดสเปโลเต้)",
+    "shortDescription": "despelote (เดสเปโลเต้) - ม็อดภาษาไทย 100% แปลครบ 6,206 บรรทัด พร้อมโลโก้ไทย | รองรับ : Steam",
+    "overview": "ม็อดแปลภาษาไทย 100% สำหรับเกม despelote (เดสเปโลเต้) เกมผจญภัยเล่าเรื่องกึ่งอัตชีวประวัติในเมืองกีโต ประเทศเอกวาดอร์ ปี 2001 ผ่านสายตาของเด็กชายวัย 8 ขวบที่เตะฟุตบอลไปทั่วเมืองท่ามกลางกระแสฟุตบอลโลกรอบคัดเลือกครั้งแรกในประวัติศาสตร์ของชาติ เวอร์ชันม็อด v1.0 โดย MaTaReaL แปลครบทั้งหมด 6,206 บรรทัด (164 เมนู/UI + 6,042 บทสนทนาและซับไตเติล) ด้วยสำนวนภาษาไทยธรรมชาติระดับซับหนัง ถ่ายทอดบรรยากาศอบอุ่น ขี้เล่น และความทรงจำวัยเด็กอย่างครบถ้วน มาพร้อมโลโก้เกมภาษาไทย เดสเปโลเต้ สไตล์วาดมือขอบดำเงา 3 มิติเข้ากับต้นฉบับ และฟอนต์ลายมือ Playpen Sans Thai ที่ปรับแต่งระบบสระ/วรรณยุกต์ไทย (Custom PUA) ขอบดำคมชัดทุกฉาก และระบบตัดคำอัตโนมัติ (ZWSP) ทำงานแบบ Runtime Plugin ผ่าน BepInEx 6 (IL2CPP) โดยไม่แก้ไขไฟล์ต้นฉบับของเกม",
+    "features": [
+      "แปลครบทุกส่วน 100% ทั้งหมด 6,206 บรรทัด — เมนูหลัก, ตั้งค่า, โหมดเลือกฉาก, โหมดพิเศษ ซอคเกอร์ '99, บทบรรยายสารคดี, พาดหัวหนังสือพิมพ์, บทสนทนาครอบครัว และบทพูดชาวเมืองกีโตทุกตัวละคร",
+      "สำนวนภาษาไทยธรรมชาติระดับซับหนัง แยกโทนตามช่วงวัยและบุคลิกตัวละคร (เด็ก 8 ขวบ, พ่อแม่, วัยรุ่น, พ่อค้าแม่ค้า และบทบรรยายสารคดี)",
+      "ใช้ฟอนต์ลายมือ Playpen Sans Thai พร้อมระบบแก้สระลอยและวรรณยุกต์ซ้อน (Custom PUA) ขอบดำคมชัดทุกพื้นหลัง และตัดคำภาษาไทยอัตโนมัติ (ZWSP)",
+      "ออกแบบโลโก้หน้า Title Screen เป็นภาษาไทย เดสเปโลเต้ สไตล์วาดมือพองขอบดำเงา 3 มิติกลมกลืนกับต้นฉบับ พร้อมตรา MaTaReaL",
+      "ทำงานแบบ Runtime Plugin (BepInEx 6 IL2CPP) ไม่ทับไฟล์ต้นฉบับของเกม ปลอดภัย ถอนการติดตั้งง่าย และรองรับข้ามแพตช์ได้"
+    ],
+    "installSteps": [
+      "ดาวน์โหลดและแตกไฟล์ Despelote_ThaiMod_v1.0.zip จะได้โฟลเดอร์ Despelote_ThaiMod",
+      "เปิดโฟลเดอร์หลักของตัวเกมบน Steam (คลิกขวาที่เกม → จัดการ → เปิดดูไฟล์ภายในเครื่อง ที่มีไฟล์ despelote.exe)",
+      "เข้าไปในโฟลเดอร์ Despelote_ThaiMod แล้วคัดลอกไฟล์และโฟลเดอร์ทั้งหมดข้างใน (BepInEx, dotnet, winhttp.dll, doorstop_config.ini, .doorstop_version) ไปวางในโฟลเดอร์หลักของตัวเกม",
+      "เข้าเกมแล้วตั้งค่าภาษาเป็น English ตัวเกมจะแสดงผลภาษาไทยทันที (การเปิดครั้งแรก BepInEx จะใช้เวลาสร้างไฟล์ระบบประมาณ 15–30 วินาที ครั้งถัดไปจะเข้าเกมได้เร็วปกติ)"
+    ],
+    "installPathExample": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\despelote\\",
+    "uninstallNote": "ลบไฟล์ winhttp.dll, doorstop_config.ini, .doorstop_version รวมถึงโฟลเดอร์ BepInEx และ dotnet ออกจากโฟลเดอร์หลักของตัวเกม",
+    "credits": [
+      {
+        "role": "Thai Localization & Unity IL2CPP Plugin",
+        "name": "MaTaReaL"
+      },
+      {
+        "role": "AI Translation Model",
+        "name": "Gemini Helium / Neon"
+      },
+      {
+        "role": "Primary Thai Font",
+        "name": "Playpen Sans Thai — TypeTogether (SIL Open Font License 1.1)"
+      },
+      {
+        "role": "Runtime Loader",
+        "name": "BepInEx 6 (IL2CPP) · Unity Doorstop · HarmonyX"
+      },
+      {
+        "role": "Original Game",
+        "name": "Julián Cordero & Sebastián Valbuena / Panic"
+      }
+    ],
+    "genres": [
+      "ผจญภัย",
+      "เนื้อเรื่อง",
+      "กีฬา",
+      "อินดี้"
+    ],
+    "critics": {
+      "metacriticSlug": "despelote",
+      "metacriticScore": 89,
+      "metacriticUrl": "https://www.metacritic.com/game/despelote/",
+      "openCriticScore": 84,
+      "openCriticTier": "Mighty"
+    },
+    "releasedOrder": "2026-12-27",
+    "nexusDownloads": 0,
+    "estimatedPriceThb": 299,
+    "tags": [
+      "แปลภาษาไทย 100%",
+      "despelote",
+      "เดสเปโลเต้",
+      "โลโก้ไทย",
+      "Playpen Sans Thai",
+      "Unity IL2CPP",
+      "Steam"
+    ],
+    "seoKeywords": [
+      "despelote ม็อดไทย",
+      "despelote ม็อดภาษาไทย",
+      "despelote แปลไทย",
+      "เดสเปโลเต้ ม็อดภาษาไทย",
+      "Despelote Thai Mod",
+      "MaTaReaL ม็อดไทย"
+    ],
+    "nexusModUrl": "https://www.nexusmods.com/mods/1?game_id=11798",
+    "featured": true,
+    "media": {
+      "header": "/mods/despelote/header.webp",
+      "cover": "/mods/despelote/cover.webp",
+      "ogImage": "/mods/despelote/og-share.jpg",
+      "gallery": [
+        {
+          "src": "/mods/despelote/cover.webp",
+          "alt": "ภาพปกม็อดภาษาไทย despelote (เดสเปโลเต้) โดย MaTaReaL",
+          "caption": "ภาพปกม็อดภาษาไทย despelote (เดสเปโลเต้) โดย MaTaReaL",
+          "tag": "Cover"
+        },
+        {
+          "src": "/mods/despelote/shot-01.webp",
+          "alt": "หน้าเมนูหลักภาษาไทยพร้อมโลโก้ เดสเปโลเต้ ในเกม despelote",
+          "caption": "หน้าเมนูหลักภาษาไทยพร้อมโลโก้ เดสเปโลเต้ สไตล์วาดมือขอบดำเงา 3 มิติเหมือนต้นฉบับ",
+          "tag": "Main Menu"
+        },
+        {
+          "src": "/mods/despelote/shot-02.webp",
+          "alt": "หน้าตั้งค่าภาษาไทยในเกม despelote",
+          "caption": "หน้าตั้งค่าเกมภาษาไทยครบทุกหมวดหมู่ ฟอนต์ลายมือ Playpen Sans Thai สระและวรรณยุกต์คมชัดไม่ลอย",
+          "tag": "Settings"
+        },
+        {
+          "src": "/mods/despelote/shot-03.webp",
+          "alt": "ฉากเปิดตัววันที่ 3 มิถุนายน 2001 ภาษาไทยในเกม despelote",
+          "caption": "หน้าจอเปิดตัววันสำคัญ 3 มิถุนายน 2001 ขอบดำคมชัดเข้ากับอาร์ตสไตล์เกม",
+          "tag": "Story"
+        },
+        {
+          "src": "/mods/despelote/shot-04.webp",
+          "alt": "ซับไตเติลบรรยายสารคดีภาษาไทยเปิดเรื่องในเกม despelote",
+          "caption": "ซับไตเติลบทบรรยายสารคดีภาษาไทย สำนวนลื่นไหลระดับซับหนัง พร้อมตัดคำอัตโนมัติ",
+          "tag": "Subtitles"
+        },
+        {
+          "src": "/mods/despelote/shot-05.webp",
+          "alt": "บทสนทนาครอบครัวในห้องนั่งเล่นภาษาไทยในเกม despelote",
+          "caption": "ซับไตเติลบทสนทนาในโลกเกม (In-world dialogue) ภาษาพูดธรรมชาติสมจริง",
+          "tag": "Dialogue"
+        },
+        {
+          "src": "/mods/despelote/shot-06.webp",
+          "alt": "มินิเกม ซอคเกอร์ '99 พร้อมบทพูดภาษาไทยในเกม despelote",
+          "caption": "มินิเกม ซอคเกอร์ '99 บนจอทีวีพร้อมกล่องบทพูดภาษาไทยคมชัดอ่านง่าย",
+          "tag": "Gameplay"
+        }
+      ]
+    },
+    "specs": {
+      "version": "v1.0",
+      "aiModel": "Gemini Helium / Neon",
+      "fontUsed": "Playpen Sans Thai (SIL OFL 1.1 · Custom PUA)",
+      "translatedLines": "6,206 บรรทัด (100%)",
+      "coveragePercent": 100,
+      "engine": "Unity 2021.3 (IL2CPP · BepInEx 6)",
+      "fileSize": "33.42 MB",
+      "releasedAt": "27 ธ.ค. 2026",
+      "updatedAt": "27 ธ.ค. 2026",
+      "supportedGamePlatform": "Steam"
+    },
+    "stores": [
+      {
+        "platform": "steam",
+        "label": "Steam (PC)",
+        "url": "https://store.steampowered.com/app/2367820/",
+        "steamAppId": 2367820
+      }
+    ],
+    "files": [
+      {
+        "id": "despelote-v1-0",
+        "fileName": "Despelote_ThaiMod_v1.0.zip",
+        "label": "ม็อดภาษาไทย 100% — despelote (v1.0)",
+        "version": "v1.0",
+        "size": "33.42 MB",
+        "uploadedAt": "27 ธ.ค. 2026",
+        "sha256": "971b4bb958c71928567aeee15cb1d9b04ff66e34b1ccf3a245d52b47190ac1e9",
+        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/despelote-v1.0/Despelote_ThaiMod_v1.0.zip",
+        "primaryHost": "GitHub Releases",
+        "backupUrl": "https://drive.google.com/open?id=1i2dX1sm6KruQg5CreNE4YIqP9JHNkmN8",
+        "backupHost": "Google Drive",
+        "installNote": "แตกไฟล์แล้วนำไฟล์และโฟลเดอร์ทั้งหมดข้างใน Despelote_ThaiMod ไปวางในโฟลเดอร์หลักของตัวเกม (หน้าเดียวกับไฟล์ despelote.exe) แล้วตั้งภาษาเกมเป็น English"
+      }
+    ]
+  },
+  {
     "slug": "big-walk",
     "modType": "thaimod",
     "gameTitle": "Big Walk",
