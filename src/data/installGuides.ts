@@ -1598,4 +1598,21 @@ export const INSTALL_GUIDES: Record<string, ModInstallGuide> = {
     true,
     "วางรวมกับโฟลเดอร์เดิมของเกม (Merge) — ไฟล์ม็อดจะลงใน Content/Paks/~mods/"
   ),
+  "room-247-total-surveillance": {
+    zipSourceHint: "แตกไฟล์ ROOM247_ThaiMod_v1.0.zip จะได้โฟลเดอร์ resources/ (ข้าม README.txt และ OFL_FONT_LICENSE.txt)",
+    platforms: [
+      {
+        platformLabel: "Steam (PC)",
+        howToOpen: "คลิกขวาที่เกม ROOM - 24/7 Total Surveillance ใน Steam → จัดการ (Manage) → เปิดดูไฟล์ภายในเครื่อง (Browse local files)",
+        rootFolderHint: "โฟลเดอร์หลักของเกม — ตำแหน่งเดียวกับ Room.exe",
+        dragSummary: "1 โฟลเดอร์ (วางทับไฟล์ที่ชื่อตรงกัน)",
+        dragItems: [{ name: "resources/", type: "dir" }],
+        tree: [
+          { name: "Room.exe", type: "file", role: "anchor", badge: "จุดสังเกต" },
+          { name: "locales/", type: "dir", role: "anchor", note: "โฟลเดอร์ต้นฉบับของเกม" },
+          { name: "resources/", type: "dir", role: "mod", badge: "ติดตั้งที่นี่", note: "วางทับและแทนที่ไฟล์ในโฟลเดอร์เดิม (Replace)" },
+        ],
+      },
+    ],
+  },
 };

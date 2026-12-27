@@ -9,6 +9,198 @@ import type { ModEntry } from "./types";
  */
 export const MODS: ModEntry[] = [
   {
+    "slug": "room-247-total-surveillance",
+    "modType": "thaimod",
+    "gameTitle": "ROOM - 24/7 Total Surveillance",
+    "thaiTitle": "ROOM - 24/7 Total Surveillance ม็อดภาษาไทย",
+    "shortDescription": "ROOM - 24/7 Total Surveillance - ม็อดภาษาไทย 100% แปลครบ 7,359 บรรทัด + ภาพ UI 442 รูป | รองรับ : Steam",
+    "overview": "ม็อดแปลภาษาไทย 100% สำหรับเกม ROOM - 24/7 Total Surveillance เกม Visual Novel และจำลองสถานการณ์สำหรับผู้ใหญ่จาก Sorarevo และ Mango Party / Coconuts Entertainment เวอร์ชันม็อด v1.0 โดย MaTaReaL แปลครบทั้งหมด 7,359 บรรทัด (90 ไฟล์เนื้อเรื่อง ครบทุกฉากจบและตัวเลือก) พร้อมแปลภาพ UI เกมเพลย์ครบ 442 รูป ทั้งปุ่มหน้า Title, เมนูตั้งค่า/เซฟ/โหลด/ประวัติบทสนทนา, คู่มือการเล่น, แถบเดือน/สัปดาห์, วงล้อลอบเข้าห้อง, ตารางเวลา, การ์ดภารกิจ 20 ภารกิจ, หน้าโปรไฟล์ยูเมะ 17 ช่อง, ร้านค้า, การ์ดยืนยันจุดติดกล้อง และปุ่มคำสั่งฉาก H สำนวนภาษาไทยธรรมชาติคงคำเรียก ซัง/จัง ผ่านการตรวจสอบอักขรวิธีไทยครบ 7 เสาหลัก (0 Error) ใช้ฟอนต์ IBM Plex Sans Thai (4 น้ำหนัก) เรนเดอร์ผ่าน HarfBuzz แท้ สระไม่ลอย ตัดคำอัตโนมัติ (พัฒนาและทดสอบบน Ver.2.0.4 Steam)",
+    "features": [
+      "แปลข้อความครบ 100% ทั้งหมด 7,359 บรรทัด (90 ไฟล์เนื้อเรื่อง) ครอบคลุมบทสนทนา ตัวเลือก เนื้อเรื่องทุกฉากจบ และข้อความระบบ",
+      "แปลภาพ UI เกมเพลย์ครบ 442 รูป ด้วย HarfBuzz (หน้า Title, เมนูตั้งค่า/บันทึก/โหลด/ประวัติ, คู่มือการเล่น, แถบเดือน/สัปดาห์, วงล้อลอบเข้าห้อง, ตารางเวลา, ภารกิจ, โปรไฟล์ยูเมะ 17 ช่อง, ร้านค้า, การ์ดติดกล้อง และฉาก H)",
+      "สำนวนภาษาไทยธรรมชาติ คงคำเรียกชื่อ ซัง/จัง และอารมณ์ตัวละครตรงต้นฉบับ ผ่านการตรวจ QA 7 เสาหลัก (0 Error)",
+      "ฟอนต์ภาษาไทย IBM Plex Sans Thai (4 น้ำหนัก) เรนเดอร์ผ่าน HarfBuzz แท้ สระไม่ลอย วรรณยุกต์ไม่ซ้อน ตัดคำอัตโนมัติ พร้อมเครดิต MaTaReaL มุมล่างซ้ายหน้า Title และ End Credits",
+      "พัฒนาและทดสอบบนตัวเกมเวอร์ชัน Ver.2.0.4 (Steam) — ติดตั้งง่ายแค่นำโฟลเดอร์ resources ไปวางทับ"
+    ],
+    "installSteps": [
+      "ดาวน์โหลดและแตกไฟล์ ROOM247_ThaiMod_v1.0.zip จะได้โฟลเดอร์ resources",
+      "เปิดโฟลเดอร์หลักของตัวเกม (Steam: คลิกขวาเกม → จัดการ → เปิดดูไฟล์ภายในเครื่อง ที่มีไฟล์ Room.exe)",
+      "นำโฟลเดอร์ resources ไปวางทับในโฟลเดอร์หลักของตัวเกม แล้วกดแทนที่ไฟล์ทั้งหมด (Replace)",
+      "เปิดเกม Room.exe และเล่นเป็นภาษาไทยได้ทันที (แนะนำสำรองโฟลเดอร์ resources/app ไว้ก่อนติดตั้ง)"
+    ],
+    "installPathExample": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\ROOM - 247 Total Surveillance\\",
+    "uninstallNote": "บน Steam คลิกขวาที่เกม เลือก Properties > Installed Files > Verify integrity of game files และลบโฟลเดอร์เสริม resources/app/data/others/fonts กับไฟล์ resources/app/data/fgimage/matareal_title_credit.png",
+    "credits": [
+      {
+        "role": "Thai Localization & UI Graphics",
+        "name": "MaTaReaL"
+      },
+      {
+        "role": "AI Translation Model",
+        "name": "Gemini Helium / Neon"
+      },
+      {
+        "role": "Primary Thai Font",
+        "name": "IBM Plex Sans Thai — IBM Corp. (SIL OFL 1.1)"
+      },
+      {
+        "role": "Original Game",
+        "name": "Sorarevo / Mango Party / Coconuts Entertainment"
+      }
+    ],
+    "genres": [
+      "NSFW",
+      "นิยายภาพ",
+      "จำลองสถานการณ์",
+      "แคชชวล",
+      "อินดี้"
+    ],
+    "releasedOrder": "2026-12-27",
+    "nexusDownloads": 0,
+    "estimatedPriceThb": 295,
+    "tags": [
+      "NSFW",
+      "Visual Novel",
+      "Simulation",
+      "Translation",
+      "UI Graphics",
+      "TyranoScript",
+      "Steam"
+    ],
+    "seoKeywords": [
+      "ROOM - 24/7 Total Surveillance ม็อดภาษาไทย",
+      "ROOM 24/7 Total Surveillance แปลไทย",
+      "ROOM 247 ม็อดไทย",
+      "ROOM 24/7 Thai Mod",
+      "ม็อดภาษาไทย ROOM 24/7"
+    ],
+    "media": {
+      "header": "/mods/room-247-total-surveillance/header.webp",
+      "cover": "/mods/room-247-total-surveillance/cover.webp",
+      "ogImage": "/mods/room-247-total-surveillance/og-share.jpg",
+      "gallery": [
+        {
+          "src": "/mods/room-247-total-surveillance/cover.webp",
+          "alt": "ROOM - 24/7 Total Surveillance ม็อดภาษาไทย Cover",
+          "caption": "ROOM - 24/7 Total Surveillance — ม็อดแปลภาษาไทย 100%",
+          "tag": "Cover"
+        },
+        {
+          "src": "/mods/room-247-total-surveillance/01_dialogue_yume.webp",
+          "alt": "บทสนทนาภาษาไทยกับยูเมะ ROOM - 24/7 Total Surveillance",
+          "caption": "บทสนทนาภาษาไทยฟอนต์ IBM Plex Sans Thai คมชัดอ่านสบายตา",
+          "tag": "Dialogue"
+        },
+        {
+          "src": "/mods/room-247-total-surveillance/02_backlog_thai.webp",
+          "alt": "หน้าประวัติบทสนทนาภาษาไทย",
+          "caption": "หน้าประวัติบทสนทนาภาษาไทยทั้งหมด พร้อมปุ่มกลับภาษาไทย",
+          "tag": "Backlog"
+        },
+        {
+          "src": "/mods/room-247-total-surveillance/03_event_cg_gallery.webp",
+          "alt": "หน้าแกลเลอรี Event CG ภาษาไทย",
+          "caption": "แกลเลอรีภาพ CG แปลป้ายยังไม่มีภาพและปุ่มควบคุมภาษาไทย",
+          "tag": "Gallery"
+        },
+        {
+          "src": "/mods/room-247-total-surveillance/04_profile_screen.webp",
+          "alt": "หน้าโปรไฟล์ยูเมะภาษาไทย 17 ช่อง",
+          "caption": "หน้าโปรไฟล์ยูเมะแปลครบทั้ง 17 ช่อง สถานะ และปุ่มชุดแต่งกาย",
+          "tag": "Profile"
+        },
+        {
+          "src": "/mods/room-247-total-surveillance/05_schedule_screen.webp",
+          "alt": "หน้าตารางเวลาประจำสัปดาห์ภาษาไทย",
+          "caption": "หน้าตารางเวลาประจำสัปดาห์และปุ่มคำสั่งภาษาไทยครบชุด",
+          "tag": "Schedule"
+        }
+      ]
+    },
+    "specs": {
+      "version": "v1.0",
+      "aiModel": "Gemini Helium / Neon",
+      "fontUsed": "IBM Plex Sans Thai (SIL OFL 1.1)",
+      "translatedLines": "7,359 บรรทัด + ภาพ UI 442 รูป (100%)",
+      "coveragePercent": 100,
+      "engine": "TyranoScript Ver5 (Electron)",
+      "fileSize": "13.60 MB",
+      "releasedAt": "27 ธ.ค. 2026",
+      "updatedAt": "27 ธ.ค. 2026",
+      "supportedGamePlatform": "Steam (Ver.2.0.4)"
+    },
+    "stores": [
+      {
+        "platform": "steam",
+        "label": "Steam (PC)",
+        "url": "https://store.steampowered.com/app/3116460/",
+        "steamAppId": 3116460
+      }
+    ],
+    "files": [
+      {
+        "id": "room-247-total-surveillance-v1-0",
+        "fileName": "ROOM247_ThaiMod_v1.0.zip",
+        "label": "ม็อดภาษาไทย 100% — ROOM - 24/7 Total Surveillance (v1.0)",
+        "version": "v1.0",
+        "size": "13.60 MB",
+        "uploadedAt": "27 ธ.ค. 2026",
+        "sha256": "260A463AABC9C9E774E851323EA75D15A9169F9D7DD6AB19E37AFDAF02713E00",
+        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/room-247-total-surveillance-v1.0/ROOM247_ThaiMod_v1.0.zip",
+        "primaryHost": "GitHub Releases",
+        "backupUrl": "https://drive.google.com/open?id=1XcXViCBnN5QCxR_ruiFB5_OHPUNlPq9v",
+        "backupHost": "Google Drive",
+        "installNote": "แตกไฟล์แล้วนำโฟลเดอร์ resources ไปวางทับในโฟลเดอร์หลักของตัวเกม (ที่เดียวกับไฟล์ Room.exe)"
+      }
+    ],
+    "fallbackSteam": {
+      "name": "ROOM– 24/7 Total Surveillance",
+      "releaseDate": "17 ก.ย. 2026",
+      "developers": [
+        "Sorarevo"
+      ],
+      "publishers": [
+        "Mango Party",
+        "Coconuts Entertainment"
+      ],
+      "genres": [
+        "NSFW",
+        "นิยายภาพ",
+        "จำลองสถานการณ์",
+        "แคชชวล",
+        "อินดี้"
+      ],
+      "shortDescription": "รับบทเจ้าของคอนโดที่แอบติดตั้งกล้องวงจรปิดจับตาดูชีวิตส่วนตัวของฮิอิรางิ ยูเมะ ผู้ประกาศข่าวหน้าใหม่ที่เพิ่งย้ายเข้ามา พร้อมหลายเส้นทางและฉากจบตามการตัดสินใจของคุณ",
+      "minimumSpecs": [
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 10 / 11 (64-bit)"
+        },
+        {
+          "label": "โปรเซสเซอร์",
+          "value": "Intel Core i3-3240 / AMD FX-4300"
+        },
+        {
+          "label": "การ์ดจอ",
+          "value": "รองรับ DirectX 10 / 11 / 12"
+        },
+        {
+          "label": "พื้นที่จัดเก็บ",
+          "value": "3 GB"
+        }
+      ],
+      "recommendedSpecs": [
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 10 / 11 (64-bit)"
+        }
+      ]
+    },
+    "nexusModUrl": "https://www.nexusmods.com/mods/1?game_id=11811",
+    "featured": true,
+    "trending": true
+  },
+  {
     "slug": "inscryption",
     "modType": "thaimod",
     "gameTitle": "Inscryption",
