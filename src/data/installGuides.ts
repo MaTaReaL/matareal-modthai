@@ -1615,4 +1615,44 @@ export const INSTALL_GUIDES: Record<string, ModInstallGuide> = {
       },
     ],
   },
+  "slotbound": {
+    zipSourceHint: "แตกไฟล์ Slotbound_ThaiMod_v1.0.zip จะได้โฟลเดอร์ Slotbound/ (ข้าม README_TH.txt และ FONT_LICENSE_RD_CHULAJARUEK.txt)",
+    platforms: [
+      {
+        platformLabel: "Steam (PC)",
+        howToOpen: "คลิกขวาที่เกม Slotbound ใน Steam → จัดการ (Manage) → เปิดดูไฟล์ภายในเครื่อง (Browse local files)",
+        rootFolderHint: "โฟลเดอร์หลักของเกม — ตำแหน่งเดียวกับ Slotbound.exe",
+        dragSummary: "1 ไฟล์ (แนะนำสำรองไฟล์ Slotbound.dat เดิมไว้ก่อน)",
+        dragItems: [{ name: "Slotbound.dat", type: "file" }],
+        tree: [
+          { name: "Slotbound.exe", type: "file", role: "anchor", badge: "จุดสังเกต" },
+          { name: "love.dll", type: "file", role: "anchor", note: "ไฟล์ต้นฉบับของเกม (ไม่ต้องแก้ไข)" },
+          { name: "Slotbound.dat", type: "file", role: "mod", badge: "ติดตั้งที่นี่", note: "วางทับไฟล์ต้นฉบับในโฟลเดอร์หลักของเกม (Replace)" },
+        ],
+      },
+    ],
+  },
+  "peeping-office-worker": {
+    zipSourceHint: "แตกไฟล์ PeepingOfficeWorker_ThaiMod_v1.0.zip จะได้โฟลเดอร์ Peeping Office Worker/ (ข้าม README.txt และ FONT_LICENSE_NOTE.txt)",
+    platforms: [
+      {
+        platformLabel: "Steam (PC)",
+        howToOpen: "คลิกขวาที่เกม Peeping Office Worker ใน Steam → จัดการ (Manage) → เปิดดูไฟล์ภายในเครื่อง (Browse local files)",
+        rootFolderHint: "โฟลเดอร์หลักของเกม — ตำแหน่งเดียวกับ PeepingHG2.exe",
+        dragSummary: "2 ไฟล์ + 1 โฟลเดอร์ (ไม่แก้ไขไฟล์ต้นฉบับของเกม)",
+        dragItems: [
+          { name: "winhttp.dll", type: "file" },
+          { name: "doorstop_config.ini", type: "file" },
+          { name: "ThaiMod/", type: "dir" },
+        ],
+        tree: [
+          { name: "PeepingHG2.exe", type: "file", role: "anchor", badge: "จุดสังเกต" },
+          { name: "PeepingHG2_Data/", type: "dir", role: "anchor", note: "โฟลเดอร์ต้นฉบับของเกม" },
+          { name: "winhttp.dll", type: "file", role: "mod", badge: "ติดตั้งที่นี่", note: "Unity Doorstop 4 ตัวโหลดม็อด" },
+          { name: "doorstop_config.ini", type: "file", role: "mod", badge: "ติดตั้งที่นี่", note: "ค่ากำหนดโหลดปลั๊กอินภาษาไทย" },
+          { name: "ThaiMod/", type: "dir", role: "mod", badge: "ติดตั้งที่นี่", note: "ปลั๊กอินแปลภาษาไทย + ฟอนต์ + โลโก้ภาษาไทย" },
+        ],
+      },
+    ],
+  },
 };

@@ -9,6 +9,446 @@ import type { ModEntry } from "./types";
  */
 export const MODS: ModEntry[] = [
   {
+    "slug": "slotbound",
+    "modType": "thaimod",
+    "gameTitle": "Slotbound",
+    "thaiTitle": "Slotbound (สล็อตบาวด์) ม็อดภาษาไทย",
+    "shortDescription": "Slotbound (สล็อตบาวด์) - ม็อดภาษาไทย 100% แปลครบ 8,752 แถว + ภาพ UI พิกเซล 36 ภาพ | รองรับ : Steam",
+    "overview": "ม็อดแปลภาษาไทย 100% สำหรับเกม Slotbound (สล็อตบาวด์) เกมแนววางแผนสล็อตป้องกันฐานภาพพิกเซลจาก Optima Arch เวอร์ชันม็อด v1.0 โดย MaTaReaL แปลครบทั้งหมด 8,752 แถว ครอบคลุมเมนู ตั้งค่า ยูนิต ศัตรู สกิล ไอเท็ม คอร์ ศิลาชะตา ตราประทับ ระบบปลุกพลัง ภารกิจ และความสำเร็จ พร้อมแปลภาพ UI พิกเซลอาร์ตครบทั้งเกม 36 ภาพ รวมถึงโลโก้สล็อตบาวด์ ปุ่มหน้าหลัก หัวข้อหน้าเมนูย่อย การ์ดความยาก และป้ายหน้าอัปเกรด ใช้ฟอนต์พิกเซลไทย RD CHULAJARUEK แบบ 1-bit BMFont (Native 16px grid) เส้นคมชัดกลมกลืนกับงานภาพต้นฉบับ ผ่านระบบตัดคำไทยตามความกว้างจริงของกรอบการ์ดและตรวจ QA อักขรวิธีไทยครบ 7 เสาหลัก (0 Error) รองรับตัวเกม v1.0.5 (Steam) โดยไม่แก้ไขไฟล์ .exe หรือ DLL ใดๆ",
+    "features": [
+      "แปลข้อความครบ 100% ทั้งหมด 8,752 แถว ครอบคลุมเมนู, ตั้งค่า, ยูนิต, ศัตรู, สกิล, ไอเท็ม, คอร์, ศิลาชะตา, ตราประทับ, ปลุกพลัง, ภารกิจ และความสำเร็จ",
+      "แปลภาพ UI พิกเซลอาร์ตครบทั้งเกม 36 ภาพ รวมถึงโลโก้ \"สล็อตบาวด์\", ปุ่มหน้าหลัก (เล่น / ตั้งค่า / ออก / หยุด), หัวข้อหน้าเมนูย่อย, การ์ดความยาก และป้ายหน้าอัปเกรด",
+      "ฟอนต์พิกเซลไทย RD CHULAJARUEK แบบ 1-bit BMFont (Native 16px grid) พร้อม PUA ครบ 27 ตัว ฐานตรงเสมอกัน เส้นคมเข้ากับสไตล์เกม",
+      "คงคำย่อค่าสถานะสากล (ATK / HP / ASPD / DPS / LV) เพื่อให้อ่านไวขณะเล่น พร้อมจัดตัดบรรทัดไทยให้พอดีกรอบการ์ดทุกใบ",
+      "รองรับเวอร์ชันเกม v1.0.5 (Steam) โดยไม่แก้ไขไฟล์ Slotbound.exe หรือ DLL ใดๆ"
+    ],
+    "installSteps": [
+      "แนะนำให้สำรองไฟล์ Slotbound.dat ต้นฉบับในโฟลเดอร์เกมไว้ก่อน",
+      "ดาวน์โหลดและแตกไฟล์ Slotbound_ThaiMod_v1.0.zip จะได้โฟลเดอร์ Slotbound",
+      "นำไฟล์ Slotbound.dat จากโฟลเดอร์ Slotbound ไปวางทับในโฟลเดอร์หลักของตัวเกม (ที่เดียวกับ Slotbound.exe)",
+      "เปิดเกมตามปกติ ตัวเกมจะแสดงภาษาไทยแทนช่องภาษา English ทันที"
+    ],
+    "installPathExample": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Slotbound\\Slotbound.dat",
+    "uninstallNote": "นำไฟล์ Slotbound.dat ต้นฉบับที่สำรองไว้กลับมาวางทับ หรือกด Verify integrity of game files บน Steam",
+    "credits": [
+      {
+        "role": "Thai Localization & Pixel UI",
+        "name": "MaTaReaL"
+      },
+      {
+        "role": "AI Translation Model",
+        "name": "Gemini Helium / Neon"
+      },
+      {
+        "role": "Primary Thai Pixel Font",
+        "name": "RD CHULAJARUEK — reroyd (f0nt.com)"
+      },
+      {
+        "role": "Original Game",
+        "name": "Optima Arch"
+      }
+    ],
+    "genres": [
+      "กลยุทธ์",
+      "อินดี้"
+    ],
+    "releasedOrder": "2026-12-28",
+    "nexusDownloads": 0,
+    "estimatedPriceThb": 219,
+    "tags": [
+      "Strategy",
+      "Indie",
+      "Pixel Art",
+      "Translation",
+      "UI Graphics",
+      "LOVE2D",
+      "Steam"
+    ],
+    "seoKeywords": [
+      "Slotbound ม็อดภาษาไทย",
+      "สล็อตบาวด์ แปลไทย",
+      "Slotbound Thai Mod",
+      "ม็อดไทย Slotbound",
+      "ม็อดภาษาไทย สล็อตบาวด์"
+    ],
+    "media": {
+      "header": "/mods/slotbound/header.webp",
+      "cover": "/mods/slotbound/cover.webp",
+      "ogImage": "/mods/slotbound/og-share.jpg",
+      "gallery": [
+        {
+          "src": "/mods/slotbound/cover.webp",
+          "alt": "Slotbound (สล็อตบาวด์) ม็อดภาษาไทย Cover",
+          "caption": "Slotbound (สล็อตบาวด์) — ม็อดแปลภาษาไทย 100%",
+          "tag": "Cover"
+        },
+        {
+          "src": "/mods/slotbound/01_main_menu.webp",
+          "alt": "หน้าเมนูหลัก Slotbound ภาษาไทย",
+          "caption": "โลโก้พิกเซลสล็อตบาวด์ พร้อมปุ่มเมนูหลักภาษาไทยครบชุด",
+          "tag": "Main Menu"
+        },
+        {
+          "src": "/mods/slotbound/02_settings.webp",
+          "alt": "หน้าตั้งค่า Slotbound ภาษาไทย",
+          "caption": "หน้าตั้งค่าฟอนต์พิกเซล RD CHULAJARUEK เส้นคมอ่านง่าย",
+          "tag": "Settings"
+        },
+        {
+          "src": "/mods/slotbound/03_stage_select.webp",
+          "alt": "หน้าเลือกด่านและระดับความยาก Slotbound ภาษาไทย",
+          "caption": "หน้าเลือกด่าน ระดับความยาก (ง่าย / ปกติ / ยาก) และข้อมูลเซฟภาษาไทย",
+          "tag": "Stage Select"
+        },
+        {
+          "src": "/mods/slotbound/04_tutorial_welcome.webp",
+          "alt": "บทฝึกสอน Slotbound ภาษาไทย",
+          "caption": "หน้าต่างต้อนรับและบทฝึกสอนเริ่มต้นภาษาไทย",
+          "tag": "Tutorial"
+        },
+        {
+          "src": "/mods/slotbound/05_summon_archer.webp",
+          "alt": "การอัญเชิญยูนิต Slotbound ภาษาไทย",
+          "caption": "หน้าต่างแจ้งเตือนอัญเชิญยูนิตและข้อมูลโอกาสออกภาษาไทย",
+          "tag": "Gameplay"
+        },
+        {
+          "src": "/mods/slotbound/06_unit_stats.webp",
+          "alt": "หน้าต่างสถานะและตำแหน่งยูนิต Slotbound ภาษาไทย",
+          "caption": "หน้าต่างแนะนำการจัดตำแหน่งยูนิตและคำอธิบายค่าสถานะ",
+          "tag": "Units"
+        },
+        {
+          "src": "/mods/slotbound/07_victory.webp",
+          "alt": "หน้าจอชัยชนะ Slotbound ภาษาไทย",
+          "caption": "ป้ายชัยชนะพิกเซลภาษาไทยและสรุปรางวัลหลังจบเวฟ",
+          "tag": "Victory"
+        },
+        {
+          "src": "/mods/slotbound/08_defeat_summary.webp",
+          "alt": "หน้าสรุปผลรอบเล่น Slotbound ภาษาไทย",
+          "caption": "หน้าสรุปผลพ่ายแพ้ กราฟความเสียหายรอบล่าสุด และรายละเอียดสกิลยูนิต",
+          "tag": "Summary"
+        }
+      ]
+    },
+    "specs": {
+      "version": "v1.0",
+      "aiModel": "Gemini Helium / Neon",
+      "fontUsed": "RD CHULAJARUEK (1-bit BMFont 16px grid)",
+      "translatedLines": "8,752 แถว + ภาพ UI 36 ภาพ (100%)",
+      "coveragePercent": 100,
+      "engine": "LÖVE 11.5 (LuaJIT 2.1, SBDAT008)",
+      "fileSize": "129.03 MB",
+      "releasedAt": "28 ธ.ค. 2026",
+      "updatedAt": "28 ธ.ค. 2026",
+      "supportedGamePlatform": "Steam (v1.0.5)"
+    },
+    "stores": [
+      {
+        "platform": "steam",
+        "label": "Steam (PC)",
+        "url": "https://store.steampowered.com/app/4459590/",
+        "steamAppId": 4459590
+      }
+    ],
+    "files": [
+      {
+        "id": "slotbound-v1-0",
+        "fileName": "Slotbound_ThaiMod_v1.0.zip",
+        "label": "ม็อดภาษาไทย 100% — Slotbound (v1.0)",
+        "version": "v1.0",
+        "size": "129.03 MB",
+        "uploadedAt": "28 ธ.ค. 2026",
+        "sha256": "D5EBBD9A7C3C66508A7D0EFF25B4034C380BD54E7D45498D7FF48E67DDE94448",
+        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/slotbound-v1.0/Slotbound_ThaiMod_v1.0.zip",
+        "primaryHost": "GitHub Releases",
+        "backupUrl": "https://drive.google.com/open?id=1cT1s8w4zCHIKUQifLaldUFumW07IQWv3",
+        "backupHost": "Google Drive",
+        "installNote": "แตกไฟล์แล้วนำไฟล์ Slotbound.dat ในโฟลเดอร์ Slotbound ไปวางทับในโฟลเดอร์หลักของตัวเกม (ที่เดียวกับ Slotbound.exe)"
+      }
+    ],
+    "fallbackSteam": {
+      "name": "Slotbound",
+      "releaseDate": "12 พ.ย. 2026",
+      "developers": [
+        "Optima Arch"
+      ],
+      "publishers": [
+        "Optima Arch"
+      ],
+      "genres": [
+        "กลยุทธ์",
+        "อินดี้"
+      ],
+      "shortDescription": "เกมวางแผนป้องกันฐานผสมผสานสล็อตแมชชีน หมุนสล็อตเพื่ออัญเชิญกองทัพยูนิต ผสมคอร์และศิลาชะตาเพื่อต้านทานเวฟศัตรูไม่รู้จบ",
+      "minimumSpecs": [
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 10 (64-bit)"
+        },
+        {
+          "label": "โปรเซสเซอร์",
+          "value": "Intel Core i3-6100 / AMD Ryzen 3 1200"
+        },
+        {
+          "label": "หน่วยความจำ",
+          "value": "แรม 4 GB"
+        },
+        {
+          "label": "การ์ดจอ",
+          "value": "NVIDIA GTX 750 Ti / AMD Radeon HD 7850"
+        },
+        {
+          "label": "พื้นที่จัดเก็บ",
+          "value": "2 GB"
+        }
+      ],
+      "recommendedSpecs": [
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 10 / 11 (64-bit)"
+        },
+        {
+          "label": "โปรเซสเซอร์",
+          "value": "Intel Core i5-8400 / AMD Ryzen 5 2600"
+        },
+        {
+          "label": "หน่วยความจำ",
+          "value": "แรม 8 GB"
+        },
+        {
+          "label": "การ์ดจอ",
+          "value": "NVIDIA GTX 1060 / AMD RX 580"
+        },
+        {
+          "label": "พื้นที่จัดเก็บ",
+          "value": "2 GB"
+        }
+      ]
+    },
+    "nexusModUrl": "https://www.nexusmods.com/mods/2?game_id=11338",
+    "featured": true,
+    "trending": true
+  },
+  {
+    "slug": "peeping-office-worker",
+    "modType": "thaimod",
+    "gameTitle": "Peeping Office Worker",
+    "thaiTitle": "Peeping Office Worker (แอบส่องสาวออฟฟิศ) ม็อดภาษาไทย",
+    "shortDescription": "Peeping Office Worker (แอบส่องสาวออฟฟิศ) - ม็อดภาษาไทย 100% แปลครบ 7,197 ข้อความ | รองรับ : Steam",
+    "overview": "ม็อดแปลภาษาไทย 100% สำหรับเกม Peeping Office Worker (แอบส่องสาวออฟฟิศ) เกมแนวจำลองสถานการณ์และสืบสวนสำหรับผู้ใหญ่จาก HornyDoge และ Mango Party เวอร์ชันม็อด v1.0 โดย MaTaReaL แปลครบทั้งหมด 7,197 ข้อความจากทุกตารางข้อความ (เนื้อเรื่องหลัก อิจิกะ ริน ฮิมาริ บทจบ แชท Messenger เว็บไซต์ ฟีด X ไอเทม ภารกิจ คีย์เวิร์ด คำแนะนำ และ UI ทั้งเกม) สำนวนธรรมชาติอ้างอิงอังกฤษควบคู่ญี่ปุ่นและจีนตัวเต็ม คงคำเรียก ซัง/จัง/คุง/รุ่นพี่ ตรงต้นฉบับ มาพร้อมโลโก้เกมภาษาไทย \"แอบส่องสาวออฟฟิศ\" และฟอนต์พิกเซลไทย RD CHULAJARUEK ปรับระยะช่องไฟสม่ำเสมอ พร้อมระบบตัดคำอัตโนมัติ (ZWSP) ทำงานแบบ Runtime Hook ด้วย Doorstop + Harmony ไม่แก้ไขไฟล์ต้นฉบับของตัวเกม",
+    "features": [
+      "แปลภาษาไทยครบ 100% ทั้งหมด 7,197 ข้อความจากทุกตารางข้อความ (เนื้อเรื่องหลัก, อิจิกะ, ริน, ฮิมาริ, บทจบ, แชท Messenger, เว็บไซต์, ฟีด X, ไอเทม, ภารกิจ, คีย์เวิร์ด และ UI ทั้งเกม)",
+      "สำนวนธรรมชาติระดับมังงะลิขสิทธิ์ อ้างอิงอังกฤษควบคู่ญี่ปุ่นและจีนตัวเต็ม คงคำเรียก ซัง/จัง/คุง/รุ่นพี่ ตรงตามต้นฉบับ",
+      "มาพร้อมโลโก้เกมภาษาไทย \"แอบส่องสาวออฟฟิศ\" และป้ายปาร์ตี้เลื่อนตำแหน่ง",
+      "ฟอนต์พิกเซลไทย RD CHULAJARUEK ปรับระยะช่องไฟสม่ำเสมอ พร้อมระบบตัดคำอัตโนมัติ (ZWSP) ลดคำฉีกและแก้สระลอย/วรรณยุกต์ซ้อน",
+      "เปลี่ยนชื่อตัวเลือก English ในหน้าตั้งค่าเป็น \"ภาษาไทย\" โดยคงภาษาอื่นๆ ให้แสดงผลได้ครบทุกภาษา และไม่แก้ไขไฟล์ต้นฉบับของตัวเกม"
+    ],
+    "installSteps": [
+      "ดาวน์โหลดและแตกไฟล์ PeepingOfficeWorker_ThaiMod_v1.0.zip จะได้โฟลเดอร์ Peeping Office Worker",
+      "เปิดโฟลเดอร์หลักของตัวเกม (Steam: คลิกขวาเกม → จัดการ → เปิดดูไฟล์ภายในเครื่อง ที่มีไฟล์ PeepingHG2.exe)",
+      "คัดลอก winhttp.dll, doorstop_config.ini และโฟลเดอร์ ThaiMod ทั้งหมดไปวางในโฟลเดอร์หลักของตัวเกม",
+      "เปิดเกมตามปกติ หากยังเป็นภาษาอื่นให้เข้าไปที่ Settings → Language แล้วเลือก \"ภาษาไทย\""
+    ],
+    "installPathExample": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Peeping Office Worker\\",
+    "uninstallNote": "ลบเฉพาะไฟล์ winhttp.dll, doorstop_config.ini และโฟลเดอร์ ThaiMod ออกจากโฟลเดอร์หลักของตัวเกม ตัวเกมจะกลับเป็นต้นฉบับ 100% ทันที",
+    "credits": [
+      {
+        "role": "Thai Localization & Plugin",
+        "name": "MaTaReaL"
+      },
+      {
+        "role": "AI Translation Model",
+        "name": "Gemini Helium / Neon"
+      },
+      {
+        "role": "Mod Loader Framework",
+        "name": "Unity Doorstop 4 (NeighTools) & Harmony (MIT)"
+      },
+      {
+        "role": "Primary Thai Pixel Font",
+        "name": "RD CHULAJARUEK — reroyd (f0nt.com)"
+      },
+      {
+        "role": "Original Game",
+        "name": "HornyDoge / Mango Party"
+      }
+    ],
+    "genres": [
+      "NSFW",
+      "จำลองสถานการณ์",
+      "อินดี้"
+    ],
+    "releasedOrder": "2026-12-28",
+    "nexusDownloads": 0,
+    "estimatedPriceThb": 319,
+    "tags": [
+      "NSFW",
+      "Simulation",
+      "Indie",
+      "Translation",
+      "UI Graphics",
+      "Unity",
+      "Steam"
+    ],
+    "seoKeywords": [
+      "Peeping Office Worker ม็อดภาษาไทย",
+      "แอบส่องสาวออฟฟิศ แปลไทย",
+      "Peeping Office Worker Thai Mod",
+      "ม็อดไทย Peeping Office Worker",
+      "ม็อดภาษาไทย แอบส่องสาวออฟฟิศ"
+    ],
+    "media": {
+      "header": "/mods/peeping-office-worker/header.webp",
+      "cover": "/mods/peeping-office-worker/cover.webp",
+      "ogImage": "/mods/peeping-office-worker/og-share.jpg",
+      "gallery": [
+        {
+          "src": "/mods/peeping-office-worker/cover.webp",
+          "alt": "Peeping Office Worker (แอบส่องสาวออฟฟิศ) ม็อดภาษาไทย Cover",
+          "caption": "Peeping Office Worker (แอบส่องสาวออฟฟิศ) — ม็อดแปลภาษาไทย 100%",
+          "tag": "Cover"
+        },
+        {
+          "src": "/mods/peeping-office-worker/01_main_menu.webp",
+          "alt": "หน้าเมนูหลัก Peeping Office Worker ภาษาไทย",
+          "caption": "หน้าเมนูหลักพร้อมโลโก้ภาษาไทย \"แอบส่องสาวออฟฟิศ\" และปุ่มเมนูภาษาไทย",
+          "tag": "Main Menu"
+        },
+        {
+          "src": "/mods/peeping-office-worker/02_settings.webp",
+          "alt": "หน้าตั้งค่าภาษา Peeping Office Worker",
+          "caption": "หน้าตั้งค่าเลือก \"ภาษาไทย\" ได้ทันที โดยคงเสียงพากย์ญี่ปุ่นและภาษาอื่นครบ",
+          "tag": "Settings"
+        },
+        {
+          "src": "/mods/peeping-office-worker/03_intro_dialogue.webp",
+          "alt": "บทสนทนาเปิดเรื่อง Peeping Office Worker ภาษาไทย",
+          "caption": "บทสนทนาเปิดเรื่องที่ตึกบริษัทโยโรซุมิ ฟอนต์พิกเซลไทยคมชัด",
+          "tag": "Dialogue"
+        },
+        {
+          "src": "/mods/peeping-office-worker/04_ichika_scene.webp",
+          "alt": "บทสนทนากับอิจิกะ ทากาฮาชิ ภาษาไทย",
+          "caption": "บทสนทนากับอิจิกะ ทากาฮาชิ สำนวนธรรมชาติอ่านลื่น",
+          "tag": "Story"
+        },
+        {
+          "src": "/mods/peeping-office-worker/05_investigation.webp",
+          "alt": "หน้าบันทึกการสืบสวน Peeping Office Worker ภาษาไทย",
+          "caption": "หน้าบันทึกการสืบสวน ข้อมูลตัวละคร และเบาะแสภาษาไทยครบชุด",
+          "tag": "Investigation"
+        },
+        {
+          "src": "/mods/peeping-office-worker/06_elevator.webp",
+          "alt": "หน้าลิฟต์บริษัท Peeping Office Worker ภาษาไทย",
+          "caption": "เมนูเลือกชั้นลิฟต์บริษัทแปลภาษาไทยครบทุกชั้น",
+          "tag": "UI"
+        }
+      ]
+    },
+    "specs": {
+      "version": "v1.0",
+      "aiModel": "Gemini Helium / Neon",
+      "fontUsed": "RD CHULAJARUEK (TMP ModReady)",
+      "translatedLines": "7,197 ข้อความ + โลโก้ภาษาไทย (100%)",
+      "coveragePercent": 100,
+      "engine": "Unity 6 Mono (Doorstop + Harmony)",
+      "fileSize": "1.43 MB",
+      "releasedAt": "28 ธ.ค. 2026",
+      "updatedAt": "28 ธ.ค. 2026",
+      "supportedGamePlatform": "Steam (v1.4.0+)"
+    },
+    "stores": [
+      {
+        "platform": "steam",
+        "label": "Steam (PC)",
+        "url": "https://store.steampowered.com/app/3651540/",
+        "steamAppId": 3651540
+      }
+    ],
+    "files": [
+      {
+        "id": "peeping-office-worker-v1-0",
+        "fileName": "PeepingOfficeWorker_ThaiMod_v1.0.zip",
+        "label": "ม็อดภาษาไทย 100% — Peeping Office Worker (v1.0)",
+        "version": "v1.0",
+        "size": "1.43 MB",
+        "uploadedAt": "28 ธ.ค. 2026",
+        "sha256": "39DE759198956365952F5536857517D3EF6BEEE3E67963262F14C1E21724BC1B",
+        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/peeping-office-worker-v1.0/PeepingOfficeWorker_ThaiMod_v1.0.zip",
+        "primaryHost": "GitHub Releases",
+        "backupUrl": "https://drive.google.com/open?id=1OSXRu9I08ntVjzLlHnGkF2Fb1TFlXoEc",
+        "backupHost": "Google Drive",
+        "installNote": "แตกไฟล์แล้วนำ winhttp.dll, doorstop_config.ini และโฟลเดอร์ ThaiMod ไปวางในโฟลเดอร์หลักของตัวเกม (ที่เดียวกับ PeepingHG2.exe)"
+      }
+    ],
+    "fallbackSteam": {
+      "name": "Peeping Office Worker",
+      "releaseDate": "17 ธ.ค. 2026",
+      "developers": [
+        "HornyDoge"
+      ],
+      "publishers": [
+        "Mango Party"
+      ],
+      "genres": [
+        "NSFW",
+        "จำลองสถานการณ์",
+        "อินดี้"
+      ],
+      "shortDescription": "แอบสังเกตและสืบค้นความลับของเหล่าสาวออฟฟิศภายในบริษัทโยโรซุมิ ผ่านกล้องวงจรปิด บันทึกการสืบสวน และแชทลับที่เชื่อมโยงทุกเส้นเรื่อง",
+      "minimumSpecs": [
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 10 / 11 (64-bit)"
+        },
+        {
+          "label": "โปรเซสเซอร์",
+          "value": "Intel Core i5-4460 / Ryzen 3 1300X"
+        },
+        {
+          "label": "หน่วยความจำ",
+          "value": "แรม 8 GB"
+        },
+        {
+          "label": "การ์ดจอ",
+          "value": "GeForce GTX 1050 Ti (4GB) / Radeon RX 570 (4GB)"
+        },
+        {
+          "label": "พื้นที่จัดเก็บ",
+          "value": "10 GB"
+        }
+      ],
+      "recommendedSpecs": [
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 10 / 11 (64-bit)"
+        },
+        {
+          "label": "โปรเซสเซอร์",
+          "value": "Intel Core i5-12400 / Ryzen 5 5600"
+        },
+        {
+          "label": "หน่วยความจำ",
+          "value": "แรม 16 GB"
+        },
+        {
+          "label": "การ์ดจอ",
+          "value": "GeForce RTX 3050 / Radeon RX 6600"
+        },
+        {
+          "label": "พื้นที่จัดเก็บ",
+          "value": "10 GB"
+        }
+      ]
+    },
+    "nexusModUrl": "https://www.nexusmods.com/mods/1?game_id=11820",
+    "featured": true,
+    "trending": true
+  },
+  {
     "slug": "room-247-total-surveillance",
     "modType": "thaimod",
     "gameTitle": "ROOM - 24/7 Total Surveillance",
