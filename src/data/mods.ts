@@ -9,6 +9,219 @@ import type { ModEntry } from "./types";
  */
 export const MODS: ModEntry[] = [
   {
+    "slug": "lilys-world-xd",
+    "modType": "thaimod",
+    "gameTitle": "lily's world XD",
+    "thaiTitle": "lily's world XD ม็อดภาษาไทย (โลกของลิลลี่ XD)",
+    "shortDescription": "lily's world XD (โลกของลิลลี่ XD) - ม็อดภาษาไทย 100% แปลครบ 2,322 รายการ + ฟอนต์ 10 ตระกูล + E-book | รองรับ : Steam",
+    "overview": "ม็อดแปลภาษาไทย 100% สำหรับเกม lily's world XD (โลกของลิลลี่ XD) แนวสืบสวนสยองขวัญเชิงจิตวิทยายุค 2004 โดย MaTaReaL แปลครบทั้งแชต (Seclink / Phone / AIM), เว็บบล็อก, ไดอารี่, อีเมล, ข่าว, ซับวิดีโอ 13 คลิป และหน้า OS / UI พร้อมโลโก้ภาษาไทยและไฟล์ E-book RadiantPathEbook.pdf ฉบับภาษาไทยครบทั้ง 5 หน้า ใช้ระบบจับคู่ฟอนต์ไทยหลากหลาย 10 ตระกูลตามบริบทเนื้อเรื่อง (IBM Plex Sans Thai Looped, Sarabun, Maitree, Mali, Sriracha, KC-Nightmare, Chonburi, Chakra Petch, RD CHULAJARUEK) แก้สระลอยและวรรณยุกต์ซ้อนระดับ PUA พร้อมคงรหัสผ่าน, URL, ชื่อไฟล์ และคีย์เวิร์ดปริศนา ARG ต้นฉบับไว้ครบถ้วน ติดตั้งแบบไม่แก้ไฟล์เกมหลักผ่าน Unity Doorstop + Harmony",
+    "features": [
+      "แปลภาษาไทยครบ 100% ทั้งแชต (Seclink / Phone / AIM), เว็บบล็อก, ไดอารี่, อีเมล, ข่าว, ซับวิดีโอ 13 คลิป และหน้า OS / UI (รวม 2,322 รายการไม่ซ้ำ / 42,653 คำ)",
+      "สำนวนภาษาพูดวัยรุ่นยุค 2004 ที่เป็นธรรมชาติ คู่กับบทความและข้อความลึกลับตามอารมณ์ของแต่ละเว็บไซต์ในเกม",
+      "แปลไฟล์ E-book เสริม RadiantPathEbook.pdf ครบทั้ง 5 หน้า พร้อมโลโก้เกมภาษาไทย โลกของลิลลี่ XD",
+      "ระบบจับคู่ฟอนต์ไทยหลากหลาย 10 ตระกูลตามบริบทเนื้อเรื่อง (IBM Plex Sans Thai Looped, Sarabun, Maitree, Mali, Sriracha, KC-Nightmare, Chonburi, Chakra Petch, RD CHULAJARUEK) พร้อมแก้สระลอยและวรรณยุกต์ซ้อนระดับ PUA",
+      "คงรหัสผ่าน, URL, ชื่อไฟล์, คีย์เวิร์ด และโค้ดปริศนา ARG ต้นฉบับไว้ครบ เล่นจบได้ไม่ติดปริศนา",
+      "ไม่แก้ไขไฟล์ต้นฉบับของเกม ใช้ Unity Doorstop + Harmony ปลอดภัยและถอนการติดตั้งได้ทันที"
+    ],
+    "installSteps": [
+      "เปิดโฟลเดอร์หลักของเกม (Steam: คลิกขวาที่เกม → จัดการ → เปิดหาไฟล์ภายในเครื่อง)",
+      "แตกไฟล์ ZIP แล้วนำ winhttp.dll, doorstop_config.ini และโฟลเดอร์ ThaiMod ไปวางในโฟลเดอร์หลักของเกม (ที่มีไฟล์ lily's world XD.exe)",
+      "(ทางเลือก — แนะนำ) สำรองไฟล์เดิม แล้วนำ RadiantPathEbook.pdf ฉบับภาษาไทยไปวางทับใน lily's world XD_Data\\StreamingAssets\\",
+      "เปิดเข้าเล่นเกมตามปกติได้เลย"
+    ],
+    "installPathExample": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\lily's world XD\\",
+    "uninstallNote": "ลบไฟล์ winhttp.dll, doorstop_config.ini และโฟลเดอร์ ThaiMod ออกจากโฟลเดอร์หลักของเกม (หากลง E-book ฉบับไทย ให้นำไฟล์เดิมกลับมาวางทับหรือกด Verify files บน Steam)",
+    "credits": [
+      {
+        "role": "Thai Localization, Logo, E-book & Plugin",
+        "name": "MaTaReaL"
+      },
+      {
+        "role": "AI Translation Model",
+        "name": "Gemini Helium / Neon"
+      },
+      {
+        "role": "Runtime Mod Loader",
+        "name": "Unity Doorstop & Harmony (0Harmony.dll)"
+      },
+      {
+        "role": "Thai Fonts (10 Families)",
+        "name": "IBM Plex Sans Thai Looped / Sarabun / Maitree / Mali / Sriracha / Chonburi / Chakra Petch / KC-Nightmare / RD CHULAJARUEK (SIL OFL 1.1)"
+      }
+    ],
+    "genres": [
+      "สยองขวัญ",
+      "สืบสวน",
+      "ปริศนา",
+      "อินดี้"
+    ],
+    "releasedOrder": "2026-12-29",
+    "nexusDownloads": 0,
+    "estimatedPriceThb": 239,
+    "tags": [
+      "Psychological Horror",
+      "Investigation",
+      "ARG",
+      "Retro",
+      "Y2K",
+      "Translation",
+      "UI Graphics",
+      "Unity",
+      "Steam"
+    ],
+    "seoKeywords": [
+      "lily's world XD ม็อดภาษาไทย",
+      "โลกของลิลลี่ XD ม็อดไทย",
+      "lily's world XD Thai Mod",
+      "lilys world XD แปลไทย",
+      "ม็อดแปลไทย lily's world XD"
+    ],
+    "media": {
+      "header": "/mods/lilys-world-xd/header.webp",
+      "cover": "/mods/lilys-world-xd/cover.webp",
+      "ogImage": "/mods/lilys-world-xd/og-share.jpg",
+      "gallery": [
+        {
+          "src": "/mods/lilys-world-xd/cover.webp",
+          "alt": "lily's world XD ม็อดภาษาไทย Cover",
+          "caption": "lily's world XD (โลกของลิลลี่ XD) — ม็อดแปลภาษาไทย 100%",
+          "tag": "Cover"
+        },
+        {
+          "src": "/mods/lilys-world-xd/01_login_screen_21x9.webp",
+          "alt": "หน้าล็อกอินภาษาไทย lily's world XD 21:9",
+          "caption": "หน้าล็อกอินและคำใบ้รหัสผ่านภาษาไทย (ภาพ 21:9 เต็มจอ)",
+          "tag": "Login"
+        },
+        {
+          "src": "/mods/lilys-world-xd/02_settings_desktop_21x9.webp",
+          "alt": "หน้าเดสก์ท็อปและตั้งค่าภาษาไทย lily's world XD 21:9",
+          "caption": "หน้าเดสก์ท็อป OS ยุค 2004 และเมนูตั้งค่าภาษาไทย (ภาพ 21:9 เต็มจอ)",
+          "tag": "Settings"
+        },
+        {
+          "src": "/mods/lilys-world-xd/03_chat_seclink_21x9.webp",
+          "alt": "แชตภาษาไทย lily's world XD 21:9",
+          "caption": "บทแชตภาษาไทยสำนวนวัยรุ่นยุค 2004 (ภาพ 21:9 เต็มจอ)",
+          "tag": "Chat"
+        },
+        {
+          "src": "/mods/lilys-world-xd/04_radiant_retreat_web_21x9.webp",
+          "alt": "เว็บไซต์วิถีแห่งแสงเจิดจรัสภาษาไทย lily's world XD 21:9",
+          "caption": "หน้าเว็บไซต์ค่ายวิถีแสงเจิดจรัส ฟอนต์ Maitree ตามบริบท (ภาพ 21:9 เต็มจอ)",
+          "tag": "Website"
+        },
+        {
+          "src": "/mods/lilys-world-xd/05_girlsonly_browser_21x9.webp",
+          "alt": "เบราว์เซอร์ GirlsOnly และแอปโน้ตภาษาไทย 21:9",
+          "caption": "เบราว์เซอร์ GirlsOnly.Com และแอปจดโน้ตภาษาไทย (ภาพ 21:9 เต็มจอ)",
+          "tag": "Browser"
+        },
+        {
+          "src": "/mods/lilys-world-xd/06_video_subtitles_21x9.webp",
+          "alt": "ซับไตเติลวิดีโอภาษาไทย lily's world XD 21:9",
+          "caption": "เครื่องเล่นวิดีโอพร้อมซับไตเติลภาษาไทย (ภาพ 21:9 เต็มจอ)",
+          "tag": "Subtitles"
+        }
+      ]
+    },
+    "specs": {
+      "version": "v1.0",
+      "aiModel": "Gemini Helium / Neon",
+      "fontUsed": "10 ตระกูลตามบริบท (IBM Plex Sans Thai Looped / Sarabun / Maitree / Mali ฯลฯ)",
+      "translatedLines": "2,322 ข้อความ (100%)",
+      "coveragePercent": 100,
+      "engine": "Unity Mono (Doorstop + Harmony)",
+      "fileSize": "3.45 MB",
+      "releasedAt": "29 ธ.ค. 2026",
+      "updatedAt": "29 ธ.ค. 2026",
+      "supportedGamePlatform": "Steam"
+    },
+    "stores": [
+      {
+        "platform": "steam",
+        "label": "Steam (PC)",
+        "url": "https://store.steampowered.com/app/3195580/",
+        "steamAppId": 3195580
+      }
+    ],
+    "files": [
+      {
+        "id": "lilys-world-xd-v1-0",
+        "fileName": "LilysWorldXD_ThaiMod_v1.0.zip",
+        "label": "ม็อดภาษาไทยฉบับสมบูรณ์ + E-book ไทย (v1.0)",
+        "version": "v1.0",
+        "size": "3.45 MB",
+        "uploadedAt": "29 ธ.ค. 2026",
+        "sha256": "D8078260E05CB699C5942A5F4F357D4679F01395990B0E9854AA06448FEE8BFD",
+        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/lilys-world-xd-v1.0/LilysWorldXD_ThaiMod_v1.0.zip",
+        "primaryHost": "GitHub Releases",
+        "backupUrl": "https://drive.google.com/open?id=1SvoKKw6xJV5kDjb7wc_QOJ0O9h3jXr7G",
+        "backupHost": "Google Drive",
+        "installNote": "นำ winhttp.dll, doorstop_config.ini และโฟลเดอร์ ThaiMod ไปวางในโฟลเดอร์หลักของเกม และวาง RadiantPathEbook.pdf ทับใน lily's world XD_Data\\StreamingAssets\\"
+      }
+    ],
+    "fallbackSteam": {
+      "name": "lily's world XD",
+      "releaseDate": "17 ก.ย. 2026",
+      "developers": [
+        "SonderingEmily"
+      ],
+      "publishers": [
+        "Kwalee"
+      ],
+      "genres": [
+        "แคชชวล",
+        "อินดี้"
+      ],
+      "shortDescription": "ลิลลี่เป็นวัยรุ่นธรรมดาในปี 2004 และคุณเพิ่งพบแล็ปท็อปของเธอ อ่านไดอารี่ แชตกับเพื่อนๆ และปะติดปะต่อเรื่องราวว่าเกิดอะไรขึ้นกับเธอก่อนจะสายเกินไป",
+      "minimumSpecs": [
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 10 (64-bit)"
+        },
+        {
+          "label": "โปรเซสเซอร์",
+          "value": "1.8 GHz ขึ้นไป"
+        },
+        {
+          "label": "หน่วยความจำ",
+          "value": "แรม 8 GB"
+        },
+        {
+          "label": "การ์ดจอ",
+          "value": "รองรับ DirectX 9.0c"
+        },
+        {
+          "label": "พื้นที่จัดเก็บ",
+          "value": "4 GB"
+        }
+      ],
+      "recommendedSpecs": [
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 10/11 (64-bit)"
+        },
+        {
+          "label": "โปรเซสเซอร์",
+          "value": "1.8 GHz ขึ้นไป"
+        },
+        {
+          "label": "หน่วยความจำ",
+          "value": "แรม 8 GB"
+        },
+        {
+          "label": "การ์ดจอ",
+          "value": "รองรับ DirectX 9.0c"
+        },
+        {
+          "label": "พื้นที่จัดเก็บ",
+          "value": "4 GB"
+        }
+      ]
+    }
+  },
+  {
     "slug": "dragon-quest-monsters-the-withered-world",
     "modType": "thaimod",
     "gameTitle": "DRAGON QUEST MONSTERS: The Withered World",

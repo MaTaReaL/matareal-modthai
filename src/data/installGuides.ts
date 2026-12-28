@@ -1756,4 +1756,28 @@ export const INSTALL_GUIDES: Record<string, ModInstallGuide> = {
       },
     ],
   },
+  "lilys-world-xd": {
+    zipSourceHint: "แตกไฟล์ LilysWorldXD_ThaiMod_v1.0.zip แล้วเปิดโฟลเดอร์ LilysWorldXD_ThaiMod/ (ข้าม README.txt)",
+    platforms: [
+      {
+        platformLabel: "Steam (PC)",
+        howToOpen: "คลิกขวาที่เกม lily's world XD ใน Steam → จัดการ (Manage) → เปิดหาไฟล์ภายในเครื่อง (Browse local files)",
+        rootFolderHint: "โฟลเดอร์หลักของเกม — ตำแหน่งเดียวกับ lily's world XD.exe",
+        dragSummary: "2 ไฟล์ + 1 โฟลเดอร์ (+ E-book ฉบับไทย)",
+        dragItems: [
+          { name: "winhttp.dll", type: "file" },
+          { name: "doorstop_config.ini", type: "file" },
+          { name: "ThaiMod/", type: "dir" },
+          { name: "lily's world XD_Data/StreamingAssets/RadiantPathEbook.pdf", type: "file" },
+        ],
+        tree: [
+          { name: "lily's world XD.exe", type: "file", role: "anchor", badge: "จุดสังเกต" },
+          { name: "lily's world XD_Data/", type: "dir", role: "anchor", note: "วาง RadiantPathEbook.pdf ทับใน StreamingAssets/ (ทางเลือก)" },
+          { name: "winhttp.dll", type: "file", role: "mod", badge: "ติดตั้งที่นี่", note: "Unity Doorstop ตัวโหลดม็อด" },
+          { name: "doorstop_config.ini", type: "file", role: "mod", badge: "ติดตั้งที่นี่", note: "ค่ากำหนดโหลดปลั๊กอินภาษาไทย" },
+          { name: "ThaiMod/", type: "dir", role: "mod", badge: "ติดตั้งที่นี่", note: "ปลั๊กอินแปลไทย + ฟอนต์ 10 ตระกูล + โลโก้ไทย" },
+        ],
+      },
+    ],
+  },
 };
