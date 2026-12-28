@@ -13,7 +13,7 @@ export const MODS: ModEntry[] = [
     "modType": "thaimod",
     "gameTitle": "DRAGON QUEST MONSTERS: The Withered World",
     "thaiTitle": "DRAGON QUEST MONSTERS: The Withered World ม็อดภาษาไทย (ดรากอนเควสต์ มอนสเตอร์ส : เดอะ วิเทิร์ด เวิลด์)",
-    "shortDescription": "DRAGON QUEST MONSTERS: The Withered World - ม็อดภาษาไทย 100% แปลครบเนื้อเรื่อง UI ชื่อมอนสเตอร์/ไอเทม/สกิล (รองรับตัวเต็ม + Demo) | รองรับ : Steam",
+    "shortDescription": "DRAGON QUEST MONSTERS: The Withered World - ม็อดภาษาไทย 100% แปลครบเนื้อเรื่อง UI ชื่อมอนสเตอร์/ไอเทม/สกิล (รองรับตัวเต็ม All DLC + Demo) | รองรับ : Steam",
     "overview": "ม็อดแปลภาษาไทย 100% สำหรับเกม DRAGON QUEST MONSTERS: The Withered World (ดรากอนเควสต์ มอนสเตอร์ส : เดอะ วิเทิร์ด เวิลด์) โดย MaTaReaL แปลครบทั้งเนื้อเรื่องหลัก บทสนทนา คัตซีน เมนู UI คำอธิบายไอเทม/สกิล/Trait และสารานุกรมมอนสเตอร์ (ตัวเต็ม 7,049 บรรทัด + 3,218 ชื่อ | ตัว Demo 6,007 บรรทัด + 2,545 ชื่อ) อ้างอิงสำนวนและเสียงพากย์ภาษาญี่ปุ่นเป็นหลัก คงชื่อคลาสสิกของซีรีส์ Dragon Quest (เบียงก้า / ฟลอร่า / เดโบร่า / เมรา / ฮอยมิ / รูรา ฯลฯ) และคำเรียก ซัง/จัง/คุง/ท่าน พร้อมเปลี่ยนโลโก้หน้าไตเติลเป็นภาษาไทย (รวมป้าย ❖ เดโม ❖ ในเวอร์ชัน Demo) ใช้ฟอนต์ Prompt ปรับระยะบรรทัดกึ่งกลางปุ่มและขยายขนาดป้ายชื่อสถานที่ให้อ่านง่ายเต็มกรอบ โครงสร้างแยกแพ็ก Update-Proof ผ่าน Game.locres รองรับทั้งตัวเกมเต็มและ Steam Demo ใน 2 รูปแบบคือตัวหลัก (แปลสมบูรณ์ 100%) และ NoNames (คงชื่อภาษาอังกฤษตรงกันทั้งเกม กันอัปเดตพังถาวร)",
     "features": [
       "แปลภาษาไทยครบ 100% ทั้งเนื้อเรื่องหลัก บทสนทนา คัตซีน เมนู UI คำอธิบายไอเทม/สกิล/Trait และสารานุกรมมอนสเตอร์ (ตัวเต็ม 7,049 บรรทัด + 3,218 ชื่อ | ตัว Demo 6,007 บรรทัด + 2,545 ชื่อ)",
@@ -33,7 +33,7 @@ export const MODS: ModEntry[] = [
     "uninstallNote": "ลบไฟล์ DQM4Thai_Core_P.* และ DQM4Thai_Names_P.* (หรือ DQM4ThaiDemo_* สำหรับ Demo) ในโฟลเดอร์ Content/Paks/~mods/ และลบ dsound.dll ใน Binaries/Win64/",
     "credits": [
       {
-        "role": "Thai Localization, Logo & Packaging",
+        "role": "Thai Localization, Logo, Loader & Packaging",
         "name": "MaTaReaL"
       },
       {
@@ -41,8 +41,8 @@ export const MODS: ModEntry[] = [
         "name": "Gemini Helium / Neon"
       },
       {
-        "role": "Signature Bypass (UE5.6)",
-        "name": "DQM4SigBypass 2.0 (dsound.dll, Nexus #40)"
+        "role": "UE5.6 Mod Loader (dsound.dll proxy)",
+        "name": "MaTaReaL (Clean-room C / Zig)"
       },
       {
         "role": "Primary Thai Font",
@@ -98,7 +98,7 @@ export const MODS: ModEntry[] = [
         {
           "src": "/mods/dragon-quest-monsters-the-withered-world/01_title_screen_th.webp",
           "alt": "หน้าไตเติลภาษาไทย DRAGON QUEST MONSTERS: The Withered World",
-          "caption": "โลโก้ไตเติลภาษาไทยและเมนูหลัก พร้อมเครดิตแปลไทยโดย MaTaReaL",
+          "caption": "โลโก้ไตเติลภาษาไทย v15 และเมนูหลัก พร้อมเครดิตแปลไทยโดย MaTaReaL",
           "tag": "Title Screen"
         },
         {
@@ -109,21 +109,57 @@ export const MODS: ModEntry[] = [
         },
         {
           "src": "/mods/dragon-quest-monsters-the-withered-world/03_opening_story_th.webp",
-          "alt": "ฉากเปิดเรื่องภาษาไทย DRAGON QUEST MONSTERS: The Withered World",
+          "alt": "ฉากเปิดเรื่องภาษาไทย เบียงก้าและฟลอร่า",
           "caption": "ฉากเปิดเรื่องภาษาไทย ฟอนต์ Prompt คมชัด สระวรรณยุกต์ไม่ลอย",
           "tag": "Opening"
         },
         {
-          "src": "/mods/dragon-quest-monsters-the-withered-world/04_language_select_th.webp",
+          "src": "/mods/dragon-quest-monsters-the-withered-world/04_opening_story_stars.webp",
+          "alt": "ฉากเปิดเรื่องภาษาไทย เด็กสาวทั้งสอง",
+          "caption": "ฉากเปิดเรื่องภาษาไทยก่อนออกเดินทางสู่โลกใหม่",
+          "tag": "Story"
+        },
+        {
+          "src": "/mods/dragon-quest-monsters-the-withered-world/05_language_select_th.webp",
           "alt": "หน้าเลือกภาษา ภาษาไทย DRAGON QUEST MONSTERS: The Withered World",
           "caption": "ตัวเลือกภาษาไทยแทนช่อง English เดิม จัดตำแหน่งกึ่งกลางปุ่มพอดี",
           "tag": "Language"
         },
         {
-          "src": "/mods/dragon-quest-monsters-the-withered-world/05_battle_cutscene_th.webp",
-          "alt": "คัตซีนก่อนต่อสู้ภาษาไทย DRAGON QUEST MONSTERS: The Withered World",
+          "src": "/mods/dragon-quest-monsters-the-withered-world/06_monster_join_th.webp",
+          "alt": "ข้อความมอนสเตอร์เข้าร่วมทีมภาษาไทย",
+          "caption": "หน้าต่างแจ้งเตือนมอนสเตอร์เข้าร่วมทีมภาษาไทย",
+          "tag": "Gameplay"
+        },
+        {
+          "src": "/mods/dragon-quest-monsters-the-withered-world/07_battle_cutscene_th.webp",
+          "alt": "คัตซีนก่อนต่อสู้ภาษาไทย โคการัสซา",
           "caption": "คัตซีนต่อสู้ภาษาไทยพร้อมชื่อมอนสเตอร์แปลไทยเต็มรูปแบบ",
           "tag": "Cutscene"
+        },
+        {
+          "src": "/mods/dragon-quest-monsters-the-withered-world/08_system_menu_21x9.webp",
+          "alt": "เมนูระบบและบันทึกเกมภาษาไทย 21:9",
+          "caption": "หน้าบันทึกผจญภัยและชื่อสถานที่ภาษาไทย (ภาพ 21:9 เต็มจอ)",
+          "tag": "UI Menu"
+        },
+        {
+          "src": "/mods/dragon-quest-monsters-the-withered-world/09_party_menu_21x9.webp",
+          "alt": "เมนูเพื่อนร่วมทางและภารกิจภาษาไทย 21:9",
+          "caption": "เมนูเพื่อนร่วมทาง จัดสกิล เครื่องประดับ และภารกิจ (ภาพ 21:9 เต็มจอ)",
+          "tag": "Party UI"
+        },
+        {
+          "src": "/mods/dragon-quest-monsters-the-withered-world/10_monsterpedia_stats_21x9.webp",
+          "alt": "หน้าความคืบหน้าและสารานุกรมภาษาไทย 21:9",
+          "caption": "หน้าสถิติการผจญภัย สารานุกรมมอนสเตอร์ และสกิล (ภาพ 21:9 เต็มจอ)",
+          "tag": "Stats UI"
+        },
+        {
+          "src": "/mods/dragon-quest-monsters-the-withered-world/11_battle_results_21x9.webp",
+          "alt": "หน้าสรุปผลการต่อสู้ภาษาไทย 21:9",
+          "caption": "หน้าสรุปผล EXP และไอเทมหลังจบการต่อสู้ (ภาพ 21:9 เต็มจอ)",
+          "tag": "Results"
         }
       ]
     },
@@ -134,10 +170,10 @@ export const MODS: ModEntry[] = [
       "translatedLines": "7,049 บรรทัด + 3,218 ชื่อ (100%)",
       "coveragePercent": 100,
       "engine": "Unreal Engine 5.6 (IoStore .pak/.utoc/.ucas)",
-      "fileSize": "5.99 MB / 5.09 MB (Demo)",
+      "fileSize": "5.94 MB / 5.03 MB (Demo)",
       "releasedAt": "28 ธ.ค. 2026",
       "updatedAt": "28 ธ.ค. 2026",
-      "supportedGamePlatform": "Steam (Full v1.0.1.0 + Demo)"
+      "supportedGamePlatform": "Steam (Full v1.0.1.0 All DLC + Demo)"
     },
     "stores": [
       {
@@ -153,9 +189,9 @@ export const MODS: ModEntry[] = [
         "fileName": "DQM4Thai_v1.0_Full.zip",
         "label": "ตัวเต็ม แปลสมบูรณ์ 100% — Full (v1.0)",
         "version": "v1.0",
-        "size": "5.99 MB",
+        "size": "5.94 MB",
         "uploadedAt": "28 ธ.ค. 2026",
-        "sha256": "020CF7BA33E008791AB7217D58EABEC9F4F73985692723ACFA073C0EFBF2C9B8",
+        "sha256": "91DF73A4775EDBDD186123E16C1ABC0271627C1840FC7D45392F40BB370CA0B6",
         "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/dqm4-withered-world-v1.0/DQM4Thai_v1.0_Full.zip",
         "primaryHost": "GitHub Releases",
         "backupUrl": "https://drive.google.com/open?id=1f2Hpo8DO3USITKnhXnFUoentqVeFPWb8",
@@ -167,14 +203,14 @@ export const MODS: ModEntry[] = [
         "fileName": "DQM4Thai_v1.0_Full_NoNames.zip",
         "label": "ตัวเต็ม ไม่แปลชื่อ (กันอัปเดตพัง) — Full NoNames (v1.0)",
         "version": "v1.0",
-        "size": "5.54 MB",
+        "size": "5.48 MB",
         "uploadedAt": "28 ธ.ค. 2026",
-        "sha256": "44F9C58270EBC722E9E2297C1AB3540553EB2D08AD12E3B0EE5F3104F57D4DAA",
+        "sha256": "61F7C57E378505F89B5FCDD3FA609BEBEF4DEEEC4CABBDE04E5A9AD31A5600A6",
         "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/dqm4-withered-world-v1.0/DQM4Thai_v1.0_Full_NoNames.zip",
         "primaryHost": "GitHub Releases",
         "backupUrl": "https://drive.google.com/open?id=1FDZRKx-P0lJ4Si4o_uzqB48cdqbxObz-",
         "backupHost": "Google Drive",
-        "installNote": "แตกไฟล์โฟลเดอร์ DragonQuestMonsters4 ไปวางทับในโฟลเดอร์หลักของเกม (หากเคยลงตัวหลัก ให้ลบ DQM4Thai_Names_P.* ใน ~mods ออกด้วย)",
+        "installNote": "แตกไฟล์ DragonQuestMonsters4 ทับของเดิมเพื่อเปลี่ยน Core_P.pak เป็นชุดชื่ออังกฤษ และหากเคยลงตัวหลักต้องลบ DQM4Thai_Names_P.* ใน ~mods ออกด้วย (ลบแค่ Names_P อย่างเดียวไม่ได้)",
         "optional": true
       },
       {
@@ -182,9 +218,9 @@ export const MODS: ModEntry[] = [
         "fileName": "DQM4Thai_v1.0_Demo.zip",
         "label": "Steam Demo แปลสมบูรณ์ 100% — Demo (v1.0)",
         "version": "v1.0",
-        "size": "5.09 MB",
+        "size": "5.03 MB",
         "uploadedAt": "28 ธ.ค. 2026",
-        "sha256": "6F6FE4791B7919AA185FAAA4C68DD56579FDF956608C81A68915AFFD32B91568",
+        "sha256": "9D39CF3CE4C87D6AFBE5FB96EFDD57F324EA0F0C609E72F15A6B5ADFF179B7BB",
         "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/dqm4-withered-world-v1.0/DQM4Thai_v1.0_Demo.zip",
         "primaryHost": "GitHub Releases",
         "backupUrl": "https://drive.google.com/open?id=1Q1iwR16W_dahefGhQtJbH4Ec_WimP3Ar",
@@ -197,14 +233,14 @@ export const MODS: ModEntry[] = [
         "fileName": "DQM4Thai_v1.0_Demo_NoNames.zip",
         "label": "Steam Demo ไม่แปลชื่อ (กันอัปเดตพัง) — Demo NoNames (v1.0)",
         "version": "v1.0",
-        "size": "4.88 MB",
+        "size": "4.82 MB",
         "uploadedAt": "28 ธ.ค. 2026",
-        "sha256": "06F9DE2E111AA4ED81EB5B8B27B84B81DF41EB8AE1E0DF5A7969F33E742A1E40",
+        "sha256": "4072AB29BE65FC249569B834E64951998F9502954A5CE156EC7E59F27C041331",
         "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/dqm4-withered-world-v1.0/DQM4Thai_v1.0_Demo_NoNames.zip",
         "primaryHost": "GitHub Releases",
         "backupUrl": "https://drive.google.com/open?id=174kWjgDnwC2OtLFZylxQNHo0_Zx8lXwB",
         "backupHost": "Google Drive",
-        "installNote": "สำหรับ Steam Demo แบบไม่แปลชื่อ (หากเคยลงตัวหลัก ให้ลบ DQM4ThaiDemo_Names_P.* ใน ~mods ออกด้วย)",
+        "installNote": "สำหรับ Steam Demo: แตกไฟล์ DragonQuestMonsters4Demo ทับของเดิมเพื่อเปลี่ยน Core_P.pak เป็นชุดชื่ออังกฤษ และหากเคยลงตัวหลักต้องลบ DQM4ThaiDemo_Names_P.* ใน ~mods ออกด้วย (ลบแค่ Names_P อย่างเดียวไม่ได้)",
         "optional": true
       }
     ],
@@ -269,7 +305,7 @@ export const MODS: ModEntry[] = [
         }
       ]
     },
-    "nexusModUrl": "",
+    "nexusModUrl": "https://www.nexusmods.com/dragonquestmonstersthewitheredworld/mods/45",
     "featured": true,
     "trending": true
   },
@@ -13729,7 +13765,7 @@ export const MODS: ModEntry[] = [
     "uninstallNote": "ลบเฉพาะไฟล์ Enotria_Thai_Full_P.pak, Enotria_Thai_Full_P.utoc และ Enotria_Thai_Full_P.ucas ออกจากโฟลเดอร์ Enotria\\Content\\Paks\\~mods\\ (ไม่ควรลบทั้งโฟลเดอร์ ~mods หากมีม็อดอื่นติดตั้งอยู่)",
     "credits": [
       {
-        "role": "Thai Localization, Logo & Packaging",
+        "role": "Thai Localization, Logo, Loader & Packaging",
         "name": "MaTaReaL"
       },
       {
@@ -13930,7 +13966,7 @@ export const MODS: ModEntry[] = [
     "uninstallNote": "ลบเฉพาะไฟล์ Hachishaku_TH_P.pak, Hachishaku_TH_P.utoc และ Hachishaku_TH_P.ucas ออกจากโฟลเดอร์ Hachishaku\\Content\\Paks\\~mods\\ (ไม่ควรลบทั้งโฟลเดอร์ ~mods หากมีม็อดอื่นติดตั้งอยู่)",
     "credits": [
       {
-        "role": "Thai Localization, Logo & Packaging",
+        "role": "Thai Localization, Logo, Loader & Packaging",
         "name": "MaTaReaL"
       },
       {
@@ -14123,7 +14159,7 @@ export const MODS: ModEntry[] = [
     "uninstallNote": "ลบเฉพาะไฟล์ Hassyakusama_TH_P.pak, Hassyakusama_TH_P.utoc และ Hassyakusama_TH_P.ucas ออกจากโฟลเดอร์ Hassyakusama\\Content\\Paks\\~mods\\ (ไม่ควรลบทั้งโฟลเดอร์ ~mods หากมีม็อดอื่นติดตั้งอยู่)",
     "credits": [
       {
-        "role": "Thai Localization, Logo & Packaging",
+        "role": "Thai Localization, Logo, Loader & Packaging",
         "name": "MaTaReaL"
       },
       {
