@@ -99,6 +99,107 @@ function makeSingleFolderMergeGuide(
 }
 
 export const INSTALL_GUIDES: Record<string, ModInstallGuide> = {
+  "dragon-quest-monsters-the-withered-world": {
+    "zipSourceHint": "แตกไฟล์ ZIP จะได้โฟลเดอร์ DragonQuestMonsters4 (ตัวเต็ม) หรือ DragonQuestMonsters4Demo (Demo) พร้อม dsound.dll และ ~mods ครบในตัว",
+    "platforms": [
+      {
+        "platformLabel": "Steam — ตัวเต็ม (Full)",
+        "howToOpen": "คลิกขวาที่เกมใน Steam → จัดการ (Manage) → เปิดหาไฟล์ภายในเครื่อง (Browse local files)",
+        "rootFolderHint": "โฟลเดอร์หลักของเกม — ตำแหน่งเดียวกับโฟลเดอร์ DragonQuestMonsters4/ และ Engine/",
+        "dragSummary": "1 โฟลเดอร์ (วางรวม/ทับกับโฟลเดอร์เดิมของเกม)",
+        "dragItems": [
+          {
+            "name": "DragonQuestMonsters4/",
+            "type": "dir"
+          }
+        ],
+        "tree": [
+          {
+            "name": "Engine/",
+            "type": "dir",
+            "role": "anchor",
+            "badge": "จุดสังเกต",
+            "note": "โฟลเดอร์ต้นฉบับของเกม"
+          },
+          {
+            "name": "DragonQuestMonsters4/Binaries/Win64/DragonQuestMonsters4-Win64-Shipping.exe",
+            "type": "file",
+            "role": "anchor",
+            "badge": "จุดสังเกต"
+          },
+          {
+            "name": "DragonQuestMonsters4/Binaries/Win64/dsound.dll",
+            "type": "file",
+            "role": "mod",
+            "badge": "ติดตั้งที่นี่",
+            "note": "Signature Bypass สำหรับโหลดม็อด"
+          },
+          {
+            "name": "DragonQuestMonsters4/Content/Paks/~mods/DQM4Thai_Core_P.*",
+            "type": "file",
+            "role": "mod",
+            "badge": "ติดตั้งที่นี่",
+            "note": "ไฟล์หลัก .pak / .utoc / .ucas (ฟอนต์ โลโก้ เนื้อเรื่อง UI)"
+          },
+          {
+            "name": "DragonQuestMonsters4/Content/Paks/~mods/DQM4Thai_Names_P.*",
+            "type": "file",
+            "role": "mod",
+            "badge": "เฉพาะตัวหลัก",
+            "note": "แพ็กชื่อไทย 3,218 ชื่อ (ไม่มีในแพ็ก NoNames)"
+          }
+        ]
+      },
+      {
+        "platformLabel": "Steam — ตัวทดลองเล่น (Demo)",
+        "howToOpen": "คลิกขวาที่ตัว Demo ใน Steam → จัดการ (Manage) → เปิดหาไฟล์ภายในเครื่อง (Browse local files)",
+        "rootFolderHint": "โฟลเดอร์หลักของ Demo — ตำแหน่งเดียวกับโฟลเดอร์ DragonQuestMonsters4Demo/ และ Engine/",
+        "dragSummary": "1 โฟลเดอร์ (วางรวม/ทับกับโฟลเดอร์เดิมของเกม)",
+        "dragItems": [
+          {
+            "name": "DragonQuestMonsters4Demo/",
+            "type": "dir"
+          }
+        ],
+        "tree": [
+          {
+            "name": "Engine/",
+            "type": "dir",
+            "role": "anchor",
+            "badge": "จุดสังเกต",
+            "note": "โฟลเดอร์ต้นฉบับของเกม"
+          },
+          {
+            "name": "DragonQuestMonsters4Demo/Binaries/Win64/DragonQuestMonsters4Demo-Win64-Shipping.exe",
+            "type": "file",
+            "role": "anchor",
+            "badge": "จุดสังเกต"
+          },
+          {
+            "name": "DragonQuestMonsters4Demo/Binaries/Win64/dsound.dll",
+            "type": "file",
+            "role": "mod",
+            "badge": "ติดตั้งที่นี่",
+            "note": "Signature Bypass สำหรับโหลดม็อด"
+          },
+          {
+            "name": "DragonQuestMonsters4Demo/Content/Paks/~mods/DQM4ThaiDemo_Core_P.*",
+            "type": "file",
+            "role": "mod",
+            "badge": "ติดตั้งที่นี่",
+            "note": "ไฟล์หลัก .pak / .utoc / .ucas (รวมป้าย ❖ เดโม ❖)"
+          },
+          {
+            "name": "DragonQuestMonsters4Demo/Content/Paks/~mods/DQM4ThaiDemo_Names_P.*",
+            "type": "file",
+            "role": "mod",
+            "badge": "เฉพาะตัวหลัก",
+            "note": "แพ็กชื่อไทย 2,545 ชื่อ (ไม่มีในแพ็ก NoNames)"
+          }
+        ]
+      }
+    ]
+  },
   "the-quintessential-quintuplets-five-memories-spent-with-you": {
     "zipSourceHint": "แตกไฟล์ TQQ_FMSWY_ThaiMod_v1.0.zip แล้วคัดลอกโฟลเดอร์ windata/",
     "platforms": [

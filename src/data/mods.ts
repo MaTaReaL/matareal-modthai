@@ -9,6 +9,271 @@ import type { ModEntry } from "./types";
  */
 export const MODS: ModEntry[] = [
   {
+    "slug": "dragon-quest-monsters-the-withered-world",
+    "modType": "thaimod",
+    "gameTitle": "DRAGON QUEST MONSTERS: The Withered World",
+    "thaiTitle": "DRAGON QUEST MONSTERS: The Withered World ม็อดภาษาไทย (ดรากอนเควสต์ มอนสเตอร์ส : เดอะ วิเทิร์ด เวิลด์)",
+    "shortDescription": "DRAGON QUEST MONSTERS: The Withered World - ม็อดภาษาไทย 100% แปลครบเนื้อเรื่อง UI ชื่อมอนสเตอร์/ไอเทม/สกิล (รองรับตัวเต็ม + Demo) | รองรับ : Steam",
+    "overview": "ม็อดแปลภาษาไทย 100% สำหรับเกม DRAGON QUEST MONSTERS: The Withered World (ดรากอนเควสต์ มอนสเตอร์ส : เดอะ วิเทิร์ด เวิลด์) โดย MaTaReaL แปลครบทั้งเนื้อเรื่องหลัก บทสนทนา คัตซีน เมนู UI คำอธิบายไอเทม/สกิล/Trait และสารานุกรมมอนสเตอร์ (ตัวเต็ม 7,049 บรรทัด + 3,218 ชื่อ | ตัว Demo 6,007 บรรทัด + 2,545 ชื่อ) อ้างอิงสำนวนและเสียงพากย์ภาษาญี่ปุ่นเป็นหลัก คงชื่อคลาสสิกของซีรีส์ Dragon Quest (เบียงก้า / ฟลอร่า / เดโบร่า / เมรา / ฮอยมิ / รูรา ฯลฯ) และคำเรียก ซัง/จัง/คุง/ท่าน พร้อมเปลี่ยนโลโก้หน้าไตเติลเป็นภาษาไทย (รวมป้าย ❖ เดโม ❖ ในเวอร์ชัน Demo) ใช้ฟอนต์ Prompt ปรับระยะบรรทัดกึ่งกลางปุ่มและขยายขนาดป้ายชื่อสถานที่ให้อ่านง่ายเต็มกรอบ โครงสร้างแยกแพ็ก Update-Proof ผ่าน Game.locres รองรับทั้งตัวเกมเต็มและ Steam Demo ใน 2 รูปแบบคือตัวหลัก (แปลสมบูรณ์ 100%) และ NoNames (คงชื่อภาษาอังกฤษตรงกันทั้งเกม กันอัปเดตพังถาวร)",
+    "features": [
+      "แปลภาษาไทยครบ 100% ทั้งเนื้อเรื่องหลัก บทสนทนา คัตซีน เมนู UI คำอธิบายไอเทม/สกิล/Trait และสารานุกรมมอนสเตอร์ (ตัวเต็ม 7,049 บรรทัด + 3,218 ชื่อ | ตัว Demo 6,007 บรรทัด + 2,545 ชื่อ)",
+      "อ้างอิงสำนวนและเสียงพากย์ภาษาญี่ปุ่นเป็นหลัก คงเอกลักษณ์ชื่อและเวทมนตร์คลาสสิกของซีรีส์ Dragon Quest (เบียงก้า / ฟลอร่า / เดโบร่า / เมรา / ฮอยมิ / รูรา ฯลฯ) และคำเรียก ซัง / จัง / คุง / ท่าน",
+      "เปลี่ยนโลโก้หน้าไตเติลเป็นภาษาไทย พร้อมป้าย ❖ เดโม ❖ ภาษาไทยในเวอร์ชัน Steam Demo",
+      "ฟอนต์ Prompt (Regular / Medium / Bold) ปรับระยะบรรทัดกึ่งกลางปุ่ม สระและวรรณยุกต์ไม่ลอยไม่ทับ พร้อมขยายขนาดตัวอักษรป้ายชื่อสถานที่ให้อ่านง่ายเต็มกรอบ",
+      "โครงสร้างแยกแพ็ก Update-Proof ผ่าน Game.locres — ตัวเนื้อเรื่อง/UI/คำอธิบายไม่ทับไฟล์ตาราง .uasset ของเกม แม้เกมอัปเดตใหม่ ข้อความใหม่จะกลับเป็นอังกฤษเองโดยไม่พัง",
+      "มีให้เลือกครบทั้งตัวเต็ม (Full) และ Steam Demo ใน 2 รูปแบบ: แปลสมบูรณ์ 100% (Main) และไม่แปลชื่อ 100% (NoNames — คงชื่ออังกฤษตรงกันทุกจุด)"
+    ],
+    "installSteps": [
+      "ดาวน์โหลดไฟล์ให้ตรงกับตัวเกมของคุณ (เลือก Full สำหรับตัวเต็ม หรือ Demo สำหรับ Steam Demo)",
+      "เปิดโฟลเดอร์หลักของเกม (Steam: คลิกขวาที่เกม → จัดการ → เปิดหาไฟล์ภายในเครื่อง)",
+      "แตกไฟล์โฟลเดอร์ DragonQuestMonsters4 (หรือ DragonQuestMonsters4Demo สำหรับ Demo) ไปวางทับในโฟลเดอร์หลักของเกม (ข้างในรวม dsound.dll และโฟลเดอร์ ~mods ไว้ให้ครบแล้ว)",
+      "เปิดเกมแล้วเลือกภาษาข้อความในหน้าตั้งค่าเป็น \"ภาษาไทย\" (อยู่แทนตำแหน่ง English เดิม)"
+    ],
+    "installPathExample": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\DRAGON QUEST MONSTERS - The Withered World\\",
+    "uninstallNote": "ลบไฟล์ DQM4Thai_Core_P.* และ DQM4Thai_Names_P.* (หรือ DQM4ThaiDemo_* สำหรับ Demo) ในโฟลเดอร์ Content/Paks/~mods/ และลบ dsound.dll ใน Binaries/Win64/",
+    "credits": [
+      {
+        "role": "Thai Localization, Logo & Packaging",
+        "name": "MaTaReaL"
+      },
+      {
+        "role": "AI Translation Model",
+        "name": "Gemini Helium / Neon"
+      },
+      {
+        "role": "Signature Bypass (UE5.6)",
+        "name": "DQM4SigBypass 2.0 (dsound.dll, Nexus #40)"
+      },
+      {
+        "role": "Primary Thai Font",
+        "name": "Prompt — Cadson Demak (SIL OFL 1.1)"
+      }
+    ],
+    "genres": [
+      "แอ็กชัน",
+      "ผจญภัย",
+      "สวมบทบาท",
+      "RPG"
+    ],
+    "releasedOrder": "2026-12-28",
+    "nexusDownloads": 0,
+    "estimatedPriceThb": 1990,
+    "tags": [
+      "JRPG",
+      "RPG",
+      "Adventure",
+      "Dragon Quest",
+      "Translation",
+      "UI Graphics",
+      "UE5",
+      "Steam",
+      "Demo"
+    ],
+    "seoKeywords": [
+      "DRAGON QUEST MONSTERS The Withered World ม็อดภาษาไทย",
+      "DQM4 ม็อดภาษาไทย",
+      "ดรากอนเควสต์ มอนสเตอร์ส เดอะ วิเทิร์ด เวิลด์ แปลไทย",
+      "DRAGON QUEST MONSTERS The Withered World Thai Mod",
+      "ม็อดไทย DQM4 Demo"
+    ],
+    "critics": {
+      "metacriticSlug": "dragon-quest-monsters-the-withered-world",
+      "metacriticScore": 75,
+      "metacriticUrl": "https://www.metacritic.com/game/dragon-quest-monsters-the-withered-world/",
+      "openCriticScore": 74,
+      "openCriticTier": "Fair",
+      "openCriticUrl": "https://opencritic.com/game/20825/dragon-quest-monsters-the-withered-world"
+    },
+    "media": {
+      "header": "/mods/dragon-quest-monsters-the-withered-world/header.webp",
+      "cover": "/mods/dragon-quest-monsters-the-withered-world/cover.webp",
+      "ogImage": "/mods/dragon-quest-monsters-the-withered-world/og-share.jpg",
+      "gallery": [
+        {
+          "src": "/mods/dragon-quest-monsters-the-withered-world/cover.webp",
+          "alt": "DRAGON QUEST MONSTERS: The Withered World ม็อดภาษาไทย Cover",
+          "caption": "DRAGON QUEST MONSTERS: The Withered World — ม็อดแปลภาษาไทย 100%",
+          "tag": "Cover"
+        },
+        {
+          "src": "/mods/dragon-quest-monsters-the-withered-world/01_title_screen_th.webp",
+          "alt": "หน้าไตเติลภาษาไทย DRAGON QUEST MONSTERS: The Withered World",
+          "caption": "โลโก้ไตเติลภาษาไทยและเมนูหลัก พร้อมเครดิตแปลไทยโดย MaTaReaL",
+          "tag": "Title Screen"
+        },
+        {
+          "src": "/mods/dragon-quest-monsters-the-withered-world/02_dialogue_bianca_flora.webp",
+          "alt": "บทสนทนาภาษาไทย เบียงก้าและฟลอร่า",
+          "caption": "บทสนทนาภาษาไทยอ้างอิงชื่อเสียงพากย์ญี่ปุ่น (เบียงก้า / ฟลอร่า)",
+          "tag": "Dialogue"
+        },
+        {
+          "src": "/mods/dragon-quest-monsters-the-withered-world/03_opening_story_th.webp",
+          "alt": "ฉากเปิดเรื่องภาษาไทย DRAGON QUEST MONSTERS: The Withered World",
+          "caption": "ฉากเปิดเรื่องภาษาไทย ฟอนต์ Prompt คมชัด สระวรรณยุกต์ไม่ลอย",
+          "tag": "Opening"
+        },
+        {
+          "src": "/mods/dragon-quest-monsters-the-withered-world/04_language_select_th.webp",
+          "alt": "หน้าเลือกภาษา ภาษาไทย DRAGON QUEST MONSTERS: The Withered World",
+          "caption": "ตัวเลือกภาษาไทยแทนช่อง English เดิม จัดตำแหน่งกึ่งกลางปุ่มพอดี",
+          "tag": "Language"
+        },
+        {
+          "src": "/mods/dragon-quest-monsters-the-withered-world/05_battle_cutscene_th.webp",
+          "alt": "คัตซีนก่อนต่อสู้ภาษาไทย DRAGON QUEST MONSTERS: The Withered World",
+          "caption": "คัตซีนต่อสู้ภาษาไทยพร้อมชื่อมอนสเตอร์แปลไทยเต็มรูปแบบ",
+          "tag": "Cutscene"
+        }
+      ]
+    },
+    "specs": {
+      "version": "v1.0",
+      "aiModel": "Gemini Helium / Neon",
+      "fontUsed": "Prompt (Regular / Medium / Bold)",
+      "translatedLines": "7,049 บรรทัด + 3,218 ชื่อ (100%)",
+      "coveragePercent": 100,
+      "engine": "Unreal Engine 5.6 (IoStore .pak/.utoc/.ucas)",
+      "fileSize": "5.99 MB / 5.09 MB (Demo)",
+      "releasedAt": "28 ธ.ค. 2026",
+      "updatedAt": "28 ธ.ค. 2026",
+      "supportedGamePlatform": "Steam (Full v1.0.1.0 + Demo)"
+    },
+    "stores": [
+      {
+        "platform": "steam",
+        "label": "Steam (PC)",
+        "url": "https://store.steampowered.com/app/3681610/",
+        "steamAppId": 3681610
+      }
+    ],
+    "files": [
+      {
+        "id": "dqm4-withered-world-full-v1-0",
+        "fileName": "DQM4Thai_v1.0_Full.zip",
+        "label": "ตัวเต็ม แปลสมบูรณ์ 100% — Full (v1.0)",
+        "version": "v1.0",
+        "size": "5.99 MB",
+        "uploadedAt": "28 ธ.ค. 2026",
+        "sha256": "020CF7BA33E008791AB7217D58EABEC9F4F73985692723ACFA073C0EFBF2C9B8",
+        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/dqm4-withered-world-v1.0/DQM4Thai_v1.0_Full.zip",
+        "primaryHost": "GitHub Releases",
+        "backupUrl": "https://drive.google.com/open?id=1f2Hpo8DO3USITKnhXnFUoentqVeFPWb8",
+        "backupHost": "Google Drive",
+        "installNote": "แตกไฟล์โฟลเดอร์ DragonQuestMonsters4 ไปวางทับในโฟลเดอร์หลักของเกมตัวเต็ม แล้วเข้าเกมเลือกภาษาเป็น ภาษาไทย"
+      },
+      {
+        "id": "dqm4-withered-world-full-nonames-v1-0",
+        "fileName": "DQM4Thai_v1.0_Full_NoNames.zip",
+        "label": "ตัวเต็ม ไม่แปลชื่อ (กันอัปเดตพัง) — Full NoNames (v1.0)",
+        "version": "v1.0",
+        "size": "5.54 MB",
+        "uploadedAt": "28 ธ.ค. 2026",
+        "sha256": "44F9C58270EBC722E9E2297C1AB3540553EB2D08AD12E3B0EE5F3104F57D4DAA",
+        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/dqm4-withered-world-v1.0/DQM4Thai_v1.0_Full_NoNames.zip",
+        "primaryHost": "GitHub Releases",
+        "backupUrl": "https://drive.google.com/open?id=1FDZRKx-P0lJ4Si4o_uzqB48cdqbxObz-",
+        "backupHost": "Google Drive",
+        "installNote": "แตกไฟล์โฟลเดอร์ DragonQuestMonsters4 ไปวางทับในโฟลเดอร์หลักของเกม (หากเคยลงตัวหลัก ให้ลบ DQM4Thai_Names_P.* ใน ~mods ออกด้วย)",
+        "optional": true
+      },
+      {
+        "id": "dqm4-withered-world-demo-v1-0",
+        "fileName": "DQM4Thai_v1.0_Demo.zip",
+        "label": "Steam Demo แปลสมบูรณ์ 100% — Demo (v1.0)",
+        "version": "v1.0",
+        "size": "5.09 MB",
+        "uploadedAt": "28 ธ.ค. 2026",
+        "sha256": "6F6FE4791B7919AA185FAAA4C68DD56579FDF956608C81A68915AFFD32B91568",
+        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/dqm4-withered-world-v1.0/DQM4Thai_v1.0_Demo.zip",
+        "primaryHost": "GitHub Releases",
+        "backupUrl": "https://drive.google.com/open?id=1Q1iwR16W_dahefGhQtJbH4Ec_WimP3Ar",
+        "backupHost": "Google Drive",
+        "installNote": "สำหรับ Steam Demo แตกไฟล์โฟลเดอร์ DragonQuestMonsters4Demo ไปวางทับในโฟลเดอร์หลักของ Demo แล้วเข้าเกมเลือกภาษาเป็น ภาษาไทย",
+        "optional": true
+      },
+      {
+        "id": "dqm4-withered-world-demo-nonames-v1-0",
+        "fileName": "DQM4Thai_v1.0_Demo_NoNames.zip",
+        "label": "Steam Demo ไม่แปลชื่อ (กันอัปเดตพัง) — Demo NoNames (v1.0)",
+        "version": "v1.0",
+        "size": "4.88 MB",
+        "uploadedAt": "28 ธ.ค. 2026",
+        "sha256": "06F9DE2E111AA4ED81EB5B8B27B84B81DF41EB8AE1E0DF5A7969F33E742A1E40",
+        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/dqm4-withered-world-v1.0/DQM4Thai_v1.0_Demo_NoNames.zip",
+        "primaryHost": "GitHub Releases",
+        "backupUrl": "https://drive.google.com/open?id=174kWjgDnwC2OtLFZylxQNHo0_Zx8lXwB",
+        "backupHost": "Google Drive",
+        "installNote": "สำหรับ Steam Demo แบบไม่แปลชื่อ (หากเคยลงตัวหลัก ให้ลบ DQM4ThaiDemo_Names_P.* ใน ~mods ออกด้วย)",
+        "optional": true
+      }
+    ],
+    "fallbackSteam": {
+      "name": "DRAGON QUEST MONSTERS: The Withered World",
+      "releaseDate": "3 ธ.ค. 2026",
+      "developers": [
+        "Square Enix",
+        "TOSE CO., LTD."
+      ],
+      "publishers": [
+        "Square Enix"
+      ],
+      "genres": [
+        "แอ็กชัน",
+        "ผจญภัย",
+        "สวมบทบาท"
+      ],
+      "shortDescription": "ผจญภัยในพิภพแห่งความเหี่ยวเฉา รวบรวมและผสมพันธุ์มอนสเตอร์กว่าหลายร้อยสายพันธุ์ในภาคใหม่ของซีรีส์ Dragon Quest Monsters",
+      "minimumSpecs": [
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 11 (64-bit)"
+        },
+        {
+          "label": "โปรเซสเซอร์",
+          "value": "AMD Ryzen 3 2300X / Intel Core i3-8100"
+        },
+        {
+          "label": "หน่วยความจำ",
+          "value": "แรม 8 GB"
+        },
+        {
+          "label": "การ์ดจอ",
+          "value": "Radeon RX 470 / Intel Arc A380 / GeForce GTX 1660 (VRAM 6 GB+)"
+        },
+        {
+          "label": "พื้นที่จัดเก็บ",
+          "value": "40 GB"
+        }
+      ],
+      "recommendedSpecs": [
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 11 (64-bit)"
+        },
+        {
+          "label": "โปรเซสเซอร์",
+          "value": "AMD Ryzen 5 3500 / Intel Core i5-8400"
+        },
+        {
+          "label": "หน่วยความจำ",
+          "value": "แรม 16 GB"
+        },
+        {
+          "label": "การ์ดจอ",
+          "value": "Radeon RX 5500 XT / Intel Arc A580 / GeForce RTX 2060 Super (VRAM 8 GB+)"
+        },
+        {
+          "label": "พื้นที่จัดเก็บ",
+          "value": "40 GB"
+        }
+      ]
+    },
+    "nexusModUrl": "",
+    "featured": true,
+    "trending": true
+  },
+  {
     "slug": "slotbound",
     "modType": "thaimod",
     "gameTitle": "Slotbound",
