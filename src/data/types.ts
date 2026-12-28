@@ -72,6 +72,8 @@ export interface ModFileEntry {
   backupHost?: string;
   installNote: string;
   knownNotice?: string;
+  /** Optional display group heading among primary downloads (never collapsed as optional add-on) */
+  group?: string;
   /** True for optional add-on mods (collapsed by default with clear "ไม่บังคับ" notice) */
   optional?: boolean;
 }

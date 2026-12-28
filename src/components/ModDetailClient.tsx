@@ -629,102 +629,153 @@ export function ModDetailClient({
                 transition={{ duration: 0.22 }}
                 className="space-y-4"
               >
-                <div
-                  className={
-                    mainFiles.length >= 2
-                      ? "grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch"
-                      : "space-y-4"
-                  }
-                >
-                  {mainFiles.map((file) => {
+                {(() => {
+                  const renderMainFileCard = (file: (typeof mainFiles)[number]) => {
                     const archiveEntries = ARCHIVE_TREES[file.id] || [];
                     return (
-                    <div key={file.id} className="glass-panel rounded-2xl p-5 sm:p-6 flex flex-col gap-4 h-full">
-                      <div className="flex flex-wrap items-start justify-between gap-4">
-                      <div className="space-y-1">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <h2 className="font-display text-base font-bold text-white">
-                            {file.fileName}
-                          </h2>
-                          <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#ff4d8d]/18 text-[#ff77a9] border border-[#ff4d8d]/30">
-                            {file.label}
-                          </span>
-                        </div>
-                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#8a8293]">
-                          <span>{file.version}</span>
-                          <span>•</span>
-                          <span>{file.size}</span>
-                          <span>•</span>
-                          <span>{file.uploadedAt}</span>
-                          {archiveEntries.length > 0 && (
-                            <>
+                      <div key={file.id} className="glass-panel rounded-2xl p-5 sm:p-6 flex flex-col gap-4 h-full">
+                        <div className="flex flex-wrap items-start justify-between gap-4">
+                          <div className="space-y-1">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <h2 className="font-display text-base font-bold text-white">
+                                {file.fileName}
+                              </h2>
+                              <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#ff4d8d]/18 text-[#ff77a9] border border-[#ff4d8d]/30">
+                                {file.label}
+                              </span>
+                            </div>
+                            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#8a8293]">
+                              <span>{file.version}</span>
                               <span>•</span>
-                              <span>{archiveEntries.length} ไฟล์ข้างใน</span>
-                            </>
+                              <span>{file.size}</span>
+                              <span>•</span>
+                              <span>{file.uploadedAt}</span>
+                              {archiveEntries.length > 0 && (
+                                <>
+                                  <span>•</span>
+                                  <span>{archiveEntries.length} ไฟล์ข้างใน</span>
+                                </>
+                              )}
+                            </div>
+                          </div>
+
+                          <div className="flex flex-wrap items-center gap-2">
+                            <button
+                              type="button"
+                              disabled={downloading}
+                              onClick={() => handleDownload(file.id, "primary")}
+                              className="btn-pink-primary px-4 py-2.5 rounded-xl text-xs font-bold inline-flex items-center gap-2 cursor-pointer disabled:opacity-60"
+                            >
+                              <HostLogo host={file.primaryHost} className="w-4 h-4 shrink-0" />
+                              <span>{file.primaryHost}</span>
+                            </button>
+                            {file.backupUrl && (
+                              <button
+                                type="button"
+                                disabled={downloading}
+                                onClick={() => handleDownload(file.id, "backup")}
+                                className="px-4 py-2.5 rounded-xl text-xs font-semibold bg-white/[0.05] hover:bg-white/[0.1] border border-white/12 text-white inline-flex items-center gap-2 transition cursor-pointer"
+                              >
+                                <HostLogo host={file.backupHost || "Google Drive"} className="w-4 h-4 shrink-0" />
+                                <span>{file.backupHost || "Google Drive"}</span>
+                              </button>
+                            )}
+                            {archiveEntries.length > 0 && (
+                              <button
+                                type="button"
+                                onClick={() => setPreviewFile(file)}
+                                className="px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-white/[0.04] hover:bg-[#ff4d8d]/18 border border-white/12 hover:border-[#ff4d8d]/45 text-[#e4deeb] hover:text-white inline-flex items-center gap-1.5 transition cursor-pointer"
+                              >
+                                <FolderTree className="w-3.5 h-3.5 text-[#ff77a9] shrink-0" />
+                                <span>ดูไฟล์ข้างใน</span>
+                              </button>
+                            )}
+                          </div>
+                        </div>
+
+                        <div className="rounded-xl p-4 bg-white/[0.03] border border-white/[0.07] space-y-2 text-xs leading-relaxed flex-1">
+                          <p className="text-[#d4ced9]">{renderHighlightedPaths(file.installNote)}</p>
+                          {file.knownNotice && (
+                            <p className="text-amber-300/90 flex items-start gap-2">
+                              <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
+                              <span>{file.knownNotice}</span>
+                            </p>
                           )}
                         </div>
-                      </div>
 
-                      <div className="flex flex-wrap items-center gap-2">
-                        <button
-                          type="button"
-                          disabled={downloading}
-                          onClick={() => handleDownload(file.id, "primary")}
-                          className="btn-pink-primary px-4 py-2.5 rounded-xl text-xs font-bold inline-flex items-center gap-2 cursor-pointer disabled:opacity-60"
-                        >
-                          <HostLogo host={file.primaryHost} className="w-4 h-4 shrink-0" />
-                          <span>{file.primaryHost}</span>
-                        </button>
-                        {file.backupUrl && (
+                        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#8a8293] font-mono mt-auto pt-1">
+                          <span className="truncate">SHA-256: {file.sha256}</span>
                           <button
                             type="button"
-                            disabled={downloading}
-                            onClick={() => handleDownload(file.id, "backup")}
-                            className="px-4 py-2.5 rounded-xl text-xs font-semibold bg-white/[0.05] hover:bg-white/[0.1] border border-white/12 text-white inline-flex items-center gap-2 transition cursor-pointer"
+                            onClick={() =>
+                              handleCopy(file.sha256, `sha-${file.id}`, "คัดลอก SHA-256 แล้ว")
+                            }
+                            className="font-sans font-semibold text-[#ff77a9] hover:text-[#ff4d8d] cursor-pointer"
                           >
-                            <HostLogo host={file.backupHost || "Google Drive"} className="w-4 h-4 shrink-0" />
-                            <span>{file.backupHost || "Google Drive"}</span>
+                            {copiedKey === `sha-${file.id}` ? "คัดลอกแล้ว" : "คัดลอก"}
                           </button>
-                        )}
-                        {archiveEntries.length > 0 && (
-                          <button
-                            type="button"
-                            onClick={() => setPreviewFile(file)}
-                            className="px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-white/[0.04] hover:bg-[#ff4d8d]/18 border border-white/12 hover:border-[#ff4d8d]/45 text-[#e4deeb] hover:text-white inline-flex items-center gap-1.5 transition cursor-pointer"
-                          >
-                            <FolderTree className="w-3.5 h-3.5 text-[#ff77a9] shrink-0" />
-                            <span>ดูไฟล์ข้างใน</span>
-                          </button>
-                        )}
+                        </div>
                       </div>
-                    </div>
+                    );
+                  };
 
-                    <div className="rounded-xl p-4 bg-white/[0.03] border border-white/[0.07] space-y-2 text-xs leading-relaxed flex-1">
-                      <p className="text-[#d4ced9]">{renderHighlightedPaths(file.installNote)}</p>
-                      {file.knownNotice && (
-                        <p className="text-amber-300/90 flex items-start gap-2">
-                          <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
-                          <span>{file.knownNotice}</span>
-                        </p>
-                      )}
-                    </div>
-
-                    <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#8a8293] font-mono mt-auto pt-1">
-                      <span className="truncate">SHA-256: {file.sha256}</span>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          handleCopy(file.sha256, `sha-${file.id}`, "คัดลอก SHA-256 แล้ว")
+                  const hasGroups = mainFiles.some((f) => Boolean(f.group));
+                  if (!hasGroups) {
+                    return (
+                      <div
+                        className={
+                          mainFiles.length >= 2
+                            ? "grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch"
+                            : "space-y-4"
                         }
-                        className="font-sans font-semibold text-[#ff77a9] hover:text-[#ff4d8d] cursor-pointer"
                       >
-                        {copiedKey === `sha-${file.id}` ? "คัดลอกแล้ว" : "คัดลอก"}
-                      </button>
+                        {mainFiles.map(renderMainFileCard)}
+                      </div>
+                    );
+                  }
+
+                  const groupOrder: string[] = [];
+                  const grouped = new Map<string, typeof mainFiles>();
+                  for (const f of mainFiles) {
+                    const key = f.group || "ไฟล์หลัก";
+                    if (!grouped.has(key)) {
+                      groupOrder.push(key);
+                      grouped.set(key, []);
+                    }
+                    grouped.get(key)!.push(f);
+                  }
+
+                  return (
+                    <div className="space-y-6">
+                      {groupOrder.map((groupName) => {
+                        const items = grouped.get(groupName)!;
+                        return (
+                          <div key={groupName} className="space-y-3">
+                            <div className="flex items-center gap-2.5 px-1">
+                              <span className="h-4 w-1 rounded-full bg-[#ff4d8d]" />
+                              <h3 className="font-display text-sm font-bold text-white whitespace-nowrap">
+                                {groupName}
+                              </h3>
+                              <span className="text-[11px] font-medium text-[#9f96aa] whitespace-nowrap">
+                                ({items.length} รูปแบบ)
+                              </span>
+                              <div className="h-px flex-1 bg-white/[0.08]" />
+                            </div>
+                            <div
+                              className={
+                                items.length >= 2
+                                  ? "grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch"
+                                  : "space-y-4"
+                              }
+                            >
+                              {items.map(renderMainFileCard)}
+                            </div>
+                          </div>
+                        );
+                      })}
                     </div>
-                  </div>
                   );
-                })}
-                </div>
+                })()}
 
                 {/* OPTIONAL ADD-ON MODS (Collapsed by default with clear "ม็อดเสริม — ไม่ต้องลงก็ได้" notice) */}
                 {optionalFiles.length > 0 && (

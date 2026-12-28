@@ -13,7 +13,7 @@ export const MODS: ModEntry[] = [
     "modType": "thaimod",
     "gameTitle": "DRAGON QUEST MONSTERS: The Withered World",
     "thaiTitle": "DRAGON QUEST MONSTERS: The Withered World ม็อดภาษาไทย (ดรากอนเควสต์ มอนสเตอร์ส : เดอะ วิเทิร์ด เวิลด์)",
-    "shortDescription": "DRAGON QUEST MONSTERS: The Withered World - ม็อดภาษาไทย 100% แปลครบเนื้อเรื่อง UI ชื่อมอนสเตอร์/ไอเทม/สกิล (รองรับตัวเต็ม All DLC + Demo) | รองรับ : Steam",
+    "shortDescription": "DRAGON QUEST MONSTERS: The Withered World - ม็อดภาษาไทย 100% แปลครบเนื้อเรื่อง UI ชื่อมอนสเตอร์/ไอเทม/สกิล (รองรับตัวเต็ม + Demo) | รองรับ : Steam",
     "overview": "ม็อดแปลภาษาไทย 100% สำหรับเกม DRAGON QUEST MONSTERS: The Withered World (ดรากอนเควสต์ มอนสเตอร์ส : เดอะ วิเทิร์ด เวิลด์) โดย MaTaReaL แปลครบทั้งเนื้อเรื่องหลัก บทสนทนา คัตซีน เมนู UI คำอธิบายไอเทม/สกิล/Trait และสารานุกรมมอนสเตอร์ (ตัวเต็ม 7,049 บรรทัด + 3,218 ชื่อ | ตัว Demo 6,007 บรรทัด + 2,545 ชื่อ) อ้างอิงสำนวนและเสียงพากย์ภาษาญี่ปุ่นเป็นหลัก คงชื่อคลาสสิกของซีรีส์ Dragon Quest (เบียงก้า / ฟลอร่า / เดโบร่า / เมรา / ฮอยมิ / รูรา ฯลฯ) และคำเรียก ซัง/จัง/คุง/ท่าน พร้อมเปลี่ยนโลโก้หน้าไตเติลเป็นภาษาไทย (รวมป้าย ❖ เดโม ❖ ในเวอร์ชัน Demo) ใช้ฟอนต์ Prompt ปรับระยะบรรทัดกึ่งกลางปุ่มและขยายขนาดป้ายชื่อสถานที่ให้อ่านง่ายเต็มกรอบ โครงสร้างแยกแพ็ก Update-Proof ผ่าน Game.locres รองรับทั้งตัวเกมเต็มและ Steam Demo ใน 2 รูปแบบคือตัวหลัก (แปลสมบูรณ์ 100%) และ NoNames (คงชื่อภาษาอังกฤษตรงกันทั้งเกม กันอัปเดตพังถาวร)",
     "features": [
       "แปลภาษาไทยครบ 100% ทั้งเนื้อเรื่องหลัก บทสนทนา คัตซีน เมนู UI คำอธิบายไอเทม/สกิล/Trait และสารานุกรมมอนสเตอร์ (ตัวเต็ม 7,049 บรรทัด + 3,218 ชื่อ | ตัว Demo 6,007 บรรทัด + 2,545 ชื่อ)",
@@ -24,7 +24,7 @@ export const MODS: ModEntry[] = [
       "มีให้เลือกครบทั้งตัวเต็ม (Full) และ Steam Demo ใน 2 รูปแบบ: แปลสมบูรณ์ 100% (Main) และไม่แปลชื่อ 100% (NoNames — คงชื่ออังกฤษตรงกันทุกจุด)"
     ],
     "installSteps": [
-      "ดาวน์โหลดไฟล์ให้ตรงกับตัวเกมของคุณ (เลือก Full สำหรับตัวเต็ม หรือ Demo สำหรับ Steam Demo)",
+      "ดาวน์โหลดไฟล์ให้ตรงกับตัวเกมของคุณ (เลือก Full สำหรับตัวเต็ม หรือ Demo สำหรับ Demo)",
       "เปิดโฟลเดอร์หลักของเกม (Steam: คลิกขวาที่เกม → จัดการ → เปิดหาไฟล์ภายในเครื่อง)",
       "แตกไฟล์โฟลเดอร์ DragonQuestMonsters4 (หรือ DragonQuestMonsters4Demo สำหรับ Demo) ไปวางทับในโฟลเดอร์หลักของเกม (ข้างในรวม dsound.dll และโฟลเดอร์ ~mods ไว้ให้ครบแล้ว)",
       "เปิดเกมแล้วเลือกภาษาข้อความในหน้าตั้งค่าเป็น \"ภาษาไทย\" (อยู่แทนตำแหน่ง English เดิม)"
@@ -187,7 +187,8 @@ export const MODS: ModEntry[] = [
       {
         "id": "dqm4-withered-world-full-v1-0",
         "fileName": "DQM4Thai_v1.0_Full.zip",
-        "label": "ตัวเต็ม แปลสมบูรณ์ 100% — Full (v1.0)",
+        "label": "ตัวเต็ม — แปลสมบูรณ์ 100% (v1.0)",
+        "group": "ตัวเกมเต็ม (Full Game)",
         "version": "v1.0",
         "size": "5.94 MB",
         "uploadedAt": "28 ธ.ค. 2026",
@@ -196,12 +197,13 @@ export const MODS: ModEntry[] = [
         "primaryHost": "GitHub Releases",
         "backupUrl": "https://drive.google.com/open?id=1f2Hpo8DO3USITKnhXnFUoentqVeFPWb8",
         "backupHost": "Google Drive",
-        "installNote": "แตกไฟล์โฟลเดอร์ DragonQuestMonsters4 ไปวางทับในโฟลเดอร์หลักของเกมตัวเต็ม แล้วเข้าเกมเลือกภาษาเป็น ภาษาไทย"
+        "installNote": "เอาไฟล์ DragonQuestMonsters4 ไปวางทับในโฟลเดอร์หลักของเกม แล้วเข้าเกมเลือกภาษาเป็น ภาษาไทย"
       },
       {
         "id": "dqm4-withered-world-full-nonames-v1-0",
         "fileName": "DQM4Thai_v1.0_Full_NoNames.zip",
-        "label": "ตัวเต็ม ไม่แปลชื่อ (กันอัปเดตพัง) — Full NoNames (v1.0)",
+        "label": "ตัวเต็ม — ไม่แปลชื่อเฉพาะ (v1.0)",
+        "group": "ตัวเกมเต็ม (Full Game)",
         "version": "v1.0",
         "size": "5.48 MB",
         "uploadedAt": "28 ธ.ค. 2026",
@@ -210,13 +212,13 @@ export const MODS: ModEntry[] = [
         "primaryHost": "GitHub Releases",
         "backupUrl": "https://drive.google.com/open?id=1FDZRKx-P0lJ4Si4o_uzqB48cdqbxObz-",
         "backupHost": "Google Drive",
-        "installNote": "แตกไฟล์ DragonQuestMonsters4 ทับของเดิมเพื่อเปลี่ยน Core_P.pak เป็นชุดชื่ออังกฤษ และหากเคยลงตัวหลักต้องลบ DQM4Thai_Names_P.* ใน ~mods ออกด้วย (ลบแค่ Names_P อย่างเดียวไม่ได้)",
-        "optional": true
+        "installNote": "สำหรับตัวเต็มแบบไม่แปลชื่อเฉพาะ (ทนทานต่อการอัพแพทมากกว่า) เอาไฟล์ DragonQuestMonsters4 ไปวางทับในโฟลเดอร์หลักของเกม เหมือนกันแต่ ถ้าเคยลง ตัวหลัก มาก่อน ต้องวางตัวนี้ทับและลบไฟล์ DQM4Thai_Names_P.pak/ucas/utoc ให้หมดด้วย"
       },
       {
         "id": "dqm4-withered-world-demo-v1-0",
         "fileName": "DQM4Thai_v1.0_Demo.zip",
-        "label": "Steam Demo แปลสมบูรณ์ 100% — Demo (v1.0)",
+        "label": "Demo — แปลสมบูรณ์ 100% (v1.0)",
+        "group": "ตัวทดลองเล่น (Steam Demo)",
         "version": "v1.0",
         "size": "5.03 MB",
         "uploadedAt": "28 ธ.ค. 2026",
@@ -225,13 +227,13 @@ export const MODS: ModEntry[] = [
         "primaryHost": "GitHub Releases",
         "backupUrl": "https://drive.google.com/open?id=1Q1iwR16W_dahefGhQtJbH4Ec_WimP3Ar",
         "backupHost": "Google Drive",
-        "installNote": "สำหรับ Steam Demo แตกไฟล์โฟลเดอร์ DragonQuestMonsters4Demo ไปวางทับในโฟลเดอร์หลักของ Demo แล้วเข้าเกมเลือกภาษาเป็น ภาษาไทย",
-        "optional": true
+        "installNote": "เอาไฟล์ DragonQuestMonsters4Demo ไปวางทับในโฟลเดอร์หลักของเกม Demo แล้วเข้าเกมเลือกภาษาเป็น ภาษาไทย"
       },
       {
         "id": "dqm4-withered-world-demo-nonames-v1-0",
         "fileName": "DQM4Thai_v1.0_Demo_NoNames.zip",
-        "label": "Steam Demo ไม่แปลชื่อ (กันอัปเดตพัง) — Demo NoNames (v1.0)",
+        "label": "Demo — ไม่แปลชื่อเฉพาะ (v1.0)",
+        "group": "ตัวทดลองเล่น (Steam Demo)",
         "version": "v1.0",
         "size": "4.82 MB",
         "uploadedAt": "28 ธ.ค. 2026",
@@ -240,8 +242,7 @@ export const MODS: ModEntry[] = [
         "primaryHost": "GitHub Releases",
         "backupUrl": "https://drive.google.com/open?id=174kWjgDnwC2OtLFZylxQNHo0_Zx8lXwB",
         "backupHost": "Google Drive",
-        "installNote": "สำหรับ Steam Demo: แตกไฟล์ DragonQuestMonsters4Demo ทับของเดิมเพื่อเปลี่ยน Core_P.pak เป็นชุดชื่ออังกฤษ และหากเคยลงตัวหลักต้องลบ DQM4ThaiDemo_Names_P.* ใน ~mods ออกด้วย (ลบแค่ Names_P อย่างเดียวไม่ได้)",
-        "optional": true
+        "installNote": "สำหรับ Demo แบบไม่แปลชื่อเฉพาะ (ทนทานต่อการอัพแพทมากกว่า) เอาไฟล์ DragonQuestMonsters4Demo ไปวางทับในโฟลเดอร์หลักของเกม เหมือนกันแต่ ถ้าเคยลง ตัวหลัก มาก่อน ต้องวางตัวนี้ทับและลบไฟล์ DQM4ThaiDemo_Names_P.pak/ucas/utoc ให้หมดด้วย"
       }
     ],
     "fallbackSteam": {
