@@ -13,13 +13,13 @@ export const MODS: ModEntry[] = [
     "modType": "thaimod",
     "gameTitle": "lily's world XD",
     "thaiTitle": "lily's world XD ม็อดภาษาไทย (โลกของลิลลี่ XD)",
-    "shortDescription": "lily's world XD (โลกของลิลลี่ XD) - ม็อดภาษาไทย 100% แปลครบ 2,322 รายการ + ฟอนต์ 10 ตระกูล + E-book | รองรับ : Steam",
-    "overview": "ม็อดแปลภาษาไทย 100% สำหรับเกม lily's world XD (โลกของลิลลี่ XD) แนวสืบสวนสยองขวัญเชิงจิตวิทยายุค 2004 โดย MaTaReaL แปลครบทั้งแชต (Seclink / Phone / AIM), เว็บบล็อก, ไดอารี่, อีเมล, ข่าว, ซับวิดีโอ 13 คลิป และหน้า OS / UI พร้อมโลโก้ภาษาไทยและไฟล์ E-book RadiantPathEbook.pdf ฉบับภาษาไทยครบทั้ง 5 หน้า ใช้ระบบจับคู่ฟอนต์ไทยหลากหลาย 9 ตระกูล (10 ไฟล์)ตามบริบทเนื้อเรื่อง (IBM Plex Sans Thai Looped, Sarabun, Maitree, Mali, Sriracha, KC-Nightmare, Chonburi, Chakra Petch, RD CHULAJARUEK) แก้สระลอยและวรรณยุกต์ซ้อนระดับ PUA พร้อมคงรหัสผ่าน, URL, ชื่อไฟล์ และคีย์เวิร์ดปริศนา ARG ต้นฉบับไว้ครบถ้วน ติดตั้งแบบไม่แก้ไฟล์เกมหลักผ่าน Unity Doorstop + Harmony",
+    "shortDescription": "lily's world XD (โลกของลิลลี่ XD) - ม็อดภาษาไทย 100% แปลครบ 2,322 รายการ + ฟอนต์ 9 ตระกูล (10 ไฟล์) + E-book | รองรับ : Steam",
+    "overview": "ม็อดแปลภาษาไทย 100% สำหรับเกม lily's world XD (โลกของลิลลี่ XD) แนวสืบสวนสยองขวัญเชิงจิตวิทยายุค 2004 โดย MaTaReaL แปลครบทั้งแชต (Seclink / Phone / AIM), เว็บบล็อก, ไดอารี่, อีเมล, ข่าว, ซับวิดีโอ 13 คลิป และหน้า OS / UI พร้อมโลโก้ภาษาไทยและไฟล์ E-book RadiantPathEbook.pdf ฉบับภาษาไทยครบทั้ง 5 หน้า ใช้ระบบจับคู่ฟอนต์ไทยหลากหลาย 9 ตระกูล (10 ไฟล์) ตามบริบทเนื้อเรื่อง (IBM Plex Sans Thai Looped, Sarabun, Maitree, Mali, Sriracha, KC-Nightmare, Chonburi, Chakra Petch, RD CHULAJARUEK) แก้สระลอยและวรรณยุกต์ซ้อนระดับ PUA พร้อมคงรหัสผ่าน, URL, ชื่อไฟล์ และคีย์เวิร์ดปริศนา ARG ต้นฉบับไว้ครบถ้วน ติดตั้งแบบไม่แก้ไฟล์เกมหลักผ่าน Unity Doorstop + Harmony",
     "features": [
       "แปลภาษาไทยครบ 100% ทั้งแชต (Seclink / Phone / AIM), เว็บบล็อก, ไดอารี่, อีเมล, ข่าว, ซับวิดีโอ 13 คลิป และหน้า OS / UI (รวม 2,322 รายการไม่ซ้ำ / 42,653 คำ)",
       "สำนวนภาษาพูดวัยรุ่นยุค 2004 ที่เป็นธรรมชาติ คู่กับบทความและข้อความลึกลับตามอารมณ์ของแต่ละเว็บไซต์ในเกม",
       "แปลไฟล์ E-book เสริม RadiantPathEbook.pdf ครบทั้ง 5 หน้า พร้อมโลโก้เกมภาษาไทย โลกของลิลลี่ XD",
-      "ระบบจับคู่ฟอนต์ไทยหลากหลาย 9 ตระกูล (10 ไฟล์)ตามบริบทเนื้อเรื่อง (IBM Plex Sans Thai Looped, Sarabun, Maitree, Mali, Sriracha, KC-Nightmare, Chonburi, Chakra Petch, RD CHULAJARUEK) พร้อมแก้สระลอยและวรรณยุกต์ซ้อนระดับ PUA",
+      "ระบบจับคู่ฟอนต์ไทยหลากหลาย 9 ตระกูล (10 ไฟล์) ตามบริบทเนื้อเรื่อง (IBM Plex Sans Thai Looped, Sarabun, Maitree, Mali, Sriracha, KC-Nightmare, Chonburi, Chakra Petch, RD CHULAJARUEK) พร้อมแก้สระลอยและวรรณยุกต์ซ้อนระดับ PUA",
       "คงรหัสผ่าน, URL, ชื่อไฟล์, คีย์เวิร์ด และโค้ดปริศนา ARG ต้นฉบับไว้ครบ เล่นจบได้ไม่ติดปริศนา",
       "ไม่แก้ไขไฟล์ต้นฉบับของเกม ใช้ Unity Doorstop + Harmony ปลอดภัยและถอนการติดตั้งได้ทันที"
     ],
@@ -42,11 +42,11 @@ export const MODS: ModEntry[] = [
       },
       {
         "role": "Runtime Mod Loader",
-        "name": "Unity Doorstop & Harmony (0Harmony.dll)"
+        "name": "Unity Doorstop (CC0-1.0) & Harmony (MIT License)"
       },
       {
         "role": "Thai Fonts (9 Families / 10 Files)",
-        "name": "IBM Plex Sans Thai Looped / Sarabun / Maitree / Mali / Sriracha / Chonburi / Chakra Petch / KC-Nightmare / RD CHULAJARUEK (SIL OFL 1.1)"
+        "name": "IBM Plex Sans Thai Looped / Sarabun / Maitree / Mali / Sriracha / Chonburi / Chakra Petch (OFL-1.1) · RD CHULAJARUEK (CC BY-SA 3.0) · KC Nightmare (Free Font)"
       }
     ],
     "genres": [
@@ -56,7 +56,8 @@ export const MODS: ModEntry[] = [
       "อินดี้"
     ],
     "releasedOrder": "2026-12-29",
-    "nexusDownloads": 0,
+    "nexusDownloads": 1,
+    "nexusModUrl": "https://www.nexusmods.com/lilysworldxd/mods/2",
     "estimatedPriceThb": 239,
     "tags": [
       "Psychological Horror",
@@ -128,7 +129,7 @@ export const MODS: ModEntry[] = [
     "specs": {
       "version": "v1.0",
       "aiModel": "Gemini Helium / Neon",
-      "fontUsed": "9 ตระกูลตามบริบท (10 ไฟล์) (IBM Plex Sans Thai Looped / Sarabun / Maitree / Mali ฯลฯ)",
+      "fontUsed": "9 ตระกูล 10 ไฟล์ — IBM Plex Sans Thai Looped / Sarabun / Maitree / Mali ฯลฯ",
       "translatedLines": "2,322 ข้อความ (100%)",
       "coveragePercent": 100,
       "engine": "Unity Mono (Doorstop + Harmony)",
@@ -158,7 +159,7 @@ export const MODS: ModEntry[] = [
         "primaryHost": "GitHub Releases",
         "backupUrl": "https://drive.google.com/open?id=1SvoKKw6xJV5kDjb7wc_QOJ0O9h3jXr7G",
         "backupHost": "Google Drive",
-        "installNote": "นำ winhttp.dll, doorstop_config.ini และโฟลเดอร์ ThaiMod ไปวางในโฟลเดอร์หลักของเกม และวาง RadiantPathEbook.pdf ทับใน lily's world XD_Data\\StreamingAssets\\"
+        "installNote": "นำไฟล์ใน LilysWorldXD_ThaiMod (winhttp.dll, doorstop_config.ini โฟลเดอร์ lily's world XD_Data, ThaiMod) ไปวางในโฟลเดอร์หลักของเกม (ที่มี lily's world XD.exe)"
       }
     ],
     "fallbackSteam": {
