@@ -1780,4 +1780,28 @@ export const INSTALL_GUIDES: Record<string, ModInstallGuide> = {
       },
     ],
   },
+  "simulacra": {
+    zipSourceHint: "แตกไฟล์ SIMULACRA_ThaiMod_v1.0.zip แล้วเปิดโฟลเดอร์ SIMULACRA/ (ข้าม README.txt และ OFL_FONT_LICENSE.txt)",
+    platforms: [
+      {
+        platformLabel: "Steam (PC)",
+        howToOpen: "คลิกขวาที่เกม SIMULACRA ใน Steam → จัดการ (Manage) → เปิดหาไฟล์ภายในเครื่อง (Browse local files)",
+        rootFolderHint: "โฟลเดอร์หลักของเกม — ตำแหน่งเดียวกับ simulacra.exe",
+        dragSummary: "4 ไฟล์",
+        dragItems: [
+          { name: "core.assets", type: "file" },
+          { name: "support.assets", type: "file" },
+          { name: "support.binary", type: "file" },
+          { name: "thai_ui.tsv", type: "file" },
+        ],
+        tree: [
+          { name: "simulacra.exe", type: "file", role: "anchor", badge: "จุดสังเกต" },
+          { name: "core.assets", type: "file", role: "mod", badge: "วางทับ", note: "บทสนทนา แชท อีเมล เว็บ ซับ และปริศนาภาษาไทย 7,080 บรรทัด" },
+          { name: "support.assets", type: "file", role: "mod", badge: "วางทับ", note: "ฟอนต์ไทย Composite PUA 19 ไฟล์ + ภาพในเกมภาษาไทย 72 ภาพ" },
+          { name: "support.binary", type: "file", role: "mod", badge: "วางทับ", note: "ตัวเชื่อมแสดงผลภาษาไทย UI ระบบมือถือ Iris OS (libGDX Hook)" },
+          { name: "thai_ui.tsv", type: "file", role: "mod", badge: "ติดตั้งที่นี่", note: "พจนานุกรมข้อความ UI ระบบมือถือ 638 รายการ" },
+        ],
+      },
+    ],
+  },
 };

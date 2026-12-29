@@ -9,6 +9,203 @@ import type { ModEntry } from "./types";
  */
 export const MODS: ModEntry[] = [
   {
+    "slug": "simulacra",
+    "modType": "thaimod",
+    "gameTitle": "SIMULACRA",
+    "thaiTitle": "SIMULACRA ม็อดภาษาไทย (ซิมูลาครา)",
+    "shortDescription": "SIMULACRA (ซิมูลาครา) - ม็อดภาษาไทย 100% แปลครบ 7,080 บรรทัด + UI + 72 ภาพ | รองรับ : Steam",
+    "overview": "ม็อดแปลภาษาไทย 100% สำหรับเกมสยองขวัญแนวสืบสวนจากมือถือปริศนา SIMULACRA (ซิมูลาครา) โดย MaTaReaL แปลครบทั้งบทแชททุกตัวละคร อีเมล ซับไตเติลวิดีโอ/คลิปเสียง/สายโทร แอปหาคู่ Spark แอปโซเชียล Jabbr หน้าเว็บจำลอง ปริศนาเรียงคำ RestorePhrase ครบ 25 ข้อ และ UI ระบบมือถือ Iris OS อีก 638 รายการ พร้อมโลโก้เกมภาษาไทย ซิมูลาครา และแปลภาพในเกมจัดเต็มรวม 72 ภาพ (ปุ่มเมนูหลัก สไลด์ Spark การ์ดกลิตช์เจมส์ มีมและภาพแคปเมลใน Jabbr พรีวิวเว็บทั้ง 8 เว็บ การ์ดเปิดเครื่อง Iris OS และท้ายอีเมล) ใช้ฟอนต์ไทยปรับแต่งพิเศษแบบ Composite PUA 2,208 กลิฟ ผสม 3 ตระกูล (Noto Sans Thai Looped + IBM Plex Sans Thai + Sarabun) แก้สระลอย วรรณยุกต์ทับ และสระโดนตัดหัวในเอนจิน libGDX อย่างสมบูรณ์",
+    "features": [
+      "แปลเนื้อหาหลักครบ 100% (7,080 บรรทัด) — บทแชททุกตัวละคร อีเมล ซับไตเติลวิดีโอ/คลิปเสียง/สายโทร แอป Spark, Jabbr, หน้าเว็บจำลอง และปริศนา RestorePhrase ครบ 25 ข้อ",
+      "แปล UI ระบบมือถือ Iris OS ครบ 638 รายการ — เมนูตัวเลือก ล็อกสกรีน บันทึกช่วยจำ Iris หน้ากู้คืนระบบ ล็อกอีเมล/Jabbr แป้นโทรศัพท์ แท็กความสนใจ Spark และ End Credits",
+      "โลโก้เกมภาษาไทย ซิมูลาครา + แปลภาพในเกมจัดเต็มครบ 72 ภาพ (ปุ่มเมนู 9 ปุ่ม, สไลด์ Spark, การ์ดกลิตช์เจมส์, มีมและภาพแคปเมล Jabbr, พรีวิวเว็บ 8 เว็บ, การ์ดเปิดเครื่อง และท้ายอีเมล)",
+      "ฟอนต์ไทย Composite PUA 2,208 กลิฟ ผสม 3 ตระกูล (Noto Sans Thai Looped + IBM Plex Sans Thai + Sarabun) แก้สระลอยและสระโดนตัดหัวใน libGDX 100%",
+      "คงรหัสลับ เบอร์โทร URL และคำตอบปริศนาต้นฉบับไว้ครบถ้วน พร้อมคงช่องภาษาจีน (简体中文) เดิมให้ใช้งานได้ปกติ"
+    ],
+    "installSteps": [
+      "เปิดโฟลเดอร์หลักของเกม (Steam: คลิกขวาที่เกม → จัดการ → เปิดหาไฟล์ภายในเครื่อง)",
+      "แตกไฟล์ ZIP แล้วนำไฟล์ทั้ง 4 ไฟล์ในโฟลเดอร์ SIMULACRA (core.assets, support.assets, support.binary, thai_ui.tsv) ไปวางทับในโฟลเดอร์หลักของตัวเกมที่มี simulacra.exe",
+      "เข้าเกม → เปิดหน้าตัวเลือก (Options) → ตรวจสอบว่าเลือกภาษาเป็น ภาษาไทย และเปิดคำบรรยายไว้เรียบร้อย"
+    ],
+    "installPathExample": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\SIMULACRA\\",
+    "uninstallNote": "ลบไฟล์ thai_ui.tsv ออกจากโฟลเดอร์หลักของเกม แล้วคลิกขวาที่เกมใน Steam → Properties → Installed Files → กด Verify integrity of game files เพื่อคืนไฟล์ต้นฉบับทั้ง 3 ไฟล์",
+    "credits": [
+      {
+        "role": "Thai Localization, Fonts, Textures & Runtime Hook",
+        "name": "MaTaReaL"
+      },
+      {
+        "role": "AI Translation Model",
+        "name": "Gemini Helium / Neon"
+      },
+      {
+        "role": "Thai Fonts (SIL OFL 1.1)",
+        "name": "Noto Sans Thai Looped (Google LLC) · IBM Plex Sans Thai (IBM Corp.) · Sarabun (Cadson Demak)"
+      }
+    ],
+    "genres": [
+      "สยองขวัญ",
+      "สืบสวน",
+      "ผจญภัย",
+      "อินดี้"
+    ],
+    "releasedOrder": "2026-12-29",
+    "nexusDownloads": 1,
+    "nexusModUrl": "https://www.nexusmods.com/mods/1?game_id=11856",
+    "estimatedPriceThb": 115,
+    "tags": [
+      "Horror",
+      "Found Phone",
+      "Investigation",
+      "Mystery",
+      "FMV",
+      "Translation",
+      "UI Graphics",
+      "libGDX",
+      "Steam"
+    ],
+    "seoKeywords": [
+      "SIMULACRA ม็อดภาษาไทย",
+      "ซิมูลาครา ม็อดไทย",
+      "SIMULACRA Thai Mod",
+      "SIMULACRA แปลไทย",
+      "ม็อดแปลไทย SIMULACRA"
+    ],
+    "media": {
+      "header": "/mods/simulacra/header.webp",
+      "cover": "/mods/simulacra/cover.webp",
+      "ogImage": "/mods/simulacra/og-share.jpg",
+      "gallery": [
+        {
+          "src": "/mods/simulacra/cover.webp",
+          "alt": "SIMULACRA ม็อดภาษาไทย Cover",
+          "caption": "SIMULACRA (ซิมูลาครา) — ม็อดแปลภาษาไทย 100%",
+          "tag": "Cover"
+        },
+        {
+          "src": "/mods/simulacra/screen_01_menu.webp",
+          "alt": "หน้าเมนูหลักและโลโก้ภาษาไทย ซิมูลาครา 21:9",
+          "caption": "หน้าเมนูหลักพร้อมโลโก้ภาษาไทย ซิมูลาครา และปุ่มเมนูไทย (ภาพ 21:9 เต็มจอ)",
+          "tag": "Main Menu"
+        },
+        {
+          "src": "/mods/simulacra/screen_02_options.webp",
+          "alt": "หน้าตั้งค่าและเลือกภาษาไทย SIMULACRA 21:9",
+          "caption": "หน้าตัวเลือกและเลือกภาษาไทย คงภาษาจีนเดิมไม่ขึ้น #### (ภาพ 21:9 เต็มจอ)",
+          "tag": "Options"
+        },
+        {
+          "src": "/mods/simulacra/screen_03_lockscreen.webp",
+          "alt": "หน้าจอล็อกมือถือภาษาไทย SIMULACRA 21:9",
+          "caption": "หน้าจอล็อกสกรีนและการแจ้งเตือนสาย/ข้อความภาษาไทย (ภาพ 21:9 เต็มจอ)",
+          "tag": "Lockscreen"
+        },
+        {
+          "src": "/mods/simulacra/screen_04_subtitle.webp",
+          "alt": "ซับไตเติลวิดีโอภาษาไทย SIMULACRA 21:9",
+          "caption": "ซับไตเติลวิดีโอภาษาไทย ขอบดำคมชัด สระวรรณยุกต์ไม่ลอย (ภาพ 21:9 เต็มจอ)",
+          "tag": "Subtitles"
+        },
+        {
+          "src": "/mods/simulacra/screen_05_chat.webp",
+          "alt": "บทแชทเกร็กภาษาไทย SIMULACRA 21:9",
+          "caption": "บทแชทภาษาไทยสำนวนธรรมชาติในแอปแชท (ภาพ 21:9 เต็มจอ)",
+          "tag": "Chats"
+        },
+        {
+          "src": "/mods/simulacra/screen_06_memos.webp",
+          "alt": "บันทึกช่วยจำ Iris ภาษาไทย SIMULACRA 21:9",
+          "caption": "หน้าบันทึกช่วยจำ Iris ภาษาไทย สระบน 2 ชั้นไม่โดนตัดหัว (ภาพ 21:9 เต็มจอ)",
+          "tag": "Iris Memos"
+        }
+      ]
+    },
+    "specs": {
+      "version": "v1.0",
+      "aiModel": "Gemini Helium / Neon",
+      "fontUsed": "3 ตระกูล — Noto Sans Thai Looped / IBM Plex Sans Thai / Sarabun (Composite PUA)",
+      "translatedLines": "7,080 บรรทัด + 638 UI + 72 ภาพ (100%)",
+      "coveragePercent": 100,
+      "engine": "Java / libGDX 1.9.10 (SEngine Mass)",
+      "fileSize": "448.49 MB",
+      "releasedAt": "29 ธ.ค. 2026",
+      "updatedAt": "29 ธ.ค. 2026",
+      "supportedGamePlatform": "Steam"
+    },
+    "stores": [
+      {
+        "platform": "steam",
+        "label": "Steam (PC)",
+        "url": "https://store.steampowered.com/app/712730/",
+        "steamAppId": 712730
+      }
+    ],
+    "critics": {
+      "metacriticScore": 70,
+      "metacriticSlug": "simulacra",
+      "openCriticScore": 67,
+      "openCriticTier": "Fair",
+      "openCriticUrl": "https://opencritic.com/game/5122/simulacra"
+    },
+    "files": [
+      {
+        "id": "simulacra-v1-0",
+        "fileName": "SIMULACRA_ThaiMod_v1.0.zip",
+        "label": "ม็อดภาษาไทยฉบับสมบูรณ์ + 72 ภาพไทย (v1.0)",
+        "version": "v1.0",
+        "size": "448.49 MB",
+        "uploadedAt": "29 ธ.ค. 2026",
+        "sha256": "ABD69015DA92CBCE626AF18252BF9B4B209C27AF5EC74B9DBD93F930AEFADAF8",
+        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/simulacra-v1.0/SIMULACRA_ThaiMod_v1.0.zip",
+        "primaryHost": "GitHub Releases",
+        "backupUrl": "https://drive.google.com/open?id=1XsJA8o75G0nMRNfocG_8NOBRcgkbgKVb",
+        "backupHost": "Google Drive",
+        "installNote": "แตกไฟล์แล้วนำไฟล์ทั้ง 4 ไฟล์ในโฟลเดอร์ SIMULACRA ไปวางทับในโฟลเดอร์หลักของตัวเกมที่มีไฟล์ simulacra.exe"
+      }
+    ],
+    "fallbackSteam": {
+      "name": "SIMULACRA",
+      "releaseDate": "26 ต.ค. 2017",
+      "developers": [
+        "Kaigan Games OÜ"
+      ],
+      "publishers": [
+        "Kaigan Games OÜ",
+        "Soft Source"
+      ],
+      "genres": [
+        "ผจญภัย",
+        "อินดี้",
+        "จำลองสถานการณ์"
+      ],
+      "shortDescription": "คุณเก็บมือถือของแอนนาที่หายตัวไปได้ ปลดล็อกและสำรวจแชท อีเมล วิดีโอ และแอปต่างๆ เพื่อตามหาความจริงก่อนจะสายเกินไป",
+      "minimumSpecs": [
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 7 64-bit ขึ้นไป"
+        },
+        {
+          "label": "หน่วยประมวลผล",
+          "value": "Dual Core ขึ้นไป"
+        },
+        {
+          "label": "หน่วยความจำ",
+          "value": "แรม 2 GB"
+        },
+        {
+          "label": "การ์ดจอ",
+          "value": "NVIDIA GeForce 8800 GT / AMD Radeon HD 2400 / Intel HD"
+        }
+      ],
+      "recommendedSpecs": [
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 10 / 11 64-bit"
+        }
+      ]
+    }
+  },
+  {
     "slug": "lilys-world-xd",
     "modType": "thaimod",
     "gameTitle": "lily's world XD",
