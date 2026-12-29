@@ -9,6 +9,218 @@ import type { ModEntry } from "./types";
  */
 export const MODS: ModEntry[] = [
   {
+    "slug": "night-in-the-woods",
+    "modType": "thaimod",
+    "gameTitle": "Night in the Woods",
+    "thaiTitle": "Night in the Woods ม็อดภาษาไทย (ค่ำคืนในป่าไม้)",
+    "shortDescription": "Night in the Woods (ค่ำคืนในป่าไม้) - ม็อดไทย 24,319 ข้อความ, 6 เพลง, 78 ภาพ | รองรับ : Steam, Epic, GOG",
+    "overview": "ม็อดแปลภาษาไทย 100% สำหรับเกม Night in the Woods: Weird Autumn Edition (ค่ำคืนในป่าไม้) โดย MaTaReaL แปลครบทั้งหมด 24,319 ข้อความ ทั้งบทสนทนา Yarn 127 ไฟล์ (24,087 ข้อความ รวมบทเสริม Longest Night และ Lost Constellation), เมนูและ UI 111 ข้อความ และเนื้อเพลงวงดนตรี Band Practice ครบ 6 เพลง (121 ข้อความ) พร้อมงานภาพภาษาไทยเต็มรูปแบบ 78 ภาพ ได้แก่ โลโก้เกม ค่ำคืนในป่าไม้, โปสเตอร์หน้าตัวเลือกของหมอแฮงก์, แท็บสมุดบันทึก วาดรูป / บันทึก และภาพวาดลายมือ Journal Doodles 74 ภาพ ใช้ฟอนต์หลัก iannnnn-OWL และฟอนต์ลายมือ FC Crayon ทำงานแบบ Non-Destructive ผ่าน Unity Doorstop + Harmony โดยไม่แก้ไขไฟล์ต้นฉบับของเกมแม้แต่ไฟล์เดียว รองรับ Steam, Epic Games Store และ GOG (ไม่รองรับ Xbox / Microsoft Store)",
+    "features": [
+      "แปลครบทั้งหมด 24,319 ข้อความ และงานภาพภาษาไทย 78 ภาพ (100%)",
+      "บทสนทนา Yarn ทั้งเกม 127 ไฟล์ (24,087 ข้อความ) รวมบทเสริม Longest Night และ Lost Constellation",
+      "เมนูและ UI 111 ข้อความ — เมนูหลัก, หน้าตัวเลือก, Demontower, ข้อความระบบ และ End Credits",
+      "เนื้อเพลงวงดนตรี Band Practice ครบทั้ง 6 เพลง (121 ข้อความ)",
+      "งานภาพภาษาไทย 78 ภาพ — โลโก้เกม ค่ำคืนในป่าไม้ (1 ภาพ), โปสเตอร์หน้าตัวเลือกหมอแฮงก์ (1 ภาพ), แท็บสมุดบันทึก วาดรูป / บันทึก (2 ภาพ) และภาพวาดลายมือ Journal Doodles (74 ภาพ — ฟอนต์ FC Crayon)",
+      "ฟอนต์หลัก iannnnn-OWL พร้อมระบบจัดวางสระและวรรณยุกต์ไทย ทำงานแบบ Non-Destructive ไม่แก้ไขไฟล์ต้นฉบับของเกม รองรับ Steam, Epic Games Store และ GOG"
+    ],
+    "installSteps": [
+      "เปิดโฟลเดอร์หลักของเกม (Steam: คลิกขวาที่เกม → จัดการ → เปิดหาไฟล์ภายในเครื่อง; Epic Games / GOG: เปิดโฟลเดอร์ที่มีไฟล์ Night in the Woods.exe)",
+      "แตกไฟล์ ZIP แล้วนำไฟล์และโฟลเดอร์ทั้งหมดใน Night in the Woods (winhttp.dll, doorstop_config.ini และโฟลเดอร์ ThaiMod) ไปวางในโฟลเดอร์หลักของตัวเกม",
+      "เปิดเกมเล่นภาษาไทยได้ทันที"
+    ],
+    "installPathExample": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Night in the Woods\\",
+    "uninstallNote": "เข้าไปที่โฟลเดอร์หลักของตัวเกม แล้วลบเฉพาะ 3 รายการนี้ออกเท่านั้น: ไฟล์ winhttp.dll, ไฟล์ doorstop_config.ini และโฟลเดอร์ ThaiMod",
+    "credits": [
+      {
+        "role": "Thai Localization, Custom Textures & Harmony Runtime Plugin",
+        "name": "MaTaReaL"
+      },
+      {
+        "role": "AI Translation Model",
+        "name": "Gemini Helium / Neon"
+      },
+      {
+        "role": "Main Thai Font (UI & Dialogue)",
+        "name": "iannnnn-OWL — Prachya Singhto (f0nt.com)"
+      },
+      {
+        "role": "Journal Doodle Font (Artwork Only)",
+        "name": "FC Crayon — FontCraft (fontcraftstudio.com)"
+      },
+      {
+        "role": "Runtime Mod Loader",
+        "name": "Unity Doorstop & Lib.Harmony 2.2.2 (MIT License)"
+      }
+    ],
+    "genres": [
+      "ผจญภัย",
+      "อินดี้",
+      "เน้นเนื้อเรื่อง"
+    ],
+    "releasedOrder": "2026-12-29",
+    "nexusDownloads": 0,
+    "nexusModUrl": "https://www.nexusmods.com/nightinthewoods/mods/6",
+    "estimatedPriceThb": 400,
+    "tags": [
+      "Adventure",
+      "Indie",
+      "Story Rich",
+      "Translation",
+      "User Interface",
+      "Quality of Life",
+      "Unity",
+      "Steam",
+      "Epic Games",
+      "GOG"
+    ],
+    "seoKeywords": [
+      "Night in the Woods ม็อดภาษาไทย",
+      "ค่ำคืนในป่าไม้ ม็อดไทย",
+      "Night in the Woods Thai Mod",
+      "Night in the Woods แปลไทย",
+      "ม็อดแปลไทย Night in the Woods"
+    ],
+    "media": {
+      "header": "/mods/night-in-the-woods/header.webp",
+      "cover": "/mods/night-in-the-woods/cover.webp",
+      "ogImage": "/mods/night-in-the-woods/og-share.jpg",
+      "gallery": [
+        {
+          "src": "/mods/night-in-the-woods/cover.webp",
+          "alt": "Night in the Woods ม็อดภาษาไทย Cover",
+          "caption": "Night in the Woods (ค่ำคืนในป่าไม้) — ม็อดแปลภาษาไทย 100%",
+          "tag": "Cover"
+        },
+        {
+          "src": "/mods/night-in-the-woods/screen_01_title.webp",
+          "alt": "หน้าเมนูหลักและโลโก้เกมภาษาไทย ค่ำคืนในป่าไม้",
+          "caption": "หน้าเมนูหลักพร้อมโลโก้ภาษาไทย ค่ำคืนในป่าไม้ และเมนูภาษาไทยครบชุด",
+          "tag": "Main Menu"
+        },
+        {
+          "src": "/mods/night-in-the-woods/screen_02_doodles.webp",
+          "alt": "ภาพวาดลายมือภาษาไทยในสมุดบันทึก Journal Doodles",
+          "caption": "ภาพวาดลายมือภาษาไทยในสมุดบันทึก (ฟอนต์ FC Crayon)",
+          "tag": "Journal Doodles"
+        },
+        {
+          "src": "/mods/night-in-the-woods/screen_03_dialogue.webp",
+          "alt": "บทสนทนาภาษาไทยกับป้ามอลลี่",
+          "caption": "บทสนทนาภาษาไทยคมชัด สระวรรณยุกต์ไม่ทับซ้อน ไม่ตัดบรรทัดซ้อน",
+          "tag": "Dialogue"
+        },
+        {
+          "src": "/mods/night-in-the-woods/screen_04_night_scene.webp",
+          "alt": "ฉากกลางคืนใต้เสาไฟใน Night in the Woods",
+          "caption": "บรรยากาศยามค่ำคืนกับกล่องบทพูดภาษาไทย",
+          "tag": "Gameplay"
+        },
+        {
+          "src": "/mods/night-in-the-woods/screen_05_options.webp",
+          "alt": "หน้าตัวเลือกและโปสเตอร์ภาษาไทยของหมอแฮงก์",
+          "caption": "หน้าตัวเลือกพร้อมโปสเตอร์ภาษาไทยของหมอแฮงก์",
+          "tag": "Options"
+        }
+      ]
+    },
+    "specs": {
+      "version": "v1.0",
+      "aiModel": "Gemini Helium / Neon",
+      "fontUsed": "2 ตระกูล — iannnnn-OWL (UI/บทพูด) / FC Crayon (ภาพวาดสมุดบันทึก)",
+      "translatedLines": "24,319 ข้อความ + 6 เพลง + 78 ภาพ (100%)",
+      "coveragePercent": 100,
+      "engine": "Unity 5.6.2p4 (Mono x64)",
+      "fileSize": "6.09 MB",
+      "releasedAt": "29 ธ.ค. 2026",
+      "updatedAt": "29 ธ.ค. 2026",
+      "supportedGamePlatform": "Steam / Epic / GOG"
+    },
+    "stores": [
+      {
+        "platform": "steam",
+        "label": "Steam (PC)",
+        "url": "https://store.steampowered.com/app/481510/",
+        "steamAppId": 481510
+      },
+      {
+        "platform": "epic",
+        "label": "Epic Games Store",
+        "url": "https://store.epicgames.com/en-US/p/night-in-the-woods"
+      },
+      {
+        "platform": "gog",
+        "label": "GOG.com",
+        "url": "https://www.gog.com/en/game/night_in_the_woods"
+      }
+    ],
+    "critics": {
+      "metacriticScore": 88,
+      "metacriticSlug": "night-in-the-woods",
+      "openCriticScore": 86,
+      "openCriticTier": "Mighty",
+      "openCriticUrl": "https://opencritic.com/game/1685/night-in-the-woods"
+    },
+    "files": [
+      {
+        "id": "night-in-the-woods-v1-0",
+        "fileName": "NITW_ThaiMod_v1.0.zip",
+        "label": "ม็อดภาษาไทยฉบับสมบูรณ์ + 78 ภาพไทย (v1.0)",
+        "version": "v1.0",
+        "size": "6.09 MB",
+        "uploadedAt": "29 ธ.ค. 2026",
+        "sha256": "BB985B35536F6D2A9578896161FB63F01A635F98C8E6A565559E13B7A57761BC",
+        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/night-in-the-woods-v1.0/NITW_ThaiMod_v1.0.zip",
+        "primaryHost": "GitHub Releases",
+        "backupUrl": "https://drive.google.com/open?id=1D6oI2v5i1ncrFwMw5L8RclzE5eCI72jZ",
+        "backupHost": "Google Drive",
+        "installNote": "แตกไฟล์ ZIP แล้วนำไฟล์ทั้งหมดในโฟลเดอร์ Night in the Woods (winhttp.dll, doorstop_config.ini และโฟลเดอร์ ThaiMod) ไปวางในโฟลเดอร์หลักของตัวเกมที่มีไฟล์ Night in the Woods.exe"
+      }
+    ],
+    "fallbackSteam": {
+      "name": "Night in the Woods",
+      "releaseDate": "21 ก.พ. 2017",
+      "developers": [
+        "Infinite Fall"
+      ],
+      "publishers": [
+        "Finji"
+      ],
+      "genres": [
+        "ผจญภัย",
+        "อินดี้"
+      ],
+      "shortDescription": "เมย์ โบรอฟสกี สาวแมวที่ลาออกจากมหาวิทยาลัยกลับมาบ้านเกิดอย่างพอสซัมสปริงส์ พบว่าเพื่อนเก่าและเมืองเปลี่ยนไป และมีความลึกลับบางอย่างซ่อนอยู่ในป่า",
+      "minimumSpecs": [
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 7 ขึ้นไป"
+        },
+        {
+          "label": "หน่วยประมวลผล",
+          "value": "Intel i5 Quad-Core"
+        },
+        {
+          "label": "หน่วยความจำ",
+          "value": "แรม 4 GB"
+        },
+        {
+          "label": "การ์ดจอ",
+          "value": "Intel HD 4000"
+        },
+        {
+          "label": "พื้นที่จัดเก็บ",
+          "value": "8 GB"
+        }
+      ],
+      "recommendedSpecs": [
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 10 / 11 64-bit"
+        }
+      ]
+    }
+  },
+  {
     "slug": "simulacra",
     "modType": "thaimod",
     "gameTitle": "SIMULACRA",

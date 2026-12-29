@@ -1804,4 +1804,45 @@ export const INSTALL_GUIDES: Record<string, ModInstallGuide> = {
       },
     ],
   },
+  "night-in-the-woods": {
+    zipSourceHint: "แตกไฟล์ NITW_ThaiMod_v1.0.zip แล้วเปิดโฟลเดอร์ Night in the Woods/ (ข้าม README.txt และ OFL_FONT_LICENSE.txt)",
+    platforms: [
+      {
+        platformLabel: "Steam (PC)",
+        howToOpen: "คลิกขวาที่เกม Night in the Woods ใน Steam → จัดการ (Manage) → เปิดหาไฟล์ภายในเครื่อง (Browse local files)",
+        rootFolderHint: "โฟลเดอร์หลักของเกม — ตำแหน่งเดียวกับ Night in the Woods.exe",
+        dragSummary: "2 ไฟล์ + 1 โฟลเดอร์",
+        dragItems: [
+          { name: "winhttp.dll", type: "file" },
+          { name: "doorstop_config.ini", type: "file" },
+          { name: "ThaiMod/", type: "dir" },
+        ],
+        tree: [
+          { name: "Night in the Woods.exe", type: "file", role: "anchor", badge: "จุดสังเกต" },
+          { name: "Night in the Woods_Data/", type: "dir", role: "anchor", note: "โฟลเดอร์ต้นฉบับของเกม (ไม่ถูกแก้ไข)" },
+          { name: "winhttp.dll", type: "file", role: "mod", badge: "ติดตั้งที่นี่", note: "Unity Doorstop ตัวโหลดม็อด" },
+          { name: "doorstop_config.ini", type: "file", role: "mod", badge: "ติดตั้งที่นี่", note: "ค่ากำหนดโหลดปลั๊กอินภาษาไทย" },
+          { name: "ThaiMod/", type: "dir", role: "mod", badge: "ติดตั้งที่นี่", note: "ปลั๊กอินแปลไทย, ฟอนต์ iannnnn-OWL, บทแปล 24,319 ข้อความ และภาพไทย 78 ภาพ" },
+        ],
+      },
+      {
+        platformLabel: "Epic Games / GOG (PC)",
+        howToOpen: "เปิดโฟลเดอร์ที่ติดตั้งเกม Night in the Woods (Epic: จุดสามจุด → จัดการ → ไอคอนโฟลเดอร์ / GOG Galaxy: Manage installation → Show folder)",
+        rootFolderHint: "โฟลเดอร์หลักของเกม — ตำแหน่งเดียวกับ Night in the Woods.exe",
+        dragSummary: "2 ไฟล์ + 1 โฟลเดอร์",
+        dragItems: [
+          { name: "winhttp.dll", type: "file" },
+          { name: "doorstop_config.ini", type: "file" },
+          { name: "ThaiMod/", type: "dir" },
+        ],
+        tree: [
+          { name: "Night in the Woods.exe", type: "file", role: "anchor", badge: "จุดสังเกต" },
+          { name: "Night in the Woods_Data/", type: "dir", role: "anchor", note: "โฟลเดอร์ต้นฉบับของเกม (ไม่ถูกแก้ไข)" },
+          { name: "winhttp.dll", type: "file", role: "mod", badge: "ติดตั้งที่นี่", note: "Unity Doorstop ตัวโหลดม็อด" },
+          { name: "doorstop_config.ini", type: "file", role: "mod", badge: "ติดตั้งที่นี่", note: "ค่ากำหนดโหลดปลั๊กอินภาษาไทย" },
+          { name: "ThaiMod/", type: "dir", role: "mod", badge: "ติดตั้งที่นี่", note: "ปลั๊กอินแปลไทย, ฟอนต์ iannnnn-OWL, บทแปล 24,319 ข้อความ และภาพไทย 78 ภาพ" },
+        ],
+      },
+    ],
+  },
 };
