@@ -160,40 +160,61 @@ export function ModDetailClient({
     setTimeout(() => setCopiedKey(null), 2000);
   };
 
-  const handleDownload = async (
+  const handleDownload = (
     fileId: string,
     mirror: "primary" | "backup" = "primary"
   ) => {
     if (downloading) return;
+
+    const targetFile = mod.files.find((f) => f.id === fileId) || mod.files[0];
+    if (!targetFile) {
+      showToast("ไม่พบไฟล์สำหรับดาวน์โหลด");
+      return;
+    }
+
+    const directUrl =
+      mirror === "backup" && targetFile.backupUrl
+        ? targetFile.backupUrl
+        : targetFile.primaryUrl;
+
+    if (!directUrl) {
+      showToast("ไม่พบลิงก์ดาวน์โหลดสำหรับไฟล์นี้");
+      return;
+    }
+
     setDownloading(true);
-    try {
-      const res = await fetch(`/api/download/${mod.slug}`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          fileId,
-          mirror,
-          sessionId: getOrCreateAnalyticsSessionId(),
-        }),
-      });
-      const data = await res.json();
-      if (data.ok) {
-        if (typeof data.downloads === "number") {
+    showToast(`เริ่มดาวน์โหลด ${targetFile.fileName}`);
+
+    // Open synchronously inside the click gesture so popup blockers never block it
+    // and DB/server hiccups can NEVER prevent players from downloading.
+    const opened = window.open(directUrl, "_blank", "noopener,noreferrer");
+    if (!opened) {
+      window.location.assign(directUrl);
+    }
+
+    // Fire-and-forget download counter & analytics (best-effort)
+    fetch(`/api/download/${mod.slug}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      keepalive: true,
+      body: JSON.stringify({
+        fileId: targetFile.id,
+        mirror,
+        sessionId: getOrCreateAnalyticsSessionId(),
+      }),
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data && data.ok && typeof data.downloads === "number") {
           setDownloads(data.downloads);
         }
-        showToast(`เริ่มดาวน์โหลด ${data.fileName}`);
-        const opened = window.open(data.url, "_blank", "noopener,noreferrer");
-        if (!opened) {
-          window.location.assign(data.url);
-        }
-      } else {
-        showToast("ไม่สามารถดาวน์โหลดได้ในขณะนี้");
-      }
-    } catch {
-      showToast("เชื่อมต่อเซิร์ฟเวอร์ไม่สำเร็จ");
-    } finally {
-      setDownloading(false);
-    }
+      })
+      .catch(() => {
+        // Silent: download has already started via directUrl
+      })
+      .finally(() => {
+        setTimeout(() => setDownloading(false), 600);
+      });
   };
 
   const handleSelectBugImage = async (file: File | null | undefined) => {

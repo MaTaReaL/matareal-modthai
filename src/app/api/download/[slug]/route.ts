@@ -46,11 +46,19 @@ export async function POST(
   const targetUrl =
     mirror === "backup" && file.backupUrl ? file.backupUrl : file.primaryUrl;
 
-  const { count, counted } = await recordDownload(
-    slug,
-    getClientIp(req),
-    `${file.id}:${mirror}`
-  );
+  let count: number | undefined;
+  let counted = false;
+  try {
+    const res = await recordDownload(
+      slug,
+      getClientIp(req),
+      `${file.id}:${mirror}`
+    );
+    count = res.count;
+    counted = res.counted;
+  } catch (err) {
+    console.error("[Download POST] recordDownload failed:", err instanceof Error ? err.message : String(err));
+  }
 
   if (counted) {
     const vid = sanitizeVisitorId(req.cookies.get(VISITOR_COOKIE_NAME)?.value);
@@ -84,11 +92,15 @@ export async function GET(
   const targetUrl =
     mirror === "backup" && file.backupUrl ? file.backupUrl : file.primaryUrl;
 
-  const { counted } = await recordDownload(slug, getClientIp(req), `${file.id}:${mirror}`);
-  if (counted) {
-    const vid = sanitizeVisitorId(req.cookies.get(VISITOR_COOKIE_NAME)?.value);
-    const visitorTag = vid ? deriveSubmitterTag(vid) : undefined;
-    recordAnalyticsDownload(slug, mirror, undefined, visitorTag).catch(() => {});
+  try {
+    const { counted } = await recordDownload(slug, getClientIp(req), `${file.id}:${mirror}`);
+    if (counted) {
+      const vid = sanitizeVisitorId(req.cookies.get(VISITOR_COOKIE_NAME)?.value);
+      const visitorTag = vid ? deriveSubmitterTag(vid) : undefined;
+      recordAnalyticsDownload(slug, mirror, undefined, visitorTag).catch(() => {});
+    }
+  } catch (err) {
+    console.error("[Download GET] recordDownload failed:", err instanceof Error ? err.message : String(err));
   }
   return NextResponse.redirect(targetUrl, 302);
 }
