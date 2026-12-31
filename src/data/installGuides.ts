@@ -99,6 +99,7 @@ function makeSingleFolderMergeGuide(
 }
 
 export const INSTALL_GUIDES: Record<string, ModInstallGuide> = {
+  "fran-bow": makeFtfGuide("Fran Bow", "Fran Bow.exe", "Fran Bow_Data/"),
   "dragon-quest-monsters-the-withered-world": {
     "zipSourceHint": "แตกไฟล์ ZIP จะได้โฟลเดอร์ DragonQuestMonsters4 (ตัวเต็ม) หรือ DragonQuestMonsters4Demo (Demo) พร้อม dsound.dll และ ~mods ครบในตัว",
     "platforms": [

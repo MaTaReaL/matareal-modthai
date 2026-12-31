@@ -9,6 +9,202 @@ import type { ModEntry } from "./types";
  */
 export const MODS: ModEntry[] = [
   {
+    "slug": "fran-bow",
+    "modType": "thaimod",
+    "gameTitle": "Fran Bow",
+    "thaiTitle": "Fran Bow ม็อดภาษาไทย (ฟราน โบว์)",
+    "shortDescription": "Fran Bow (ฟราน โบว์) - ม็อดภาษาไทย 100% แปลครบ 8,771 บรรทัด + 91 ภาพ | รองรับ : Steam",
+    "overview": "ม็อดแปลภาษาไทย 100% สำหรับเกมสยองขวัญแนว Point-and-Click สุดหลอน Fran Bow (Unity Remaster) โดย MaTaReaL แปลครบทั้งเนื้อเรื่อง บทพูด ชื่อไอเทม เมนู และ Hotspot รวม 8,771 แถว พร้อมแปล UI คงที่ หน้าตั้งค่า หน้าคำเตือน ชื่อบท และสมุด Eternus Book ทั้ง 30 หน้า (114 รายการ) และแปลภาพที่มีข้อความในเกมครบ 91 ภาพ ทั้งโลโก้เกมภาษาไทย ฟราน โบว์, ปุ่มเมนูหลัก, ธงชาติไทยหน้าเลือกภาษา, การ์ดเครดิต, ปุ่มผสม/สำรวจ/ใช้, จดหมาย, ฟอร์มคลิปบอร์ดผู้ป่วย และหนังสือ Leon Castillo ทั้ง 20 หน้า ใช้ฟอนต์หลัก iannnnn-OWL ร่วมกับฟอนต์ประกอบภาพ 8 ตระกูลให้ตรงบรรยากาศภาพวาดแต่ละหน้า ทำงานแบบ Non-Destructive ผ่าน Unity Doorstop + Harmony ไม่แก้ไขไฟล์ต้นฉบับของเกมแม้แต่ไฟล์เดียว",
+    "features": [
+      "แปลเนื้อเรื่อง บทพูด ชื่อไอเทม เมนู และ Hotspot ครบ 100% ทั้งเกม (8,771 แถว)",
+      "แปลข้อความ UI คงที่ หน้าตั้งค่า หน้าคำเตือน ชื่อบท และสมุด Eternus Book ทั้ง 30 หน้า (114 รายการ)",
+      "โลโก้เกมภาษาไทย ฟราน โบว์ + แปลภาพที่มีข้อความครบ 91 ภาพ (ปุ่มเมนู, ธงชาติไทย, การ์ดเครดิต, จดหมาย, ฟอร์มคลิปบอร์ด และหนังสือ Leon Castillo 20 หน้า)",
+      "ใช้ฟอนต์หลัก iannnnn-OWL พร้อมระบบจัดวางสระ/วรรณยุกต์ PUA สำหรับ Unity TextMeshPro และฟอนต์ภาพ 8 ตระกูลเข้าธีมแต่ละหน้า",
+      "ทำงานแบบ Non-Destructive ผ่าน Unity Doorstop + Harmony ไม่แก้ไขไฟล์ต้นฉบับของเกม รองรับการถอนการติดตั้งทันที"
+    ],
+    "installSteps": [
+      "เปิดโฟลเดอร์หลักของเกม (Steam: คลิกขวาที่เกม → จัดการ → เปิดหาไฟล์ภายในเครื่อง)",
+      "แตกไฟล์ ZIP แล้วนำโฟลเดอร์ Fran Bow (winhttp.dll, doorstop_config.ini และโฟลเดอร์ ThaiMod) ไปวางทับในโฟลเดอร์หลักของตัวเกมที่มีไฟล์ Fran Bow.exe",
+      "เปิดเกมตามปกติ แล้วเลือกธงชาติไทย / ภาษาไทย ในหน้าตั้งค่าได้ทันที"
+    ],
+    "installPathExample": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Fran Bow\\",
+    "uninstallNote": "เข้าไปที่โฟลเดอร์หลักของตัวเกม แล้วลบเฉพาะ 3 รายการนี้ออกเท่านั้น: ไฟล์ winhttp.dll, ไฟล์ doorstop_config.ini และโฟลเดอร์ ThaiMod",
+    "credits": [
+      {
+        "role": "Thai Localization, Custom Logo, Textures & Harmony Plugin",
+        "name": "MaTaReaL"
+      },
+      {
+        "role": "AI Translation Model",
+        "name": "Gemini Helium / Neon"
+      },
+      {
+        "role": "Main Thai Font (UI & Dialogue)",
+        "name": "iannnnn-OWL — iannnnn (f0nt.com — Free Personal & Commercial)"
+      },
+      {
+        "role": "In-Game Art Palette Fonts",
+        "name": "Maitree, Pridi, Charm (Google Fonts — SIL OFL) · FC-Crayon, KC-Nightmare, MAX-somsin, SP-Brushthai2, SP-Unforgiven (f0nt.com)"
+      },
+      {
+        "role": "Runtime Mod Loader",
+        "name": "Unity Doorstop (NeighTools) & Lib.Harmony (pardeike — MIT License)"
+      }
+    ],
+    "genres": [
+      "สยองขวัญ",
+      "ผจญภัย",
+      "ปริศนา",
+      "อินดี้"
+    ],
+    "releasedOrder": "2026-12-31",
+    "nexusDownloads": 0,
+    "nexusModUrl": "https://www.nexusmods.com/franbow/mods/3",
+    "estimatedPriceThb": 315,
+    "tags": [
+      "Horror",
+      "Adventure",
+      "Puzzle",
+      "Indie",
+      "Story Rich",
+      "Translation",
+      "User Interface",
+      "Quality of Life",
+      "Unity",
+      "Steam"
+    ],
+    "seoKeywords": [
+      "Fran Bow ม็อดภาษาไทย",
+      "ฟราน โบว์ ม็อดไทย",
+      "Fran Bow Thai Mod",
+      "Fran Bow แปลไทย",
+      "ม็อดแปลไทย Fran Bow"
+    ],
+    "media": {
+      "header": "/mods/fran-bow/header.webp",
+      "cover": "/mods/fran-bow/cover.webp",
+      "ogImage": "/mods/fran-bow/og-share.jpg",
+      "gallery": [
+        {
+          "src": "/mods/fran-bow/cover.webp",
+          "alt": "Fran Bow ม็อดภาษาไทย Cover",
+          "caption": "Fran Bow (ฟราน โบว์) — ม็อดแปลภาษาไทย 100%",
+          "tag": "Cover"
+        },
+        {
+          "src": "/mods/fran-bow/screen_01_main_menu.webp",
+          "alt": "หน้าเมนูหลักและโลโก้เกมภาษาไทย ฟราน โบว์",
+          "caption": "หน้าเมนูหลักพร้อมโลโก้ภาษาไทย ฟราน โบว์ และปุ่มเมนูครบชุด",
+          "tag": "Main Menu"
+        },
+        {
+          "src": "/mods/fran-bow/screen_02_language_select.webp",
+          "alt": "หน้าเลือกภาษาพร้อมธงชาติไทยใน Fran Bow",
+          "caption": "ธงชาติไทยและตัวเลือกภาษาไทยในหน้าตั้งค่าภาษา",
+          "tag": "Language Select"
+        },
+        {
+          "src": "/mods/fran-bow/screen_03_options.webp",
+          "alt": "หน้าตั้งค่าและการ์ดเครดิตภาษาไทย",
+          "caption": "หน้าตั้งค่าภาษาไทยครบทุกตัวเลือกพร้อมการ์ดเครดิต",
+          "tag": "Options"
+        },
+        {
+          "src": "/mods/fran-bow/screen_04_cutscene.webp",
+          "alt": "คัตซีนเปิดเรื่องพร้อมซับไตเติลภาษาไทย",
+          "caption": "คัตซีนเปิดเรื่องพร้อมคำบรรยายภาษาไทยคมชัด",
+          "tag": "Cutscene"
+        },
+        {
+          "src": "/mods/fran-bow/screen_05_dialogue.webp",
+          "alt": "บทสนทนาภาษาไทยกับ ดร. เดียร์น",
+          "caption": "บทสนทนาและตัวเลือกคำตอบภาษาไทยในสถานบำบัดออสวอลด์",
+          "tag": "Dialogue"
+        }
+      ]
+    },
+    "specs": {
+      "version": "v1.0",
+      "aiModel": "Gemini Helium / Neon",
+      "fontUsed": "9 ตระกูล — iannnnn-OWL (UI/บทพูด) / Maitree, Pridi, Charm, FC-Crayon, KC-Nightmare, MAX-somsin, SP-Brushthai2, SP-Unforgiven (ภาพในเกม)",
+      "translatedLines": "8,771 แถว + 114 UI/Eternus + 91 ภาพ (100%)",
+      "coveragePercent": 100,
+      "engine": "Unity 2021.3.16f1 (Mono x64)",
+      "fileSize": "16.02 MB",
+      "releasedAt": "31 ธ.ค. 2026",
+      "updatedAt": "31 ธ.ค. 2026",
+      "supportedGamePlatform": "Steam"
+    },
+    "stores": [
+      {
+        "platform": "steam",
+        "label": "Steam (PC)",
+        "url": "https://store.steampowered.com/app/362680/",
+        "steamAppId": 362680
+      }
+    ],
+    "critics": {
+      "metacriticScore": 70,
+      "metacriticSlug": "fran-bow"
+    },
+    "files": [
+      {
+        "id": "fran-bow-v1-0",
+        "fileName": "FranBow_ThaiMod_v1.0_MaTaReaL.zip",
+        "label": "ม็อดภาษาไทยฉบับสมบูรณ์ + 91 ภาพไทย (v1.0)",
+        "version": "v1.0",
+        "size": "16.02 MB",
+        "uploadedAt": "31 ธ.ค. 2026",
+        "sha256": "ED6685CCE532CD9C8EB4E9343A68FF2055648AF9C6177ED707553C4833E7F83C",
+        "primaryUrl": "https://github.com/MaTaReaL/matareal-modthai-releases/releases/download/fran-bow-v1.0/FranBow_ThaiMod_v1.0_MaTaReaL.zip",
+        "primaryHost": "GitHub Releases",
+        "backupUrl": "https://drive.google.com/open?id=1upXWhHcfBtiwTRj4bw0aKrfBFmtIDulD",
+        "backupHost": "Google Drive",
+        "installNote": "แตกไฟล์แล้วนำโฟลเดอร์ Fran Bow ไปวางทับในโฟลเดอร์หลักของตัวเกม (ที่มีไฟล์ Fran Bow.exe) ได้เลย"
+      }
+    ],
+    "fallbackSteam": {
+      "name": "Fran Bow",
+      "releaseDate": "27 ส.ค. 2015",
+      "developers": [
+        "Killmonday Games AB"
+      ],
+      "publishers": [
+        "Killmonday Games AB"
+      ],
+      "genres": [
+        "สยองขวัญ",
+        "ผจญภัย",
+        "อินดี้"
+      ],
+      "shortDescription": "เรื่องราวสุดหลอนของ ฟราน เด็กหญิงผู้สูญเสียครอบครัวและถูกส่งเข้าสถานบำบัดออสวอลด์ เธอต้องออกผจญภัยข้ามมิติเพื่อตามหาคุณมิดไนท์ แมวดำสุดรักของเธอ",
+      "minimumSpecs": [
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 7 ขึ้นไป"
+        },
+        {
+          "label": "หน่วยประมวลผล",
+          "value": "Dual Core 1.7 GHz"
+        },
+        {
+          "label": "หน่วยความจำ",
+          "value": "แรม 2 GB"
+        },
+        {
+          "label": "พื้นที่จัดเก็บ",
+          "value": "600 MB"
+        }
+      ],
+      "recommendedSpecs": [
+        {
+          "label": "ระบบปฏิบัติการ",
+          "value": "Windows 10 / 11 64-bit"
+        }
+      ]
+    }
+  },
+  {
     "slug": "night-in-the-woods",
     "modType": "thaimod",
     "gameTitle": "Night in the Woods",
