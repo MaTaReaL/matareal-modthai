@@ -16,9 +16,9 @@ const securityHeaders = [
       "default-src 'self'",
       "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.youtube.com https://s.ytimg.com",
       "style-src 'self' 'unsafe-inline'",
-      "img-src 'self' data: blob: https://*.steamstatic.com https://steamcdn-a.akamaihd.net https://i.ytimg.com https://img.youtube.com",
+      "img-src 'self' data: blob: https://*.steamstatic.com https://steamcdn-a.akamaihd.net https://i.ytimg.com https://img.youtube.com https://*.googleusercontent.com",
       "media-src 'self' https: blob: data:",
-      "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com",
+      "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://streamable.com",
       "font-src 'self' data: https://fonts.gstatic.com",
       "connect-src 'self' https://www.youtube.com",
       "frame-ancestors 'none'",
@@ -36,6 +36,7 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       { protocol: "https", hostname: "**.steamstatic.com" },
       { protocol: "https", hostname: "steamcdn-a.akamaihd.net" },
+      { protocol: "https", hostname: "**.googleusercontent.com" },
     ],
   },
   async headers() {

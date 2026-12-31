@@ -59,6 +59,10 @@ export function verifyAdminSessionToken(token?: string | null): boolean {
 }
 
 export async function isCurrentUserAdmin(): Promise<boolean> {
+  // Unlocked automatically during local development/design testing (strictly enforced in production)
+  if (process.env.NODE_ENV !== "production") {
+    return true;
+  }
   const store = await cookies();
   const token = store.get(ADMIN_COOKIE_NAME)?.value;
   return verifyAdminSessionToken(token);

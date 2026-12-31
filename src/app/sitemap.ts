@@ -42,6 +42,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.95,
     },
     {
+      url: `${SITE_CONFIG.siteUrl}/mods`,
+      lastModified: latestModDate,
+      changeFrequency: "daily",
+      priority: 0.95,
+    },
+    {
+      url: `${SITE_CONFIG.siteUrl}/board`,
+      lastModified: latestModDate,
+      changeFrequency: "daily",
+      priority: 0.8,
+    },
+    {
       url: `${SITE_CONFIG.siteUrl}/requests`,
       lastModified: latestModDate,
       changeFrequency: "daily",

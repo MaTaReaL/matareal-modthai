@@ -17,16 +17,17 @@ import {
   Volume2,
   VolumeX,
 } from "lucide-react";
-import type { MusicPlaylistSettings } from "@/data/types";
+import type { MusicPlaylistSettings, MusicTrack } from "@/data/types";
 import { resolveActivePlaylistTracks } from "@/lib/music";
 
 interface FloatingMusicPlayerProps {
   initialSettings: MusicPlaylistSettings;
+  headless?: boolean;
 }
 
 const LS_VOLUME_KEY = "mt_bgm_volume_v3";
 const LS_MUTED_KEY = "mt_bgm_muted";
-const LS_PAUSED_KEY = "mt_bgm_user_paused";
+const LS_PAUSED_KEY = "mt_bgm_user_paused_v2";
 
 interface YTPlayerInstance {
   playVideo: () => void;
@@ -101,14 +102,28 @@ function formatTime(sec: number): string {
   return `${m}:${String(s).padStart(2, "0")}`;
 }
 
-export function FloatingMusicPlayer({ initialSettings }: FloatingMusicPlayerProps) {
+function detectIOS(): boolean {
+  if (typeof navigator === "undefined") return false;
+  const ua = navigator.userAgent || "";
+  return (
+    /iPad|iPhone|iPod/i.test(ua) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)
+  );
+}
+
+export function FloatingMusicPlayer({ initialSettings, headless = false }: FloatingMusicPlayerProps) {
   const [settings, setSettings] = useState<MusicPlaylistSettings>(initialSettings);
+  const [userMusic, setUserMusic] = useState<{ source: "admin" | "user"; tracks: MusicTrack[] }>({
+    source: "admin",
+    tracks: [],
+  });
   const [expanded, setExpanded] = useState(false);
   const [showPlaylist, setShowPlaylist] = useState(false);
 
+  const isUsingUserPlaylist = userMusic.source === "user" && userMusic.tracks.length > 0;
   const activeTracks = useMemo(
-    () => resolveActivePlaylistTracks(settings),
-    [settings]
+    () => (isUsingUserPlaylist ? userMusic.tracks : resolveActivePlaylistTracks(settings)),
+    [isUsingUserPlaylist, userMusic.tracks, settings]
   );
 
   const [trackIndex, setTrackIndex] = useState(0);
@@ -121,24 +136,122 @@ export function FloatingMusicPlayer({ initialSettings }: FloatingMusicPlayerProp
   const [muted, setMuted] = useState(false);
   const [loopMode, setLoopMode] = useState<boolean>(initialSettings.loop !== false);
   const [shuffleMode, setShuffleMode] = useState<boolean>(Boolean(initialSettings.shuffle));
-  const [userPaused, setUserPaused] = useState(false);
+  // Default OFF on fresh visit: user clicks Play to start music
+  const [userPaused, setUserPaused] = useState(true);
+  const [isIOS, setIsIOS] = useState(false);
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const audioCtxRef = useRef<AudioContext | null>(null);
+  const mediaSourceRef = useRef<MediaElementAudioSourceNode | null>(null);
+  const gainNodeRef = useRef<GainNode | null>(null);
   const ytContainerRef = useRef<HTMLDivElement | null>(null);
   const ytPlayerRef = useRef<YTPlayerInstance | null>(null);
   const ytReadyRef = useRef(false);
 
   const wasPlayingBeforeHideRef = useRef(false);
-  const userPausedRef = useRef(false);
+  const userPausedRef = useRef(true);
   const intentionalPauseRef = useRef(false);
   const enabledRef = useRef(settings.enabled);
   const volumeRef = useRef(volume);
   const mutedRef = useRef(muted);
   const userCustomizedVolRef = useRef(false);
+  const isIOSRef = useRef(false);
+  const iosDefaultLocalAppliedRef = useRef(false);
 
   const safeIndex = activeTracks.length > 0 ? trackIndex % activeTracks.length : 0;
   const currentTrack = activeTracks[safeIndex] || null;
   const isYouTube = currentTrack?.sourceType === "youtube" && Boolean(currentTrack.youtubeId);
+  const hasLocalTrack = useMemo(
+    () => activeTracks.some((t) => t.sourceType === "local"),
+    [activeTracks]
+  );
+
+  // Detect iOS/iPadOS on client mount (where HTMLMediaElement.volume is read-only)
+  useEffect(() => {
+    const ios = detectIOS();
+    isIOSRef.current = ios;
+    setIsIOS(ios);
+  }, []);
+
+  // On iOS, prefer starting on a local MP3 track (if available in admin playlist)
+  // because Web Audio GainNode gives real 0-100% volume control on iOS Safari,
+  // whereas YouTube cross-origin iframes ignore setVolume() on iOS and blast at 100%.
+  useEffect(() => {
+    if (!isIOS || isUsingUserPlaylist || iosDefaultLocalAppliedRef.current) return;
+    if (activeTracks.length === 0) return;
+    iosDefaultLocalAppliedRef.current = true;
+    const first = activeTracks[0];
+    if (first?.sourceType === "youtube") {
+      const localIdx = activeTracks.findIndex((t) => t.sourceType === "local");
+      if (localIdx >= 0) {
+        setTrackIndex(localIdx);
+      }
+    }
+  }, [isIOS, isUsingUserPlaylist, activeTracks]);
+
+  // Cleanup Web Audio context on unmount
+  useEffect(() => {
+    return () => {
+      if (audioCtxRef.current) {
+        void audioCtxRef.current.close().catch(() => {});
+        audioCtxRef.current = null;
+        mediaSourceRef.current = null;
+        gainNodeRef.current = null;
+      }
+    };
+  }, []);
+
+  // Route local <audio> through Web Audio API GainNode on iOS Safari
+  // (bypasses iOS read-only HTMLAudioElement.volume limitation!)
+  const ensureWebAudioGraph = useCallback((audio: HTMLAudioElement): GainNode | null => {
+    if (!isIOSRef.current || typeof window === "undefined") return null;
+
+    // iOS 17+ Audio Session API: allow playback even when hardware Silent Switch is on
+    try {
+      const nav = navigator as Navigator & { audioSession?: { type: string } };
+      if (nav.audioSession && nav.audioSession.type !== "playback") {
+        nav.audioSession.type = "playback";
+      }
+    } catch {
+      // ignore on unsupported browsers
+    }
+
+    if (gainNodeRef.current && audioCtxRef.current) {
+      if (audioCtxRef.current.state === "suspended") {
+        void audioCtxRef.current.resume().catch(() => {});
+      }
+      return gainNodeRef.current;
+    }
+
+    try {
+      const AudioCtxCtor =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+      if (!AudioCtxCtor) return null;
+
+      const ctx = audioCtxRef.current || new AudioCtxCtor();
+      audioCtxRef.current = ctx;
+
+      const source = mediaSourceRef.current || ctx.createMediaElementSource(audio);
+      mediaSourceRef.current = source;
+
+      const gain = gainNodeRef.current || ctx.createGain();
+      gainNodeRef.current = gain;
+
+      const initialGain = mutedRef.current || volumeRef.current <= 0.001 ? 0 : volumeRef.current;
+      gain.gain.value = initialGain;
+
+      source.connect(gain);
+      gain.connect(ctx.destination);
+
+      if (ctx.state === "suspended") {
+        void ctx.resume().catch(() => {});
+      }
+      return gain;
+    } catch {
+      return null;
+    }
+  }, []);
 
   useEffect(() => {
     userPausedRef.current = userPaused;
@@ -157,18 +270,37 @@ export function FloatingMusicPlayer({ initialSettings }: FloatingMusicPlayerProp
   const applySafeVolume = useCallback(() => {
     const v = Math.min(1, Math.max(0, volumeRef.current));
     const isMuted = mutedRef.current;
+    const effectiveMuted = isMuted || v <= 0.001;
 
     const audio = audioRef.current;
     if (audio) {
-      audio.volume = isMuted ? 0 : v;
-      audio.muted = isMuted;
+      if (isIOSRef.current && gainNodeRef.current && audioCtxRef.current) {
+        const ctx = audioCtxRef.current;
+        const gain = gainNodeRef.current;
+        const targetGain = effectiveMuted ? 0 : v;
+        try {
+          if (ctx.state === "running") {
+            gain.gain.cancelScheduledValues(ctx.currentTime);
+            gain.gain.setTargetAtTime(targetGain, ctx.currentTime, 0.015);
+          } else {
+            gain.gain.value = targetGain;
+            void ctx.resume().catch(() => {});
+          }
+        } catch {
+          gain.gain.value = targetGain;
+        }
+        audio.muted = effectiveMuted;
+      } else {
+        audio.volume = effectiveMuted ? 0 : v;
+        audio.muted = effectiveMuted;
+      }
     }
 
     const yt = ytPlayerRef.current;
     if (yt && ytReadyRef.current) {
       try {
         yt.setVolume(Math.round(v * 100));
-        if (isMuted) yt.mute();
+        if (effectiveMuted) yt.mute();
         else yt.unMute();
       } catch {
         // ignore if player still initializing
@@ -194,13 +326,72 @@ export function FloatingMusicPlayer({ initialSettings }: FloatingMusicPlayerProp
         mutedRef.current = true;
       }
       const savedPaused = localStorage.getItem(LS_PAUSED_KEY);
-      if (savedPaused === "1") {
+      const savedAutoPlay = localStorage.getItem("mt_bgm_autoplay_pref");
+      // Stay OFF by default unless user explicitly turned music ON previously
+      if (savedPaused === "0" && savedAutoPlay !== "0") {
+        setUserPaused(false);
+        userPausedRef.current = false;
+      } else {
         setUserPaused(true);
         userPausedRef.current = true;
       }
     } catch {
       // ignore storage errors
     }
+
+    const onUserPrefs = (ev: Event) => {
+      const detail = (ev as CustomEvent<{ autoPlayMusic?: boolean }>).detail;
+      if (typeof detail?.autoPlayMusic === "boolean") {
+        if (!detail.autoPlayMusic) {
+          setUserPaused(true);
+          userPausedRef.current = true;
+          setAwaitingGesture(false);
+          try {
+            localStorage.setItem("mt_bgm_autoplay_pref", "0");
+            localStorage.setItem(LS_PAUSED_KEY, "1");
+          } catch {
+            // ignore
+          }
+          const audio = audioRef.current;
+          if (audio && !audio.paused) audio.pause();
+          const yt = ytPlayerRef.current;
+          if (yt && ytReadyRef.current) {
+            try {
+              yt.pauseVideo();
+            } catch {
+              // ignore
+            }
+          }
+          setIsPlaying(false);
+        } else {
+          // Only unpause if the user did not manually pause music in this browser
+          try {
+            if (localStorage.getItem(LS_PAUSED_KEY) !== "1") {
+              setUserPaused(false);
+              userPausedRef.current = false;
+            }
+          } catch {
+            // keep paused
+          }
+        }
+      }
+    };
+    const onUserMusic = (ev: Event) => {
+      const detail = (ev as CustomEvent<{ source?: "admin" | "user"; tracks?: MusicTrack[] }>).detail;
+      if (detail) {
+        setUserMusic({
+          source: detail.source === "user" ? "user" : "admin",
+          tracks: Array.isArray(detail.tracks) ? detail.tracks : [],
+        });
+        setTrackIndex(0);
+      }
+    };
+    window.addEventListener("matareal-user-prefs", onUserPrefs);
+    window.addEventListener("matareal-user-music", onUserMusic);
+    return () => {
+      window.removeEventListener("matareal-user-prefs", onUserPrefs);
+      window.removeEventListener("matareal-user-music", onUserMusic);
+    };
   }, []);
 
   // Live sync when Admin saves changes in /admin
@@ -279,8 +470,18 @@ export function FloatingMusicPlayer({ initialSettings }: FloatingMusicPlayerProp
     const audio = audioRef.current;
     if (!audio) return false;
     try {
+      if (isIOSRef.current) {
+        ensureWebAudioGraph(audio);
+        // Never await ctx.resume() on iOS Safari (can hang outside a gesture); fire synchronously
+        if (audioCtxRef.current && audioCtxRef.current.state === "suspended") {
+          void audioCtxRef.current.resume().catch(() => {});
+        }
+      }
       applySafeVolume();
       await audio.play();
+      if (isIOSRef.current && audioCtxRef.current && audioCtxRef.current.state === "suspended") {
+        void audioCtxRef.current.resume().catch(() => {});
+      }
       applySafeVolume();
       setIsPlaying(true);
       setAwaitingGesture(false);
@@ -290,7 +491,7 @@ export function FloatingMusicPlayer({ initialSettings }: FloatingMusicPlayerProp
       setAwaitingGesture(true);
       return false;
     }
-  }, [applySafeVolume, currentTrack]);
+  }, [applySafeVolume, currentTrack, ensureWebAudioGraph]);
 
   const handleNext = useCallback(() => {
     if (activeTracks.length === 0) return;
@@ -387,7 +588,7 @@ export function FloatingMusicPlayer({ initialSettings }: FloatingMusicPlayerProp
         width: 1,
         videoId,
         playerVars: {
-          autoplay: !userPausedRef.current && !document.hidden ? 1 : 0,
+          autoplay: !userPausedRef.current && !document.hidden && !isIOSRef.current ? 1 : 0,
           controls: 0,
           disablekb: 1,
           fs: 0,
@@ -401,10 +602,11 @@ export function FloatingMusicPlayer({ initialSettings }: FloatingMusicPlayerProp
             ytReadyRef.current = true;
             const volPct = Math.round(Math.min(1, Math.max(0, volumeRef.current)) * 100);
             ev.target.setVolume(volPct);
-            if (mutedRef.current) ev.target.mute();
+            if (mutedRef.current || volumeRef.current <= 0.001) ev.target.mute();
             else ev.target.unMute();
             setDuration(ev.target.getDuration() || 0);
-            if (!userPausedRef.current && !document.hidden && enabledRef.current) {
+            // On iOS, never auto-start YouTube (iOS locks YT iframe at 100% volume)
+            if (!userPausedRef.current && !document.hidden && enabledRef.current && !isIOSRef.current) {
               ev.target.playVideo();
               // If browser blocks YouTube autoplay on refresh, arm first-gesture unlock
               window.setTimeout(() => {
@@ -425,7 +627,7 @@ export function FloatingMusicPlayer({ initialSettings }: FloatingMusicPlayerProp
             if (ev.data === st.PLAYING) {
               const volPct = Math.round(Math.min(1, Math.max(0, volumeRef.current)) * 100);
               ev.target.setVolume(volPct);
-              if (mutedRef.current) ev.target.mute();
+              if (mutedRef.current || volumeRef.current <= 0.001) ev.target.mute();
               else ev.target.unMute();
               setIsPlaying(true);
               setAwaitingGesture(false);
@@ -473,27 +675,29 @@ export function FloatingMusicPlayer({ initialSettings }: FloatingMusicPlayerProp
     return () => window.clearInterval(timer);
   }, [isYouTube, isPlaying]);
 
-  // Auto-start softly when enabled & visible (for local tracks)
+  // Auto-start softly when enabled & visible (for local tracks; skip non-gesture timer on iOS)
   useEffect(() => {
     if (!settings.enabled || !currentTrack) {
       pauseAll(true);
       return;
     }
 
-    if (userPausedRef.current || isYouTube) return;
+    if (userPausedRef.current || isYouTube || isIOS) return;
 
     const timer = window.setTimeout(() => {
-      if (!document.hidden && !userPausedRef.current) {
+      if (!document.hidden && !userPausedRef.current && !isIOSRef.current) {
         void tryPlay();
       }
     }, 350);
 
     return () => window.clearTimeout(timer);
-  }, [settings.enabled, currentTrack, isYouTube, pauseAll, tryPlay]);
+  }, [settings.enabled, currentTrack, isYouTube, isIOS, pauseAll, tryPlay]);
 
   // First user interaction unlocks autoplay reliably (for both local audio & YouTube)
+  // On iOS, skip auto-unlocking YouTube tracks so random scrolling never blasts 100% YT volume.
   useEffect(() => {
     if (!settings.enabled || !currentTrack || userPaused || isPlaying) return;
+    if (isIOS && isYouTube) return;
 
     const unlock = () => {
       if (!document.hidden && !userPausedRef.current && enabledRef.current) {
@@ -502,14 +706,16 @@ export function FloatingMusicPlayer({ initialSettings }: FloatingMusicPlayerProp
     };
 
     window.addEventListener("pointerdown", unlock, { passive: true });
+    window.addEventListener("touchend", unlock, { passive: true });
     window.addEventListener("click", unlock, { passive: true });
     window.addEventListener("keydown", unlock, { passive: true });
     return () => {
       window.removeEventListener("pointerdown", unlock);
+      window.removeEventListener("touchend", unlock);
       window.removeEventListener("click", unlock);
       window.removeEventListener("keydown", unlock);
     };
-  }, [awaitingGesture, settings.enabled, currentTrack, userPaused, isPlaying, tryPlay]);
+  }, [awaitingGesture, settings.enabled, currentTrack, userPaused, isPlaying, isIOS, isYouTube, tryPlay]);
 
   // Strict Tab Visibility & Minimize Pause/Resume Gate
   useEffect(() => {
@@ -620,6 +826,9 @@ export function FloatingMusicPlayer({ initialSettings }: FloatingMusicPlayerProp
       setMuted(false);
       mutedRef.current = false;
     }
+    if (isIOSRef.current && !isYouTube && audioRef.current) {
+      ensureWebAudioGraph(audioRef.current);
+    }
     applySafeVolume();
     try {
       localStorage.setItem(LS_VOLUME_KEY, String(clamped));
@@ -633,6 +842,9 @@ export function FloatingMusicPlayer({ initialSettings }: FloatingMusicPlayerProp
     const next = !muted;
     setMuted(next);
     mutedRef.current = next;
+    if (isIOSRef.current && !isYouTube && audioRef.current) {
+      ensureWebAudioGraph(audioRef.current);
+    }
     applySafeVolume();
     try {
       localStorage.setItem(LS_MUTED_KEY, next ? "1" : "0");
@@ -641,8 +853,61 @@ export function FloatingMusicPlayer({ initialSettings }: FloatingMusicPlayerProp
     }
   };
 
-  const isVisiblePlayer = settings.enabled && Boolean(currentTrack);
+  const handleSwitchToLocal = () => {
+    const localIdx = activeTracks.findIndex((t) => t.sourceType === "local");
+    if (localIdx < 0) return;
+    setTrackIndex(localIdx);
+    setCurrentTime(0);
+    setUserPaused(false);
+    userPausedRef.current = false;
+    setExternalAudioYield(false);
+    window.setTimeout(() => void tryPlay(), 80);
+  };
+
+  const isVisiblePlayer = !headless && settings.enabled && Boolean(currentTrack);
   const progressPercent = duration > 0 ? Math.min(100, (currentTime / duration) * 100) : 0;
+  const volumeLockedByIOS = isIOS && isYouTube;
+
+  // Broadcast state & listen to commands from Dock / MorphingDock (zero duplicate music UI!)
+  useEffect(() => {
+    const publish = () => {
+      window.dispatchEvent(
+        new CustomEvent("matareal-bgm-state", {
+          detail: {
+            enabled: settings.enabled && Boolean(currentTrack),
+            playing: isPlaying,
+            muted,
+            volume,
+            volumeLockedByIOS,
+            hasLocalTrack,
+            trackTitle: currentTrack?.title || "เพลงประกอบคลังม็อด",
+            trackArtist: currentTrack?.artist || "MaTaReaL",
+            trackThumbnail: currentTrack?.thumbnail || "",
+            trackUrl: currentTrack?.url || "",
+            sourceType: currentTrack?.sourceType || "youtube",
+            sourceLabel: isUsingUserPlaylist ? "user" : "admin",
+            currentTime,
+            duration,
+            trackCount: activeTracks.length,
+          },
+        })
+      );
+    };
+    publish();
+    const onCmd = (e: Event) => {
+      const detail = (e as CustomEvent<{ type: string; value?: number }>).detail;
+      const cmd = detail?.type;
+      if (cmd === "sync") publish();
+      else if (cmd === "toggle") void handleTogglePlay();
+      else if (cmd === "next") handleNext();
+      else if (cmd === "prev") handlePrev();
+      else if (cmd === "mute") handleToggleMute();
+      else if (cmd === "switch-local") handleSwitchToLocal();
+      else if (cmd === "volume" && typeof detail?.value === "number") handleVolumeChange(detail.value);
+    };
+    window.addEventListener("matareal-bgm-command", onCmd);
+    return () => window.removeEventListener("matareal-bgm-command", onCmd);
+  });
 
   return (
     <>
@@ -650,6 +915,8 @@ export function FloatingMusicPlayer({ initialSettings }: FloatingMusicPlayerProp
       <audio
         ref={audioRef}
         src={!isYouTube && currentTrack ? currentTrack.url : undefined}
+        crossOrigin="anonymous"
+        playsInline
         preload="auto"
         onLoadedMetadata={(e) => {
           applySafeVolume();
@@ -660,6 +927,7 @@ export function FloatingMusicPlayer({ initialSettings }: FloatingMusicPlayerProp
           if (
             settings.enabled &&
             !isYouTube &&
+            !isIOSRef.current &&
             !isPlaying &&
             !userPausedRef.current &&
             !document.hidden
@@ -691,7 +959,7 @@ export function FloatingMusicPlayer({ initialSettings }: FloatingMusicPlayerProp
       </div>
 
       {isVisiblePlayer && currentTrack && (
-        <div className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 flex flex-col items-end gap-2.5 select-none">
+        <div className="fixed bottom-4 left-4 sm:bottom-5 sm:left-5 z-40 flex flex-col items-start gap-2.5 select-none">
           <AnimatePresence>
             {expanded && (
               <motion.div
@@ -699,13 +967,13 @@ export function FloatingMusicPlayer({ initialSettings }: FloatingMusicPlayerProp
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 12, scale: 0.95 }}
                 transition={{ duration: 0.18, ease: "easeOut" }}
-                className="w-[310px] sm:w-[340px] rounded-2xl bg-[#110d17]/94 backdrop-blur-xl border border-white/15 shadow-[0_18px_50px_rgba(0,0,0,0.65),0_0_24px_rgba(255,77,141,0.16)] overflow-hidden"
+                className="w-[310px] sm:w-[340px] rounded-2xl bg-[#110d17]/94 backdrop-blur-xl border border-white/15 shadow-[0_18px_50px_rgba(0,0,0,0.65),0_0_24px_rgba(56,189,248,0.16)] overflow-hidden"
               >
                 {/* Header with Real Thumbnail & Track Info */}
                 <div className="px-4 pt-3.5 pb-2.5 flex items-center justify-between gap-2.5 border-b border-white/[0.08]">
                   <div className="flex items-center gap-2.5 min-w-0">
                     {currentTrack.thumbnail ? (
-                      <div className="relative w-10 h-10 rounded-xl overflow-hidden border border-[#ff4d8d]/40 shrink-0 bg-black/40">
+                      <div className="relative w-10 h-10 rounded-xl overflow-hidden border border-[#38BDF8]/40 shrink-0 bg-black/40">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={currentTrack.thumbnail}
@@ -717,9 +985,9 @@ export function FloatingMusicPlayer({ initialSettings }: FloatingMusicPlayerProp
                         )}
                       </div>
                     ) : (
-                      <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#ff4d8d]/30 to-amber-400/20 border border-[#ff4d8d]/40 flex items-center justify-center shrink-0">
+                      <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#38BDF8]/30 to-amber-400/20 border border-[#38BDF8]/40 flex items-center justify-center shrink-0">
                         <Disc3
-                          className={`w-5 h-5 text-[#ff77a9] ${isPlaying ? "animate-spin" : ""}`}
+                          className={`w-5 h-5 text-[#7DD3FC] ${isPlaying ? "animate-spin" : ""}`}
                           style={isPlaying ? { animationDuration: "5s" } : undefined}
                         />
                       </div>
@@ -744,7 +1012,7 @@ export function FloatingMusicPlayer({ initialSettings }: FloatingMusicPlayerProp
                     type="button"
                     onClick={() => setExpanded(false)}
                     title="พับเก็บตัวเล่นเพลง"
-                    className="p-1.5 rounded-lg text-[#9c94a6] hover:text-white hover:bg-white/10 transition cursor-pointer shrink-0"
+                    className="p-1.5 rounded-lg text-[#94A3B8] hover:text-white hover:bg-white/10 transition cursor-pointer shrink-0"
                   >
                     <ChevronDown className="w-4 h-4" />
                   </button>
@@ -772,7 +1040,7 @@ export function FloatingMusicPlayer({ initialSettings }: FloatingMusicPlayerProp
                   <div className="relative h-4 flex items-center">
                     <div className="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
                       <div
-                        className="h-full rounded-full bg-gradient-to-r from-[#ff4d8d] to-amber-300 transition-[width] duration-150"
+                        className="h-full rounded-full bg-gradient-to-r from-[#38BDF8] to-amber-300 transition-[width] duration-150"
                         style={{ width: `${progressPercent}%` }}
                       />
                     </div>
@@ -787,7 +1055,7 @@ export function FloatingMusicPlayer({ initialSettings }: FloatingMusicPlayerProp
                       className="absolute inset-0 w-full opacity-0 cursor-pointer"
                     />
                   </div>
-                  <div className="flex items-center justify-between text-[10px] font-mono text-[#8a8293]">
+                  <div className="flex items-center justify-between text-[10px] font-mono text-[#64748B]">
                     <span>{formatTime(currentTime)}</span>
                     <span>{formatTime(duration)}</span>
                   </div>
@@ -801,8 +1069,8 @@ export function FloatingMusicPlayer({ initialSettings }: FloatingMusicPlayerProp
                     title={shuffleMode ? "สุ่มเพลง: เปิด" : "สุ่มเพลง: ปิด"}
                     className={`p-1.5 rounded-lg transition cursor-pointer ${
                       shuffleMode
-                        ? "text-[#ff77a9] bg-[#ff4d8d]/15"
-                        : "text-[#8a8293] hover:text-white hover:bg-white/8"
+                        ? "text-[#7DD3FC] bg-[#38BDF8]/15"
+                        : "text-[#64748B] hover:text-white hover:bg-white/8"
                     }`}
                   >
                     <Shuffle className="w-3.5 h-3.5" />
@@ -813,7 +1081,7 @@ export function FloatingMusicPlayer({ initialSettings }: FloatingMusicPlayerProp
                       type="button"
                       onClick={handlePrev}
                       title="เพลงก่อนหน้า / เริ่มใหม่"
-                      className="p-2 rounded-xl text-[#d5cedc] hover:text-white hover:bg-white/10 transition cursor-pointer"
+                      className="p-2 rounded-xl text-[#CBD5E1] hover:text-white hover:bg-white/10 transition cursor-pointer"
                     >
                       <SkipBack className="w-4 h-4" />
                     </button>
@@ -822,7 +1090,7 @@ export function FloatingMusicPlayer({ initialSettings }: FloatingMusicPlayerProp
                       type="button"
                       onClick={handleTogglePlay}
                       title={isPlaying ? "หยุดเพลง" : "เล่นเพลง"}
-                      className="w-10 h-10 rounded-full bg-gradient-to-br from-[#ff4d8d] to-[#d91e36] hover:brightness-110 text-white flex items-center justify-center shadow-[0_0_18px_rgba(255,77,141,0.45)] transition cursor-pointer"
+                      className="w-10 h-10 rounded-full bg-gradient-to-br from-[#38BDF8] to-[#2563EB] hover:brightness-110 text-white flex items-center justify-center shadow-[0_0_18px_rgba(56,189,248,0.45)] transition cursor-pointer"
                     >
                       {isPlaying ? (
                         <Pause className="w-4 h-4 fill-current" />
@@ -835,7 +1103,7 @@ export function FloatingMusicPlayer({ initialSettings }: FloatingMusicPlayerProp
                       type="button"
                       onClick={handleNext}
                       title="เพลงถัดไป"
-                      className="p-2 rounded-xl text-[#d5cedc] hover:text-white hover:bg-white/10 transition cursor-pointer"
+                      className="p-2 rounded-xl text-[#CBD5E1] hover:text-white hover:bg-white/10 transition cursor-pointer"
                     >
                       <SkipForward className="w-4 h-4" />
                     </button>
@@ -847,8 +1115,8 @@ export function FloatingMusicPlayer({ initialSettings }: FloatingMusicPlayerProp
                     title={loopMode ? "เล่นวนซ้ำ: เปิด" : "เล่นวนซ้ำ: ปิด"}
                     className={`p-1.5 rounded-lg transition cursor-pointer ${
                       loopMode
-                        ? "text-[#ff77a9] bg-[#ff4d8d]/15"
-                        : "text-[#8a8293] hover:text-white hover:bg-white/8"
+                        ? "text-[#7DD3FC] bg-[#38BDF8]/15"
+                        : "text-[#64748B] hover:text-white hover:bg-white/8"
                     }`}
                   >
                     <Repeat className="w-3.5 h-3.5" />
@@ -861,12 +1129,12 @@ export function FloatingMusicPlayer({ initialSettings }: FloatingMusicPlayerProp
                     type="button"
                     onClick={handleToggleMute}
                     title={muted ? "เปิดเสียง" : "ปิดเสียง"}
-                    className="p-1.5 rounded-lg text-[#cbc5d0] hover:text-white hover:bg-white/10 transition cursor-pointer shrink-0"
+                    className="p-1.5 rounded-lg text-[#CBD5E1] hover:text-white hover:bg-white/10 transition cursor-pointer shrink-0"
                   >
                     {muted || volume === 0 ? (
                       <VolumeX className="w-4 h-4 text-rose-400" />
                     ) : (
-                      <Volume2 className="w-4 h-4 text-[#ff77a9]" />
+                      <Volume2 className="w-4 h-4 text-[#7DD3FC]" />
                     )}
                   </button>
 
@@ -878,10 +1146,10 @@ export function FloatingMusicPlayer({ initialSettings }: FloatingMusicPlayerProp
                     step={0.01}
                     value={muted ? 0 : volume}
                     onChange={(e) => handleVolumeChange(Number(e.target.value))}
-                    className="flex-1 h-1.5 accent-[#ff4d8d] cursor-pointer"
+                    className="flex-1 h-1.5 accent-[#38BDF8] cursor-pointer"
                   />
 
-                  <span className="text-[10px] font-mono text-[#9c94a6] w-8 text-right shrink-0">
+                  <span className="text-[10px] font-mono text-[#94A3B8] w-8 text-right shrink-0">
                     {muted ? "0%" : `${Math.round(volume * 100)}%`}
                   </span>
 
@@ -892,8 +1160,8 @@ export function FloatingMusicPlayer({ initialSettings }: FloatingMusicPlayerProp
                       title="ดูรายการเพลงทั้งหมด"
                       className={`p-1.5 rounded-lg border text-[10px] inline-flex items-center gap-1 transition cursor-pointer shrink-0 ${
                         showPlaylist
-                          ? "bg-[#ff4d8d]/20 border-[#ff4d8d]/45 text-white"
-                          : "bg-white/5 border-white/10 text-[#cbc5d0] hover:text-white"
+                          ? "bg-[#38BDF8]/20 border-[#38BDF8]/45 text-white"
+                          : "bg-white/5 border-white/10 text-[#CBD5E1] hover:text-white"
                       }`}
                     >
                       <ListMusic className="w-3.5 h-3.5" />
@@ -921,7 +1189,7 @@ export function FloatingMusicPlayer({ initialSettings }: FloatingMusicPlayerProp
                           }}
                           className={`w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] flex items-center justify-between gap-2 transition cursor-pointer ${
                             active
-                              ? "bg-[#ff4d8d]/20 text-white font-semibold"
+                              ? "bg-[#38BDF8]/20 text-white font-semibold"
                               : "text-[#b6aec0] hover:bg-white/6 hover:text-white"
                           }`}
                         >
@@ -929,7 +1197,7 @@ export function FloatingMusicPlayer({ initialSettings }: FloatingMusicPlayerProp
                             {idx + 1}. {t.title}
                           </span>
                           {active && isPlaying && (
-                            <span className="text-[9px] text-[#ff77a9] shrink-0">กำลังเล่น</span>
+                            <span className="text-[9px] text-[#7DD3FC] shrink-0">กำลังเล่น</span>
                           )}
                         </button>
                       );
@@ -938,7 +1206,7 @@ export function FloatingMusicPlayer({ initialSettings }: FloatingMusicPlayerProp
                 )}
 
                 {/* Subtle Tab-Only Footer */}
-                <div className="px-4 py-1.5 bg-white/[0.03] border-t border-white/[0.06] flex items-center justify-between text-[10px] text-[#8a8293]">
+                <div className="px-4 py-1.5 bg-white/[0.03] border-t border-white/[0.06] flex items-center justify-between text-[10px] text-[#64748B]">
                   <span>หยุดอัตโนมัติเมื่อสลับแท็บ / มีเสียงอื่น</span>
                   <span>
                     {safeIndex + 1} / {activeTracks.length} เพลง
@@ -960,20 +1228,20 @@ export function FloatingMusicPlayer({ initialSettings }: FloatingMusicPlayerProp
             }
             className={`group relative flex items-center gap-2 h-11 rounded-full border backdrop-blur-xl transition-all duration-200 cursor-pointer ${
               expanded
-                ? "px-3.5 bg-[#ff4d8d]/25 border-[#ff4d8d]/60 text-white shadow-[0_0_24px_rgba(255,77,141,0.38)]"
+                ? "px-3.5 bg-[#38BDF8]/25 border-[#38BDF8]/60 text-white shadow-[0_0_24px_rgba(56,189,248,0.38)]"
                 : isPlaying
-                  ? "px-3 bg-[#120e19]/88 border-[#ff4d8d]/45 text-white hover:border-[#ff4d8d]/80 shadow-[0_8px_28px_rgba(0,0,0,0.55),0_0_18px_rgba(255,77,141,0.22)]"
-                  : "px-3 bg-[#120e19]/82 border-white/15 text-[#cbc5d0] hover:text-white hover:border-white/30 shadow-[0_8px_24px_rgba(0,0,0,0.5)]"
+                  ? "px-3 bg-[#120e19]/88 border-[#38BDF8]/45 text-white hover:border-[#38BDF8]/80 shadow-[0_8px_28px_rgba(0,0,0,0.55),0_0_18px_rgba(56,189,248,0.22)]"
+                  : "px-3 bg-[#120e19]/82 border-white/15 text-[#CBD5E1] hover:text-white hover:border-white/30 shadow-[0_8px_24px_rgba(0,0,0,0.5)]"
             }`}
           >
-            <span className="relative flex items-center justify-center w-6 h-6 rounded-full bg-gradient-to-br from-[#ff4d8d]/30 to-amber-300/20">
+            <span className="relative flex items-center justify-center w-6 h-6 rounded-full bg-gradient-to-br from-[#38BDF8]/30 to-amber-300/20">
               {isPlaying ? (
                 <Disc3
-                  className="w-4 h-4 text-[#ff77a9] animate-spin"
+                  className="w-4 h-4 text-[#7DD3FC] animate-spin"
                   style={{ animationDuration: "4.5s" }}
                 />
               ) : (
-                <Music2 className="w-3.5 h-3.5 text-[#ff77a9]" />
+                <Music2 className="w-3.5 h-3.5 text-[#7DD3FC]" />
               )}
               {isPlaying && (
                 <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
@@ -982,13 +1250,13 @@ export function FloatingMusicPlayer({ initialSettings }: FloatingMusicPlayerProp
 
             {isPlaying ? (
               <span className="flex items-end gap-[2px] h-3.5 pr-0.5" aria-hidden="true">
-                <span className="w-[2.5px] bg-[#ff77a9] rounded-full animate-pulse h-2" />
+                <span className="w-[2.5px] bg-[#7DD3FC] rounded-full animate-pulse h-2" />
                 <span
                   className="w-[2.5px] bg-amber-300 rounded-full animate-pulse h-3.5"
                   style={{ animationDelay: "150ms" }}
                 />
                 <span
-                  className="w-[2.5px] bg-[#ff4d8d] rounded-full animate-pulse h-2.5"
+                  className="w-[2.5px] bg-[#38BDF8] rounded-full animate-pulse h-2.5"
                   style={{ animationDelay: "300ms" }}
                 />
               </span>

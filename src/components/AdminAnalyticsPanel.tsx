@@ -16,6 +16,7 @@ import {
   Gamepad2,
   Globe2,
   HardDriveDownload,
+  Heart,
   Laptop,
   MessageSquarePlus,
   Monitor,
@@ -38,6 +39,9 @@ import {
   getVisitorFrequencyLabel,
   VisitorProfileModal,
 } from "./VisitorProfileModal";
+import { deriveGuestPersona } from "@/lib/guestIdentity";
+import RubberSegment from "./reactbits/RubberSegment";
+import GooeyNav from "./reactbits/GooeyNav";
 
 interface AdminAnalyticsPanelProps {
   initialData: AnalyticsDashboardData;
@@ -56,7 +60,7 @@ function formatDuration(sec: number): string {
 }
 
 const DONUT_COLORS = [
-  "#ff4d8d",
+  "#38BDF8",
   "#38bdf8",
   "#fbbf24",
   "#34d399",
@@ -95,7 +99,7 @@ function MiniDonutChart({
     <div className="glass-panel rounded-2xl p-4 sm:p-5 border border-white/10 space-y-3.5">
       <div className="text-xs font-bold text-white">{title}</div>
       {total === 0 ? (
-        <div className="text-[11px] text-[#8a8293] py-6 text-center">{emptyLabel}</div>
+        <div className="text-[11px] text-[#64748B] py-6 text-center">{emptyLabel}</div>
       ) : (
         <div className="flex items-center gap-4">
           <div className="relative w-24 h-24 shrink-0">
@@ -125,21 +129,21 @@ function MiniDonutChart({
             </svg>
             <div className="absolute inset-0 flex flex-col items-center justify-center">
               <span className="font-display text-sm font-bold text-white">{total}</span>
-              <span className="text-[9px] text-[#8a8293]">ครั้ง</span>
+              <span className="text-[9px] text-[#64748B]">ครั้ง</span>
             </div>
           </div>
 
           <div className="flex-1 min-w-0 space-y-1.5">
             {segments.map((seg) => (
               <div key={seg.key} className="flex items-center justify-between gap-2 text-[11px]">
-                <span className="inline-flex items-center gap-1.5 min-w-0 text-[#d5cedc]">
+                <span className="inline-flex items-center gap-1.5 min-w-0 text-[#CBD5E1]">
                   <span
                     className="w-2.5 h-2.5 rounded-full shrink-0"
                     style={{ backgroundColor: seg.color }}
                   />
                   <span className="truncate">{seg.key}</span>
                 </span>
-                <span className="font-mono text-[#9c94a6] shrink-0">
+                <span className="font-mono text-[#94A3B8] shrink-0">
                   {seg.count} ({seg.percent}%)
                 </span>
               </div>
@@ -489,7 +493,7 @@ export function AdminAnalyticsPanel({
           type="button"
           onClick={handleRefresh}
           disabled={refreshing}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-white/10 hover:bg-[#ff4d8d]/30 border border-white/15 text-white transition cursor-pointer disabled:opacity-60"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-white/10 hover:bg-[#38BDF8]/30 border border-white/15 text-white transition cursor-pointer disabled:opacity-60"
         >
           <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? "animate-spin" : ""}`} />
           {refreshing ? "กำลังอัปเดต..." : "รีเฟรชข้อมูลสด"}
@@ -499,7 +503,7 @@ export function AdminAnalyticsPanel({
       {/* 8 KPI Summary Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         <div className="glass-panel rounded-2xl p-4 border border-emerald-400/25">
-          <div className="flex items-center justify-between text-[11px] text-[#9c94a6]">
+          <div className="flex items-center justify-between text-[11px] text-[#94A3B8]">
             <span>ออนไลน์ตอนนี้</span>
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
           </div>
@@ -507,29 +511,29 @@ export function AdminAnalyticsPanel({
             {data.summary.onlineNow}{" "}
             <span className="text-xs font-normal text-emerald-300">คน</span>
           </div>
-          <div className="text-[10px] text-[#8a8293] mt-1">
+          <div className="text-[10px] text-[#64748B] mt-1">
             คำขอเกมรอตรวจ: <strong className="text-amber-300">{pendingRequestsCount}</strong> เกม
           </div>
         </div>
 
-        <div className="glass-panel rounded-2xl p-4 border border-[#ff4d8d]/25">
-          <div className="flex items-center justify-between text-[11px] text-[#9c94a6]">
+        <div className="glass-panel rounded-2xl p-4 border border-[#38BDF8]/25">
+          <div className="flex items-center justify-between text-[11px] text-[#94A3B8]">
             <span>เข้าชมวันนี้ (Unique)</span>
-            <Users className="w-3.5 h-3.5 text-[#ff77a9]" />
+            <Users className="w-3.5 h-3.5 text-[#7DD3FC]" />
           </div>
           <div className="font-display text-2xl font-bold text-white mt-1">
             {data.summary.todayVisits}{" "}
-            <span className="text-xs font-normal text-[#ff77a9]">
+            <span className="text-xs font-normal text-[#7DD3FC]">
               ({data.summary.todayUnique} คน)
             </span>
           </div>
-          <div className="text-[10px] text-[#8a8293] mt-1">
+          <div className="text-[10px] text-[#64748B] mt-1">
             เปิดดู {data.summary.todayPageviews} หน้า · 7 วัน: {data.summary.last7DaysVisits} ครั้ง
           </div>
         </div>
 
         <div className="glass-panel rounded-2xl p-4 border border-sky-400/25">
-          <div className="flex items-center justify-between text-[11px] text-[#9c94a6]">
+          <div className="flex items-center justify-between text-[11px] text-[#94A3B8]">
             <span>ดาวน์โหลดวันนี้ / รวม</span>
             <Download className="w-3.5 h-3.5 text-sky-300" />
           </div>
@@ -539,26 +543,30 @@ export function AdminAnalyticsPanel({
               / {data.summary.totalDownloadsAllTime}
             </span>
           </div>
-          <div className="text-[10px] text-[#8a8293] mt-1">
-            7 วัน: {data.summary.last7DaysDownloads} · 30 วัน: {data.summary.last30DaysDownloads}
+          <div className="text-[10px] text-[#64748B] mt-1 flex items-center justify-between gap-2">
+            <span>7 วัน: {data.summary.last7DaysDownloads} · 30 วัน: {data.summary.last30DaysDownloads}</span>
+            <span className="inline-flex items-center gap-1 text-rose-300 font-semibold">
+              <Heart className="w-2.5 h-2.5 fill-rose-400 text-rose-400" />
+              {(data.summary.totalLikesAllTime || 0).toLocaleString("en-US")}
+            </span>
           </div>
         </div>
 
         <div className="glass-panel rounded-2xl p-4 border border-amber-400/25">
-          <div className="flex items-center justify-between text-[11px] text-[#9c94a6]">
+          <div className="flex items-center justify-between text-[11px] text-[#94A3B8]">
             <span>เวลาเฉลี่ยต่อคน</span>
             <Clock className="w-3.5 h-3.5 text-amber-300" />
           </div>
           <div className="font-display text-2xl font-bold text-white mt-1">
             {formatDuration(data.summary.avgSessionDurationSec)}
           </div>
-          <div className="text-[10px] text-[#8a8293] mt-1">
+          <div className="text-[10px] text-[#64748B] mt-1">
             ออกเร็ว (&lt;15วิ): {data.summary.bounceRatePercent}%
           </div>
         </div>
 
         <div className="glass-panel rounded-2xl p-4 border border-white/10">
-          <div className="flex items-center justify-between text-[11px] text-[#9c94a6]">
+          <div className="flex items-center justify-between text-[11px] text-[#94A3B8]">
             <span>ช่วงเวลาพีคที่สุด</span>
             <Flame className="w-3.5 h-3.5 text-orange-400" />
           </div>
@@ -566,51 +574,51 @@ export function AdminAnalyticsPanel({
             {String(data.summary.peakHour).padStart(2, "0")}:00 –{" "}
             {String((data.summary.peakHour + 1) % 24).padStart(2, "0")}:00 น.
           </div>
-          <div className="text-[10px] text-[#8a8293] mt-1">
+          <div className="text-[10px] text-[#64748B] mt-1">
             สะสม {data.summary.peakHourCount} เซสชันในช่วงนี้
           </div>
         </div>
 
         <div className="glass-panel rounded-2xl p-4 border border-white/10">
-          <div className="flex items-center justify-between text-[11px] text-[#9c94a6]">
+          <div className="flex items-center justify-between text-[11px] text-[#94A3B8]">
             <span>ผู้เข้าชมใหม่ vs ขาประจำ</span>
             <UserCheck className="w-3.5 h-3.5 text-violet-300" />
           </div>
           <div className="font-display text-xl font-bold text-white mt-1">
             {data.summary.newVisitorPercent}%{" "}
-            <span className="text-xs font-normal text-[#9c94a6]">/</span>{" "}
+            <span className="text-xs font-normal text-[#94A3B8]">/</span>{" "}
             <span className="text-emerald-300">{data.summary.returningVisitorPercent}%</span>
           </div>
-          <div className="text-[10px] text-[#8a8293] mt-1">
+          <div className="text-[10px] text-[#64748B] mt-1">
             ใหม่ {data.summary.newVisitorPercent}% · กลับมาซ้ำ {data.summary.returningVisitorPercent}%
           </div>
         </div>
 
         <div className="glass-panel rounded-2xl p-4 border border-white/10">
-          <div className="flex items-center justify-between text-[11px] text-[#9c94a6]">
+          <div className="flex items-center justify-between text-[11px] text-[#94A3B8]">
             <span>เข้าชมรวม 30 วัน / ทั้งหมด</span>
-            <TrendingUp className="w-3.5 h-3.5 text-[#ff77a9]" />
+            <TrendingUp className="w-3.5 h-3.5 text-[#7DD3FC]" />
           </div>
           <div className="font-display text-xl font-bold text-white mt-1">
             {data.summary.last30DaysVisits}{" "}
-            <span className="text-xs font-normal text-[#9c94a6]">
+            <span className="text-xs font-normal text-[#94A3B8]">
               / {data.summary.totalVisitsAllTime}
             </span>
           </div>
-          <div className="text-[10px] text-[#8a8293] mt-1">
+          <div className="text-[10px] text-[#64748B] mt-1">
             เฉพาะข้อมูล 30 วันล่าสุด vs สะสมตั้งแต่เปิดเว็บ
           </div>
         </div>
 
         <div className="glass-panel rounded-2xl p-4 border border-white/10">
-          <div className="flex items-center justify-between text-[11px] text-[#9c94a6]">
+          <div className="flex items-center justify-between text-[11px] text-[#94A3B8]">
             <span>สัดส่วนเซิร์ฟเวอร์โหลด</span>
             <HardDriveDownload className="w-3.5 h-3.5 text-sky-300" />
           </div>
           <div className="font-display text-xl font-bold text-white mt-1">
             {mirrorTotal > 0 ? `${mirrorPrimaryPct}% หลัก` : "ยังไม่มีข้อมูล"}
           </div>
-          <div className="text-[10px] text-[#8a8293] mt-1">
+          <div className="text-[10px] text-[#64748B] mt-1">
             GitHub: {data.summary.mirrorPrimaryCount} · Drive สำรอง:{" "}
             {data.summary.mirrorBackupCount}
           </div>
@@ -628,7 +636,7 @@ export function AdminAnalyticsPanel({
                 LIVE · {lastSyncedAt}
               </span>
             </h2>
-            <p className="text-xs text-[#9c94a6] mt-0.5">
+            <p className="text-xs text-[#94A3B8] mt-0.5">
               อัปเดตสดอัตโนมัติทุก 5 วินาที · กดที่การ์ดเพื่อดูประวัติเชิงลึก (หน้าใหม่/ขาประจำ, หน้าที่เปิด, เกมที่โหลด, คำขอเกม)
             </p>
           </div>
@@ -640,7 +648,7 @@ export function AdminAnalyticsPanel({
               className={`px-3 py-1.5 rounded-xl text-[11px] font-bold border inline-flex items-center gap-1 transition cursor-pointer ${
                 hideBotsOnline
                   ? "bg-orange-500/20 border-orange-400/50 text-orange-200"
-                  : "bg-white/[0.05] border-white/12 text-[#cbc5d0] hover:text-white"
+                  : "bg-white/[0.05] border-white/12 text-[#CBD5E1] hover:text-white"
               }`}
             >
               <Bot className="w-3.5 h-3.5" />
@@ -652,7 +660,7 @@ export function AdminAnalyticsPanel({
               className={`px-3 py-1.5 rounded-xl text-[11px] font-bold border transition cursor-pointer ${
                 hideOwnOnline
                   ? "bg-amber-400/20 border-amber-300/50 text-amber-200"
-                  : "bg-white/[0.05] border-white/12 text-[#cbc5d0] hover:text-white"
+                  : "bg-white/[0.05] border-white/12 text-[#CBD5E1] hover:text-white"
               }`}
             >
               {hideOwnOnline ? "กำลังซ่อนเครื่องเรา" : "ซ่อนเครื่องเรา"}
@@ -663,7 +671,7 @@ export function AdminAnalyticsPanel({
               className={`px-3 py-1.5 rounded-xl text-[11px] font-bold border transition cursor-pointer ${
                 autoLiveRefresh
                   ? "bg-emerald-500/20 border-emerald-400/45 text-emerald-200"
-                  : "bg-white/[0.05] border-white/12 text-[#9c94a6]"
+                  : "bg-white/[0.05] border-white/12 text-[#94A3B8]"
               }`}
             >
               {autoLiveRefresh ? "เรียลไทม์ทุก 5 วิ: เปิด" : "เรียลไทม์ทุก 5 วิ: ปิด"}
@@ -672,13 +680,14 @@ export function AdminAnalyticsPanel({
         </div>
 
         {visibleOnlineProfiles.length === 0 ? (
-          <div className="text-xs text-[#8a8293] py-6 text-center rounded-xl bg-white/[0.02] border border-dashed border-white/10">
+          <div className="text-xs text-[#64748B] py-6 text-center rounded-xl bg-white/[0.02] border border-dashed border-white/10">
             ยังไม่มีผู้เข้าชมเปิดหน้าเว็บอยู่ในช่วง 3 นาทีนี้ (ผู้เข้าชมจะปรากฏทันทีที่เปิดหน้าเว็บ)
           </div>
         ) : (
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {visibleOnlineProfiles.map((p) => {
               const grad = getVisitorAvatarGradient(p.visitorTag);
+              const persona = deriveGuestPersona(p.visitorTag);
               const freq = getVisitorFrequencyLabel(p);
               const dlCount = p.modsDownloaded.reduce((s, m) => s + m.count, 0);
               return (
@@ -689,22 +698,28 @@ export function AdminAnalyticsPanel({
                   className={`text-left rounded-2xl p-3.5 border transition hover:scale-[1.01] cursor-pointer space-y-2.5 ${
                     p.isOwnDevice
                       ? "bg-amber-400/[0.08] border-amber-300/40 hover:border-amber-300/75"
-                      : "bg-white/[0.035] border-emerald-400/25 hover:border-[#ff4d8d]/60 hover:bg-white/[0.055]"
+                      : "bg-white/[0.035] border-emerald-400/25 hover:border-[#38BDF8]/60 hover:bg-white/[0.055]"
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2.5 min-w-0">
                       <div className="relative shrink-0">
                         <div
-                          className={`w-9 h-9 rounded-xl bg-gradient-to-br ${grad} flex items-center justify-center font-mono font-bold text-white text-xs`}
+                          className={`w-9 h-9 rounded-xl bg-gradient-to-br ${grad} flex items-center justify-center text-lg`}
                         >
-                          {p.visitorTag.replace(/^USR-/, "").slice(0, 2)}
+                          {persona.emoji}
                         </div>
                         <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-[#110d17] animate-pulse" />
                       </div>
                       <div className="min-w-0">
                         <div className="flex items-center gap-1.5">
-                          <span className="font-mono text-xs font-bold text-white truncate">
+                          <span
+                            className="text-xs font-bold truncate"
+                            style={{ color: persona.color }}
+                          >
+                            {persona.name}
+                          </span>
+                          <span className="font-mono text-[10px] text-white/55 shrink-0">
                             {p.visitorTag}
                           </span>
                           {p.isOwnDevice && (
@@ -720,7 +735,7 @@ export function AdminAnalyticsPanel({
                             </span>
                           )}
                         </div>
-                        <div className="text-[10px] text-[#9c94a6] truncate">
+                        <div className="text-[10px] text-[#94A3B8] truncate">
                           {p.os} · {p.browser} · {p.country}
                         </div>
                       </div>
@@ -730,7 +745,7 @@ export function AdminAnalyticsPanel({
                     </span>
                   </div>
 
-                  <div className="px-2.5 py-1.5 rounded-lg bg-black/25 border border-white/[0.06] font-mono text-[11px] text-[#d5cedc] truncate">
+                  <div className="px-2.5 py-1.5 rounded-lg bg-black/25 border border-white/[0.06] font-mono text-[11px] text-[#CBD5E1] truncate">
                     กำลังดู: <span className="text-white">{p.currentPath}</span>
                   </div>
 
@@ -742,7 +757,7 @@ export function AdminAnalyticsPanel({
                           ? `🔥 ขาประจำ · มาแล้ว ${p.totalSessions} ครั้ง`
                           : `⚡ เคยมาแล้ว ${p.totalSessions} ครั้ง`}
                     </span>
-                    <span className="px-1.5 py-0.5 rounded bg-white/[0.06] text-[#cbc5d0]">
+                    <span className="px-1.5 py-0.5 rounded bg-white/[0.06] text-[#CBD5E1]">
                       {formatDuration(p.totalDurationSec)}
                     </span>
                     {dlCount > 0 && (
@@ -751,7 +766,7 @@ export function AdminAnalyticsPanel({
                       </span>
                     )}
                     {p.requestsSubmitted.length > 0 && (
-                      <span className="px-1.5 py-0.5 rounded bg-[#ff4d8d]/20 text-[#ff9ac0] font-bold inline-flex items-center gap-0.5">
+                      <span className="px-1.5 py-0.5 rounded bg-[#38BDF8]/20 text-[#ff9ac0] font-bold inline-flex items-center gap-0.5">
                         <MessageSquarePlus className="w-2.5 h-2.5" />
                         ขอเกม {p.requestsSubmitted.length}
                       </span>
@@ -769,33 +784,27 @@ export function AdminAnalyticsPanel({
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="font-display text-base font-bold text-white inline-flex items-center gap-2">
-              <BarChart3 className="w-4 h-4 text-[#ff77a9]" />
+              <BarChart3 className="w-4 h-4 text-[#7DD3FC]" />
               แนวโน้มยอดเข้าชม &amp; ยอดดาวน์โหลดรายวัน
             </h2>
-            <p className="text-xs text-[#9c94a6] mt-0.5">
+            <p className="text-xs text-[#94A3B8] mt-0.5">
               ชี้เมาส์บนกราฟเพื่อดูรายละเอียดแต่ละวัน (เวลาประเทศไทย)
             </p>
           </div>
 
-          <div className="flex items-center gap-1.5 bg-white/[0.04] p-1 rounded-xl border border-white/10">
-            {([7, 14, 30] as const).map((r) => (
-              <button
-                key={r}
-                type="button"
-                onClick={() => {
-                  setRangeDays(r);
-                  setHoveredIdx(null);
-                }}
-                className={`px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${
-                  rangeDays === r
-                    ? "bg-[#ff4d8d] text-white"
-                    : "text-[#b6aec0] hover:text-white"
-                }`}
-              >
-                {r} วัน
-              </button>
-            ))}
-          </div>
+          <RubberSegment
+            ariaLabel="เลือกช่วงเวลาของกราฟ"
+            value={rangeDays}
+            onChange={(r) => {
+              setRangeDays(r);
+              setHoveredIdx(null);
+            }}
+            options={[
+              { value: 7 as const, label: "7 วัน" },
+              { value: 14 as const, label: "14 วัน" },
+              { value: 30 as const, label: "30 วัน" },
+            ]}
+          />
         </div>
 
         {/* Selected / Hovered Day Readout Bar */}
@@ -827,8 +836,8 @@ export function AdminAnalyticsPanel({
           >
             <defs>
               <linearGradient id="visitsGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#ff4d8d" stopOpacity="0.42" />
-                <stop offset="100%" stopColor="#ff4d8d" stopOpacity="0.02" />
+                <stop offset="0%" stopColor="#38BDF8" stopOpacity="0.42" />
+                <stop offset="100%" stopColor="#38BDF8" stopOpacity="0.02" />
               </linearGradient>
             </defs>
 
@@ -850,7 +859,7 @@ export function AdminAnalyticsPanel({
                     x={padX - 6}
                     y={y + 3}
                     textAnchor="end"
-                    className="fill-[#7c7486] text-[9px] font-mono"
+                    className="fill-[#64748B] text-[9px] font-mono"
                   >
                     {val}
                   </text>
@@ -864,7 +873,7 @@ export function AdminAnalyticsPanel({
               <path
                 d={visitsLinePath}
                 fill="none"
-                stroke="#ff4d8d"
+                stroke="#38BDF8"
                 strokeWidth="2.5"
                 strokeLinejoin="round"
                 strokeLinecap="round"
@@ -920,7 +929,7 @@ export function AdminAnalyticsPanel({
                     cx={p.x}
                     cy={p.y}
                     r={isHovered ? 5 : 3}
-                    fill="#ff4d8d"
+                    fill="#38BDF8"
                     stroke="#0b0811"
                     strokeWidth="1.5"
                   />
@@ -939,7 +948,7 @@ export function AdminAnalyticsPanel({
                       x={p.x}
                       y={chartH + 12}
                       textAnchor="middle"
-                      className="fill-[#8a8293] text-[9px]"
+                      className="fill-[#64748B] text-[9px]"
                     >
                       {p.d.label}
                     </text>
@@ -950,9 +959,9 @@ export function AdminAnalyticsPanel({
           </svg>
         </div>
 
-        <div className="flex items-center gap-5 text-[11px] text-[#9c94a6]">
+        <div className="flex items-center gap-5 text-[11px] text-[#94A3B8]">
           <span className="inline-flex items-center gap-1.5">
-            <span className="w-3 h-1 rounded-full bg-[#ff4d8d]" />
+            <span className="w-3 h-1 rounded-full bg-[#38BDF8]" />
             ยอดเข้าชม (เซสชัน)
           </span>
           <span className="inline-flex items-center gap-1.5">
@@ -971,7 +980,7 @@ export function AdminAnalyticsPanel({
                 <Clock className="w-4 h-4 text-amber-300" />
                 ช่วงเวลาที่คนเข้าเว็บเยอะที่สุด (24 ชั่วโมง · เวลาไทย)
               </h3>
-              <p className="text-[11px] text-[#9c94a6]">
+              <p className="text-[11px] text-[#94A3B8]">
                 ช่วยเลือกเวลาปล่อยม็อดใหม่หรือประกาศอัปเดตให้ตรงช่วงพีค
               </p>
             </div>
@@ -994,15 +1003,15 @@ export function AdminAnalyticsPanel({
                     <div
                       className={`w-full rounded-t-md transition-all ${
                         isPeak
-                          ? "bg-gradient-to-t from-[#ff4d8d] to-amber-300 shadow-[0_0_12px_rgba(255,77,141,0.5)]"
+                          ? "bg-gradient-to-t from-[#38BDF8] to-amber-300 shadow-[0_0_12px_rgba(56,189,248,0.5)]"
                           : h.count > 0
-                            ? "bg-[#ff4d8d]/55 group-hover:bg-[#ff77a9]"
+                            ? "bg-[#38BDF8]/55 group-hover:bg-[#7DD3FC]"
                             : "bg-white/[0.06]"
                       }`}
                       style={{ height: `${pct}%` }}
                     />
                   </div>
-                  <span className="text-[9px] font-mono text-[#8a8293]">
+                  <span className="text-[9px] font-mono text-[#64748B]">
                     {h.hour % 3 === 0 ? String(h.hour).padStart(2, "0") : ""}
                   </span>
                 </div>
@@ -1022,12 +1031,12 @@ export function AdminAnalyticsPanel({
               return (
                 <div key={w.day} className="space-y-1">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="text-[#d5cedc] font-semibold">วัน{w.label}</span>
-                    <span className="font-mono text-[#9c94a6]">{w.count}</span>
+                    <span className="text-[#CBD5E1] font-semibold">วัน{w.label}</span>
+                    <span className="font-mono text-[#94A3B8]">{w.count}</span>
                   </div>
                   <div className="h-2 rounded-full bg-white/[0.06] overflow-hidden">
                     <div
-                      className="h-full rounded-full bg-gradient-to-r from-[#ff4d8d] to-violet-400"
+                      className="h-full rounded-full bg-gradient-to-r from-[#38BDF8] to-violet-400"
                       style={{ width: `${Math.max(w.count > 0 ? 6 : 0, pct)}%` }}
                     />
                   </div>
@@ -1043,10 +1052,10 @@ export function AdminAnalyticsPanel({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 className="font-display text-base font-bold text-white inline-flex items-center gap-2">
-              <Gamepad2 className="w-4 h-4 text-[#ff77a9]" />
+              <Gamepad2 className="w-4 h-4 text-[#7DD3FC]" />
               เกมที่ผู้เข้าชมเปิดดู &amp; ดาวน์โหลดเยอะที่สุด
             </h3>
-            <p className="text-xs text-[#9c94a6]">
+            <p className="text-xs text-[#94A3B8]">
               เทียบยอดเข้าชมหน้าเกม vs ยอดดาวน์โหลดจริง พร้อมอัตราการกดโหลด (Conversion %) และเวลาเฉลี่ยที่อ่านหน้าเกม
             </p>
           </div>
@@ -1063,12 +1072,12 @@ export function AdminAnalyticsPanel({
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2 min-w-0">
-                    <span className="w-6 h-6 rounded-lg bg-[#ff4d8d]/18 text-[#ff8cb6] text-xs font-bold flex items-center justify-center shrink-0">
+                    <span className="w-6 h-6 rounded-lg bg-[#38BDF8]/18 text-[#ff8cb6] text-xs font-bold flex items-center justify-center shrink-0">
                       {idx + 1}
                     </span>
                     <Link
                       href={`/mods/${m.slug}`}
-                      className="text-xs sm:text-sm font-bold text-white hover:text-[#ff77a9] truncate inline-flex items-center gap-1"
+                      className="text-xs sm:text-sm font-bold text-white hover:text-[#7DD3FC] truncate inline-flex items-center gap-1"
                     >
                       {m.gameTitle}
                       <ExternalLink className="w-3 h-3 opacity-60 shrink-0" />
@@ -1076,13 +1085,17 @@ export function AdminAnalyticsPanel({
                   </div>
 
                   <div className="flex flex-wrap items-center gap-2 text-[11px]">
-                    <span className="px-2 py-0.5 rounded-md bg-white/[0.06] text-[#d5cedc] inline-flex items-center gap-1">
-                      <Eye className="w-3 h-3 text-[#ff77a9]" />
+                    <span className="px-2 py-0.5 rounded-md bg-white/[0.06] text-[#CBD5E1] inline-flex items-center gap-1">
+                      <Eye className="w-3 h-3 text-[#7DD3FC]" />
                       {m.views} ดู
                     </span>
                     <span className="px-2 py-0.5 rounded-md bg-sky-500/15 text-sky-200 inline-flex items-center gap-1">
                       <Download className="w-3 h-3" />
                       {m.downloads} โหลด
+                    </span>
+                    <span className="px-2 py-0.5 rounded-md bg-rose-500/15 text-rose-200 inline-flex items-center gap-1">
+                      <Heart className="w-3 h-3 fill-rose-400 text-rose-400" />
+                      {m.likes || 0} ไลก์
                     </span>
                     <span className="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 font-mono">
                       Conv. {m.conversionRate}%
@@ -1098,7 +1111,7 @@ export function AdminAnalyticsPanel({
                 <div className="space-y-1">
                   <div className="h-1.5 rounded-full bg-white/[0.05] overflow-hidden">
                     <div
-                      className="h-full rounded-full bg-[#ff4d8d]"
+                      className="h-full rounded-full bg-[#38BDF8]"
                       style={{ width: `${Math.max(m.views > 0 ? 3 : 0, viewW)}%` }}
                     />
                   </div>
@@ -1133,14 +1146,14 @@ export function AdminAnalyticsPanel({
             {data.durationBuckets.map((b) => (
               <div key={b.key} className="space-y-1">
                 <div className="flex items-center justify-between text-[11px]">
-                  <span className="text-[#d5cedc]">{b.key}</span>
-                  <span className="font-mono text-[#9c94a6]">
+                  <span className="text-[#CBD5E1]">{b.key}</span>
+                  <span className="font-mono text-[#94A3B8]">
                     {b.count} ({b.percent}%)
                   </span>
                 </div>
                 <div className="h-1.5 rounded-full bg-white/[0.06] overflow-hidden">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-amber-400 to-[#ff4d8d]"
+                    className="h-full rounded-full bg-gradient-to-r from-amber-400 to-[#38BDF8]"
                     style={{ width: `${Math.max(b.count > 0 ? 4 : 0, b.percent)}%` }}
                   />
                 </div>
@@ -1156,14 +1169,14 @@ export function AdminAnalyticsPanel({
             ช่องทางที่มาของผู้เข้าชม (Referrers)
           </div>
           {data.referrers.length === 0 ? (
-            <div className="text-[11px] text-[#8a8293] py-6 text-center">ยังไม่มีข้อมูล</div>
+            <div className="text-[11px] text-[#64748B] py-6 text-center">ยังไม่มีข้อมูล</div>
           ) : (
             <div className="space-y-2">
               {data.referrers.slice(0, 7).map((r) => (
                 <div key={r.key} className="space-y-1">
                   <div className="flex items-center justify-between text-[11px]">
-                    <span className="text-[#d5cedc] truncate">{r.key}</span>
-                    <span className="font-mono text-[#9c94a6] shrink-0">
+                    <span className="text-[#CBD5E1] truncate">{r.key}</span>
+                    <span className="font-mono text-[#94A3B8] shrink-0">
                       {r.count} ({r.percent}%)
                     </span>
                   </div>
@@ -1184,7 +1197,7 @@ export function AdminAnalyticsPanel({
           <div className="space-y-2.5">
             <div className="text-xs font-bold text-white">หน้าเว็บยอดนิยม</div>
             {data.topPages.length === 0 ? (
-              <div className="text-[11px] text-[#8a8293]">ยังไม่มีข้อมูล</div>
+              <div className="text-[11px] text-[#64748B]">ยังไม่มีข้อมูล</div>
             ) : (
               <div className="space-y-1.5">
                 {data.topPages.slice(0, 6).map((p) => (
@@ -1192,7 +1205,7 @@ export function AdminAnalyticsPanel({
                     key={p.key}
                     className="flex items-center justify-between gap-2 text-[11px]"
                   >
-                    <span className="font-mono text-[#cbc5d0] truncate">{p.key}</span>
+                    <span className="font-mono text-[#CBD5E1] truncate">{p.key}</span>
                     <span className="font-mono text-[#ff8cb6] shrink-0">{p.count}</span>
                   </div>
                 ))}
@@ -1207,7 +1220,7 @@ export function AdminAnalyticsPanel({
                 {data.countries.slice(0, 8).map((c) => (
                   <span
                     key={c.key}
-                    className="px-2 py-0.5 rounded-lg bg-white/[0.06] border border-white/10 text-[11px] text-[#d5cedc] font-mono"
+                    className="px-2 py-0.5 rounded-lg bg-white/[0.06] border border-white/10 text-[11px] text-[#CBD5E1] font-mono"
                   >
                     {c.key}: {c.count}
                   </span>
@@ -1223,50 +1236,43 @@ export function AdminAnalyticsPanel({
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h3 className="font-display text-base font-bold text-white inline-flex items-center gap-2">
-              <Users className="w-4 h-4 text-[#ff77a9]" />
+              <Users className="w-4 h-4 text-[#7DD3FC]" />
               โปรไฟล์ผู้เข้าชมแบบไม่ระบุตัวตน ({filteredVisitorProfiles.length} เครื่อง)
             </h3>
-            <p className="text-xs text-[#9c94a6] mt-0.5">
-              รวมประวัติสะสมแยกตามเครื่อง (<code className="font-mono text-[#d5cedc]">USR-xxxx</code>) กดดูได้ว่าเครื่องนี้เข้าบ่อยแค่ไหน เปิดหน้าอะไร เคยส่งคำขอเกมมั้ย
+            <p className="text-xs text-[#94A3B8] mt-0.5">
+              รวมประวัติสะสมแยกตามเครื่อง (<code className="font-mono text-[#CBD5E1]">USR-xxxx</code>) กดดูได้ว่าเครื่องนี้เข้าบ่อยแค่ไหน เปิดหน้าอะไร เคยส่งคำขอเกมมั้ย
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-1.5 bg-white/[0.04] p-1 rounded-xl border border-white/10">
-            {(
-              [
-                ["all", "ทั้งหมด"],
-                ["others", "คนไทยทั่วไป (ไม่รวมเรา/บอท)"],
-                ["thai", "🇹🇭 คนไทย (TH)"],
-                ["bots", "🤖 น่าสงสัยบอท"],
-                ["returning", "ขาประจำ (2+ ครั้ง)"],
-                ["downloaders", "เคยโหลดม็อด"],
-                ["requesters", "เคยเสนอเกม"],
-              ] as const
-            ).map(([id, label]) => (
-              <button
-                key={id}
-                type="button"
-                onClick={() => setProfileFilter(id)}
-                className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer ${
-                  profileFilter === id
-                    ? "bg-[#ff4d8d] text-white"
-                    : "text-[#b6aec0] hover:text-white"
-                }`}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
+          <GooeyNav
+            ariaLabel="กรองโปรไฟล์ผู้เข้าชม"
+            activeId={profileFilter}
+            onSelect={(id) =>
+              setProfileFilter(
+                id as "all" | "others" | "thai" | "bots" | "returning" | "downloaders" | "requesters"
+              )
+            }
+            items={[
+              { id: "all", label: "ทั้งหมด" },
+              { id: "others", label: "คนไทยทั่วไป" },
+              { id: "thai", label: "🇹🇭 คนไทย" },
+              { id: "bots", label: "🤖 บอท" },
+              { id: "returning", label: "ขาประจำ" },
+              { id: "downloaders", label: "เคยโหลด" },
+              { id: "requesters", label: "เคยขอเกม" },
+            ]}
+          />
         </div>
 
         {filteredVisitorProfiles.length === 0 ? (
-          <div className="text-xs text-[#8a8293] py-6 text-center">
+          <div className="text-xs text-[#64748B] py-6 text-center">
             ยังไม่มีโปรไฟล์ผู้เข้าชมในหมวดนี้
           </div>
         ) : (
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5 max-h-[380px] overflow-y-auto pr-1">
             {filteredVisitorProfiles.slice(0, 30).map((p) => {
               const grad = getVisitorAvatarGradient(p.visitorTag);
+              const persona = deriveGuestPersona(p.visitorTag);
               const freq = getVisitorFrequencyLabel(p);
               const dlCount = p.modsDownloaded.reduce((s, m) => s + m.count, 0);
               return (
@@ -1277,16 +1283,16 @@ export function AdminAnalyticsPanel({
                   className={`text-left rounded-xl p-3 border transition cursor-pointer space-y-2 ${
                     p.isOwnDevice
                       ? "bg-amber-400/[0.06] border-amber-300/35 hover:border-amber-300/70"
-                      : "bg-white/[0.03] border-white/10 hover:border-[#ff4d8d]/55 hover:bg-white/[0.055]"
+                      : "bg-white/[0.03] border-white/10 hover:border-[#38BDF8]/55 hover:bg-white/[0.055]"
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2.5 min-w-0">
                       <div className="relative shrink-0">
                         <div
-                          className={`w-8 h-8 rounded-lg bg-gradient-to-br ${grad} flex items-center justify-center font-mono font-bold text-white text-[11px]`}
+                          className={`w-8 h-8 rounded-lg bg-gradient-to-br ${grad} flex items-center justify-center text-base`}
                         >
-                          {p.visitorTag.replace(/^USR-/, "").slice(0, 2)}
+                          {persona.emoji}
                         </div>
                         {p.isOnline && (
                           <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-[#110d17] animate-pulse" />
@@ -1294,7 +1300,13 @@ export function AdminAnalyticsPanel({
                       </div>
                       <div className="min-w-0">
                         <div className="flex items-center gap-1.5">
-                          <span className="font-mono text-xs font-bold text-white truncate">
+                          <span
+                            className="text-xs font-bold truncate"
+                            style={{ color: persona.color }}
+                          >
+                            {persona.name}
+                          </span>
+                          <span className="font-mono text-[10px] text-white/50 shrink-0">
                             {p.visitorTag}
                           </span>
                           {p.isOwnDevice && (
@@ -1315,13 +1327,13 @@ export function AdminAnalyticsPanel({
                             </span>
                           )}
                         </div>
-                        <div className="text-[10px] text-[#9c94a6] truncate">
+                        <div className="text-[10px] text-[#94A3B8] truncate">
                           {p.os} · {p.browser} · {p.country}
                         </div>
                       </div>
                     </div>
 
-                    <div className="text-[10px] font-mono text-[#9c94a6] shrink-0">
+                    <div className="text-[10px] font-mono text-[#94A3B8] shrink-0">
                       {p.lastSeenLabel}
                     </div>
                   </div>
@@ -1340,7 +1352,7 @@ export function AdminAnalyticsPanel({
                       </span>
                     )}
                     {p.requestsSubmitted.length > 0 && (
-                      <span className="px-1.5 py-0.5 rounded bg-[#ff4d8d]/20 text-[#ff9ac0] font-bold">
+                      <span className="px-1.5 py-0.5 rounded bg-[#38BDF8]/20 text-[#ff9ac0] font-bold">
                         ขอเกม {p.requestsSubmitted.length}
                       </span>
                     )}
@@ -1360,7 +1372,7 @@ export function AdminAnalyticsPanel({
               <Activity className="w-4 h-4 text-emerald-400" />
               บันทึกผู้เข้าชมล่าสุด (ใครเข้ามา เวลาไหน เปิดเกมอะไร นานแค่ไหน)
             </h3>
-            <p className="text-xs text-[#9c94a6] mt-0.5">
+            <p className="text-xs text-[#94A3B8] mt-0.5">
               แสดงล่าสุดสูงสุด 60 เซสชัน ·{" "}
               <span className="text-amber-300 font-semibold">
                 จดจำเครื่องเราแล้ว {data.adminTags?.length || 0} เครื่อง
@@ -1393,7 +1405,7 @@ export function AdminAnalyticsPanel({
                 onClick={() => setSessionFilter(id)}
                 className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer ${
                   sessionFilter === id
-                    ? "bg-[#ff4d8d] text-white"
+                    ? "bg-[#38BDF8] text-white"
                     : "text-[#b6aec0] hover:text-white"
                 }`}
               >
@@ -1404,14 +1416,14 @@ export function AdminAnalyticsPanel({
         </div>
 
         {filteredSessions.length === 0 ? (
-          <div className="text-xs text-[#8a8293] py-8 text-center">
+          <div className="text-xs text-[#64748B] py-8 text-center">
             ยังไม่มีบันทึกเซสชันในหมวดนี้ — ข้อมูลจะเริ่มบันทึกทันทีที่มีผู้เข้าชมเปิดหน้าเว็บ
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs min-w-[740px]">
               <thead>
-                <tr className="border-b border-white/10 text-[11px] text-[#8a8293]">
+                <tr className="border-b border-white/10 text-[11px] text-[#64748B]">
                   <th className="py-2 pr-3 font-semibold">ผู้เข้าชม (ไม่ระบุตัวตน)</th>
                   <th className="py-2 pr-3 font-semibold">เวลาเข้า (ไทย)</th>
                   <th className="py-2 pr-3 font-semibold">หน้า / เกมที่เปิด</th>
@@ -1424,6 +1436,7 @@ export function AdminAnalyticsPanel({
                 {filteredSessions.map((s) => {
                   const isOwn = Boolean(s.isOwnDevice);
                   const isThisBrowser = Boolean(myDeviceTag && s.visitorTag === myDeviceTag);
+                  const sPersona = deriveGuestPersona(s.visitorTag);
                   return (
                     <tr
                       key={s.sessionId}
@@ -1438,10 +1451,16 @@ export function AdminAnalyticsPanel({
                           <button
                             type="button"
                             onClick={() => setSelectedProfileTag(s.visitorTag)}
-                            title="คลิกดูโปรไฟล์เชิงลึกของเครื่องนี้"
-                            className="font-mono font-bold text-white hover:text-[#ff77a9] underline decoration-white/25 hover:decoration-[#ff77a9] cursor-pointer transition"
+                            title={`คลิกดูโปรไฟล์เชิงลึกของ ${sPersona.name} (${s.visitorTag})`}
+                            className="inline-flex items-center gap-1.5 text-left hover:underline decoration-white/25 cursor-pointer transition"
                           >
-                            {s.visitorTag}
+                            <span>{sPersona.emoji}</span>
+                            <span className="font-bold" style={{ color: sPersona.color }}>
+                              {sPersona.name}
+                            </span>
+                            <span className="font-mono text-[10.5px] text-white/60">
+                              ({s.visitorTag})
+                            </span>
                           </button>
                           {isOwn && (
                             <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-amber-400/20 border border-amber-300/45 text-amber-200 text-[9px] font-bold">
@@ -1468,7 +1487,7 @@ export function AdminAnalyticsPanel({
                             {s.isReturning ? "ขาประจำ" : "ใหม่"}
                           </span>
                         </div>
-                        <div className="flex items-center gap-2 text-[10px] text-[#8a8293] mt-0.5">
+                        <div className="flex items-center gap-2 text-[10px] text-[#64748B] mt-0.5">
                           <span>
                             {s.pageviews} หน้า · {s.country}
                           </span>
@@ -1484,7 +1503,7 @@ export function AdminAnalyticsPanel({
                             className={`inline-flex items-center gap-0.5 underline decoration-dotted transition cursor-pointer disabled:opacity-50 ${
                               isOwn
                                 ? "text-amber-300/80 hover:text-rose-300"
-                                : "text-[#8a8293] hover:text-amber-300"
+                                : "text-[#64748B] hover:text-amber-300"
                             }`}
                           >
                             <Laptop className="w-2.5 h-2.5" />
@@ -1493,12 +1512,12 @@ export function AdminAnalyticsPanel({
                         </div>
                       </td>
 
-                    <td className="py-2.5 pr-3 font-mono text-[#cbc5d0] whitespace-nowrap">
+                    <td className="py-2.5 pr-3 font-mono text-[#CBD5E1] whitespace-nowrap">
                       {s.startedAtLabel}
                     </td>
 
                     <td className="py-2.5 pr-3 max-w-[240px]">
-                      <div className="font-mono text-[11px] text-[#d5cedc] truncate">
+                      <div className="font-mono text-[11px] text-[#CBD5E1] truncate">
                         {s.lastPath}
                       </div>
                       {s.modSlugsVisited.length > 0 && (
@@ -1506,13 +1525,13 @@ export function AdminAnalyticsPanel({
                           {s.modSlugsVisited.slice(0, 3).map((slug) => (
                             <span
                               key={slug}
-                              className="px-1.5 py-0.5 rounded bg-[#ff4d8d]/15 text-[#ff8cb6] text-[10px]"
+                              className="px-1.5 py-0.5 rounded bg-[#38BDF8]/15 text-[#ff8cb6] text-[10px]"
                             >
                               {slug}
                             </span>
                           ))}
                           {s.modSlugsVisited.length > 3 && (
-                            <span className="text-[10px] text-[#8a8293]">
+                            <span className="text-[10px] text-[#64748B]">
                               +{s.modSlugsVisited.length - 3}
                             </span>
                           )}
@@ -1525,19 +1544,19 @@ export function AdminAnalyticsPanel({
                     </td>
 
                     <td className="py-2.5 pr-3">
-                      <div className="inline-flex items-center gap-1 text-[#d5cedc]">
+                      <div className="inline-flex items-center gap-1 text-[#CBD5E1]">
                         {s.device === "Mobile" ? (
                           <Smartphone className="w-3.5 h-3.5 text-sky-300" />
                         ) : s.device === "Tablet" ? (
                           <Tablet className="w-3.5 h-3.5 text-violet-300" />
                         ) : (
-                          <Monitor className="w-3.5 h-3.5 text-[#ff77a9]" />
+                          <Monitor className="w-3.5 h-3.5 text-[#7DD3FC]" />
                         )}
                         <span>
                           {s.os} · {s.browser}
                         </span>
                       </div>
-                      <div className="text-[10px] text-[#8a8293] truncate max-w-[160px]">
+                      <div className="text-[10px] text-[#64748B] truncate max-w-[160px]">
                         จาก: {s.referrer}
                       </div>
                     </td>
@@ -1549,7 +1568,7 @@ export function AdminAnalyticsPanel({
                           โหลด {s.downloadedSlugs.length} ม็อด
                         </span>
                       ) : (
-                        <span className="text-[10px] text-[#7c7486]">เยี่ยมชม</span>
+                        <span className="text-[10px] text-[#64748B]">เยี่ยมชม</span>
                       )}
                     </td>
                   </tr>

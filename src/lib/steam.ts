@@ -35,6 +35,8 @@ export interface LiveSteamData {
   appId: number;
   name: string;
   headerImage?: string;
+  /** Official Steam vertical library poster (600x900) when available */
+  posterImage?: string;
   releaseDate: string;
   developers: string[];
   publishers: string[];
@@ -119,6 +121,8 @@ interface BrowseItemResponse {
     header?: string;
     main_capsule?: string;
     small_capsule?: string;
+    library_capsule?: string;
+    library_capsule_2x?: string;
   };
   best_purchase_option?: {
     final_price_in_cents?: string | number;
@@ -423,7 +427,7 @@ export async function fetchBatchSteamSummary(
       JSON.stringify({
         ids: uniqueIds.map((appid) => ({ appid })),
         context: { language: "thai", country_code: "TH" },
-        data_request: { include_reviews: true, include_basic_info: true },
+        data_request: { include_reviews: true, include_basic_info: true, include_assets: true },
       })
     );
     const browseUrl = `https://api.steampowered.com/IStoreBrowseService/GetItems/v1/?input_json=${browseInput}`;
@@ -496,9 +500,17 @@ export async function fetchBatchSteamSummary(
           }
         : undefined;
 
+    const rawAssets = browseItem?.assets;
+    const posterFile = rawAssets?.library_capsule_2x || rawAssets?.library_capsule;
+    const posterImage =
+      rawAssets?.asset_url_format && posterFile
+        ? `https://shared.akamai.steamstatic.com/store_item_assets/${rawAssets.asset_url_format.replace("${FILENAME}", posterFile)}`
+        : undefined;
+
     result[mod.slug] = {
       appId,
       name: browseItem?.name || mod.fallbackSteam?.name || mod.gameTitle,
+      posterImage,
       releaseDate: mod.fallbackSteam?.releaseDate || "-",
       developers: mod.fallbackSteam?.developers || [],
       publishers: mod.fallbackSteam?.publishers || [],

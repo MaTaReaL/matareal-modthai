@@ -480,7 +480,7 @@ export function ScrollCinematicIntro({
                 <span className="block text-5xl sm:text-7xl lg:text-[74px] xl:text-[82px] text-white drop-shadow-[0_10px_34px_rgba(0,0,0,0.85)]">
                   MaTaReaL
                 </span>
-                <span className="block text-4xl sm:text-6xl lg:text-[60px] xl:text-[68px] bg-gradient-to-r from-[#ff77a9] via-[#ff4d8d] to-[#f5c469] bg-clip-text text-transparent pb-1.5">
+                <span className="block text-4xl sm:text-6xl lg:text-[60px] xl:text-[68px] bg-gradient-to-r from-[#7DD3FC] via-[#38BDF8] to-[#f5c469] bg-clip-text text-transparent pb-1.5">
                   ม็อดภาษาไทย
                 </span>
               </h1>
@@ -498,13 +498,13 @@ export function ScrollCinematicIntro({
                 </div>
                 <div className="font-display text-xl sm:text-2xl font-bold text-white tabular-nums mt-1">
                   {totalMods.toLocaleString("en-US")}{" "}
-                  <span className="text-xs sm:text-sm font-normal text-[#9c94a6]">เกม</span>
+                  <span className="text-xs sm:text-sm font-normal text-[#94A3B8]">เกม</span>
                 </div>
               </div>
 
               <div className="rounded-xl px-3.5 sm:px-4 py-3 bg-black/60 border border-white/12 backdrop-blur-md">
                 <div className="flex items-center gap-1.5 text-[11px] sm:text-xs text-[#a8a0b3]">
-                  <Download className="w-3.5 h-3.5 text-[#ff4d8d]" />
+                  <Download className="w-3.5 h-3.5 text-[#38BDF8]" />
                   <span>ดาวน์โหลดรวม</span>
                 </div>
                 <div className="font-display text-xl sm:text-2xl font-bold text-white tabular-nums mt-1">
@@ -536,9 +536,9 @@ export function ScrollCinematicIntro({
 
               <Link
                 href="/requests"
-                className="px-5 py-3.5 rounded-xl text-sm sm:text-base font-semibold bg-black/55 hover:bg-[#ff4d8d]/18 border border-white/12 hover:border-[#ff4d8d]/45 text-white/90 backdrop-blur-md inline-flex items-center gap-2 transition"
+                className="px-5 py-3.5 rounded-xl text-sm sm:text-base font-semibold bg-black/55 hover:bg-[#38BDF8]/18 border border-white/12 hover:border-[#38BDF8]/45 text-white/90 backdrop-blur-md inline-flex items-center gap-2 transition"
               >
-                <MessageSquarePlus className="w-4 h-4 text-[#ff77a9]" />
+                <MessageSquarePlus className="w-4 h-4 text-[#7DD3FC]" />
                 <span>เสนอม็อด</span>
                 <ArrowRight className="w-4 h-4 opacity-75" />
               </Link>
@@ -563,7 +563,7 @@ export function ScrollCinematicIntro({
                   className="pointer-events-none absolute left-[57%] top-[53%] -translate-x-1/2 -translate-y-1/2 w-[74%] h-[74%] rounded-full opacity-70 will-change-transform"
                   style={{
                     background:
-                      "radial-gradient(circle, rgba(245,196,105,0.22) 0%, rgba(255,77,141,0.14) 36%, rgba(217,30,54,0.05) 58%, transparent 74%)",
+                      "radial-gradient(circle, rgba(245,196,105,0.22) 0%, rgba(56,189,248,0.14) 36%, rgba(37,99,235,0.05) 58%, transparent 74%)",
                   }}
                 />
 
@@ -587,7 +587,7 @@ export function ScrollCinematicIntro({
                   <defs>
                     <linearGradient id="tetherGold" x1="0%" y1="0%" x2="100%" y2="100%">
                       <stop offset="0%" stopColor="#fde68a" stopOpacity="0.9" />
-                      <stop offset="50%" stopColor="#ff77a9" stopOpacity="0.85" />
+                      <stop offset="50%" stopColor="#7DD3FC" stopOpacity="0.85" />
                       <stop offset="100%" stopColor="#f5c469" stopOpacity="0.65" />
                     </linearGradient>
                     <filter id="tetherGlow" x="-20%" y="-20%" width="140%" height="140%">
@@ -713,10 +713,10 @@ function OrbitalRingSvg({ half }: { half: "back" | "front" }) {
         </linearGradient>
 
         <linearGradient id={pinkGradId} x1="15%" y1="70%" x2="88%" y2="30%">
-          <stop offset="0%" stopColor="#ff4d8d" stopOpacity="0.45" />
+          <stop offset="0%" stopColor="#38BDF8" stopOpacity="0.45" />
           <stop offset="35%" stopColor="#ff88b5" stopOpacity="1" />
           <stop offset="65%" stopColor="#ffffff" stopOpacity="0.95" />
-          <stop offset="100%" stopColor="#ff4d8d" stopOpacity="0.65" />
+          <stop offset="100%" stopColor="#38BDF8" stopOpacity="0.65" />
         </linearGradient>
 
         <filter id={glowId} x="-20%" y="-20%" width="140%" height="140%">
@@ -769,7 +769,7 @@ function OrbitalRingSvg({ half }: { half: "back" | "front" }) {
             strokeWidth="12"
             strokeOpacity="0.88"
           />
-          {/* Luminous Neon Rose-Pink Orbital Energy Track (#ff4d8d) */}
+          {/* Luminous Neon Rose-Pink Orbital Energy Track (#38BDF8) */}
           <ellipse
             cx="0"
             cy="0"

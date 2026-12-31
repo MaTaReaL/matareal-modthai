@@ -30,7 +30,7 @@ interface PhysicsBulb {
 
 const BULB_PALETTE = [
   { color: "#f59e0b", glow: "rgba(251, 191, 36, 0.72)", core: "#fffbeb" }, // Warm Champagne Gold
-  { color: "#ff4d8d", glow: "rgba(255, 77, 141, 0.72)", core: "#fff1f5" }, // MaTaReaL Rose
+  { color: "#38BDF8", glow: "rgba(56, 189, 248, 0.72)", core: "#fff1f5" }, // MaTaReaL Rose
   { color: "#38bdf8", glow: "rgba(125, 211, 252, 0.68)", core: "#f0f9ff" }, // Arctic Ice Blue
   { color: "#10b981", glow: "rgba(52, 211, 153, 0.65)", core: "#ecfdf5" }, // Emerald Pine
   { color: "#ef4444", glow: "rgba(248, 113, 113, 0.72)", core: "#fef2f2" }, // Crimson Ruby
@@ -556,7 +556,7 @@ export function FestiveHolidayRibbon() {
     };
 
     const spawnBurst = (cx: number, cy: number) => {
-      const palette = ["#fde68a", "#fbbf24", "#ff77a9", "#bae6fd", "#ffffff"];
+      const palette = ["#fde68a", "#fbbf24", "#7DD3FC", "#bae6fd", "#ffffff"];
       const count = 20;
       for (let i = 0; i < count; i++) {
         const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
@@ -637,7 +637,7 @@ export function FestiveHolidayRibbon() {
       ctx.save();
       ctx.globalCompositeOperation = "screen";
       const auroraColors = [
-        { yOff: 0.26, amp: 14, c1: "rgba(255, 77, 141, 0.22)", c2: "rgba(251, 191, 36, 0.16)" },
+        { yOff: 0.26, amp: 14, c1: "rgba(56, 189, 248, 0.22)", c2: "rgba(251, 191, 36, 0.16)" },
         { yOff: 0.42, amp: 18, c1: "rgba(56, 189, 248, 0.18)", c2: "rgba(16, 185, 129, 0.15)" },
       ];
       auroraColors.forEach((band, idx) => {
@@ -734,7 +734,7 @@ export function FestiveHolidayRibbon() {
         const gy = smoothPy * height;
         const lantern = ctx.createRadialGradient(gx, gy, 2, gx, gy, 150);
         lantern.addColorStop(0, "rgba(253, 230, 138, 0.18)");
-        lantern.addColorStop(0.45, "rgba(255, 77, 141, 0.08)");
+        lantern.addColorStop(0.45, "rgba(56, 189, 248, 0.08)");
         lantern.addColorStop(1, "rgba(0, 0, 0, 0)");
         ctx.fillStyle = lantern;
         ctx.fillRect(0, 0, width, height);
@@ -855,7 +855,7 @@ export function FestiveHolidayRibbon() {
 
   return (
     /* Luxury Metallic Champagne-Rose Hairline Frame */
-    <div className="p-[1px] rounded-2xl bg-gradient-to-r from-amber-200/45 via-[#ff4d8d]/30 to-sky-300/45 shadow-[0_18px_48px_-24px_rgba(245,196,105,0.45)]">
+    <div className="p-[1px] rounded-2xl bg-gradient-to-r from-amber-200/45 via-[#38BDF8]/30 to-sky-300/45 shadow-[0_18px_48px_-24px_rgba(245,196,105,0.45)]">
       <div
         ref={shellRef}
         onPointerMove={handlePointerMove}
@@ -919,7 +919,7 @@ export function FestiveHolidayRibbon() {
                     className={`px-2.5 py-1 rounded-lg transition cursor-pointer ${
                       countdownTarget === "xmas"
                         ? "bg-amber-300/22 text-amber-100 border border-amber-200/40"
-                        : "text-[#b4acc0] hover:text-white border border-transparent"
+                        : "text-[#94A3B8] hover:text-white border border-transparent"
                     }`}
                   >
                     คริสต์มาส
@@ -930,7 +930,7 @@ export function FestiveHolidayRibbon() {
                     className={`px-2.5 py-1 rounded-lg transition cursor-pointer ${
                       countdownTarget === "newyear"
                         ? "bg-sky-400/22 text-sky-100 border border-sky-300/40"
-                        : "text-[#b4acc0] hover:text-white border border-transparent"
+                        : "text-[#94A3B8] hover:text-white border border-transparent"
                     }`}
                   >
                     ปีใหม่ {targetNewYear}
@@ -954,7 +954,7 @@ export function FestiveHolidayRibbon() {
                     <div className={`font-mono text-sm sm:text-[15px] font-extrabold leading-none ${cell.accent}`}>
                       {cell.val}
                     </div>
-                    <div className="text-[9px] font-medium text-[#b4acc0] mt-1 leading-none">
+                    <div className="text-[9px] font-medium text-[#94A3B8] mt-1 leading-none">
                       {cell.unit}
                     </div>
                   </div>

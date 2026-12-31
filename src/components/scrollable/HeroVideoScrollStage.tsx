@@ -177,7 +177,7 @@ export function HeroVideoScrollStage({
                 <span className="block text-5xl sm:text-7xl lg:text-[78px] xl:text-[84px] text-white drop-shadow-[0_10px_34px_rgba(0,0,0,0.85)]">
                   MaTaReaL
                 </span>
-                <span className="block text-4xl sm:text-6xl lg:text-[64px] xl:text-[70px] bg-gradient-to-r from-[#ff77a9] via-[#ff4d8d] to-[#f5c469] bg-clip-text text-transparent pb-1.5">
+                <span className="block text-4xl sm:text-6xl lg:text-[64px] xl:text-[70px] bg-gradient-to-r from-[#7DD3FC] via-[#38BDF8] to-[#f5c469] bg-clip-text text-transparent pb-1.5">
                   ม็อดภาษาไทย
                 </span>
               </h1>
@@ -194,13 +194,13 @@ export function HeroVideoScrollStage({
                 </div>
                 <div className="font-display text-xl sm:text-2xl font-bold text-white tabular-nums mt-1">
                   {totalMods.toLocaleString("en-US")}{" "}
-                  <span className="text-xs sm:text-sm font-normal text-[#9c94a6]">เกม</span>
+                  <span className="text-xs sm:text-sm font-normal text-[#94A3B8]">เกม</span>
                 </div>
               </div>
 
               <div className="rounded-xl px-3.5 sm:px-4 py-3 bg-black/65 border border-white/12 backdrop-blur-md">
                 <div className="flex items-center gap-1.5 text-[11px] sm:text-xs text-[#a8a0b3]">
-                  <Download className="w-3.5 h-3.5 text-[#ff4d8d]" />
+                  <Download className="w-3.5 h-3.5 text-[#38BDF8]" />
                   <span>ดาวน์โหลดรวม</span>
                 </div>
                 <div className="font-display text-xl sm:text-2xl font-bold text-white tabular-nums mt-1">
@@ -232,9 +232,9 @@ export function HeroVideoScrollStage({
 
               <Link
                 href="/requests"
-                className="px-5 py-3.5 rounded-xl text-sm sm:text-base font-semibold bg-black/60 hover:bg-[#ff4d8d]/18 border border-white/12 hover:border-[#ff4d8d]/45 text-white/90 backdrop-blur-md inline-flex items-center gap-2 transition"
+                className="px-5 py-3.5 rounded-xl text-sm sm:text-base font-semibold bg-black/60 hover:bg-[#38BDF8]/18 border border-white/12 hover:border-[#38BDF8]/45 text-white/90 backdrop-blur-md inline-flex items-center gap-2 transition"
               >
-                <MessageSquarePlus className="w-4 h-4 text-[#ff77a9]" />
+                <MessageSquarePlus className="w-4 h-4 text-[#7DD3FC]" />
                 <span>เสนอม็อด</span>
                 <ArrowRight className="w-4 h-4 opacity-75" />
               </Link>

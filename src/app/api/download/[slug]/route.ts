@@ -57,7 +57,10 @@ export async function POST(
     count = res.count;
     counted = res.counted;
   } catch (err) {
-    console.error("[Download POST] recordDownload failed:", err instanceof Error ? err.message : String(err));
+    console.error(
+      "[Download POST] recordDownload failed:",
+      err instanceof Error ? err.message : String(err)
+    );
   }
 
   if (counted) {
@@ -100,7 +103,10 @@ export async function GET(
       recordAnalyticsDownload(slug, mirror, undefined, visitorTag).catch(() => {});
     }
   } catch (err) {
-    console.error("[Download GET] recordDownload failed:", err instanceof Error ? err.message : String(err));
+    console.error(
+      "[Download GET] recordDownload failed:",
+      err instanceof Error ? err.message : String(err)
+    );
   }
   return NextResponse.redirect(targetUrl, 302);
 }

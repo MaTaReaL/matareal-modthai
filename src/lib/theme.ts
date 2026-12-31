@@ -9,7 +9,7 @@ export const DEFAULT_THEME_SETTINGS: SiteThemeSettings = {
   mode: "auto",
   autoStart: "12-01",
   autoEnd: "01-07",
-  heroMode: "3d-parallax",
+  heroMode: "ps-stage",
 };
 
 export interface ResolvedThemeState {
@@ -50,11 +50,12 @@ export function sanitizeThemeSettings(
       : DEFAULT_THEME_SETTINGS.autoEnd;
 
   const heroMode: HeroDisplayMode =
+    raw?.heroMode === "ps-stage" ||
     raw?.heroMode === "3d-parallax" ||
     raw?.heroMode === "veo-video" ||
     raw?.heroMode === "classic"
       ? raw.heroMode
-      : "3d-parallax";
+      : "ps-stage";
 
   return {
     mode,

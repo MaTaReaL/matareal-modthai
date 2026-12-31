@@ -234,10 +234,10 @@ export function AdminMusicPanel({ initialSettings }: AdminMusicPanelProps) {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="font-display text-base font-bold text-white inline-flex items-center gap-2">
-              <Music2 className="w-4 h-4 text-[#ff77a9]" />
+              <Music2 className="w-4 h-4 text-[#7DD3FC]" />
               ระบบเพลงพื้นหลัง &amp; เพลย์ลิสต์ 2 คลัง
             </h2>
-            <p className="text-xs text-[#9c94a6] mt-0.5">
+            <p className="text-xs text-[#94A3B8] mt-0.5">
               เล่นเบาๆ เฉพาะตอนเปิดแท็บเว็บเรา (สลับแท็บ/ย่อหน้าต่าง หรือมีเสียงอื่นจะหยุดให้อัตโนมัติ)
             </p>
           </div>
@@ -265,8 +265,8 @@ export function AdminMusicPanel({ initialSettings }: AdminMusicPanelProps) {
           {/* Default Soft Volume */}
           <div className="rounded-xl p-3.5 bg-white/[0.03] border border-white/10 space-y-2">
             <div className="flex items-center justify-between text-xs">
-              <span className="inline-flex items-center gap-1.5 text-[#d5cedc] font-semibold">
-                <Volume2 className="w-3.5 h-3.5 text-[#ff77a9]" />
+              <span className="inline-flex items-center gap-1.5 text-[#CBD5E1] font-semibold">
+                <Volume2 className="w-3.5 h-3.5 text-[#7DD3FC]" />
                 เสียงมาตรฐาน (เบาๆ)
               </span>
               <span className="font-mono text-[#ff8cb6] font-bold">
@@ -282,9 +282,9 @@ export function AdminMusicPanel({ initialSettings }: AdminMusicPanelProps) {
               onChange={(e) =>
                 setSettings((s) => ({ ...s, defaultVolume: Number(e.target.value) }))
               }
-              className="w-full accent-[#ff4d8d] cursor-pointer"
+              className="w-full accent-[#38BDF8] cursor-pointer"
             />
-            <p className="text-[10px] text-[#8a8293]">แนะนำ 5%–10% กำลังนุ่มนวลไม่รบกวน</p>
+            <p className="text-[10px] text-[#64748B]">แนะนำ 5%–10% กำลังนุ่มนวลไม่รบกวน</p>
           </div>
 
           {/* Loop */}
@@ -293,18 +293,18 @@ export function AdminMusicPanel({ initialSettings }: AdminMusicPanelProps) {
             onClick={() => setSettings((s) => ({ ...s, loop: !s.loop }))}
             className={`text-left rounded-xl p-3.5 border transition cursor-pointer ${
               settings.loop
-                ? "bg-[#ff4d8d]/15 border-[#ff4d8d]/50 text-white"
-                : "bg-white/[0.03] border-white/10 text-[#cbc5d0] hover:border-white/25"
+                ? "bg-[#38BDF8]/15 border-[#38BDF8]/50 text-white"
+                : "bg-white/[0.03] border-white/10 text-[#CBD5E1] hover:border-white/25"
             }`}
           >
             <div className="flex items-center justify-between text-xs font-bold">
               <span className="inline-flex items-center gap-1.5">
-                <Repeat className="w-3.5 h-3.5 text-[#ff77a9]" />
+                <Repeat className="w-3.5 h-3.5 text-[#7DD3FC]" />
                 เล่นวนซ้ำอัตโนมัติ
               </span>
-              {settings.loop && <CheckCircle2 className="w-4 h-4 text-[#ff77a9]" />}
+              {settings.loop && <CheckCircle2 className="w-4 h-4 text-[#7DD3FC]" />}
             </div>
-            <p className="text-[11px] text-[#9c94a6] mt-1">
+            <p className="text-[11px] text-[#94A3B8] mt-1">
               {settings.loop ? "เปิดอยู่ — จบลิสต์แล้ววนเริ่มใหม่" : "ปิดอยู่ — เล่นจบแล้วหยุด"}
             </p>
           </button>
@@ -316,7 +316,7 @@ export function AdminMusicPanel({ initialSettings }: AdminMusicPanelProps) {
             className={`text-left rounded-xl p-3.5 border transition cursor-pointer ${
               settings.shuffle
                 ? "bg-amber-400/15 border-amber-300/45 text-white"
-                : "bg-white/[0.03] border-white/10 text-[#cbc5d0] hover:border-white/25"
+                : "bg-white/[0.03] border-white/10 text-[#CBD5E1] hover:border-white/25"
             }`}
           >
             <div className="flex items-center justify-between text-xs font-bold">
@@ -326,7 +326,7 @@ export function AdminMusicPanel({ initialSettings }: AdminMusicPanelProps) {
               </span>
               {settings.shuffle && <CheckCircle2 className="w-4 h-4 text-amber-300" />}
             </div>
-            <p className="text-[11px] text-[#9c94a6] mt-1">
+            <p className="text-[11px] text-[#94A3B8] mt-1">
               {settings.shuffle ? "เปิดอยู่ — สุ่มเพลงในเพลย์ลิสต์" : "ปิดอยู่ — เล่นตามลำดับที่ลากเรียง"}
             </p>
           </button>
@@ -337,7 +337,7 @@ export function AdminMusicPanel({ initialSettings }: AdminMusicPanelProps) {
           onSubmit={handleAddYouTubeUrl}
           className="pt-3 border-t border-white/[0.08] flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5"
         >
-          <div className="flex-1 flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-[#17131c] border border-white/15 focus-within:border-[#ff4d8d]">
+          <div className="flex-1 flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-[#101729] border border-white/15 focus-within:border-[#38BDF8]">
             <Link2 className="w-4 h-4 text-rose-400 shrink-0" />
             <input
               type="url"
@@ -345,7 +345,7 @@ export function AdminMusicPanel({ initialSettings }: AdminMusicPanelProps) {
               value={ytUrl}
               onChange={(e) => setYtUrl(e.target.value)}
               placeholder="วางลิงก์ YouTube ที่นี่ (ไม่ต้องพิมพ์ชื่อเพลง ระบบดึงชื่อ+ปกจริงให้อัตโนมัติ)..."
-              className="flex-1 bg-transparent text-xs text-white placeholder:text-[#7c7486] outline-none font-mono"
+              className="flex-1 bg-transparent text-xs text-white placeholder:text-[#64748B] outline-none font-mono"
             />
           </div>
           <button
@@ -385,14 +385,14 @@ export function AdminMusicPanel({ initialSettings }: AdminMusicPanelProps) {
                 <Library className="w-4 h-4 text-sky-300" />
                 คลังเพลงทั้งหมด ({settings.library.length} เพลง)
               </h3>
-              <p className="text-[11px] text-[#9c94a6] mt-0.5">
+              <p className="text-[11px] text-[#94A3B8] mt-0.5">
                 ลากเพลงจากคลังนี้ไปวางในเพลย์ลิสต์ด้านขวา (หรือกดปุ่ม +)
               </p>
             </div>
           </div>
 
           {settings.library.length === 0 ? (
-            <div className="text-xs text-[#8a8293] py-10 text-center rounded-xl bg-white/[0.02] border border-dashed border-white/10">
+            <div className="text-xs text-[#64748B] py-10 text-center rounded-xl bg-white/[0.02] border border-dashed border-white/10">
               ยังไม่มีเพลงในคลัง — วางลิงก์ YouTube ด้านบนเพื่อเพิ่มเพลงได้เลยครับ
             </div>
           ) : (
@@ -416,12 +416,12 @@ export function AdminMusicPanel({ initialSettings }: AdminMusicPanelProps) {
                     }}
                     className={`rounded-xl p-3 border flex items-center justify-between gap-3 transition cursor-grab active:cursor-grabbing ${
                       draggedLibraryId === track.id
-                        ? "bg-[#ff4d8d]/15 border-[#ff4d8d]/60 scale-[0.99]"
+                        ? "bg-[#38BDF8]/15 border-[#38BDF8]/60 scale-[0.99]"
                         : "bg-white/[0.035] border-white/10 hover:border-white/25"
                     }`}
                   >
                     <div className="flex items-center gap-3 min-w-0 flex-1">
-                      <GripVertical className="w-4 h-4 text-[#7c7486] shrink-0" />
+                      <GripVertical className="w-4 h-4 text-[#64748B] shrink-0" />
                       {track.thumbnail && (
                         /* eslint-disable-next-line @next/next/no-img-element */
                         <img
@@ -434,7 +434,7 @@ export function AdminMusicPanel({ initialSettings }: AdminMusicPanelProps) {
                         <div className="text-xs font-bold text-white truncate" title={track.title}>
                           {track.title}
                         </div>
-                        <div className="flex items-center gap-1.5 text-[10px] text-[#9c94a6] truncate">
+                        <div className="flex items-center gap-1.5 text-[10px] text-[#94A3B8] truncate">
                           <span className="truncate">{track.artist}</span>
                           <span
                             className={`px-1.5 py-0.2 rounded text-[9px] font-bold shrink-0 ${
@@ -459,7 +459,7 @@ export function AdminMusicPanel({ initialSettings }: AdminMusicPanelProps) {
                           type="button"
                           onClick={() => addToPlaylist(track.id)}
                           title="เพิ่มเข้าเพลย์ลิสต์ที่จะเล่นจริง"
-                          className="px-2.5 py-1 rounded-lg bg-[#ff4d8d]/20 hover:bg-[#ff4d8d]/40 border border-[#ff4d8d]/45 text-white text-[11px] font-bold inline-flex items-center gap-1 transition cursor-pointer"
+                          className="px-2.5 py-1 rounded-lg bg-[#38BDF8]/20 hover:bg-[#38BDF8]/40 border border-[#38BDF8]/45 text-white text-[11px] font-bold inline-flex items-center gap-1 transition cursor-pointer"
                         >
                           <Plus className="w-3 h-3" />
                           ใส่ลิสต์
@@ -501,17 +501,17 @@ export function AdminMusicPanel({ initialSettings }: AdminMusicPanelProps) {
           }}
           className={`glass-panel rounded-2xl p-5 border-2 transition space-y-3.5 ${
             isOverPlaylistZone && draggedLibraryId
-              ? "border-[#ff4d8d] bg-[#ff4d8d]/[0.08] shadow-[0_0_30px_rgba(255,77,141,0.22)]"
+              ? "border-[#38BDF8] bg-[#38BDF8]/[0.08] shadow-[0_0_30px_rgba(56,189,248,0.22)]"
               : "border-white/12"
           }`}
         >
           <div className="flex items-center justify-between gap-2">
             <div>
               <h3 className="font-display text-sm font-bold text-white inline-flex items-center gap-2">
-                <ListMusic className="w-4 h-4 text-[#ff77a9]" />
+                <ListMusic className="w-4 h-4 text-[#7DD3FC]" />
                 เพลย์ลิสต์ที่จะเล่นจริงบนเว็บ ({activePlayableCount}/{settings.playlist.length} เปิดอยู่)
               </h3>
-              <p className="text-[11px] text-[#9c94a6] mt-0.5">
+              <p className="text-[11px] text-[#94A3B8] mt-0.5">
                 ลากสลับลำดับขึ้น-ลงได้โดยตรง · สลับสวิตช์ปิดเพื่อข้ามเพลงนั้นชั่วคราว
               </p>
             </div>
@@ -563,7 +563,7 @@ export function AdminMusicPanel({ initialSettings }: AdminMusicPanelProps) {
                     }}
                     className={`rounded-xl p-3 border flex items-center justify-between gap-3 transition cursor-grab active:cursor-grabbing ${
                       isDropTarget
-                        ? "border-[#ff4d8d] bg-[#ff4d8d]/15"
+                        ? "border-[#38BDF8] bg-[#38BDF8]/15"
                         : isDraggingThis
                           ? "border-amber-300/60 bg-amber-400/10"
                           : item.enabled
@@ -588,7 +588,7 @@ export function AdminMusicPanel({ initialSettings }: AdminMusicPanelProps) {
                         <div className="text-xs font-bold text-white truncate" title={track.title}>
                           {track.title}
                         </div>
-                        <div className="text-[10px] text-[#9c94a6] truncate">{track.artist}</div>
+                        <div className="text-[10px] text-[#94A3B8] truncate">{track.artist}</div>
                       </div>
                     </div>
 
@@ -603,7 +603,7 @@ export function AdminMusicPanel({ initialSettings }: AdminMusicPanelProps) {
                         type="button"
                         onClick={() => removeFromPlaylist(item.trackId)}
                         title="นำออกจากเพลย์ลิสต์ (ยังอยู่ในคลัง)"
-                        className="p-1.5 rounded-lg bg-white/8 hover:bg-rose-500/30 text-[#cbc5d0] hover:text-white transition cursor-pointer"
+                        className="p-1.5 rounded-lg bg-white/8 hover:bg-rose-500/30 text-[#CBD5E1] hover:text-white transition cursor-pointer"
                       >
                         <X className="w-3.5 h-3.5" />
                       </button>
@@ -614,7 +614,7 @@ export function AdminMusicPanel({ initialSettings }: AdminMusicPanelProps) {
             </div>
           )}
 
-          <p className="text-[10px] text-[#8a8293] pt-1">
+          <p className="text-[10px] text-[#64748B] pt-1">
             * หลังลากเพิ่ม/สลับลำดับ หรือเปิด-ปิดเพลง อย่าลืมกดปุ่ม{" "}
             <strong className="text-white">&ldquo;บันทึกการเปลี่ยนแปลง&rdquo;</strong> ด้านบนเพื่อให้มีผลกับหน้าเว็บทันที
           </p>

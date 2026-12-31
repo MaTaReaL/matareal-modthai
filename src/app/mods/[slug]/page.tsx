@@ -4,7 +4,8 @@ import { MODS, getAllModSlugs, getModBySlug, getModsBySeries } from "@/data/mods
 import { SITE_CONFIG } from "@/data/site";
 import type { ModEntry } from "@/data/types";
 import { fetchLiveSteamData } from "@/lib/steam";
-import { getBugReports, getDownloadCount } from "@/lib/store";
+import { cookies } from "next/headers";
+import { getBugReports, getDownloadCount, getLikeCount, hasVisitorLikedMod } from "@/lib/store";
 import { isCurrentUserAdmin } from "@/lib/admin";
 import { ModDetailClient } from "@/components/ModDetailClient";
 
@@ -113,8 +114,13 @@ export default async function ModDetailPage({
   const seriesMods = mod.series ? getModsBySeries(mod.series.id) : [];
   const relatedMods = getRelatedMods(mod, 4);
 
-  const [downloads, bugs, steamData, isAdmin] = await Promise.all([
+  const cookieStore = await cookies();
+  const likeVid = cookieStore.get("mr_like_vid")?.value || "";
+
+  const [downloads, likes, initialLiked, bugs, steamData, isAdmin] = await Promise.all([
     getDownloadCount(mod.slug),
+    getLikeCount(mod.slug),
+    likeVid ? hasVisitorLikedMod(mod.slug, likeVid) : Promise.resolve(false),
     getBugReports(mod.slug),
     fetchLiveSteamData(
       steamStore?.steamAppId,
@@ -198,6 +204,8 @@ export default async function ModDetailPage({
         seriesMods={seriesMods}
         relatedMods={relatedMods}
         initialDownloads={downloads}
+        initialLikes={likes}
+        initialLiked={initialLiked}
         initialBugs={bugs}
         steamData={steamData}
         isAdmin={isAdmin}

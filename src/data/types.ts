@@ -36,6 +36,8 @@ export interface ModMedia {
   cover: string;
   /** 1200x630 OpenGraph social share card */
   ogImage: string;
+  /** Optional transparent character PNG for React Bits HalftoneReveal showcase */
+  characterArt?: string;
   /** Expandable gallery screenshots — add more anytime */
   gallery: GalleryImage[];
 }
@@ -138,7 +140,7 @@ export interface ModUpdateNotice {
 
 export type SeasonalThemeMode = "auto" | "festive" | "normal";
 
-export type HeroDisplayMode = "3d-parallax" | "veo-video" | "classic";
+export type HeroDisplayMode = "ps-stage" | "3d-parallax" | "veo-video" | "classic";
 
 export type HolidayPhase = "xmas" | "countdown" | "newyear";
 
@@ -157,6 +159,8 @@ export interface ModEntry {
   slug: string;
   /** Mod category: "thaimod" (full translation, default) or "thaifix" (fixes/unlocks existing Thai) */
   modType?: ModCategory;
+  /** True when the game contains 18+ / NSFW gallery screenshots (cover stays visible) */
+  isAdult?: boolean;
   gameTitle: string;
   thaiTitle: string;
   shortDescription: string;
@@ -204,9 +208,125 @@ export interface BugReportItem {
   message: string;
   imagePreview?: string;
   hasImage?: boolean;
+  attachment?: DevChatAttachment;
   version: string;
   status: "รับเรื่องแล้ว" | "กำลังแก้ไข" | "แก้ไขแล้ว";
   createdAt: string;
+  editedAt?: string;
+  reporterKey?: string;
+  reporterUserId?: string;
+  reporterName?: string;
+  reporterAvatar?: string;
+  reporterIsGuest?: boolean;
+  reporterGuestEmoji?: string;
+  reporterGuestColor?: string;
+  canEdit?: boolean;
+  canDelete?: boolean;
+}
+
+export interface DevChatAttachment {
+  kind: "image" | "file";
+  name: string;
+  mimeType: string;
+  size: number;
+  dataUrl: string;
+}
+
+export interface DevChatMessage {
+  id: string;
+  sender: "user" | "admin";
+  senderName: string;
+  text: string;
+  attachment?: DevChatAttachment;
+  modSlug?: string;
+  createdAt: string;
+}
+
+export interface DevChatThread {
+  id: string;
+  isGuest: boolean;
+  userId?: string;
+  email?: string;
+  displayName: string;
+  avatar?: string;
+  guestEmoji?: string;
+  guestColor?: string;
+  unreadByAdmin: number;
+  unreadByUser: number;
+  createdAt: string;
+  updatedAt: string;
+  messages: DevChatMessage[];
+}
+
+export type BoardCategory = "พูดคุยทั่วไป" | "อวดภาพ / ม็อด" | "คลิป / ไฮไลต์" | "ถาม-ตอบ";
+
+export interface BoardPostMedia {
+  id: string;
+  kind: "image" | "video" | "embed" | "file";
+  name?: string;
+  mimeType?: string;
+  size?: number;
+  /** Data URL for uploaded image/video/file OR embed iframe URL for YouTube/external clips */
+  url: string;
+  originalUrl?: string;
+}
+
+export interface BoardComment {
+  id: string;
+  authorName: string;
+  authorAvatar?: string;
+  authorUserId?: string;
+  authorKey?: string;
+  authorIsGuest: boolean;
+  authorGuestEmoji?: string;
+  authorGuestColor?: string;
+  isAdmin?: boolean;
+  text: string;
+  image?: string;
+  attachment?: DevChatAttachment;
+  createdAt: string;
+  editedAt?: string;
+}
+
+export interface BoardPost {
+  id: string;
+  category: BoardCategory;
+  title?: string;
+  text: string;
+  media: BoardPostMedia[];
+  authorName: string;
+  authorAvatar?: string;
+  authorUserId?: string;
+  authorKey?: string;
+  authorIsGuest: boolean;
+  authorGuestEmoji?: string;
+  authorGuestColor?: string;
+  isAdmin?: boolean;
+  likes: number;
+  likedBy?: string[];
+  comments: BoardComment[];
+  pinned?: boolean;
+  createdAt: string;
+  editedAt?: string;
+}
+
+export type AuditLogArea = "request" | "board_post" | "board_comment" | "bug";
+export type AuditLogAction = "create" | "edit" | "delete";
+
+export interface AuditLogEntry {
+  id: string;
+  createdAt: string;
+  area: AuditLogArea;
+  action: AuditLogAction;
+  targetId: string;
+  targetLabel: string;
+  summary: string;
+  actorType: "admin" | "google" | "guest";
+  actorCode: string;
+  actorName: string;
+  actorEmoji?: string;
+  actorColor?: string;
+  actorUserId?: string;
 }
 
 export type ModRequestStatus =
@@ -233,7 +353,80 @@ export interface ModRequestItem {
   externalModUrl?: string;
   createdAt: string;
   createdAtIso?: string;
+  editedAt?: string;
   submitterTag?: string;
+  ownerKey?: string;
+  requesterGuestName?: string;
+  requesterGuestEmoji?: string;
+  requesterGuestColor?: string;
+  /** Optional public attribution when submitted while signed in with Google */
+  requesterName?: string;
+  requesterAvatar?: string;
+  /** Internal link to Google user sub for "My Requests" tracking */
+  requesterUserId?: string;
+  canEdit?: boolean;
+  canDelete?: boolean;
+}
+
+export interface PublicGoogleUser {
+  id: string;
+  name: string;
+  email: string;
+  picture?: string;
+}
+
+export interface UserActivityEntry {
+  slug: string;
+  at: string;
+}
+
+export type MemberCardAccent = "sapphire" | "violet" | "emerald" | "crimson" | "rose";
+
+export interface UserProfileData {
+  followedMods: string[];
+  followedCollections: string[];
+  downloadedMods: UserActivityEntry[];
+  usedMods: UserActivityEntry[];
+  browserNotifications: boolean;
+  notifyOnModUpdate: boolean;
+  notifyOnCollectionUpdate: boolean;
+  notifyOnRequestStatus: boolean;
+  notifyOnBugStatus: boolean;
+  notifiedUpdateIds: string[];
+  knownSubmissionStatuses: Record<string, string>;
+  /** Profile customization */
+  displayName?: string;
+  bio?: string;
+  customAvatar?: string;
+  cardAccent: MemberCardAccent;
+  /** Verified 18+ adult content access */
+  ageVerified18: boolean;
+  /** User personal music playlist & source selector */
+  musicSource: "admin" | "user";
+  userPlaylist: MusicTrack[];
+  /** Playback & privacy preferences */
+  autoPlayMusic: boolean;
+  showNameOnRequests: boolean;
+  showNameOnBugs: boolean;
+  updatedAt: string;
+}
+
+export interface SiteRatingSummary {
+  average: number;
+  count: number;
+  userRating: number | null;
+}
+
+export interface PublicUserCardData {
+  id: string;
+  name: string;
+  avatar?: string;
+  bio?: string;
+  cardAccent: MemberCardAccent;
+  memberCode: string;
+  followedCount: number;
+  downloadCount: number;
+  tierLabel: string;
 }
 
 /* ==================== BACKGROUND MUSIC PLAYLIST ==================== */
@@ -319,10 +512,13 @@ export interface AnalyticsModSummary {
   slug: string;
   /** Mod category: "thaimod" (full translation, default) or "thaifix" (fixes/unlocks existing Thai) */
   modType?: ModCategory;
+  /** True when the game contains 18+ / NSFW gallery screenshots (cover stays visible) */
+  isAdult?: boolean;
   gameTitle: string;
   thaiTitle: string;
   views: number;
   downloads: number;
+  likes?: number;
   conversionRate: number;
   avgDurationSec: number;
 }
@@ -376,6 +572,7 @@ export interface AnalyticsDashboardData {
     onlineNow: number;
     totalVisitsAllTime: number;
     totalDownloadsAllTime: number;
+    totalLikesAllTime?: number;
     todayVisits: number;
     todayUnique: number;
     todayPageviews: number;

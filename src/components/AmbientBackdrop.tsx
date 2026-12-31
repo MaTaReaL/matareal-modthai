@@ -1,176 +1,163 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { useSiteTheme } from "./ThemeProvider";
+import DarkVeil from "./reactbits/DarkVeil";
+import Aurora from "./reactbits/Aurora";
+import MoltenMetal from "./reactbits/MoltenMetal";
+import AeroShards from "./reactbits/AeroShards";
+import { ChromaHaloCanvas } from "./reactbits/ChromaHaloCanvas";
 
+/**
+ * Global Obsidian Backdrop:
+ * - `/board` (เว็บบอร์ด): official React Bits <MoltenMetal /> cobalt/violet liquid filaments
+ * - `/requests` (เสนอม็อด): official React Bits <AeroShards /> WebGPU glass shards (with DarkVeil fallback)
+ * - `/mods` (คลังม็อด): official React Bits <Aurora /> balanced sapphire-indigo-violet curtain
+ * - Other pages: official React Bits <DarkVeil /> silk + <ChromaHaloCanvas /> smoke
+ */
 export function AmbientBackdrop() {
-  const cursorRef = useRef<HTMLDivElement>(null);
-  const orb1Ref = useRef<HTMLDivElement>(null);
-  const orb2Ref = useRef<HTMLDivElement>(null);
-  const orb3Ref = useRef<HTMLDivElement>(null);
+  const pathname = usePathname();
   const { theme } = useSiteTheme();
+  const [aeroFallback, setAeroFallback] = useState(false);
   const isFestive = theme.isFestive;
+  const isModVault = pathname === "/mods";
+  const isWebboard = pathname === "/board" || pathname?.startsWith("/board/");
+  const isRequests = pathname === "/requests" || pathname?.startsWith("/requests/");
 
   useEffect(() => {
-    const el = cursorRef.current;
-    if (!el) return;
-
-    // Never run mouse-tracking RAF loop on touch phones / iPads (saves 100% mobile CPU/GPU)
     const isFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!isFinePointer || prefersReduced) return;
-
-    let targetX = window.innerWidth * 0.5;
-    let targetY = window.innerHeight * 0.35;
-    let currentX = targetX;
-    let currentY = targetY;
-    let rafId = 0;
-
-    const tick = () => {
-      const dx = targetX - currentX;
-      const dy = targetY - currentY;
-      currentX += dx * 0.12;
-      currentY += dy * 0.12;
-      el.style.transform = `translate3d(${currentX - 310}px, ${currentY - 310}px, 0)`;
-
-      // Subtle 3D mouse-parallax depth on ambient background orbs
-      const nx = currentX / Math.max(1, window.innerWidth) - 0.5;
-      const ny = currentY / Math.max(1, window.innerHeight) - 0.5;
-      if (orb1Ref.current) {
-        orb1Ref.current.style.transform = `translate3d(${(-nx * 44).toFixed(1)}px, ${(-ny * 28).toFixed(1)}px, 0)`;
-      }
-      if (orb2Ref.current) {
-        orb2Ref.current.style.transform = `translate3d(${(nx * 56).toFixed(1)}px, ${(ny * 36).toFixed(1)}px, 0)`;
-      }
-      if (orb3Ref.current) {
-        orb3Ref.current.style.transform = `translate3d(${(-nx * 36).toFixed(1)}px, ${(ny * 26).toFixed(1)}px, 0)`;
-      }
-
-      // Stop RAF automatically once settled so idle desktop uses 0% GPU
-      if (Math.abs(dx) > 0.35 || Math.abs(dy) > 0.35) {
-        rafId = requestAnimationFrame(tick);
-      } else {
-        rafId = 0;
-      }
-    };
+    if (!isFinePointer) return;
 
     const onMove = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return;
-      targetX = e.clientX;
-      targetY = e.clientY;
-      el.style.opacity = "1";
-
       const card = (e.target as HTMLElement | null)?.closest?.(".spot-card") as HTMLElement | null;
       if (card) {
         const rect = card.getBoundingClientRect();
         card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
         card.style.setProperty("--my", `${e.clientY - rect.top}px`);
       }
-
-      if (!rafId) {
-        rafId = requestAnimationFrame(tick);
-      }
-    };
-
-    const onLeave = () => {
-      el.style.opacity = "0";
     };
 
     window.addEventListener("pointermove", onMove, { passive: true });
-    window.addEventListener("pointerleave", onLeave);
-
-    return () => {
-      window.removeEventListener("pointermove", onMove);
-      window.removeEventListener("pointerleave", onLeave);
-      if (rafId) cancelAnimationFrame(rafId);
-    };
+    return () => window.removeEventListener("pointermove", onMove);
   }, []);
 
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
+      className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#05060b]"
     >
-      {/* Responsive Subtle AAA Marvel-Style Ensemble Backdrop (<picture> fetches ONLY 1 file per device!) */}
-      <div className="backdrop-breathe absolute inset-0">
-        <picture>
-          <source media="(min-width: 768px)" srcSet="/brand/bg-landscape.webp" />
-          <img
-            src="/brand/bg-portrait.webp"
-            alt=""
-            decoding="async"
-            fetchPriority="low"
-            className="w-full h-full object-cover object-top md:object-center opacity-[0.50] md:opacity-[0.60] saturate-[0.80]"
+      {isWebboard ? (
+        <>
+          <MoltenMetal
+            colors={["#0008ff", "#4700ff"]}
+            coreColor="#FFFFFF"
+            speed={0.35}
+            scale={4}
+            detail={3}
+            glow={1.6}
+            thickness={1}
+            haze={0.75}
+            mouseInteraction
+            flareOnClick
+            opacity={0.72}
+            dpr={1.5}
+            className="absolute inset-0 w-full h-full"
           />
-        </picture>
-      </div>
-
-      {/* Smooth Obsidian-Rose Veil so text and cards always stay razor-sharp & uncluttered */}
-      <div
-        className="absolute inset-0"
-        style={{
-          background: isFestive
-            ? "radial-gradient(ellipse 88% 68% at 50% 22%, rgba(9,7,14,0.34) 0%, rgba(7,6,11,0.70) 58%, rgba(6,6,10,0.92) 100%)"
-            : "radial-gradient(ellipse 85% 65% at 50% 25%, rgba(7,6,9,0.40) 0%, rgba(7,6,9,0.72) 60%, rgba(7,6,9,0.92) 100%)",
-        }}
-      />
-
-      {/* GPU-Light Multi-Stop Dimensional Aurora Orbs with Mouse-Parallax Depth */}
-      <div
-        ref={orb1Ref}
-        className="absolute -top-60 left-1/2 -translate-x-1/2 md:translate-x-0 md:left-[8%] w-[620px] md:w-[1060px] h-[460px] md:h-[680px] will-change-transform"
-      >
-        <div
-          className="aurora-orb-1 w-full h-full rounded-full"
-          style={{
-            background: isFestive
-              ? "radial-gradient(ellipse at center, rgba(253,230,138,0.18) 0%, rgba(255,77,141,0.12) 26%, rgba(217,30,54,0.06) 52%, transparent 74%)"
-              : "radial-gradient(ellipse at center, rgba(255,77,141,0.22) 0%, rgba(217,30,54,0.11) 34%, transparent 70%)",
-          }}
-        />
-      </div>
-
-      <div
-        ref={orb2Ref}
-        className="hidden sm:block absolute top-[14%] -right-52 w-[840px] h-[840px] will-change-transform"
-      >
-        <div
-          className="aurora-orb-2 w-full h-full rounded-full"
-          style={{
-            background: isFestive
-              ? "radial-gradient(circle, rgba(125,211,252,0.16) 0%, rgba(56,189,248,0.09) 28%, rgba(16,185,129,0.04) 52%, transparent 72%)"
-              : "radial-gradient(circle, rgba(217,30,54,0.16) 0%, rgba(255,119,169,0.08) 38%, transparent 68%)",
-          }}
-        />
-      </div>
-
-      <div
-        ref={orb3Ref}
-        className="hidden lg:block absolute -bottom-56 -left-44 w-[860px] h-[680px] will-change-transform"
-      >
-        <div
-          className="aurora-orb-3 w-full h-full rounded-full"
-          style={{
-            background: isFestive
-              ? "radial-gradient(ellipse at center, rgba(255,77,141,0.14) 0%, rgba(245,196,105,0.08) 34%, rgba(125,211,252,0.04) 56%, transparent 74%)"
-              : "radial-gradient(ellipse at center, rgba(255,77,141,0.14) 0%, rgba(217,30,54,0.06) 40%, transparent 70%)",
-          }}
-        />
-      </div>
-
-      {/* Subtle Crisp Dot Grid */}
-      <div className="absolute inset-0 bg-subtle-grid opacity-35 md:opacity-45" />
-
-      {/* Interactive Cursor-Following Dimensional Halo (Matches Festive Palette!) */}
-      <div
-        ref={cursorRef}
-        className="hidden lg:block fixed top-0 left-0 w-[620px] h-[620px] rounded-full opacity-0 transition-opacity duration-500 will-change-transform"
-        style={{
-          background: isFestive
-            ? "radial-gradient(circle, rgba(254,243,199,0.16) 0%, rgba(255,119,169,0.10) 24%, rgba(125,211,252,0.06) 46%, transparent 70%)"
-            : "radial-gradient(circle, rgba(255,77,141,0.16) 0%, rgba(217,30,54,0.07) 34%, transparent 68%)",
-        }}
-      />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "radial-gradient(ellipse 80% 70% at 50% 30%, rgba(5,6,14,0.38) 0%, rgba(5,6,12,0.72) 100%)",
+            }}
+          />
+        </>
+      ) : isRequests && !aeroFallback ? (
+        <>
+          <AeroShards
+            shardColor="#4f7cff"
+            accentColor="#38bdf8"
+            placement="full"
+            material="glass"
+            markers="plus"
+            count={1300}
+            depthOfField={0.75}
+            glow={0.36}
+            vignette={0.3}
+            mouseInteraction
+            pulseOnClick
+            holdToGather
+            dpr={1.5}
+            onError={() => setAeroFallback(true)}
+            className="absolute inset-0 w-full h-full"
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "radial-gradient(ellipse 85% 75% at 50% 25%, rgba(5,6,14,0.22) 0%, rgba(5,6,11,0.68) 100%)",
+            }}
+          />
+        </>
+      ) : isModVault ? (
+        <>
+          <Aurora
+            colorStops={["#38bdf8", "#2563eb", "#6366f1", "#a855f7"]}
+            amplitude={1.3}
+            blend={0.22}
+            height={0.54}
+            scale={1.35}
+            speed={0.75}
+            glow={0.22}
+            brightness={0.68}
+            layers={3}
+            opacity={0.72}
+            dpr={1.75}
+            className="absolute inset-0 w-full h-full"
+          />
+          {/* Balanced obsidian veil so /mods matches the luminance of other pages while keeping crisp aurora curtains */}
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(180deg, rgba(5,6,11,0.18) 0%, rgba(5,6,11,0.28) 54%, rgba(5,6,11,0.88) 100%)",
+            }}
+          />
+        </>
+      ) : (
+        <>
+          {/* Official React Bits DarkVeil WebGL Silk Backdrop (Centered & Balanced across Ultrawide/Desktop) */}
+          <DarkVeil
+            color={isFestive ? "#c89d4c" : "#3a56d4"}
+            speed={0.42}
+            scale={1.32}
+            rotation={12}
+            flow={0.85}
+            warp={0.85}
+            brightness={0.62}
+            sheen={0.55}
+            glow={0.65}
+            grain={0.03}
+            mouseInteraction
+            mouseStrength={0.35}
+            opacity={0.78}
+            dpr={1.5}
+            className="absolute inset-0 w-full h-full"
+          />
+          {/* Symmetrical Atmospheric Depth Wash so left & right edges stay evenly balanced */}
+          <div
+            className="absolute inset-0"
+            style={{
+              background: isFestive
+                ? "radial-gradient(ellipse 52% 50% at 78% 36%, rgba(200,157,76,0.11) 0%, transparent 72%), radial-gradient(ellipse 52% 50% at 24% 62%, rgba(92,130,220,0.08) 0%, transparent 72%)"
+                : "radial-gradient(ellipse 52% 52% at 78% 38%, rgba(79,70,229,0.13) 0%, rgba(58,86,212,0.05) 45%, transparent 74%), radial-gradient(ellipse 46% 48% at 22% 58%, rgba(58,86,212,0.07) 0%, transparent 72%)",
+            }}
+          />
+        </>
+      )}
+      {/* Subtle sapphire-violet mouse smoke trail */}
+      <ChromaHaloCanvas />
     </div>
   );
 }

@@ -11,7 +11,7 @@ import type {
   VisitorModRequestRef,
 } from "@/data/types";
 import { hasNeonDb, neonGet, neonSet } from "@/lib/neonKv";
-import { getAllDownloadCounts, getModRequests, getSiteStats } from "@/lib/store";
+import { getAllDownloadCounts, getAllLikeCounts, getModRequests, getSiteStats } from "@/lib/store";
 
 const ANALYTICS_DB_KEY = "site:analytics_v2";
 let LAST_DB_ERROR: string | null = null;
@@ -575,6 +575,7 @@ export async function recordAnalyticsEvent(input: CollectEventInput): Promise<vo
   await writeAnalyticsBlob(db);
 }
 
+
 export async function recordAnalyticsDownload(
   slug: string,
   mirror: "primary" | "backup",
@@ -629,6 +630,7 @@ export async function recordAnalyticsDownload(
 
   await writeAnalyticsBlob(db);
 }
+
 
 /* ==================== DASHBOARD AGGREGATION ==================== */
 
@@ -697,9 +699,10 @@ function evaluateBotSuspicion(input: {
 
 export async function getAnalyticsDashboardData(): Promise<AnalyticsDashboardData> {
   const slugs = MODS.map((m) => m.slug);
-  const [siteStats, dlCounts, blob, modRequests] = await Promise.all([
+  const [siteStats, dlCounts, likeCounts, blob, modRequests] = await Promise.all([
     getSiteStats(slugs),
     getAllDownloadCounts(slugs),
+    getAllLikeCounts(slugs),
     readAnalyticsBlob(),
     getModRequests(),
   ]);
@@ -901,9 +904,12 @@ export async function getAnalyticsDashboardData(): Promise<AnalyticsDashboardDat
     count: db.weekdays[String(day)] || 0,
   }));
 
+  const totalLikesAllTime = Object.values(likeCounts).reduce((a, b) => a + b, 0);
+
   const topMods: AnalyticsModSummary[] = MODS.map((m) => {
     const views = db.modViews[m.slug] || 0;
     const downloads = dlCounts[m.slug] || 0;
+    const likes = likeCounts[m.slug] || 0;
     const durN = db.modDurN[m.slug] || 0;
     const durSec = db.modDurSec[m.slug] || 0;
     const conversionRate =
@@ -914,10 +920,15 @@ export async function getAnalyticsDashboardData(): Promise<AnalyticsDashboardDat
       thaiTitle: m.thaiTitle,
       views,
       downloads,
+      likes,
       conversionRate,
       avgDurationSec: durN > 0 ? Math.round(durSec / durN) : 0,
     };
-  }).sort((a, b) => b.views * 2 + b.downloads * 3 - (a.views * 2 + a.downloads * 3));
+  }).sort(
+    (a, b) =>
+      b.views * 2 + b.downloads * 3 + (b.likes || 0) * 4 -
+      (a.views * 2 + a.downloads * 3 + (a.likes || 0) * 4)
+  );
 
   const bucketTotal =
     DURATION_BUCKET_ORDER.reduce((sum, k) => sum + (db.durationBuckets[k] || 0), 0) || 1;
@@ -956,6 +967,7 @@ export async function getAnalyticsDashboardData(): Promise<AnalyticsDashboardDat
       onlineNow: siteStats.onlineNow,
       totalVisitsAllTime: siteStats.totalVisits,
       totalDownloadsAllTime: siteStats.totalDownloads,
+      totalLikesAllTime,
       todayVisits: today.visits,
       todayUnique: today.uniqueVisitors,
       todayPageviews: today.pageviews,
@@ -1065,4 +1077,14 @@ export async function touchVisitorOnlineFromPresence(input: {
   }
 
   await writeAnalyticsBlob(db);
+}
+
+/** Returns per-mod real page view counts from analytics store (safe fallback to empty map). */
+export async function getAllModViewCounts(): Promise<Record<string, number>> {
+  try {
+    const { db } = await readAnalyticsBlob();
+    return db.modViews && typeof db.modViews === "object" ? { ...db.modViews } : {};
+  } catch {
+    return {};
+  }
 }

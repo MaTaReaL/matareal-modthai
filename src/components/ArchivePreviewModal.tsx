@@ -98,12 +98,12 @@ function getFileIcon(name: string) {
     return <FileImage className="w-3.5 h-3.5 text-sky-300 shrink-0" />;
   }
   if (/\.(dll|exe|cs|json|ini|cfg|xml|ps1)$/.test(lower)) {
-    return <FileCode className="w-3.5 h-3.5 text-[#ff77a9] shrink-0" />;
+    return <FileCode className="w-3.5 h-3.5 text-[#7DD3FC] shrink-0" />;
   }
   if (/\.(txt|md|csv|ttf|otf)$/.test(lower)) {
     return <FileText className="w-3.5 h-3.5 text-emerald-300 shrink-0" />;
   }
-  return <File className="w-3.5 h-3.5 text-[#9c94a6] shrink-0" />;
+  return <File className="w-3.5 h-3.5 text-[#94A3B8] shrink-0" />;
 }
 
 interface ArchivePreviewModalProps {
@@ -197,23 +197,23 @@ export function ArchivePreviewModal({
           >
             <span className="flex items-center gap-1.5 min-w-0">
               {isOpen ? (
-                <ChevronDown className="w-3.5 h-3.5 text-[#8a8293] shrink-0" />
+                <ChevronDown className="w-3.5 h-3.5 text-[#64748B] shrink-0" />
               ) : (
-                <ChevronRight className="w-3.5 h-3.5 text-[#8a8293] shrink-0" />
+                <ChevronRight className="w-3.5 h-3.5 text-[#64748B] shrink-0" />
               )}
               {isOpen ? (
-                <FolderOpen className="w-3.5 h-3.5 text-[#ff77a9] shrink-0" />
+                <FolderOpen className="w-3.5 h-3.5 text-[#7DD3FC] shrink-0" />
               ) : (
-                <Folder className="w-3.5 h-3.5 text-[#ff77a9]/80 shrink-0" />
+                <Folder className="w-3.5 h-3.5 text-[#7DD3FC]/80 shrink-0" />
               )}
               <span className="text-xs font-semibold text-white truncate">
                 {node.name}/
               </span>
-              <span className="text-[10px] text-[#7c7486] shrink-0">
+              <span className="text-[10px] text-[#64748B] shrink-0">
                 ({node.children.length})
               </span>
             </span>
-            <span className="text-[11px] font-mono text-[#8a8293] shrink-0 tabular-nums">
+            <span className="text-[11px] font-mono text-[#64748B] shrink-0 tabular-nums">
               {formatBytes(node.size)}
             </span>
           </button>
@@ -238,7 +238,7 @@ export function ArchivePreviewModal({
             {node.name}
           </span>
         </span>
-        <span className="text-[11px] font-mono text-[#8a8293] shrink-0 tabular-nums">
+        <span className="text-[11px] font-mono text-[#64748B] shrink-0 tabular-nums">
           {formatBytes(node.size)}
         </span>
       </div>
@@ -262,18 +262,18 @@ export function ArchivePreviewModal({
             exit={{ opacity: 0, scale: 0.96, y: 8 }}
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-2xl max-h-[84vh] rounded-2xl bg-[#100d13] border border-white/15 shadow-2xl flex flex-col overflow-hidden"
+            className="w-full max-w-2xl max-h-[84vh] rounded-2xl bg-[#0A0F1C] border border-white/15 shadow-2xl flex flex-col overflow-hidden"
           >
             {/* Header */}
             <div className="px-4 sm:px-5 py-3.5 border-b border-white/[0.08] flex items-start justify-between gap-3">
               <div className="min-w-0 space-y-1">
                 <div className="flex items-center gap-2">
-                  <FolderTree className="w-4 h-4 text-[#ff77a9] shrink-0" />
+                  <FolderTree className="w-4 h-4 text-[#7DD3FC] shrink-0" />
                   <h3 className="font-display text-sm sm:text-base font-bold text-white truncate">
                     โครงสร้างไฟล์ใน {fileName}
                   </h3>
                 </div>
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-[#8a8293]">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-[#64748B]">
                   <span>{version}</span>
                   <span>•</span>
                   <span>{entries.length.toLocaleString("en-US")} ไฟล์</span>
@@ -297,13 +297,13 @@ export function ArchivePreviewModal({
             {/* Search + Expand/Collapse Toolbar */}
             <div className="px-4 sm:px-5 py-2.5 border-b border-white/[0.06] bg-white/[0.02] flex flex-wrap items-center justify-between gap-2">
               <div className="relative flex-1 min-w-[180px]">
-                <Search className="w-3.5 h-3.5 text-[#8a8293] absolute left-3 top-1/2 -translate-y-1/2" />
+                <Search className="w-3.5 h-3.5 text-[#64748B] absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="ค้นหาชื่อไฟล์หรือโฟลเดอร์ข้างใน..."
-                  className="w-full pl-8 pr-3 py-1.5 rounded-lg text-xs bg-[#17131c] border border-white/10 text-white placeholder:text-[#7c7486] outline-none focus:border-[#ff4d8d]"
+                  className="w-full pl-8 pr-3 py-1.5 rounded-lg text-xs bg-[#101729] border border-white/10 text-white placeholder:text-[#64748B] outline-none focus:border-[#38BDF8]"
                 />
               </div>
 
@@ -311,14 +311,14 @@ export function ArchivePreviewModal({
                 <button
                   type="button"
                   onClick={() => setExpanded(new Set(allDirPaths))}
-                  className="px-2.5 py-1.5 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] text-[#cbc5d0] hover:text-white transition cursor-pointer"
+                  className="px-2.5 py-1.5 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] text-[#CBD5E1] hover:text-white transition cursor-pointer"
                 >
                   กางทั้งหมด
                 </button>
                 <button
                   type="button"
                   onClick={() => setExpanded(new Set())}
-                  className="px-2.5 py-1.5 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] text-[#cbc5d0] hover:text-white transition cursor-pointer"
+                  className="px-2.5 py-1.5 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] text-[#CBD5E1] hover:text-white transition cursor-pointer"
                 >
                   พับทั้งหมด
                 </button>
@@ -328,7 +328,7 @@ export function ArchivePreviewModal({
             {/* Tree Content */}
             <div className="flex-1 overflow-y-auto p-3 sm:p-4 space-y-0.5">
               {tree.length === 0 ? (
-                <div className="py-10 text-center text-xs text-[#8a8293]">
+                <div className="py-10 text-center text-xs text-[#64748B]">
                   ไม่พบไฟล์ที่ตรงกับ “{query}”
                 </div>
               ) : (

@@ -152,7 +152,7 @@ export function FestiveSnowfall() {
     };
 
     const spawnBurst = (cx: number, cy: number, count = 14) => {
-      const palette = ["#fef3c7", "#fde68a", "#ff85b2", "#bae6fd", "#ffffff"];
+      const palette = ["#fef3c7", "#fde68a", "#7DD3FC", "#bae6fd", "#ffffff"];
       rings.push({ x: cx, y: cy, r: 4, maxR: 46, life: 1 });
       for (let i = 0; i < count; i++) {
         const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.28;

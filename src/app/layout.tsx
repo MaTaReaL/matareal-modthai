@@ -8,9 +8,15 @@ import { AdminBar } from "@/components/AdminBar";
 import { SiteThemeProvider } from "@/components/ThemeProvider";
 import { FestiveSnowfall } from "@/components/FestiveSnowfall";
 import { FloatingMusicPlayer } from "@/components/FloatingMusicPlayer";
+import { DeveloperChatDrawer } from "@/components/DeveloperChatDrawer";
+import { Dock } from "@/components/reactbits/Dock";
+import ClickSpark from "@/components/reactbits/ClickSpark";
 import { SiteAnalyticsTracker } from "@/components/SiteAnalyticsTracker";
+import { SoundLabProvider } from "@/components/SoundLabProvider";
+import { UserAuthProvider } from "@/components/UserAuthProvider";
 import { getMusicPlaylistSettings, getSiteThemeSettings } from "@/lib/store";
 import { resolveThemeState } from "@/lib/theme";
+import { isGoogleAuthConfigured } from "@/lib/userAuth";
 import "./globals.css";
 
 const ibmThai = localFont({
@@ -43,7 +49,7 @@ const jakarta = localFont({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#070609",
+  themeColor: "#05060b",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -133,17 +139,37 @@ export default async function RootLayout({
       lang="th"
       data-theme={initialTheme.activeTheme}
       className={`${ibmThai.variable} ${anuphan.variable} ${jakarta.variable} dark`}
+      suppressHydrationWarning
     >
-      <body className="min-h-screen flex flex-col text-white selection:bg-[#ff4d8d]/35 selection:text-white">
+      <body
+        className="min-h-screen flex flex-col text-[#F5F5F7] selection:bg-[#0070D1]/40 selection:text-white antialiased"
+        suppressHydrationWarning
+      >
         <SiteThemeProvider initialResolved={initialTheme}>
-          <AmbientBackdrop />
-          <FestiveSnowfall />
-          <SiteAnalyticsTracker />
-          <AdminBar />
-          <Navbar />
-          <main className="flex-1 relative z-10">{children}</main>
-          <Footer />
-          <FloatingMusicPlayer initialSettings={musicSettings} />
+          <UserAuthProvider configured={isGoogleAuthConfigured()}>
+            <ClickSpark
+              sparkColor={["#69beff", "#a78bfa", "#ffffff"]}
+              sparkSize={10}
+              sparkRadius={22}
+              sparkCount={8}
+              duration={420}
+              ring
+              glow={0.8}
+              className="min-h-screen flex flex-col w-full"
+            >
+              <AmbientBackdrop />
+              <FestiveSnowfall />
+              <SoundLabProvider />
+              <SiteAnalyticsTracker />
+              <AdminBar />
+              <Navbar />
+              <main className="flex-1 relative z-10">{children}</main>
+              <Footer />
+              <Dock />
+              <DeveloperChatDrawer />
+              <FloatingMusicPlayer initialSettings={musicSettings} headless />
+            </ClickSpark>
+          </UserAuthProvider>
         </SiteThemeProvider>
       </body>
     </html>

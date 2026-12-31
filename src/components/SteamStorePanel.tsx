@@ -34,7 +34,7 @@ const PLATFORM_STYLE: Record<StorePlatform, string> = {
   ea:
     "bg-[#ff4747]/12 hover:bg-[#ff4747]/24 border-[#ff4747]/35 hover:border-[#ff4747]/65 text-white",
   gog:
-    "bg-white/[0.02] hover:bg-white/[0.06] border-white/[0.08] text-[#a69eb0] hover:text-white",
+    "bg-white/[0.02] hover:bg-white/[0.06] border-white/[0.08] text-[#94A3B8] hover:text-white",
   playstation:
     "bg-[#00439c]/18 hover:bg-[#00439c]/35 border-[#0070d1]/40 hover:border-[#60a5fa]/65 text-white/90",
   nintendo:
@@ -105,7 +105,7 @@ export function SteamStorePanel({ stores, steamData }: SteamStorePanelProps) {
 
             {steamData && (
               <div className="space-y-1.5">
-                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#8a8293]">
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#64748B]">
                   {steamData.isLive && (
                     <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/12 text-emerald-300 border border-emerald-400/25 whitespace-nowrap shrink-0">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
@@ -116,7 +116,7 @@ export function SteamStorePanel({ stores, steamData }: SteamStorePanelProps) {
                     <span className="whitespace-nowrap">{steamData.developers[0]}</span>
                   )}
                   {steamData.releaseDate && (
-                    <span className="whitespace-nowrap text-[#7c7486]">
+                    <span className="whitespace-nowrap text-[#64748B]">
                       · {steamData.releaseDate}
                     </span>
                   )}
@@ -126,7 +126,7 @@ export function SteamStorePanel({ stores, steamData }: SteamStorePanelProps) {
                     {steamData.genres.map((g) => (
                       <span
                         key={g}
-                        className="px-2 py-0.5 rounded-md text-[10px] font-medium bg-white/[0.05] border border-white/[0.08] text-[#b4acc0] whitespace-nowrap"
+                        className="px-2 py-0.5 rounded-md text-[10px] font-medium bg-white/[0.05] border border-white/[0.08] text-[#94A3B8] whitespace-nowrap"
                       >
                         {g}
                       </span>
@@ -141,7 +141,7 @@ export function SteamStorePanel({ stores, steamData }: SteamStorePanelProps) {
         {/* Live Steam Price + Sale End Date */}
         {steamData?.price && (
           <div className="flex flex-col items-start md:items-end gap-1 shrink-0">
-            <span className="text-[10px] font-semibold text-[#8a8293]">ราคาเกมปัจจุบัน</span>
+            <span className="text-[10px] font-semibold text-[#64748B]">ราคาเกมปัจจุบัน</span>
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/[0.04] border border-white/10">
               {steamData.price.discountPercent > 0 && (
                 <span className="px-1.5 py-0.5 rounded text-[11px] font-bold bg-emerald-500 text-black">
@@ -150,7 +150,7 @@ export function SteamStorePanel({ stores, steamData }: SteamStorePanelProps) {
               )}
               <div className="text-right leading-tight">
                 {steamData.price.discountPercent > 0 && (
-                  <div className="text-[10px] line-through text-[#8a8293]">
+                  <div className="text-[10px] line-through text-[#64748B]">
                     {steamData.price.initialFormatted}
                   </div>
                 )}
@@ -171,7 +171,7 @@ export function SteamStorePanel({ stores, steamData }: SteamStorePanelProps) {
 
       {/* SECTION 1: Official Platforms & Stores */}
       <div className="relative z-10 space-y-2.5">
-        <div className="text-[11px] font-bold uppercase tracking-wide text-[#8a8293]">
+        <div className="text-[11px] font-bold uppercase tracking-wide text-[#64748B]">
           แพลตฟอร์มวางจำหน่าย
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -209,7 +209,7 @@ export function SteamStorePanel({ stores, steamData }: SteamStorePanelProps) {
 
       {/* SECTION 2: Separated Review Scores (Steam All+Recent Unified Card & Metacritic+OpenCritic Unified Card) */}
       <div className="relative z-10 pt-4 border-t border-white/[0.08] space-y-2.5">
-        <div className="text-[11px] font-bold uppercase tracking-wide text-[#8a8293]">
+        <div className="text-[11px] font-bold uppercase tracking-wide text-[#64748B]">
           คะแนนรีวิว
         </div>
 
@@ -223,7 +223,7 @@ export function SteamStorePanel({ stores, steamData }: SteamStorePanelProps) {
 
             <div className="space-y-2 text-[11px] sm:text-xs">
               <div className="flex items-center justify-between gap-2 min-w-0">
-                <span className="text-[#9c94a6] whitespace-nowrap shrink-0">ทั้งหมด</span>
+                <span className="text-[#94A3B8] whitespace-nowrap shrink-0">ทั้งหมด</span>
                 {steamData?.steamReview ? (
                   <span
                     className={`inline-flex items-center gap-1.5 font-semibold whitespace-nowrap shrink-0 ${
@@ -237,17 +237,17 @@ export function SteamStorePanel({ stores, steamData }: SteamStorePanelProps) {
                     <span>
                       {steamData.steamReview.percentPositive}% {steamData.steamReview.label}
                     </span>
-                    <span className="text-[10px] sm:text-[11px] text-[#8a8293] font-normal tabular-nums">
+                    <span className="text-[10px] sm:text-[11px] text-[#64748B] font-normal tabular-nums">
                       ({steamData.steamReview.reviewCount.toLocaleString("en-US")})
                     </span>
                   </span>
                 ) : (
-                  <span className="text-[#7c7486] whitespace-nowrap">ยังไม่มีคะแนน</span>
+                  <span className="text-[#64748B] whitespace-nowrap">ยังไม่มีคะแนน</span>
                 )}
               </div>
 
               <div className="flex items-center justify-between gap-2 pt-2 border-t border-white/[0.06] min-w-0">
-                <span className="text-[#9c94a6] whitespace-nowrap shrink-0">ล่าสุด (30 วัน)</span>
+                <span className="text-[#94A3B8] whitespace-nowrap shrink-0">ล่าสุด (30 วัน)</span>
                 {steamData?.steamRecentReview ? (
                   <span
                     className={`inline-flex items-center gap-1.5 font-semibold whitespace-nowrap shrink-0 ${
@@ -261,12 +261,12 @@ export function SteamStorePanel({ stores, steamData }: SteamStorePanelProps) {
                     <span>
                       {steamData.steamRecentReview.percentPositive}% {steamData.steamRecentReview.label}
                     </span>
-                    <span className="text-[10px] sm:text-[11px] text-[#8a8293] font-normal tabular-nums">
+                    <span className="text-[10px] sm:text-[11px] text-[#64748B] font-normal tabular-nums">
                       ({steamData.steamRecentReview.reviewCount.toLocaleString("en-US")})
                     </span>
                   </span>
                 ) : (
-                  <span className="text-[#7c7486] whitespace-nowrap">ยังไม่มีคะแนน</span>
+                  <span className="text-[#64748B] whitespace-nowrap">ยังไม่มีคะแนน</span>
                 )}
               </div>
             </div>
@@ -282,7 +282,7 @@ export function SteamStorePanel({ stores, steamData }: SteamStorePanelProps) {
             <div className="space-y-2 text-[11px] sm:text-xs">
               {/* Metacritic Row */}
               <div className="flex items-center justify-between gap-2 min-w-0">
-                <span className="inline-flex items-center gap-1.5 text-[#cbc5d0] font-medium whitespace-nowrap shrink-0">
+                <span className="inline-flex items-center gap-1.5 text-[#CBD5E1] font-medium whitespace-nowrap shrink-0">
                   <MetacriticLogo className="w-3.5 h-3.5 shrink-0" />
                   <span>Metacritic</span>
                 </span>
@@ -300,16 +300,16 @@ export function SteamStorePanel({ stores, steamData }: SteamStorePanelProps) {
                     >
                       {steamData.metacritic.score}
                     </span>
-                    <ExternalLink className="w-3 h-3 text-[#8a8293]" />
+                    <ExternalLink className="w-3 h-3 text-[#64748B]" />
                   </a>
                 ) : (
-                  <span className="text-[#7c7486] whitespace-nowrap">ยังไม่มีคะแนน</span>
+                  <span className="text-[#64748B] whitespace-nowrap">ยังไม่มีคะแนน</span>
                 )}
               </div>
 
               {/* OpenCritic Row */}
               <div className="flex items-center justify-between gap-2 pt-2 border-t border-white/[0.06] min-w-0">
-                <span className="inline-flex items-center gap-1.5 text-[#cbc5d0] font-medium whitespace-nowrap shrink-0">
+                <span className="inline-flex items-center gap-1.5 text-[#CBD5E1] font-medium whitespace-nowrap shrink-0">
                   <OpenCriticLogo className="w-3.5 h-3.5 shrink-0" />
                   <span>OpenCritic</span>
                 </span>
@@ -321,7 +321,7 @@ export function SteamStorePanel({ stores, steamData }: SteamStorePanelProps) {
                     className="inline-flex items-center gap-1.5 hover:opacity-85 transition whitespace-nowrap shrink-0"
                   >
                     {steamData.openCritic.tier && (
-                      <span className="text-[11px] text-[#a69eb0]">
+                      <span className="text-[11px] text-[#94A3B8]">
                         {steamData.openCritic.tier}
                       </span>
                     )}
@@ -333,10 +333,10 @@ export function SteamStorePanel({ stores, steamData }: SteamStorePanelProps) {
                     >
                       {steamData.openCritic.score}
                     </span>
-                    <ExternalLink className="w-3 h-3 text-[#8a8293]" />
+                    <ExternalLink className="w-3 h-3 text-[#64748B]" />
                   </a>
                 ) : (
-                  <span className="text-[#7c7486] whitespace-nowrap">ยังไม่มีคะแนน</span>
+                  <span className="text-[#64748B] whitespace-nowrap">ยังไม่มีคะแนน</span>
                 )}
               </div>
             </div>
@@ -350,7 +350,7 @@ export function SteamStorePanel({ stores, steamData }: SteamStorePanelProps) {
           <div className="relative z-10 space-y-3 pt-4 border-t border-white/[0.08]">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="inline-flex items-center gap-2 text-xs font-bold text-white">
-                <Cpu className="w-3.5 h-3.5 text-[#ff4d8d]" />
+                <Cpu className="w-3.5 h-3.5 text-[#38BDF8]" />
                 สเปก PC
               </div>
 
@@ -363,14 +363,14 @@ export function SteamStorePanel({ stores, steamData }: SteamStorePanelProps) {
                       type="button"
                       onClick={() => setSpecTab(t)}
                       className={`relative px-3 py-1 rounded-lg text-xs font-semibold transition cursor-pointer ${
-                        active ? "text-white" : "text-[#8a8293] hover:text-white"
+                        active ? "text-white" : "text-[#64748B] hover:text-white"
                       }`}
                     >
                       {active && (
                         <motion.span
                           layoutId="spec-pill"
                           transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                          className="absolute inset-0 rounded-lg bg-[#ff4d8d]/20 border border-[#ff4d8d]/40"
+                          className="absolute inset-0 rounded-lg bg-[#38BDF8]/20 border border-[#38BDF8]/40"
                         />
                       )}
                       <span className="relative z-10">
@@ -388,7 +388,7 @@ export function SteamStorePanel({ stores, steamData }: SteamStorePanelProps) {
                   key={`${specTab}-${row.label}`}
                   className="flex flex-col py-1.5 border-b border-white/[0.05]"
                 >
-                  <span className="text-[11px] text-[#8a8293]">{row.label}</span>
+                  <span className="text-[11px] text-[#64748B]">{row.label}</span>
                   <span className="text-[#ebe6ef] mt-0.5">{row.value}</span>
                 </div>
               ))}

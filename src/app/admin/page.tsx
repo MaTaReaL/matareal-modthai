@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { getAllModSlugs } from "@/data/mods";
-import { isCurrentUserAdmin } from "@/lib/admin";
+import { isAdminConfigured, isCurrentUserAdmin } from "@/lib/admin";
 import { getAnalyticsDashboardData } from "@/lib/analytics";
 import {
+  getAllChatThreads,
+  getAuditLogs,
   getModRequests,
   getMusicPlaylistSettingsFresh,
   getSiteStats,
@@ -20,12 +22,14 @@ export const metadata: Metadata = {
 export default async function AdminPage() {
   const isAdmin = await isCurrentUserAdmin();
 
-  const [stats, requests, themeSettings, musicSettings, analytics] = await Promise.all([
+  const [stats, requests, themeSettings, musicSettings, analytics, chatThreads, auditLogs] = await Promise.all([
     getSiteStats(getAllModSlugs()),
     getModRequests(),
     getSiteThemeSettings(),
     getMusicPlaylistSettingsFresh(),
     isAdmin ? getAnalyticsDashboardData() : Promise.resolve(null),
+    isAdmin ? getAllChatThreads() : Promise.resolve([]),
+    isAdmin ? getAuditLogs(200) : Promise.resolve([]),
   ]);
 
   const pendingRequestsCount = requests.filter((r) => r.status === "รอพิจารณา").length;
@@ -33,11 +37,15 @@ export default async function AdminPage() {
   return (
     <AdminLoginClient
       initialIsAdmin={isAdmin}
+      adminConfigured={isAdminConfigured()}
       stats={stats}
       pendingRequestsCount={pendingRequestsCount}
+      initialRequests={requests}
       initialThemeSettings={themeSettings}
       initialMusicSettings={musicSettings}
       initialAnalytics={analytics}
+      initialChatThreads={chatThreads}
+      initialAuditLogs={auditLogs}
     />
   );
 }

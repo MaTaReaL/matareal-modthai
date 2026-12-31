@@ -2,24 +2,43 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Search, ExternalLink, MessageSquarePlus, Snowflake } from "lucide-react";
+import { motion } from "framer-motion";
+import { Home, LayoutGrid, MessageCircle, MessageSquarePlus, MessagesSquare, Search, Snowflake, Volume2, VolumeX } from "lucide-react";
 import { SITE_CONFIG } from "@/data/site";
 import { NexusModsLogo, ThaiFlagIcon } from "./BrandIcons";
 import { SearchModal } from "./SearchModal";
 import { UpdateBell } from "./UpdateBell";
 import { FestiveLogoAccent, FestiveNavLights } from "./FestiveDecor";
 import { useSiteTheme } from "./ThemeProvider";
+import MetallicPaint from "./reactbits/MetallicPaint";
+import { DeveloperProfileModal } from "./DeveloperProfileModal";
+import { UserAuthMenu } from "./UserAuthMenu";
+import { NexusConfirmLink } from "./NexusConfirmLink";
+import { isUiSoundEnabled, subscribeUiSound, toggleUiSound } from "@/lib/soundEffects";
 
 export function Navbar() {
   const [searchOpen, setSearchOpen] = useState(false);
+  const [devProfileOpen, setDevProfileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [sfxOn, setSfxOn] = useState(true);
   const pathname = usePathname();
   const { theme, snowEnabled, toggleSnow } = useSiteTheme();
 
   useEffect(() => {
+    setSfxOn(isUiSoundEnabled());
+    return subscribeUiSound(setSfxOn);
+  }, []);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 36);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      // Match physical KeyK (works on BOTH English & Thai keyboards!) + "/" shortcut
       if ((e.metaKey || e.ctrlKey) && (e.code === "KeyK" || e.key.toLowerCase() === "k")) {
         e.preventDefault();
         e.stopPropagation();
@@ -40,131 +59,198 @@ export function Navbar() {
       }
     };
 
+    const onOpenSearch = () => setSearchOpen(true);
     window.addEventListener("keydown", onKey, true);
-    return () => window.removeEventListener("keydown", onKey, true);
+    window.addEventListener("matareal-open-search", onOpenSearch);
+    return () => {
+      window.removeEventListener("keydown", onKey, true);
+      window.removeEventListener("matareal-open-search", onOpenSearch);
+    };
   }, []);
+
+  const isHome = pathname === "/";
+  const isMods = pathname === "/mods" || pathname?.startsWith("/mods/");
+  const isBoard = pathname === "/board" || pathname?.startsWith("/board/");
+  const isRequests = pathname === "/requests";
+
+  const navItems = [
+    { href: "/", isPageLink: false, label: "หน้าแรก", icon: Home, active: isHome },
+    { href: "/mods", isPageLink: true, label: "คลังม็อด", icon: LayoutGrid, active: isMods },
+    { href: "/board", isPageLink: true, label: "เว็บบอร์ด", icon: MessagesSquare, active: isBoard },
+    { href: "/requests", isPageLink: true, label: "เสนอม็อด", icon: MessageSquarePlus, active: isRequests },
+  ];
+
+  const openDevChat = () => {
+    window.dispatchEvent(new CustomEvent("matareal-open-chat"));
+  };
+
+  const handleNavClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    isPageLink = false
+  ) => {
+    if (isPageLink || !isHome) return;
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-[#070609]/92 md:backdrop-blur-md">
-        <div className="max-w-[1480px] mx-auto px-3 sm:px-6 h-14 sm:h-15 flex items-center justify-between gap-2 sm:gap-3">
-          {/* Brand Logo (Crimson Gold Seal B) + Thai Flag + Free */}
-          <div className="flex items-center gap-2.5 sm:gap-4 min-w-0">
-            <Link href="/" className="flex items-center gap-2 sm:gap-2.5 group min-w-0">
-              <div className="relative w-8 h-8 sm:w-9 sm:h-9 shrink-0">
-                <div className="relative w-full h-full rounded-full overflow-hidden ring-1 ring-[#ff4d8d]/50 group-hover:ring-[#ff4d8d] transition-all duration-300">
-                  <Image
-                    src={SITE_CONFIG.logoPath}
-                    alt="MaTaReaL ม็อดไทย"
-                    fill
-                    sizes="36px"
-                    className="object-cover"
-                    priority
-                  />
-                </div>
-                <FestiveLogoAccent />
-              </div>
-              <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
-                <span className="font-display font-bold text-sm sm:text-base tracking-tight text-white truncate">
-                  {SITE_CONFIG.nameTh}
-                </span>
-                <ThaiFlagIcon className="w-4 h-3 sm:w-5 sm:h-3.5 shrink-0" />
-                <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-400/35 shrink-0">
-                  ฟรี
-                </span>
-              </div>
-            </Link>
+      <header
+        style={{ top: "calc(var(--admin-bar-h, 0px) + 14px)" }}
+        className="fixed inset-x-0 z-40 pointer-events-none px-3 sm:px-6 transition-[top] duration-200 flex flex-col items-center"
+      >
+        {/* Spacious, Comfortable Floating Glass Navigation Bar (66px desktop, zero-clip mobile 360px+) */}
+        <div
+          className={`pointer-events-auto w-full max-w-[1260px] h-[54px] sm:h-[66px] pl-3 pr-3.5 sm:pl-5 sm:pr-6 rounded-full flex items-center justify-between gap-2 sm:gap-5 transition-all duration-300 ${
+            scrolled ? "synapse-capsule synapse-capsule-scrolled" : "synapse-capsule"
+          }`}
+        >
+          {/* Left: Clickable MetallicPaint Profile Avatar (Opens Dev SpotlightCard) + Brand Lockup */}
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0 min-w-0 pl-0.5">
+            <button
+              type="button"
+              onClick={() => setDevProfileOpen(true)}
+              aria-label="เปิดโปรไฟล์ผู้พัฒนา MaTaReaL"
+              title="ดูโปรไฟล์ผู้พัฒนา MaTaReaL"
+              className="relative w-9 h-9 sm:w-11 sm:h-11 shrink-0 rounded-full bg-white/[0.04] backdrop-blur-md ring-1 ring-white/25 hover:ring-[#fde08d]/80 hover:scale-105 active:scale-95 transition-all duration-300 flex items-center justify-center cursor-pointer shadow-[0_0_24px_-6px_rgba(225,29,72,0.52)]"
+            >
+              <MetallicPaint size={36} accent="crimson-gold" speed={0.85} />
+              <FestiveLogoAccent />
+            </button>
 
             <Link
-              href="/requests"
-              className={`hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition shrink-0 ${
-                pathname === "/requests"
-                  ? "bg-[#ff4d8d]/20 border-[#ff4d8d]/50 text-white"
-                  : "bg-white/[0.03] border-white/[0.08] text-[#cbc5d0] hover:text-white hover:border-[#ff4d8d]/40"
-              }`}
+              href="/"
+              onClick={(e) => handleNavClick(e)}
+              className="flex items-center gap-1.5 sm:gap-2 group shrink-0 min-w-0"
             >
-              <MessageSquarePlus className="w-3.5 h-3.5 text-[#ff77a9]" />
-              <span>เสนอม็อดไทย</span>
+              <span className="font-display font-bold text-[14px] sm:text-[16.5px] tracking-[0.09em] bg-clip-text text-transparent bg-gradient-to-r from-white via-[#d6e7ff] to-[#69beff] group-hover:brightness-110 transition whitespace-nowrap">
+                MATAREAL
+                <span className="hidden lg:inline font-medium tracking-normal text-white/75 ml-1.5">
+                  ม็อดไทย
+                </span>
+              </span>
+              <ThaiFlagIcon className="w-3.5 h-2.5 sm:w-4 sm:h-3 shrink-0 opacity-95" />
             </Link>
           </div>
 
-          {/* Search Trigger (Press "/" or click — reliable on Thai/EN keyboards in Brave) */}
-          <button
-            type="button"
-            onClick={() => setSearchOpen(true)}
-            className="hidden lg:flex items-center justify-between gap-3 flex-1 max-w-xs px-3.5 py-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.07] border border-white/[0.08] hover:border-[#ff4d8d]/35 text-xs text-[#9c94a6] transition cursor-pointer"
+          {/* Center: High-Contrast Tactile 4-Tab Nav Pill Tray */}
+          <nav
+            aria-label="เมนูหลัก"
+            className="hidden md:flex items-center gap-1.5 p-1 rounded-full bg-white/[0.045] border border-white/[0.10] shrink-0"
           >
-            <span className="flex items-center gap-2 truncate">
-              <Search className="w-3.5 h-3.5 text-[#ff77a9] shrink-0" />
-              <span>ค้นหาม็อด...</span>
-            </span>
-            <kbd className="px-1.5 py-0.5 rounded bg-white/[0.06] border border-white/10 font-mono text-[10px] text-white/65">
-              /
-            </kbd>
-          </button>
+            {navItems.map((nav) => {
+              const Icon = nav.icon;
+              return (
+                <Link
+                  key={nav.href}
+                  href={nav.href}
+                  onClick={(e) => handleNavClick(e, nav.isPageLink)}
+                  className={`relative h-9 px-4 rounded-full text-[13.5px] font-semibold inline-flex items-center gap-1.5 transition-all whitespace-nowrap active:scale-95 ${
+                    nav.active
+                      ? "text-white"
+                      : "text-[#dbe2f7] hover:text-white bg-white/[0.04] hover:bg-white/[0.12] border border-white/[0.07] hover:border-white/20"
+                  }`}
+                >
+                  {nav.active && (
+                    <motion.span
+                      layoutId="synapse-nav-pill"
+                      transition={{ type: "spring", stiffness: 400, damping: 32 }}
+                      className="absolute inset-0 rounded-full bg-gradient-to-r from-[#0ea5e9]/90 via-[#2563eb]/90 to-[#7c3aed]/85 border border-white/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_8px_22px_-6px_rgba(56,189,248,0.75)]"
+                    />
+                  )}
+                  <Icon className="relative z-10 w-3.5 h-3.5 shrink-0" />
+                  <span className="relative z-10">{nav.label}</span>
+                </Link>
+              );
+            })}
 
-          {/* Right Actions: Update Bell, Visitor Snow Toggle (Festive only), Search & Nexus */}
-          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={openDevChat}
+              className="relative h-9 px-4 rounded-full text-[13.5px] font-semibold text-white bg-gradient-to-r from-[#4022b4]/85 via-[#6c3ae0]/80 to-[#0284c7]/80 hover:brightness-115 border border-[#efa5ff]/45 shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_8px_22px_-6px_rgba(120,72,222,0.75)] inline-flex items-center gap-1.5 transition-all whitespace-nowrap cursor-pointer active:scale-95"
+            >
+              <MessageCircle className="w-3.5 h-3.5 text-[#f3e8ff] shrink-0" />
+              <span>ติดต่อผู้พัฒนา</span>
+            </button>
+          </nav>
+
+          {/* Right: Search, Bell, Snow, Nexus, Mobile Chat, User Account (Far Right with breathing room) */}
+          <div className="flex items-center gap-1.5 sm:gap-2.5 pr-0.5 shrink-0">
+            <button
+              type="button"
+              onClick={() => setSearchOpen(true)}
+              aria-label="ค้นหาม็อด"
+              title="ค้นหาม็อด (/ หรือ Ctrl+K)"
+              className="inline-flex items-center justify-center gap-2 w-8 h-8 sm:w-10 sm:h-10 xl:w-auto xl:px-4 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.11] hover:border-white/25 text-[13px] text-[#c5c9de] hover:text-white transition cursor-pointer"
+            >
+              <Search className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+              <span className="hidden xl:inline">ค้นหา</span>
+              <kbd className="hidden xl:inline px-1.5 py-0.5 rounded bg-white/[0.08] font-mono text-[10px] text-white/70 leading-none">
+                /
+              </kbd>
+            </button>
+
+            <button
+              type="button"
+              onClick={openDevChat}
+              aria-label="ติดต่อผู้พัฒนา"
+              title="แชทติดต่อผู้พัฒนา"
+              className="md:hidden inline-flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[#0070d1]/20 hover:bg-[#0070d1]/35 border border-[#69beff]/35 text-[#7fd2ff] hover:text-white transition cursor-pointer"
+            >
+              <MessageCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+            </button>
+
             <UpdateBell />
+
+            <button
+              type="button"
+              data-sfx-mute="true"
+              onClick={() => setSfxOn(toggleUiSound())}
+              aria-label={sfxOn ? "ปิดเสียงเอฟเฟกต์ UI" : "เปิดเสียงเอฟเฟกต์ UI"}
+              title={sfxOn ? "เสียง UI: เปิดอยู่ (คลิกเพื่อปิด)" : "เสียง UI: ปิดอยู่ (คลิกเพื่อเปิด)"}
+              className={`hidden sm:flex w-9 h-9 sm:w-10 sm:h-10 rounded-full border items-center justify-center transition cursor-pointer shrink-0 ${
+                sfxOn
+                  ? "bg-sky-400/14 border-sky-300/35 text-sky-200 hover:bg-sky-400/24"
+                  : "bg-white/[0.05] border-white/10 text-zinc-400 hover:text-white"
+              }`}
+            >
+              {sfxOn ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
+            </button>
 
             {theme.isFestive && (
               <button
                 type="button"
                 onClick={toggleSnow}
                 aria-label={snowEnabled ? "ปิดเอฟเฟกต์หิมะตก" : "เปิดเอฟเฟกต์หิมะตก"}
-                title={snowEnabled ? "ปิดหิมะตก" : "เปิดหิมะตก"}
-                className={`w-9 h-9 rounded-xl border flex items-center justify-center transition cursor-pointer ${
+                className={`hidden sm:flex w-10 h-10 rounded-full border items-center justify-center transition cursor-pointer ${
                   snowEnabled
-                    ? "bg-sky-400/12 border-sky-300/35 text-sky-200 hover:bg-sky-400/20"
-                    : "bg-white/[0.04] border-white/10 text-[#8a8293] hover:text-white"
+                    ? "bg-amber-300/15 border-amber-200/35 text-amber-200"
+                    : "bg-white/[0.05] border-white/10 text-zinc-400 hover:text-white"
                 }`}
               >
                 <Snowflake className="w-4 h-4" />
               </button>
             )}
 
-            <Link
-              href="/requests"
-              aria-label="เสนอม็อดไทย"
-              className={`md:hidden w-9 h-9 rounded-xl border flex items-center justify-center transition ${
-                pathname === "/requests"
-                  ? "bg-[#ff4d8d]/20 border-[#ff4d8d]/50 text-white"
-                  : "bg-white/[0.05] border-white/10 text-[#ff77a9]"
-              }`}
-            >
-              <MessageSquarePlus className="w-4 h-4" />
-            </Link>
-
-            <button
-              type="button"
-              onClick={() => setSearchOpen(true)}
-              aria-label="ค้นหา"
-              className="lg:hidden w-9 h-9 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-center text-white/85 hover:text-white transition"
-            >
-              <Search className="w-4 h-4" />
-            </button>
-
-            <a
+            <NexusConfirmLink
               href={SITE_CONFIG.nexusProfileUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              title="Nexus Mods (MaTaReaL1) — ม็อดไทยและม็อดอื่นๆ ของผม"
-              className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 h-9 sm:h-auto sm:py-2 rounded-xl text-[11px] sm:text-xs font-semibold text-white bg-white/[0.05] hover:bg-[#D97B29]/20 border border-white/12 hover:border-[#F5A64B]/55 transition shrink-0"
+              title={`Nexus Mods (${SITE_CONFIG.nexusUsername})`}
+              className="hidden sm:flex w-10 h-10 rounded-full bg-white/[0.06] hover:bg-[#D97B29]/22 border border-white/[0.11] hover:border-[#F5A64B]/60 items-center justify-center text-white transition shrink-0"
             >
               <NexusModsLogo className="w-4 h-4 shrink-0" />
-              <span className="sm:hidden">{SITE_CONFIG.nexusUsername}</span>
-              <span className="hidden sm:inline">Nexus Mods ({SITE_CONFIG.nexusUsername})</span>
-              <span className="hidden xl:inline text-[11px] font-normal text-[#bdb5c5]">
-                • ม็อดไทยและม็อดอื่นๆ ของผม
-              </span>
-              <ExternalLink className="w-3 h-3 opacity-70 hidden sm:inline" />
-            </a>
+            </NexusConfirmLink>
+
+            <UserAuthMenu />
           </div>
         </div>
-        <FestiveNavLights />
+
+        <div className="max-w-[1200px] w-full mx-auto px-6 pointer-events-none">
+          <FestiveNavLights />
+        </div>
       </header>
 
       <SearchModal open={searchOpen} onClose={() => setSearchOpen(false)} />
+      <DeveloperProfileModal open={devProfileOpen} onClose={() => setDevProfileOpen(false)} />
     </>
   );
 }

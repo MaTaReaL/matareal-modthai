@@ -17,6 +17,7 @@ import {
 import type { HeroDisplayMode, SeasonalThemeMode, SiteThemeSettings } from "@/data/types";
 import type { ResolvedThemeState } from "@/lib/theme";
 import { useSiteTheme } from "./ThemeProvider";
+import HoldButton from "./reactbits/HoldButton";
 
 export function AdminBar() {
   const [isAdmin, setIsAdmin] = useState(false);
@@ -24,7 +25,7 @@ export function AdminBar() {
   const [savingHero, setSavingHero] = useState(false);
   const router = useRouter();
   const { theme, applyServerTheme } = useSiteTheme();
-  const activeHeroMode: HeroDisplayMode = theme.settings.heroMode ?? "3d-parallax";
+  const activeHeroMode: HeroDisplayMode = theme.settings.heroMode ?? "ps-stage";
 
   useEffect(() => {
     let active = true;
@@ -34,33 +35,21 @@ export function AdminBar() {
         if (active && d.isAdmin) setIsAdmin(true);
       })
       .catch(() => {});
-    const handleQuickHeroCycle = async () => {
-    if (savingHero) return;
-    const order: HeroDisplayMode[] = ["3d-parallax", "veo-video", "classic"];
-    const nextHero = order[(order.indexOf(activeHeroMode) + 1) % order.length];
-    setSavingHero(true);
-    try {
-      const res = await fetch("/api/theme", {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ heroMode: nextHero }),
-      });
-      if (!res.ok) return;
-      const data = (await res.json()) as {
-        settings: SiteThemeSettings;
-        resolved: ResolvedThemeState;
-      };
-      applyServerTheme(data.settings, data.resolved);
-      router.refresh();
-    } finally {
-      setSavingHero(false);
-    }
-  };
-
-  return () => {
+    return () => {
       active = false;
     };
   }, []);
+
+  useEffect(() => {
+    if (isAdmin) {
+      document.documentElement.style.setProperty("--admin-bar-h", "36px");
+    } else {
+      document.documentElement.style.setProperty("--admin-bar-h", "0px");
+    }
+    return () => {
+      document.documentElement.style.setProperty("--admin-bar-h", "0px");
+    };
+  }, [isAdmin]);
 
   if (!isAdmin) return null;
 
@@ -95,7 +84,7 @@ export function AdminBar() {
 
   const handleQuickHeroCycle = async () => {
     if (savingHero) return;
-    const order: HeroDisplayMode[] = ["3d-parallax", "veo-video", "classic"];
+    const order: HeroDisplayMode[] = ["ps-stage", "3d-parallax", "veo-video", "classic"];
     const nextHero = order[(order.indexOf(activeHeroMode) + 1) % order.length];
     setSavingHero(true);
     try {
@@ -117,7 +106,7 @@ export function AdminBar() {
   };
 
   return (
-    <div className="relative z-50 bg-gradient-to-r from-[#881337] via-[#be123c] to-[#9f1239] border-b border-amber-300/35 text-white">
+    <div className="relative z-50 bg-[#080d1d]/92 backdrop-blur-xl border-b border-amber-300/25 text-white">
       <div className="max-w-[1480px] mx-auto px-4 sm:px-6 h-9 flex items-center justify-between gap-3 text-xs">
         <div className="flex items-center gap-2 font-bold min-w-0">
           <Crown className="w-3.5 h-3.5 text-amber-300 shrink-0" />
@@ -137,7 +126,7 @@ export function AdminBar() {
             className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-black/30 hover:bg-black/50 border border-amber-300/35 text-amber-100 font-semibold transition cursor-pointer disabled:opacity-60"
           >
             {activeHeroMode === "veo-video" ? (
-              <Film className="w-3 h-3 text-[#ff9ec2] shrink-0" />
+              <Film className="w-3 h-3 text-[#BAE6FD] shrink-0" />
             ) : activeHeroMode === "classic" ? (
               <LayoutGrid className="w-3 h-3 text-sky-200 shrink-0" />
             ) : (
@@ -146,18 +135,22 @@ export function AdminBar() {
             <span className="hidden md:inline">
               {savingHero
                 ? "กำลังสลับ Hero..."
-                : activeHeroMode === "veo-video"
-                  ? "Hero: วิดีโอ Veo"
-                  : activeHeroMode === "classic"
-                    ? "Hero: แบบเดิม"
-                    : "Hero: 3D 4K"}
+                : activeHeroMode === "ps-stage"
+                  ? "Hero: PS5 × Apple"
+                  : activeHeroMode === "veo-video"
+                    ? "Hero: วิดีโอ Veo"
+                    : activeHeroMode === "classic"
+                      ? "Hero: แบบเดิม"
+                      : "Hero: 3D 4K"}
             </span>
             <span className="md:hidden">
-              {activeHeroMode === "veo-video"
-                ? "Veo"
-                : activeHeroMode === "classic"
-                  ? "เดิม"
-                  : "3D"}
+              {activeHeroMode === "ps-stage"
+                ? "PS5"
+                : activeHeroMode === "veo-video"
+                  ? "Veo"
+                  : activeHeroMode === "classic"
+                    ? "เดิม"
+                    : "3D"}
             </span>
           </button>
 
@@ -196,14 +189,16 @@ export function AdminBar() {
           >
             แผงแอดมิน
           </Link>
-          <button
-            type="button"
-            onClick={handleLogout}
-            className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-black/30 hover:bg-black/50 text-white/95 font-semibold transition cursor-pointer"
+          <HoldButton
+            onConfirm={handleLogout}
+            durationMs={950}
+            holdLabel="ค้าง..."
+            fillColor="linear-gradient(90deg, rgba(244,63,94,0.5), rgba(225,29,72,0.85))"
+            className="px-2.5 py-0.5 rounded-md bg-black/30 hover:bg-black/50 text-white/95 font-semibold"
           >
             <LogOut className="w-3 h-3" />
             ออก
-          </button>
+          </HoldButton>
         </div>
       </div>
     </div>

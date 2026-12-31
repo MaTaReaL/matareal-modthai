@@ -2,6 +2,18 @@ import type { MusicPlaylistSettings, MusicTrack, PlaylistQueueItem } from "@/dat
 
 export const DEFAULT_MUSIC_LIBRARY: MusicTrack[] = [
   {
+    id: "yt-46xd4EFb5Bw",
+    title: "Loving Caliber feat. Emmi - Kissing Under The Mistletoe",
+    artist: "Epidemic Pop",
+    sourceType: "youtube",
+    url: "https://www.youtube.com/watch?v=46xd4EFb5Bw",
+    youtubeId: "46xd4EFb5Bw",
+    thumbnail: "https://i.ytimg.com/vi/46xd4EFb5Bw/hqdefault.jpg",
+    tag: "YouTube",
+    enabled: true,
+    addedAt: "2026-12-20T13:00:00.000Z",
+  },
+  {
     id: "bgm-let-me-give-you-a-christmas",
     title: "Let Me Give You a Christmas",
     artist: "MaTaReaL Festive BGM",
@@ -15,6 +27,10 @@ export const DEFAULT_MUSIC_LIBRARY: MusicTrack[] = [
 ];
 
 export const DEFAULT_MUSIC_PLAYLIST: PlaylistQueueItem[] = [
+  {
+    trackId: "yt-46xd4EFb5Bw",
+    enabled: true,
+  },
   {
     trackId: "bgm-let-me-give-you-a-christmas",
     enabled: true,
