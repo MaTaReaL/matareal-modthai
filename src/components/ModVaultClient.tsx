@@ -149,30 +149,22 @@ function VisualFlippedBack({
   }, [mod.media.cover, mod.media.gallery]);
 
   const [shotIdx, setShotIdx] = useState(0);
-  const shotIdxRef = useRef(0);
-  shotIdxRef.current = shotIdx;
-  const backRef = useRef<HTMLDivElement>(null);
   const wheelLockRef = useRef(0);
 
-  // Infinite mouse-wheel screenshot cycling on flipped card in /mods (stays cycling as long as cursor hovers the card!)
+  // Listen to 100%-locked card wheel events dispatched by ModVaultClient's capture-phase listener
   useEffect(() => {
-    const el = backRef.current;
-    if (!el || !active || shots.length <= 1) return;
-    const onWheel = (e: WheelEvent) => {
-      if (Math.abs(e.deltaY) < 2) return;
-      e.preventDefault();
-      e.stopPropagation();
+    if (shots.length <= 1) return;
+    const onCardWheel = (e: Event) => {
+      const detail = (e as CustomEvent<{ slug: string; dir: number }>).detail;
+      if (!detail || detail.slug !== mod.slug) return;
       const now = performance.now();
-      if (now - wheelLockRef.current < 150) return;
+      if (now - wheelLockRef.current < 135) return;
       wheelLockRef.current = now;
-      const dir = e.deltaY > 0 ? 1 : -1;
-      const next = (shotIdxRef.current + dir + shots.length) % shots.length;
-      shotIdxRef.current = next;
-      setShotIdx(next);
+      setShotIdx((prev) => (prev + detail.dir + shots.length) % shots.length);
     };
-    el.addEventListener("wheel", onWheel, { passive: false });
-    return () => el.removeEventListener("wheel", onWheel);
-  }, [active, shots.length]);
+    window.addEventListener("matareal-vault-card-wheel", onCardWheel);
+    return () => window.removeEventListener("matareal-vault-card-wheel", onCardWheel);
+  }, [mod.slug, shots.length]);
 
   useEffect(() => {
     if (!active || shots.length <= 1) {
@@ -188,7 +180,6 @@ function VisualFlippedBack({
 
   return (
     <div
-      ref={backRef}
       style={{
         backfaceVisibility: "hidden",
         WebkitBackfaceVisibility: "hidden",
@@ -315,6 +306,34 @@ export function ModVaultClient({
 
   useEffect(() => {
     setMounted(true);
+  }, []);
+
+  // 100% capture-phase wheel lock whenever mouse cursor hovers ANY pixel of a mod card in /mods
+  useEffect(() => {
+    const onGlobalWheel = (e: WheelEvent) => {
+      const target = e.target as HTMLElement | null;
+      const cardEl = target?.closest?.("[data-vault-card]") as HTMLElement | null;
+      if (!cardEl) return;
+      const slug = cardEl.getAttribute("data-vault-card");
+      if (!slug) return;
+
+      // Immediately lock 100% of scroll events to the hovered card — zero page scroll leak!
+      e.preventDefault();
+      e.stopPropagation();
+
+      setFlippedSlug((prev) => (prev === slug ? prev : slug));
+      const delta = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+      if (Math.abs(delta) < 1) return;
+
+      window.dispatchEvent(
+        new CustomEvent("matareal-vault-card-wheel", {
+          detail: { slug, dir: delta > 0 ? 1 : -1 },
+        })
+      );
+    };
+
+    window.addEventListener("wheel", onGlobalWheel, { passive: false, capture: true });
+    return () => window.removeEventListener("wheel", onGlobalWheel, { capture: true });
   }, []);
 
   useEffect(() => {
@@ -669,6 +688,7 @@ export function ModVaultClient({
     return (
       <div
         key={mod.slug}
+        data-vault-card={mod.slug}
         role="link"
         tabIndex={0}
         onPointerEnter={(e) => {

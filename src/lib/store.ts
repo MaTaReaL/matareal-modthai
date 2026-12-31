@@ -62,7 +62,7 @@ const LOCAL_ONLINE_MAP = new Map<string, number>();
 
 async function readLocalStore(): Promise<LocalStoreSchema> {
   try {
-    const raw = await fs.readFile(LOCAL_STORE_PATH, "utf-8");
+    const raw = (await fs.readFile(LOCAL_STORE_PATH, "utf-8")).replace(/^\uFEFF/, "");
     const parsed = JSON.parse(raw) as Partial<LocalStoreSchema>;
     return {
       downloads: parsed.downloads || {},
