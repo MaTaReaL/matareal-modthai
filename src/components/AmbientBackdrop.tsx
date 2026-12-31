@@ -6,15 +6,14 @@ import { useSiteTheme } from "./ThemeProvider";
 import DarkVeil from "./reactbits/DarkVeil";
 import Aurora from "./reactbits/Aurora";
 import MoltenMetal from "./reactbits/MoltenMetal";
-import AeroShards from "./reactbits/AeroShards";
-import AeroShardsCanvas from "./reactbits/AeroShardsCanvas";
+import Silk from "./reactbits/Silk";
 import { ChromaHaloCanvas } from "./reactbits/ChromaHaloCanvas";
 
 /**
  * Global Obsidian Backdrop:
  * - Mobile / Touchscreens: ZERO heavy WebGL shaders -> crisp pure CSS sapphire/violet gradients for 60-120fps scrolling!
  * - Desktop `/board` (เว็บบอร์ด): official React Bits <MoltenMetal /> cobalt/violet liquid filaments
- * - Desktop `/requests` (เสนอม็อด): official React Bits <AeroShards /> WebGPU glass shards (with 60fps Canvas2D AeroShards fallback)
+ * - Desktop `/requests` (เสนอม็อด): official React Bits <Silk /> interactive cobalt-violet liquid silk
  * - Desktop `/mods` (คลังม็อด): official React Bits <Aurora /> balanced sapphire-indigo-violet curtain
  * - Desktop other pages: official React Bits <DarkVeil /> silk + <ChromaHaloCanvas /> smoke
  */
@@ -22,7 +21,6 @@ export function AmbientBackdrop() {
   const pathname = usePathname();
   const { theme } = useSiteTheme();
   const [isDesktop, setIsDesktop] = useState(false);
-  const [aeroFallback, setAeroFallback] = useState(false);
   const isFestive = theme.isFestive;
   const isModVault = pathname === "/mods";
   const isWebboard = pathname === "/board" || pathname?.startsWith("/board/");
@@ -107,36 +105,27 @@ export function AmbientBackdrop() {
         </>
       ) : isRequests ? (
         <>
-          {!aeroFallback ? (
-            <AeroShards
-              shardColor="#4f7cff"
-              accentColor="#38bdf8"
-              placement="full"
-              material="glass"
-              markers="plus"
-              count={1300}
-              depthOfField={0.75}
-              glow={0.36}
-              vignette={0.3}
-              mouseInteraction
-              pulseOnClick
-              holdToGather
-              dpr={1.5}
-              onError={() => setAeroFallback(true)}
-              className="absolute inset-0 w-full h-full"
-            />
-          ) : (
-            <AeroShardsCanvas
-              shardColor="#4f7cff"
-              accentColor="#38bdf8"
-              className="absolute inset-0 w-full h-full"
-            />
-          )}
+          <Silk
+            color="#3d32cc"
+            sheenColor="#8fd3ff"
+            speed={4.5}
+            scale={1.05}
+            rotation={0.18}
+            sheen={0.55}
+            depth={0.58}
+            glow={0.32}
+            noiseIntensity={1.25}
+            mouseInteraction
+            clickRipple
+            intro
+            dpr={1.5}
+            className="absolute inset-0 w-full h-full opacity-85"
+          />
           <div
             className="absolute inset-0"
             style={{
               background:
-                "radial-gradient(ellipse 85% 75% at 50% 25%, rgba(5,6,14,0.18) 0%, rgba(5,6,11,0.62) 100%)",
+                "radial-gradient(ellipse 85% 75% at 50% 25%, rgba(5,6,14,0.22) 0%, rgba(5,6,11,0.72) 100%)",
             }}
           />
         </>
