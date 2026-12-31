@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
@@ -13,6 +13,7 @@ import type { FilterablePlatform, ModEntry } from "@/data/types";
 import type { LiveSteamData } from "@/lib/steam";
 import type { SiteStats } from "@/lib/store";
 import type { ResolvedModUpdate } from "@/lib/updates";
+import { useLiteMode } from "@/lib/useLiteMode";
 import { StoreLogo } from "./BrandIcons";
 import { MagneticPill } from "./motion2027";
 import { TrollDodgeButton } from "./TrollDodgeButton";
@@ -127,17 +128,7 @@ export function PS2027Stage({
   const mood = SLIDE_MOODS[safeIdx % SLIDE_MOODS.length];
   const stageRef = useRef<HTMLElement>(null);
   const dragStartX = useRef<number | null>(null);
-  const [isDesktop, setIsDesktop] = useState(false);
-
-  useEffect(() => {
-    const check = () => {
-      const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-      setIsDesktop(fine && window.innerWidth >= 768);
-    };
-    check();
-    window.addEventListener("resize", check, { passive: true });
-    return () => window.removeEventListener("resize", check);
-  }, []);
+  const { isFullDesktop: isDesktop } = useLiteMode();
 
   const { scrollYProgress } = useScroll({
     target: stageRef,
@@ -198,18 +189,18 @@ export function PS2027Stage({
       onPointerUp={onPointerUp}
       className="relative w-full min-h-[100svh] flex flex-col justify-between overflow-hidden select-none"
     >
-      {/* LAYER 1: Seamless Full-Bleed Backdrop + Official React Bits <SideRays /> (ZERO seams, ZERO bright grid!) */}
+      {/* LAYER 1: Seamless Full-Bleed Backdrop + Official React Bits <SideRays /> (ZERO blur/parallax jank on mobile/iPad!) */}
       <motion.div
-        style={{ y: bgY }}
+        style={isDesktop ? { y: bgY } : undefined}
         className="absolute inset-0 pointer-events-none"
       >
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={mod.slug}
-            initial={{ opacity: 0, scale: 1.05 }}
-            animate={{ opacity: 0.34, scale: 1.01 }}
+            initial={{ opacity: 0, scale: isDesktop ? 1.05 : 1 }}
+            animate={{ opacity: isDesktop ? 0.34 : 0.26, scale: isDesktop ? 1.01 : 1 }}
             exit={{ opacity: 0, scale: 1 }}
-            transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: isDesktop ? 0.75 : 0.35, ease: [0.22, 1, 0.36, 1] }}
             className="relative w-full h-full"
           >
             <Image
@@ -218,7 +209,7 @@ export function PS2027Stage({
               fill
               priority
               sizes="100vw"
-              className="object-cover object-center blur-[6px] saturate-[0.9]"
+              className={`object-cover object-center ${isDesktop ? "blur-[6px] saturate-[0.9]" : ""}`}
             />
           </motion.div>
         </AnimatePresence>
@@ -273,7 +264,7 @@ export function PS2027Stage({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-8 lg:gap-12 items-center w-full">
           {/* LEFT 7 COLS — Crisp Editorial Copy (Minimal, zero ad bloat) */}
           <motion.div
-            style={{ y: leftY, opacity: leftOpacity }}
+            style={isDesktop ? { y: leftY, opacity: leftOpacity } : undefined}
             className="lg:col-span-7 space-y-5 sm:space-y-6 select-text"
           >
             <AnimatePresence mode="wait" initial={false}>
@@ -454,7 +445,7 @@ export function PS2027Stage({
 
           {/* RIGHT 5 COLS — Unified Collector Holo Card Deck (63:88 Slab + Hover Wheel Cycling!) */}
           <motion.div
-            style={{ y: rightY, scale: rightScale }}
+            style={isDesktop ? { y: rightY, scale: rightScale } : undefined}
             className="lg:col-span-5 flex justify-center lg:justify-end"
           >
             <HeroHoloDeck

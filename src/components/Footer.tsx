@@ -5,6 +5,7 @@ import { ExternalLink, ShieldCheck, Snowflake } from "lucide-react";
 import { SITE_CONFIG } from "@/data/site";
 import { FacebookLogo, NexusModsLogo } from "./BrandIcons";
 import { useSiteTheme } from "./ThemeProvider";
+import { useLiteMode } from "@/lib/useLiteMode";
 import NeonLogo from "./reactbits/NeonLogo";
 import MetallicPaint from "./reactbits/MetallicPaint";
 import PeekRating from "./reactbits/PeekRating";
@@ -12,6 +13,7 @@ import { NexusConfirmLink } from "./NexusConfirmLink";
 
 export function Footer() {
   const { theme } = useSiteTheme();
+  const { isFullDesktop } = useLiteMode();
 
   return (
     <footer className="relative z-10 border-t border-white/[0.09] bg-[#05060b]/94 backdrop-blur-xl mt-12 pb-28 sm:pb-24">
@@ -63,23 +65,29 @@ export function Footer() {
             <div className="w-10 h-10 rounded-full bg-white/[0.04] backdrop-blur-md ring-1 ring-white/20 shadow-[0_0_24px_-6px_rgba(225,29,72,0.45)] flex items-center justify-center shrink-0">
               <MetallicPaint size={34} accent="crimson-gold" speed={0.85} />
             </div>
-            <div className="w-[152px] h-[38px] shrink-0 overflow-hidden">
-              <NeonLogo
-                text="MATAREAL"
-                fontFamily="Plus Jakarta Sans, Anuphan, sans-serif"
-                fontWeight={700}
-                scale={0.76}
-                baseColor="#d8e4ff"
-                colors={["#0070d1", "#69beff", "#8b5cf6", "#ffffff"]}
-                heat={0.75}
-                radius={0.35}
-                idle="drift"
-                speed={0.65}
-                igniteOnClick
-                interactive
-                className="w-full h-full"
-              />
-            </div>
+            {isFullDesktop ? (
+              <div className="w-[152px] h-[38px] shrink-0 overflow-hidden">
+                <NeonLogo
+                  text="MATAREAL"
+                  fontFamily="Plus Jakarta Sans, Anuphan, sans-serif"
+                  fontWeight={700}
+                  scale={0.76}
+                  baseColor="#d8e4ff"
+                  colors={["#0070d1", "#69beff", "#8b5cf6", "#ffffff"]}
+                  heat={0.75}
+                  radius={0.35}
+                  idle="drift"
+                  speed={0.65}
+                  igniteOnClick
+                  interactive
+                  className="w-full h-full"
+                />
+              </div>
+            ) : (
+              <span className="font-display font-extrabold text-lg tracking-[0.14em] bg-clip-text text-transparent bg-gradient-to-r from-[#d8e4ff] via-[#69beff] to-[#a78bfa]">
+                MATAREAL
+              </span>
+            )}
 
             <div className="flex items-center gap-2 text-xs text-[#8f95b5]">
               <span className="px-2.5 py-0.5 rounded-full bg-white/[0.06] border border-white/12 text-[#a5d8ff] font-medium">

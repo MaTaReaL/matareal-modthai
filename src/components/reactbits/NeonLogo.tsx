@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type HTMLAttributes } from 'react';
 import { playUiSound } from '@/lib/soundEffects';
+import { useLiteMode } from '@/lib/useLiteMode';
 
 const FLOOR = 34;
 const MAX_RENDER_DIM = 2400;
@@ -443,7 +444,10 @@ const NeonLogo = ({
     wakeRef.current?.(shape);
   });
 
+  const { isFullDesktop } = useLiteMode();
+
   useEffect(() => {
+    if (!isFullDesktop) return undefined;
     const container = containerRef.current;
     const canvas = canvasRef.current;
     if (!container || !canvas) return undefined;
@@ -847,7 +851,27 @@ const NeonLogo = ({
       if (canvas.isConnected) releaseRef.current = requestAnimationFrame(free);
       else free();
     };
-  }, [generation]);
+  }, [generation, isFullDesktop]);
+
+  if (!isFullDesktop) {
+    return (
+      <div
+        ref={containerRef}
+        className={['relative h-full w-full flex items-center overflow-hidden', className].filter(Boolean).join(' ')}
+        {...rest}
+      >
+        <span
+          className="font-display font-extrabold tracking-[0.12em] leading-none bg-clip-text text-transparent select-none whitespace-nowrap"
+          style={{
+            fontSize: 'clamp(14px, 55%, 30px)',
+            backgroundImage: 'linear-gradient(90deg, #a6f3fa 0%, #69beff 48%, #ea6fe0 100%)',
+          }}
+        >
+          {text || 'MATAREAL'}
+        </span>
+      </div>
+    );
+  }
 
   return (
     <div

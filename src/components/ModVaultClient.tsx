@@ -43,6 +43,7 @@ import ShinyText from "./reactbits/ShinyText";
 import GooeyNav from "./reactbits/GooeyNav";
 import RubberSegment from "./reactbits/RubberSegment";
 import NeonLogo from "./reactbits/NeonLogo";
+import { useLiteMode } from "@/lib/useLiteMode";
 import { NexusConfirmLink } from "./NexusConfirmLink";
 import {
   MetacriticLogo,
@@ -273,6 +274,7 @@ export function ModVaultClient({
   initialParams,
 }: ModVaultClientProps) {
   const router = useRouter();
+  const { isFullDesktop } = useLiteMode();
   const [filterSheetOpen, setFilterSheetOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [flippedSlug, setFlippedSlug] = useState<string | null>(null);
@@ -915,22 +917,28 @@ export function ModVaultClient({
         {/* Page Heading with MATAREAL NeonLogo + GradientText + ShinyText */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-2">
           <div className="space-y-1.5">
-            <div className="w-[140px] h-[28px] -ml-1">
-              <NeonLogo
-                text="MATAREAL"
-                fontFamily="Plus Jakarta Sans, Anuphan, sans-serif"
-                fontWeight={700}
-                scale={0.72}
-                baseColor="#d8e4ff"
-                colors={["#69beff", "#a78bfa", "#79eac1", "#ffffff"]}
-                heat={0.75}
-                radius={0.35}
-                idle="drift"
-                speed={0.65}
-                interactive
-                className="w-full h-full"
-              />
-            </div>
+            {isFullDesktop ? (
+              <div className="w-[140px] h-[28px] -ml-1">
+                <NeonLogo
+                  text="MATAREAL"
+                  fontFamily="Plus Jakarta Sans, Anuphan, sans-serif"
+                  fontWeight={700}
+                  scale={0.72}
+                  baseColor="#d8e4ff"
+                  colors={["#69beff", "#a78bfa", "#79eac1", "#ffffff"]}
+                  heat={0.75}
+                  radius={0.35}
+                  idle="drift"
+                  speed={0.65}
+                  interactive
+                  className="w-full h-full"
+                />
+              </div>
+            ) : (
+              <span className="inline-block font-display font-extrabold text-sm tracking-[0.14em] bg-clip-text text-transparent bg-gradient-to-r from-[#69beff] via-[#a78bfa] to-[#79eac1]">
+                MATAREAL
+              </span>
+            )}
             <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-[-0.03em]">
               <GradientText colors={["#ffffff", "#69beff", "#a78bfa", "#79eac1", "#ffffff"]}>
                 คลังม็อดภาษาไทย

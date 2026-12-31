@@ -16,6 +16,7 @@ import type { LiveSteamData } from "@/lib/steam";
 import StarBorder from "./reactbits/StarBorder";
 import GradientText from "./reactbits/GradientText";
 import ShinyText from "./reactbits/ShinyText";
+import { useLiteMode } from "@/lib/useLiteMode";
 
 interface CollectorTurntableProps {
   mods: ModEntry[];
@@ -127,16 +128,12 @@ export function CollectorTurntable({
   const [scrollAngle, setScrollAngle] = useState(0);
   const [manualOffset, setManualOffset] = useState(0);
   const [dragging, setDragging] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
+  const { isLite: isMobile } = useLiteMode();
   const lastScrollAtRef = useRef(0);
   const hoverTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
-    const check = () => setIsMobile(window.innerWidth < 768);
-    check();
-    window.addEventListener("resize", check, { passive: true });
     return () => {
-      window.removeEventListener("resize", check);
       if (hoverTimerRef.current) window.clearTimeout(hoverTimerRef.current);
     };
   }, []);
@@ -207,18 +204,106 @@ export function CollectorTurntable({
 
   if (count < 3 || !activeMod) return null;
 
+  // Ultra-smooth native horizontal swipe rail on mobile, iPad, and low-end devices (zero 420vh sticky 3D scroll jank!)
+  if (isMobile) {
+    return (
+      <section
+        id="featured-gallery"
+        ref={trackRef}
+        aria-label="แนะนำ 6 เกมเด่น"
+        className="relative w-full py-12 sm:py-16 scroll-mt-20"
+      >
+        <span id="turntable-stage" className="absolute top-0 left-0" aria-hidden="true" />
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 space-y-5">
+          <div className="flex items-end justify-between gap-3">
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#69beff]">
+                แนะนำพิเศษ
+              </p>
+              <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.03em] text-white">
+                แนะนำ
+              </h2>
+            </div>
+            <Link
+              href="/mods"
+              className="text-xs font-semibold text-[#7dd3fc] hover:text-white inline-flex items-center gap-1 shrink-0"
+            >
+              <span>ดูทั้งหมด</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+
+          <div className="flex gap-3.5 overflow-x-auto snap-x snap-mandatory no-scrollbar pb-2 -mx-4 px-4 sm:mx-0 sm:px-0">
+            {lineup.map((m, i) => {
+              const slotMood = GALLERY_MOODS[i % GALLERY_MOODS.length];
+              const st = steamMap[m.slug];
+              const dl = downloadCounts[m.slug] || 0;
+              return (
+                <Link
+                  key={m.slug}
+                  href={`/mods/${m.slug}`}
+                  className="snap-start shrink-0 w-[78vw] max-w-[320px] sm:w-[310px] rounded-2xl overflow-hidden border border-white/[0.12] bg-[#0b0e1c]/95 shadow-lg active:scale-[0.985] transition-transform"
+                >
+                  <div className="relative aspect-video w-full bg-[#060812]">
+                    <Image
+                      src={m.media.cover}
+                      alt={m.thaiTitle}
+                      fill
+                      sizes="320px"
+                      className="object-cover"
+                    />
+                    <span
+                      className="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[10px] font-bold bg-black/70 border border-white/15"
+                      style={{ color: slotMood.accent }}
+                    >
+                      {slotMood.slotLabel}
+                    </span>
+                    {st?.price && st.price.discountPercent > 0 && (
+                      <span className="absolute top-2 right-2 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-400 text-[#031a12]">
+                        -{st.price.discountPercent}%
+                      </span>
+                    )}
+                  </div>
+                  <div className="p-3.5 space-y-1.5">
+                    <h3 className="font-display font-bold text-sm text-white truncate">
+                      {m.gameTitle}
+                    </h3>
+                    <p className="text-xs text-[#a8adc7] truncate">{m.thaiTitle}</p>
+                    <div className="flex items-center justify-between pt-1 text-[11px] font-mono text-white/75 tabular-nums">
+                      <span className="inline-flex items-center gap-1">
+                        <Download className="w-3 h-3 text-[#69beff]" />
+                        {dl.toLocaleString("en-US")}
+                      </span>
+                      {st?.price ? (
+                        <span className={st.price.discountPercent > 0 || st.price.isFree ? "text-emerald-300 font-bold" : "text-white/85"}>
+                          {st.price.isFree ? "เล่นฟรี" : st.price.finalFormatted}
+                        </span>
+                      ) : (
+                        <span className="text-white/50">{m.specs.version}</span>
+                      )}
+                    </div>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section
       id="featured-gallery"
       ref={trackRef}
       aria-label="แนะนำ 6 เกมเด่น"
-      className="relative w-full md:h-[420vh] scroll-mt-20"
+      className="relative w-full lg:h-[420vh] scroll-mt-20"
     >
       {/* Alias anchor so old #turntable-stage links still resolve */}
       <span id="turntable-stage" className="absolute top-0 left-0" aria-hidden="true" />
 
-      {/* Pinned 100svh Sticky Viewport on Desktop — stays locked while cards rotate 1 full 360° turn! */}
-      <div className="md:sticky md:top-0 md:h-[100svh] w-full flex flex-col justify-center py-16 md:pt-8 md:pb-20 overflow-hidden">
+      {/* Pinned 100svh Sticky Viewport on Capable Desktop — stays locked while cards rotate 1 full 360° turn! */}
+      <div className="lg:sticky lg:top-0 lg:h-[100svh] w-full flex flex-col justify-center py-16 lg:pt-8 lg:pb-20 overflow-hidden">
         <div
           aria-hidden="true"
           className="absolute inset-0 pointer-events-none transition-all duration-700"

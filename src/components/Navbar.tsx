@@ -133,10 +133,10 @@ export function Navbar() {
             </Link>
           </div>
 
-          {/* Center: High-Contrast Tactile Nav Pill Tray */}
+          {/* Center: High-Contrast Tactile Nav Pill Tray (lg:1024px+ so iPad portrait/tablet NEVER clips buttons!) */}
           <nav
             aria-label="เมนูหลัก"
-            className="hidden md:flex items-center gap-1 lg:gap-1.5 p-1 rounded-full bg-white/[0.045] border border-white/[0.10] shrink-0"
+            className="hidden lg:flex items-center gap-1 xl:gap-1.5 p-1 rounded-full bg-white/[0.045] border border-white/[0.10] shrink-0"
           >
             {navItems.map((nav) => {
               const Icon = nav.icon;
@@ -145,7 +145,7 @@ export function Navbar() {
                   key={nav.href}
                   href={nav.href}
                   onClick={(e) => handleNavClick(e, nav.isPageLink)}
-                  className={`relative h-9 px-3 xl:px-3.5 rounded-full text-[13px] font-semibold inline-flex items-center gap-1.5 transition-all whitespace-nowrap active:scale-95 ${
+                  className={`relative h-9 px-2.5 xl:px-3.5 rounded-full text-[12.5px] xl:text-[13px] font-semibold inline-flex items-center gap-1.5 transition-all whitespace-nowrap active:scale-95 ${
                     nav.active
                       ? "text-white"
                       : "text-[#dbe2f7] hover:text-white bg-white/[0.04] hover:bg-white/[0.12] border border-white/[0.07] hover:border-white/20"
@@ -167,14 +167,14 @@ export function Navbar() {
             <button
               type="button"
               onClick={openDevChat}
-              className="relative h-9 px-3 xl:px-3.5 rounded-full text-[13px] font-semibold text-white bg-gradient-to-r from-[#4022b4]/85 via-[#6c3ae0]/80 to-[#0284c7]/80 hover:brightness-115 border border-[#efa5ff]/45 shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_8px_22px_-6px_rgba(120,72,222,0.75)] inline-flex items-center gap-1.5 transition-all whitespace-nowrap cursor-pointer active:scale-95"
+              className="relative h-9 px-2.5 xl:px-3.5 rounded-full text-[12.5px] xl:text-[13px] font-semibold text-white bg-gradient-to-r from-[#4022b4]/85 via-[#6c3ae0]/80 to-[#0284c7]/80 hover:brightness-115 border border-[#efa5ff]/45 shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_8px_22px_-6px_rgba(120,72,222,0.75)] inline-flex items-center gap-1.5 transition-all whitespace-nowrap cursor-pointer active:scale-95"
             >
               <MessageCircle className="w-3.5 h-3.5 text-[#f3e8ff] shrink-0" />
               <span>ติดต่อผู้พัฒนา</span>
             </button>
           </nav>
 
-          {/* Right: Search, Bell, Snow, Nexus, Mobile Chat, User Account (Always stays inside capsule!) */}
+          {/* Right: Search, Bell, Snow, Nexus, Mobile/Tablet Chat, User Account (Fits cleanly on every aspect ratio!) */}
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               type="button"
@@ -195,7 +195,7 @@ export function Navbar() {
               onClick={openDevChat}
               aria-label="ติดต่อผู้พัฒนา"
               title="แชทติดต่อผู้พัฒนา"
-              className="md:hidden inline-flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[#0070d1]/20 hover:bg-[#0070d1]/35 border border-[#69beff]/35 text-[#7fd2ff] hover:text-white transition cursor-pointer"
+              className="lg:hidden inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#0070d1]/20 hover:bg-[#0070d1]/35 border border-[#69beff]/35 text-[#7fd2ff] hover:text-white transition cursor-pointer"
             >
               <MessageCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
             </button>
@@ -208,7 +208,7 @@ export function Navbar() {
               onClick={() => setSfxOn(toggleUiSound())}
               aria-label={sfxOn ? "ปิดเสียงเอฟเฟกต์ UI" : "เปิดเสียงเอฟเฟกต์ UI"}
               title={sfxOn ? "เสียง UI: เปิดอยู่ (คลิกเพื่อปิด)" : "เสียง UI: ปิดอยู่ (คลิกเพื่อเปิด)"}
-              className={`hidden sm:flex w-9 h-9 sm:w-10 sm:h-10 rounded-full border items-center justify-center transition cursor-pointer shrink-0 ${
+              className={`hidden xl:flex w-9 h-9 rounded-full border items-center justify-center transition cursor-pointer shrink-0 ${
                 sfxOn
                   ? "bg-sky-400/14 border-sky-300/35 text-sky-200 hover:bg-sky-400/24"
                   : "bg-white/[0.05] border-white/10 text-zinc-400 hover:text-white"
@@ -222,7 +222,7 @@ export function Navbar() {
                 type="button"
                 onClick={toggleSnow}
                 aria-label={snowEnabled ? "ปิดเอฟเฟกต์หิมะตก" : "เปิดเอฟเฟกต์หิมะตก"}
-                className={`hidden sm:flex w-10 h-10 rounded-full border items-center justify-center transition cursor-pointer ${
+                className={`hidden xl:flex w-9 h-9 rounded-full border items-center justify-center transition cursor-pointer ${
                   snowEnabled
                     ? "bg-amber-300/15 border-amber-200/35 text-amber-200"
                     : "bg-white/[0.05] border-white/10 text-zinc-400 hover:text-white"
@@ -232,11 +232,11 @@ export function Navbar() {
               </button>
             )}
 
-            <div className="hidden sm:flex shrink-0">
+            <div className="hidden xl:flex shrink-0">
               <NexusConfirmLink
                 href={SITE_CONFIG.nexusProfileUrl}
                 title={`Nexus Mods (${SITE_CONFIG.nexusUsername})`}
-                className="w-10 h-10 rounded-full bg-white/[0.06] hover:bg-[#D97B29]/22 border border-white/[0.11] hover:border-[#F5A64B]/60 inline-flex items-center justify-center text-white transition shrink-0"
+                className="w-9 h-9 rounded-full bg-white/[0.06] hover:bg-[#D97B29]/22 border border-white/[0.11] hover:border-[#F5A64B]/60 inline-flex items-center justify-center text-white transition shrink-0"
               >
                 <NexusModsLogo className="w-4 h-4 shrink-0" />
               </NexusConfirmLink>

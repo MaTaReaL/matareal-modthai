@@ -21,7 +21,7 @@ export function MetallicPaint({
   speed = 1,
   accent = "crimson-gold",
 }: MetallicPaintProps) {
-  const uid = useId().replace(/:/g, "");
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const isSapphire = accent === "sapphire-chrome";
   const showWordmark = size >= 56;
   const sheenDuration = `${(4.4 / Math.max(0.3, speed)).toFixed(2)}s`;
@@ -32,13 +32,11 @@ export function MetallicPaint({
   const innerRimId = `mr-ac-inrim-${uid}`;
   const causticId = `mr-ac-caustic-${uid}`;
   const letterGradId = `mr-ac-m-${uid}`;
-  const letterDepthId = `mr-ac-depth-${uid}`;
-  const softGlowId = `mr-ac-glow-${uid}`;
   const clipId = `mr-ac-clip-${uid}`;
 
   return (
     <span
-      className={`relative inline-flex items-center justify-center rounded-full overflow-hidden shrink-0 select-none backdrop-blur-md ${className}`}
+      className={`relative inline-flex items-center justify-center rounded-full overflow-hidden shrink-0 select-none ${className}`}
       style={{
         width: size,
         height: size,
@@ -160,22 +158,6 @@ export function MetallicPaint({
             )}
           </linearGradient>
 
-          {/* Floating Acrylic Depth Shadow (makes M feel encased inside thick clear acrylic) */}
-          <filter id={letterDepthId} x="-22%" y="-22%" width="144%" height="144%">
-            <feDropShadow
-              dx="0"
-              dy="3.4"
-              stdDeviation="2.6"
-              floodColor={isSapphire ? "#020617" : "#22020a"}
-              floodOpacity="0.76"
-            />
-          </filter>
-
-          {/* Subtle Specular Glint Glow */}
-          <filter id={softGlowId} x="-40%" y="-40%" width="180%" height="180%">
-            <feGaussianBlur stdDeviation="2.2" />
-          </filter>
-
           <clipPath id={clipId}>
             <circle cx="60" cy="60" r="54.5" />
           </clipPath>
@@ -263,7 +245,7 @@ export function MetallicPaint({
           </g>
         )}
 
-        {/* 5. Twin Encased Crystal 4-Point Sparkle Stars (✦) */}
+        {/* 5. Twin Encased Crystal 4-Point Sparkle Stars (✦) — zero SVG filter so iOS Safari NEVER drops them! */}
         <path
           d="M21 52 L23.3 57.7 L29 60 L23.3 62.3 L21 68 L18.7 62.3 L13 60 L18.7 57.7 Z"
           fill={`url(#${letterGradId})`}
@@ -272,7 +254,6 @@ export function MetallicPaint({
               ? "translate(0 -7) scale(0.86) translate(3.5 4.5)"
               : "translate(-2 0) scale(0.92)"
           }
-          filter={`url(#${letterDepthId})`}
         />
         <path
           d="M99 52 L101.3 57.7 L107 60 L101.3 62.3 L99 68 L96.7 62.3 L91 60 L96.7 57.7 Z"
@@ -282,18 +263,21 @@ export function MetallicPaint({
               ? "translate(0 -7) scale(0.86) translate(12.5 4.5)"
               : "translate(2 0) scale(0.92)"
           }
-          filter={`url(#${letterDepthId})`}
         />
 
-        {/* 6. Floating Sculpted Champagne-Gold Serif "M" Encased in Clear Acrylic */}
+        {/* 6. Floating Sculpted Champagne-Gold Serif "M" Encased in Clear Acrylic (native shadow path, 100% iOS-safe!) */}
         <g
-          filter={`url(#${letterDepthId})`}
           transform={
             showWordmark
               ? "translate(0 -7) scale(0.83) translate(12.2 6.5)"
               : "translate(0 1)"
           }
         >
+          <path
+            d="M28 84 V80.5 L33.5 78.5 V41.5 L28 39.5 V36 H44.5 L60 64.5 L75.5 36 H92 V39.5 L86.5 41.5 V78.5 L92 80.5 V84 H71.5 V80.5 L76.5 78.5 V48.5 L61 77 H59 L43.5 48.5 V78.5 L48.5 80.5 V84 H28 Z"
+            transform="translate(0 3)"
+            fill={isSapphire ? "rgba(2,6,23,0.7)" : "rgba(34,2,10,0.72)"}
+          />
           <path
             d="M28 84 V80.5 L33.5 78.5 V41.5 L28 39.5 V36 H44.5 L60 64.5 L75.5 36 H92 V39.5 L86.5 41.5 V78.5 L92 80.5 V84 H71.5 V80.5 L76.5 78.5 V48.5 L61 77 H59 L43.5 48.5 V78.5 L48.5 80.5 V84 H28 Z"
             fill={`url(#${letterGradId})`}
@@ -315,12 +299,11 @@ export function MetallicPaint({
         <ellipse
           cx="32"
           cy="25"
-          rx="9"
-          ry="4"
+          rx="8"
+          ry="3.5"
           transform="rotate(-28 32 25)"
           fill="#ffffff"
-          fillOpacity="0.45"
-          filter={`url(#${softGlowId})`}
+          fillOpacity="0.38"
           clipPath={`url(#${clipId})`}
         />
 
@@ -331,7 +314,6 @@ export function MetallicPaint({
           stroke={isSapphire ? "rgba(186,230,253,0.65)" : "rgba(254,240,185,0.68)"}
           strokeWidth="2.2"
           strokeLinecap="round"
-          filter={`url(#${softGlowId})`}
         />
       </svg>
 

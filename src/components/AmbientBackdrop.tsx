@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { useSiteTheme } from "./ThemeProvider";
+import { useLiteMode } from "@/lib/useLiteMode";
 import DarkVeil from "./reactbits/DarkVeil";
 import Aurora from "./reactbits/Aurora";
 import MoltenMetal from "./reactbits/MoltenMetal";
@@ -11,33 +12,23 @@ import { ChromaHaloCanvas } from "./reactbits/ChromaHaloCanvas";
 
 /**
  * Global Obsidian Backdrop:
- * - Mobile / Touchscreens: ZERO heavy WebGL shaders -> crisp pure CSS sapphire/violet gradients for 60-120fps scrolling!
- * - Desktop `/board` (เว็บบอร์ด): official React Bits <MoltenMetal /> cobalt/violet liquid filaments
- * - Desktop `/requests` (เสนอม็อด): official React Bits <Silk /> interactive cobalt-violet liquid silk
- * - Desktop `/mods` (คลังม็อด): official React Bits <Aurora /> balanced sapphire-indigo-violet curtain
- * - Desktop other pages: official React Bits <DarkVeil /> silk + <ChromaHaloCanvas /> smoke
+ * - Mobile / iPad / Low-End Devices: ZERO WebGL shaders -> crisp pure CSS sapphire/violet gradients for 60-120fps scrolling & zero Safari OOM reloads!
+ * - Capable Desktop `/board`: official React Bits <MoltenMetal /> cobalt/violet liquid filaments
+ * - Capable Desktop `/requests`: official React Bits <Silk /> interactive cobalt-violet liquid silk
+ * - Capable Desktop `/mods`: official React Bits <Aurora /> balanced sapphire-indigo-violet curtain
+ * - Capable Desktop other pages: official React Bits <DarkVeil /> silk + <ChromaHaloCanvas /> smoke
  */
 export function AmbientBackdrop() {
   const pathname = usePathname();
   const { theme } = useSiteTheme();
-  const [isDesktop, setIsDesktop] = useState(false);
+  const { isFullDesktop } = useLiteMode();
   const isFestive = theme.isFestive;
   const isModVault = pathname === "/mods";
   const isWebboard = pathname === "/board" || pathname?.startsWith("/board/");
   const isRequests = pathname === "/requests" || pathname?.startsWith("/requests/");
 
   useEffect(() => {
-    const check = () => {
-      const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-      setIsDesktop(fine && window.innerWidth >= 768);
-    };
-    check();
-    window.addEventListener("resize", check, { passive: true });
-    return () => window.removeEventListener("resize", check);
-  }, []);
-
-  useEffect(() => {
-    if (!isDesktop) return;
+    if (!isFullDesktop) return;
 
     const onMove = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return;
@@ -51,10 +42,10 @@ export function AmbientBackdrop() {
 
     window.addEventListener("pointermove", onMove, { passive: true });
     return () => window.removeEventListener("pointermove", onMove);
-  }, [isDesktop]);
+  }, [isFullDesktop]);
 
-  // Ultra-fast zero-WebGL pure CSS ambient backdrop for mobile / touch devices (0 GPU lag!)
-  if (!isDesktop) {
+  // Ultra-fast zero-WebGL pure CSS ambient backdrop for mobile, iPad, and low-end devices (0 GPU lag!)
+  if (!isFullDesktop) {
     const mobileBg = isWebboard
       ? "radial-gradient(ellipse 90% 55% at 50% 0%, rgba(56, 36, 210, 0.28) 0%, rgba(16, 18, 48, 0.14) 50%, transparent 80%), radial-gradient(ellipse 75% 45% at 80% 80%, rgba(37, 99, 235, 0.16) 0%, transparent 72%)"
       : isRequests

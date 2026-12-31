@@ -14,6 +14,7 @@ import GradientText from "./reactbits/GradientText";
 import ShinyText from "./reactbits/ShinyText";
 import HalftoneReveal from "./reactbits/HalftoneReveal";
 import { TrollDodgeButton } from "./TrollDodgeButton";
+import { useLiteMode } from "@/lib/useLiteMode";
 
 interface ScrollStoryShowcaseProps {
   mods: ModEntry[];
@@ -212,6 +213,7 @@ export function ScrollStoryShowcase({ mods, onJumpToLibrary }: ScrollStoryShowca
  */
 export function ScrollRequestBanner({ mods }: { mods: ModEntry[] }) {
   const ref = useRef<HTMLDivElement>(null);
+  const { isFullDesktop } = useLiteMode();
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start end", "end start"],
@@ -227,23 +229,34 @@ export function ScrollRequestBanner({ mods }: { mods: ModEntry[] }) {
 
   return (
     <div ref={ref} className="relative pt-8 pb-6">
-      <div className="relative rounded-[28px] overflow-hidden border border-white/[0.13] bg-[#070914]/92 backdrop-blur-2xl p-7 sm:p-10 lg:p-12 shadow-[0_32px_80px_-24px_rgba(0,0,0,0.92)]">
-        {/* Official React Bits <Antigravity /> Interactive Particle Field */}
-        <div className="pointer-events-none absolute inset-0 opacity-75">
-          <Antigravity
-            count={160}
-            colors={["#3b82f6", "#69beff", "#8b5cf6"]}
-            colorMode="flow"
-            particleSize={1.4}
-            magnetRadius={12}
-            ringRadius={9}
-            waveSpeed={0.35}
-            autoAnimate
-            interactive
-            fieldMode="attract"
-            ambient={0.35}
+      <div className="relative rounded-[28px] overflow-hidden border border-white/[0.13] bg-[#070914]/94 sm:backdrop-blur-xl p-6 sm:p-10 lg:p-12 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.9)]">
+        {/* Official React Bits <Antigravity /> Interactive Particle Field (Full Desktop Only — zero WebGL overhead on mobile/iPad/low-end!) */}
+        {isFullDesktop ? (
+          <div className="pointer-events-none absolute inset-0 opacity-75">
+            <Antigravity
+              count={140}
+              colors={["#3b82f6", "#69beff", "#8b5cf6"]}
+              colorMode="flow"
+              particleSize={1.4}
+              magnetRadius={12}
+              ringRadius={9}
+              waveSpeed={0.35}
+              autoAnimate
+              interactive
+              fieldMode="attract"
+              ambient={0.35}
+            />
+          </div>
+        ) : (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                "radial-gradient(ellipse 80% 70% at 80% 25%, rgba(56, 189, 248, 0.18) 0%, rgba(124, 58, 237, 0.12) 45%, transparent 78%)",
+            }}
           />
-        </div>
+        )}
 
         {/* Soft dark scrim on left so text stays razor-crisp over particles */}
         <div

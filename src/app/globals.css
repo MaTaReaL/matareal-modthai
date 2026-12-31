@@ -123,6 +123,25 @@
     0 26px 64px -18px rgba(0, 0, 0, 0.96);
 }
 
+/* Mobile / iPad / Low-Power GPU Protection:
+   Disable heavy full-screen backdrop-blur & offscreen blur buffers on touch/compact screens
+   to guarantee locked 60fps scrolling and prevent iOS Safari Jetsam tab reloads */
+@media (max-width: 1023px), (pointer: coarse) {
+  .vision-dock,
+  .synapse-capsule {
+    background: rgba(9, 12, 22, 0.92) !important;
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+  }
+
+  .backdrop-blur-2xl,
+  .backdrop-blur-3xl,
+  .backdrop-blur-xl {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
+
 /* Solid Pure-White Primary Pill CTA */
 .pill-white-cta {
   position: relative;

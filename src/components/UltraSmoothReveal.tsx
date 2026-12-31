@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import { motion } from "framer-motion";
+import { useLiteMode } from "@/lib/useLiteMode";
 
 const ULTRA_SMOOTH_EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -14,8 +15,8 @@ interface UltraSmoothRevealProps {
 }
 
 /**
- * Ultra-smooth Apple/Linear-grade quintic scroll entrance reveal.
- * Uses GPU-only transform + opacity so sections & cards glide up effortlessly one by one.
+ * Ultra-smooth Apple/Linear-grade quintic scroll entrance reveal on capable desktop;
+ * instant zero-overhead render on mobile/iPad/low-end devices so fast-scrolling NEVER stutters or leaves elements hidden!
  */
 export function UltraSmoothReveal({
   children,
@@ -24,6 +25,12 @@ export function UltraSmoothReveal({
   duration = 0.72,
   className = "",
 }: UltraSmoothRevealProps) {
+  const { isFullDesktop } = useLiteMode();
+
+  if (!isFullDesktop) {
+    return <div className={className}>{children}</div>;
+  }
+
   return (
     <motion.div
       initial={{ opacity: 0, y, scale: 0.988 }}
@@ -50,7 +57,8 @@ interface UltraSmoothItemProps {
 }
 
 /**
- * Individual staggered child reveal for cards & tiles gliding in one by one.
+ * Individual staggered child reveal for cards & tiles gliding in one by one on desktop;
+ * instant zero-jank render on mobile/iPad/low-end devices.
  */
 export function UltraSmoothItem({
   children,
@@ -59,6 +67,12 @@ export function UltraSmoothItem({
   y = 24,
   className = "",
 }: UltraSmoothItemProps) {
+  const { isFullDesktop } = useLiteMode();
+
+  if (!isFullDesktop) {
+    return <div className={className}>{children}</div>;
+  }
+
   return (
     <motion.div
       initial={{ opacity: 0, y, scale: 0.985 }}

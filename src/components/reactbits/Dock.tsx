@@ -145,7 +145,8 @@ export function Dock() {
   bgmRef.current = bgm;
 
   useEffect(() => {
-    const onResize = () => setIsMobile(window.innerWidth < 640);
+    // Use compact bottom-right FAB menu for phones & iPads/tablets (< 1024px) so ALL nav buttons are always reachable with zero clipping
+    const onResize = () => setIsMobile(window.innerWidth < 1024);
     onResize();
     window.addEventListener("resize", onResize, { passive: true });
     return () => window.removeEventListener("resize", onResize);

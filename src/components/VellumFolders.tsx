@@ -19,6 +19,7 @@ import StarBorder from "./reactbits/StarBorder";
 import GradientText from "./reactbits/GradientText";
 import ShinyText from "./reactbits/ShinyText";
 import FollowButton from "./FollowButton";
+import { useLiteMode } from "@/lib/useLiteMode";
 
 interface VellumFoldersProps {
   mods: ModEntry[];
@@ -70,8 +71,9 @@ function CollectionCard({
   const folderY = useTransform(scrollProgress, [0, 0.55, 1], [startY, 0, -12]);
 
   useMotionValueEvent(scrollProgress, "change", (v) => {
+    if (isMobile) return;
     const peek = Math.max(0, Math.min(1, (v - 0.15) / 0.55));
-    setScrollPeek(peek);
+    setScrollPeek((prev) => (Math.abs(prev - peek) < 0.025 ? prev : peek));
   });
 
   const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -105,7 +107,7 @@ function CollectionCard({
       ref={boxRef}
       style={{ y: isMobile ? 0 : folderY }}
       animate={{
-        filter: isDimmed ? "blur(5px) saturate(0.75)" : "blur(0px) saturate(1)",
+        filter: !isMobile && isDimmed ? "blur(5px) saturate(0.75)" : "none",
         opacity: isDimmed ? 0.36 : 1,
         scale: isDimmed ? 0.95 : hovered || isOpen ? 1.03 : 1,
       }}
@@ -366,7 +368,7 @@ export function VellumFolders({
 }: VellumFoldersProps) {
   const [openFolderId, setOpenFolderId] = useState<string | null>(null);
   const [hoveredFolderId, setHoveredFolderId] = useState<string | null>(null);
-  const [isMobile, setIsMobile] = useState(false);
+  const { isLite: isMobile } = useLiteMode();
   const sectionRef = useRef<HTMLElement>(null);
   const focusedFolderId = openFolderId ?? hoveredFolderId;
 
@@ -375,13 +377,6 @@ export function VellumFolders({
     offset: ["start end", "end start"],
   });
   const smoothScroll = useSpring(scrollYProgress, { stiffness: 100, damping: 24 });
-
-  useEffect(() => {
-    const check = () => setIsMobile(window.innerWidth < 640);
-    check();
-    window.addEventListener("resize", check, { passive: true });
-    return () => window.removeEventListener("resize", check);
-  }, []);
 
   useEffect(() => {
     if (!openFolderId) return;

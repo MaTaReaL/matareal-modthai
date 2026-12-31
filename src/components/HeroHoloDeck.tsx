@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import type { ModEntry } from "@/data/types";
 import type { LiveSteamData } from "@/lib/steam";
+import { useLiteMode } from "@/lib/useLiteMode";
 import HoloCard from "./reactbits/HoloCard";
 import DepthCarousel from "./reactbits/DepthCarousel";
 
@@ -131,17 +132,7 @@ export function HeroHoloDeck({
   mood,
 }: HeroHoloDeckProps) {
   const [deckHovered, setDeckHovered] = useState(false);
-  const [isDesktop, setIsDesktop] = useState(false);
-
-  useEffect(() => {
-    const check = () => {
-      const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-      setIsDesktop(fine && window.innerWidth >= 768);
-    };
-    check();
-    window.addEventListener("resize", check, { passive: true });
-    return () => window.removeEventListener("resize", check);
-  }, []);
+  const { isFullDesktop: isDesktop } = useLiteMode();
 
   const count = slides.length;
   if (count === 0) return null;
