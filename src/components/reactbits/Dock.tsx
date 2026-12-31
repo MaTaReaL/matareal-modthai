@@ -9,6 +9,7 @@ import {
   Headphones,
   Home,
   LayoutGrid,
+  Menu,
   MessageCircle,
   MessageSquarePlus,
   MessagesSquare,
@@ -20,6 +21,7 @@ import {
   User,
   Volume2,
   VolumeX,
+  X,
 } from "lucide-react";
 import { useUserAuth } from "@/components/UserAuthProvider";
 
@@ -125,6 +127,7 @@ export function Dock() {
   const wheelToastTimerRef = useRef<number | null>(null);
 
   const [musicOpen, setMusicOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const [wheelVolBadge, setWheelVolBadge] = useState<string | null>(null);
@@ -165,16 +168,20 @@ export function Dock() {
     return () => window.removeEventListener("matareal-bgm-state", onState);
   }, []);
 
-  // Close music popover when clicking/tapping anywhere outside the dock or pressing Escape
+  // Close music popover & mobile FAB menu when tapping outside or pressing Escape
   useEffect(() => {
-    if (!musicOpen) return;
+    if (!musicOpen && !mobileMenuOpen) return;
     const onPointerDown = (e: PointerEvent) => {
       if (dockRootRef.current && !dockRootRef.current.contains(e.target as Node)) {
         setMusicOpen(false);
+        setMobileMenuOpen(false);
       }
     };
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMusicOpen(false);
+      if (e.key === "Escape") {
+        setMusicOpen(false);
+        setMobileMenuOpen(false);
+      }
     };
     document.addEventListener("pointerdown", onPointerDown, true);
     window.addEventListener("keydown", onKeyDown);
@@ -182,7 +189,7 @@ export function Dock() {
       document.removeEventListener("pointerdown", onPointerDown, true);
       window.removeEventListener("keydown", onKeyDown);
     };
-  }, [musicOpen]);
+  }, [musicOpen, mobileMenuOpen]);
 
   // Mouse-wheel volume control when hovering over the music button or music popover
   useEffect(() => {
@@ -235,6 +242,161 @@ export function Dock() {
 
   const hasUserPlaylist = Boolean(user && (profile.userPlaylist?.length || 0) > 0);
   const currentSource = user && profile.musicSource === "user" && hasUserPlaylist ? "user" : "admin";
+
+  // Compact single bottom-right floating FAB button on mobile (zero bottom-bar clutter, butter-smooth!)
+  if (isMobile) {
+    const mobileNavLinks = [
+      { label: "หน้าแรก", href: "/", active: pathname === "/", icon: Home },
+      { label: "คลังม็อด", href: "/mods", active: pathname === "/mods" || pathname?.startsWith("/mods/"), icon: LayoutGrid },
+      { label: "เว็บบอร์ด", href: "/board", active: pathname === "/board" || pathname?.startsWith("/board/"), icon: MessagesSquare },
+      { label: "เสนอม็อด", href: "/requests", active: pathname === "/requests", icon: MessageSquarePlus },
+      { label: user ? "บัญชีของฉัน" : "เข้าสู่ระบบ", href: "/account", active: pathname === "/account", icon: User },
+    ];
+
+    return (
+      <div
+        ref={dockRootRef}
+        style={{ bottom: "max(16px, env(safe-area-inset-bottom))" }}
+        className="fixed right-4 z-40 flex flex-col items-end gap-2.5"
+      >
+        <AnimatePresence>
+          {musicOpen && (
+            <motion.div
+              ref={musicPopoverRef}
+              initial={{ opacity: 0, y: 10, scale: 0.95 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 8, scale: 0.95 }}
+              transition={{ duration: 0.16 }}
+              className="w-[min(calc(100vw-32px),330px)] rounded-2xl border border-white/15 bg-[#0b1020]/96 shadow-[0_20px_50px_rgba(0,0,0,0.88)] p-3.5 space-y-3"
+            >
+              <div className="flex items-center gap-2.5 min-w-0">
+                {bgm.trackThumbnail ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={bgm.trackThumbnail}
+                    alt={bgm.trackTitle}
+                    className="w-10 h-10 rounded-xl object-cover border border-white/15 shrink-0"
+                  />
+                ) : (
+                  <div className="w-10 h-10 rounded-xl bg-[#69beff]/15 border border-[#69beff]/35 flex items-center justify-center shrink-0">
+                    <Headphones className="w-4 h-4 text-[#7fd2ff]" />
+                  </div>
+                )}
+                <div className="min-w-0 flex-1">
+                  <p className="text-xs font-bold text-white truncate">{bgm.trackTitle}</p>
+                  <p className="text-[11px] text-white/55 truncate">{bgm.trackArtist}</p>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => sendBgm("prev")}
+                  aria-label="เพลงก่อนหน้า"
+                  className="w-8 h-8 rounded-full bg-white/[0.08] flex items-center justify-center text-white/85"
+                >
+                  <SkipBack className="w-3.5 h-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => sendBgm("toggle")}
+                  className="px-3.5 h-8 rounded-full bg-white text-[#080d1a] font-bold text-xs inline-flex items-center gap-1.5"
+                >
+                  {bgm.playing ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
+                  <span>{bgm.playing ? "พัก" : "เล่น"}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => sendBgm("next")}
+                  aria-label="เพลงถัดไป"
+                  className="w-8 h-8 rounded-full bg-white/[0.08] flex items-center justify-center text-white/85"
+                >
+                  <SkipForward className="w-3.5 h-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => sendBgm("mute")}
+                  aria-label={bgm.muted ? "เปิดเสียง" : "ปิดเสียง"}
+                  className="ml-auto w-8 h-8 rounded-full bg-white/[0.08] flex items-center justify-center text-white/85"
+                >
+                  {bgm.muted || bgm.volume === 0 ? (
+                    <VolumeX className="w-3.5 h-3.5 text-rose-400" />
+                  ) : (
+                    <Volume2 className="w-3.5 h-3.5 text-[#7fd2ff]" />
+                  )}
+                </button>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        <AnimatePresence>
+          {mobileMenuOpen && (
+            <motion.nav
+              aria-label="เมนูด่วนมือถือ"
+              initial={{ opacity: 0, y: 10, scale: 0.94 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 8, scale: 0.94 }}
+              transition={{ duration: 0.16 }}
+              className="w-[188px] rounded-2xl border border-white/15 bg-[#0b1020]/96 shadow-[0_20px_50px_rgba(0,0,0,0.88)] p-2 space-y-1"
+            >
+              {mobileNavLinks.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-semibold transition-colors ${
+                      item.active
+                        ? "bg-gradient-to-r from-[#0ea5e9]/35 to-[#6366f1]/35 border border-[#7fd2ff]/45 text-white"
+                        : "text-white/80 hover:bg-white/[0.08] hover:text-white"
+                    }`}
+                  >
+                    <Icon className="w-4 h-4 shrink-0 text-[#7fd2ff]" />
+                    <span>{item.label}</span>
+                  </Link>
+                );
+              })}
+
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  setMusicOpen((o) => !o);
+                }}
+                className="w-full flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl text-xs font-semibold text-white/80 hover:bg-white/[0.08] hover:text-white transition-colors"
+              >
+                <span className="inline-flex items-center gap-2.5">
+                  <Headphones className="w-4 h-4 shrink-0 text-[#7fd2ff]" />
+                  <span>เพลงประกอบ</span>
+                </span>
+                {bgm.playing && (
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
+                )}
+              </button>
+            </motion.nav>
+          )}
+        </AnimatePresence>
+
+        <button
+          type="button"
+          onClick={() => {
+            setMusicOpen(false);
+            setMobileMenuOpen((o) => !o);
+          }}
+          aria-label={mobileMenuOpen ? "ปิดเมนูด่วน" : "เปิดเมนูด่วน"}
+          aria-expanded={mobileMenuOpen}
+          className="relative w-12 h-12 rounded-full bg-gradient-to-br from-[#0ea5e9] via-[#2563eb] to-[#7c3aed] border border-white/35 text-white shadow-[0_12px_32px_rgba(37,99,235,0.65)] flex items-center justify-center active:scale-90 transition-transform"
+        >
+          {mobileMenuOpen || musicOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          {bgm.playing && !mobileMenuOpen && !musicOpen && (
+            <span className="absolute top-0.5 right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-[#070a14]" />
+          )}
+        </button>
+      </div>
+    );
+  }
 
   return (
     <div

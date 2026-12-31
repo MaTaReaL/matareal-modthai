@@ -44,7 +44,7 @@ export const PLANNED_MODS: PlannedModEntry[] = [
     genres: ["แอ็กชัน", "โอเพนเวิลด์", "เนื้อเรื่อง"],
     status: "awaiting-pc",
     statusLabel: "รอลง PC",
-    note: "เป็นเกมที่ผมชอบมาก ถ้าลง PC เมื่อไร ทำแน่นอนครับ",
+    note: "ถ้าเกมลง PC เมื่อไรทำแน่นอนครับ",
     releaseLabel: "ยังไม่วางจำหน่ายบน PC",
     storeUrl: "https://www.rockstargames.com/VI",
     storeName: "Rockstar",

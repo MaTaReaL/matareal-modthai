@@ -154,23 +154,19 @@ function VisualFlippedBack({
   const backRef = useRef<HTMLDivElement>(null);
   const wheelLockRef = useRef(0);
 
-  // Boundary-aware mouse-wheel screenshot cycling on flipped card in /mods (scrolls page once first/last image reached!)
+  // Infinite mouse-wheel screenshot cycling on flipped card in /mods (stays cycling as long as cursor hovers the card!)
   useEffect(() => {
     const el = backRef.current;
     if (!el || !active || shots.length <= 1) return;
     const onWheel = (e: WheelEvent) => {
       if (Math.abs(e.deltaY) < 2) return;
-      const dir = e.deltaY > 0 ? 1 : -1;
-      const cur = shotIdxRef.current;
-      if ((dir > 0 && cur >= shots.length - 1) || (dir < 0 && cur <= 0)) {
-        return;
-      }
       e.preventDefault();
       e.stopPropagation();
       const now = performance.now();
       if (now - wheelLockRef.current < 150) return;
       wheelLockRef.current = now;
-      const next = cur + dir;
+      const dir = e.deltaY > 0 ? 1 : -1;
+      const next = (shotIdxRef.current + dir + shots.length) % shots.length;
       shotIdxRef.current = next;
       setShotIdx(next);
     };

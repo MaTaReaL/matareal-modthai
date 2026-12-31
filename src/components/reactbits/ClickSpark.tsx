@@ -420,11 +420,19 @@ const ClickSpark = forwardRef<ClickSparkHandle, ClickSparkProps>(
 
       const onPointerDown = (event: PointerEvent) => {
         if (event.pointerType !== 'mouse' || event.button !== 0) return;
+        if (window.innerWidth < 768) return;
         lastPress = { time: performance.now(), x: event.clientX, y: event.clientY };
         spawn(event.clientX, event.clientY);
       };
 
       const onClick = (event: MouseEvent) => {
+        // Never spawn spark canvases on touch/mobile screens to keep mobile butter-smooth
+        if (
+          window.innerWidth < 768 ||
+          !window.matchMedia('(hover: hover) and (pointer: fine)').matches
+        ) {
+          return;
+        }
         if ('pointerType' in event && event.pointerType === 'mouse') return;
         if (event.detail === 0) {
           const target = event.target instanceof Element ? event.target : root;

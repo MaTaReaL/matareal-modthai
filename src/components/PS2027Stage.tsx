@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
@@ -127,6 +127,17 @@ export function PS2027Stage({
   const mood = SLIDE_MOODS[safeIdx % SLIDE_MOODS.length];
   const stageRef = useRef<HTMLElement>(null);
   const dragStartX = useRef<number | null>(null);
+  const [isDesktop, setIsDesktop] = useState(false);
+
+  useEffect(() => {
+    const check = () => {
+      const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+      setIsDesktop(fine && window.innerWidth >= 768);
+    };
+    check();
+    window.addEventListener("resize", check, { passive: true });
+    return () => window.removeEventListener("resize", check);
+  }, []);
 
   const { scrollYProgress } = useScroll({
     target: stageRef,
@@ -234,22 +245,24 @@ export function PS2027Stage({
           }}
         />
 
-        {/* Official React Bits SideRays — calm volumetric sapphire/violet light rays following pointer */}
-        <SideRays
-          rayColor1={mood.primary}
-          rayColor2={mood.secondary}
-          origin="top-right"
-          speed={0.55}
-          intensity={0.75}
-          spread={0.85}
-          density={0.8}
-          dust={0.25}
-          followMouse
-          mouseInfluence={0.22}
-          opacity={0.48}
-          maxDevicePixelRatio={1.5}
-          className="absolute inset-0 w-full h-full"
-        />
+        {/* Official React Bits SideRays — desktop only to keep mobile 60-120fps lag-free */}
+        {isDesktop && (
+          <SideRays
+            rayColor1={mood.primary}
+            rayColor2={mood.secondary}
+            origin="top-right"
+            speed={0.55}
+            intensity={0.75}
+            spread={0.85}
+            density={0.8}
+            dust={0.25}
+            followMouse
+            mouseInfluence={0.22}
+            opacity={0.48}
+            maxDevicePixelRatio={1.5}
+            className="absolute inset-0 w-full h-full"
+          />
+        )}
       </motion.div>
 
       {/* Top breathing room under spacious navbar */}
@@ -302,35 +315,43 @@ export function PS2027Stage({
                 </div>
 
                 <div className="space-y-1.5">
-                  {/* Authentic React Bits NeonLogo (Thermal Rim -> Deep Core Spectrum) */}
-                  <div className="w-[196px] sm:w-[295px] h-[44px] sm:h-[62px] -ml-1.5 sm:-ml-2">
-                    <NeonLogo
-                      text="MATAREAL"
-                      fontFamily="Plus Jakarta Sans, Inter, sans-serif"
-                      fontWeight={800}
-                      scale={0.82}
-                      baseColor="#a855f7"
-                      colors={[
-                        "#ffc9f4",
-                        "#ea6fe0",
-                        "#d351b6",
-                        "#a6f3fa",
-                        "#6fd6f7",
-                        "#5aaef0",
-                        "#2b4bb8",
-                        "#121646",
-                      ]}
-                      heat={0.55}
-                      radius={1}
-                      softness={0.14}
-                      swell={0.35}
-                      idle="lit"
-                      speed={0.8}
-                      interactive
-                      igniteOnClick
-                      className="w-full h-full"
-                    />
-                  </div>
+                  {/* Authentic React Bits NeonLogo on desktop; crisp zero-WebGL gradient mark on mobile */}
+                  {isDesktop ? (
+                    <div className="w-[240px] sm:w-[295px] h-[52px] sm:h-[62px] -ml-2">
+                      <NeonLogo
+                        text="MATAREAL"
+                        fontFamily="Plus Jakarta Sans, Inter, sans-serif"
+                        fontWeight={800}
+                        scale={0.82}
+                        baseColor="#a855f7"
+                        colors={[
+                          "#ffc9f4",
+                          "#ea6fe0",
+                          "#d351b6",
+                          "#a6f3fa",
+                          "#6fd6f7",
+                          "#5aaef0",
+                          "#2b4bb8",
+                          "#121646",
+                        ]}
+                        heat={0.55}
+                        radius={1}
+                        softness={0.14}
+                        swell={0.35}
+                        idle="lit"
+                        speed={0.8}
+                        interactive
+                        igniteOnClick
+                        className="w-full h-full"
+                      />
+                    </div>
+                  ) : (
+                    <div className="inline-flex items-center gap-2 pb-0.5">
+                      <span className="font-display font-extrabold text-[22px] tracking-[0.14em] bg-clip-text text-transparent bg-gradient-to-r from-[#a6f3fa] via-[#69beff] to-[#ea6fe0] drop-shadow-[0_0_16px_rgba(105,190,255,0.45)]">
+                        MATAREAL
+                      </span>
+                    </div>
+                  )}
 
                   <h1 className="font-display font-semibold text-[2rem] sm:text-5xl lg:text-[3.7rem] xl:text-[4.2rem] leading-[1.06] tracking-[-0.03em] [text-wrap:balance]">
                     <GradientText

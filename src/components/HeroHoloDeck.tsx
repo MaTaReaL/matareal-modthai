@@ -131,13 +131,16 @@ export function HeroHoloDeck({
   mood,
 }: HeroHoloDeckProps) {
   const [deckHovered, setDeckHovered] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(false);
 
   useEffect(() => {
-    const onResize = () => setIsMobile(window.innerWidth < 640);
-    onResize();
-    window.addEventListener("resize", onResize, { passive: true });
-    return () => window.removeEventListener("resize", onResize);
+    const check = () => {
+      const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+      setIsDesktop(fine && window.innerWidth >= 768);
+    };
+    check();
+    window.addEventListener("resize", check, { passive: true });
+    return () => window.removeEventListener("resize", check);
   }, []);
 
   const count = slides.length;
@@ -419,9 +422,104 @@ export function HeroHoloDeck({
     };
   });
 
+  if (!isDesktop) {
+    const activeSlide = slides[safeIdx];
+    const mod = activeSlide.mod;
+    const st = steamMap[mod.slug];
+    const dlCount = downloadCounts[mod.slug] || 0;
+    const viewCount = viewCounts[mod.slug] || 0;
+    const price = st?.price;
+    const discount = price?.discountPercent || 0;
+    const isThaiFix = mod.modType === "thaifix";
+    const shortEngine = mod.specs.engine.split("(")[0].trim().slice(0, 24);
+    const shortLines = mod.specs.translatedLines.split(/[+(]/)[0].trim();
+    const chip = getActivityChip(activeSlide);
+
+    return (
+      <div className="w-full max-w-[340px] mx-auto">
+        <Link
+          href={`/mods/${mod.slug}`}
+          className="block rounded-[22px] border border-amber-200/35 bg-[#0b0e1c]/95 shadow-[0_20px_48px_-14px_rgba(0,0,0,0.9)] overflow-hidden p-3 space-y-2.5 active:scale-[0.985] transition-transform"
+        >
+          <div className="flex items-center justify-between gap-2 px-0.5">
+            <div className="flex items-center gap-2 min-w-0">
+              <span
+                className="shrink-0 px-2 py-0.5 rounded-full text-[10px] font-black uppercase text-[#050814]"
+                style={{
+                  background: isThaiFix
+                    ? "linear-gradient(135deg, #fef08a, #f59e0b)"
+                    : `linear-gradient(135deg, #ffffff, ${mood.primary})`,
+                }}
+              >
+                {isThaiFix ? `ThaiFix · ${mod.specs.version}` : mod.specs.version}
+              </span>
+              <span className="font-display font-bold text-sm text-white truncate">
+                {mod.gameTitle}
+              </span>
+            </div>
+            {discount > 0 && (
+              <span className="shrink-0 px-2 py-0.5 rounded-md bg-emerald-400 text-[#031a12] font-mono font-extrabold text-[10px] tabular-nums">
+                -{discount}%
+              </span>
+            )}
+          </div>
+
+          <div className="relative w-full aspect-video rounded-xl overflow-hidden bg-[#04060c] ring-1 ring-amber-200/35">
+            <Image
+              src={mod.media.cover}
+              alt={mod.thaiTitle}
+              fill
+              priority
+              sizes="340px"
+              className="object-cover"
+            />
+            <span
+              className={`pointer-events-none absolute top-2 left-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[10px] font-bold bg-black/60 ${chip.cls}`}
+            >
+              {chip.icon}
+              <span>{activeSlide.badgeLabel}</span>
+            </span>
+          </div>
+
+          <div className="flex items-center justify-between gap-2 text-[11px] font-mono text-[#a8adc7] px-0.5">
+            <span className="inline-flex items-center gap-1 truncate">
+              <Cpu className="w-3 h-3 text-[#69beff] shrink-0" />
+              <span className="truncate">{shortEngine}</span>
+            </span>
+            <span className="text-[#7dd3fc] font-bold shrink-0">{shortLines}</span>
+          </div>
+
+          <div className="grid grid-cols-3 gap-1.5 text-[10.5px] font-mono tabular-nums pt-1 border-t border-white/[0.08]">
+            <div className="px-2 py-1.5 rounded-lg bg-white/[0.04] flex items-center justify-between gap-1">
+              <Download className="w-3 h-3 text-[#69beff] shrink-0" />
+              <span className="text-white font-bold truncate">{dlCount.toLocaleString("en-US")}</span>
+            </div>
+            <div className="px-2 py-1.5 rounded-lg bg-white/[0.04] flex items-center justify-between gap-1">
+              <Eye className="w-3 h-3 text-violet-300 shrink-0" />
+              <span className="text-white font-bold truncate">{viewCount.toLocaleString("en-US")}</span>
+            </div>
+            <div className="px-2 py-1.5 rounded-lg bg-white/[0.04] flex items-center justify-center">
+              {price ? (
+                price.isFree ? (
+                  <span className="text-[#7dd3fc] font-bold">ฟรี</span>
+                ) : (
+                  <span className={discount > 0 ? "text-emerald-300 font-bold" : "text-white font-bold"}>
+                    {price.finalFormatted}
+                  </span>
+                )
+              ) : (
+                <span className="text-white/50">—</span>
+              )}
+            </div>
+          </div>
+        </Link>
+      </div>
+    );
+  }
+
   return (
     <div className="flex flex-col items-center lg:items-center w-full overflow-visible">
-      <div className="relative w-[min(78vw,292px)] sm:w-[342px] lg:w-[366px] px-1 pb-4 pt-1 overflow-visible">
+      <div className="relative w-[342px] lg:w-[366px] px-1 pb-4 pt-1 overflow-visible">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -inset-10 rounded-full blur-3xl transition-all duration-700"
@@ -435,10 +533,10 @@ export function HeroHoloDeck({
           items={carouselItems}
           activeIndex={safeIdx}
           onIndexChange={setActiveIdx}
-          spacingX={isMobile ? 38 : 116}
-          depthStep={isMobile ? 105 : 135}
-          rotateStep={isMobile ? 14 : 17}
-          maxVisibleSide={isMobile ? 1 : 2}
+          spacingX={116}
+          depthStep={135}
+          rotateStep={17}
+          maxVisibleSide={2}
           onHoverChange={(h) => {
             setDeckHovered(h);
             setPaused(h);

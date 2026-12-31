@@ -7,18 +7,21 @@ import DarkVeil from "./reactbits/DarkVeil";
 import Aurora from "./reactbits/Aurora";
 import MoltenMetal from "./reactbits/MoltenMetal";
 import AeroShards from "./reactbits/AeroShards";
+import AeroShardsCanvas from "./reactbits/AeroShardsCanvas";
 import { ChromaHaloCanvas } from "./reactbits/ChromaHaloCanvas";
 
 /**
  * Global Obsidian Backdrop:
- * - `/board` (เว็บบอร์ด): official React Bits <MoltenMetal /> cobalt/violet liquid filaments
- * - `/requests` (เสนอม็อด): official React Bits <AeroShards /> WebGPU glass shards (with DarkVeil fallback)
- * - `/mods` (คลังม็อด): official React Bits <Aurora /> balanced sapphire-indigo-violet curtain
- * - Other pages: official React Bits <DarkVeil /> silk + <ChromaHaloCanvas /> smoke
+ * - Mobile / Touchscreens: ZERO heavy WebGL shaders -> crisp pure CSS sapphire/violet gradients for 60-120fps scrolling!
+ * - Desktop `/board` (เว็บบอร์ด): official React Bits <MoltenMetal /> cobalt/violet liquid filaments
+ * - Desktop `/requests` (เสนอม็อด): official React Bits <AeroShards /> WebGPU glass shards (with 60fps Canvas2D AeroShards fallback)
+ * - Desktop `/mods` (คลังม็อด): official React Bits <Aurora /> balanced sapphire-indigo-violet curtain
+ * - Desktop other pages: official React Bits <DarkVeil /> silk + <ChromaHaloCanvas /> smoke
  */
 export function AmbientBackdrop() {
   const pathname = usePathname();
   const { theme } = useSiteTheme();
+  const [isDesktop, setIsDesktop] = useState(false);
   const [aeroFallback, setAeroFallback] = useState(false);
   const isFestive = theme.isFestive;
   const isModVault = pathname === "/mods";
@@ -26,8 +29,17 @@ export function AmbientBackdrop() {
   const isRequests = pathname === "/requests" || pathname?.startsWith("/requests/");
 
   useEffect(() => {
-    const isFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    if (!isFinePointer) return;
+    const check = () => {
+      const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+      setIsDesktop(fine && window.innerWidth >= 768);
+    };
+    check();
+    window.addEventListener("resize", check, { passive: true });
+    return () => window.removeEventListener("resize", check);
+  }, []);
+
+  useEffect(() => {
+    if (!isDesktop) return;
 
     const onMove = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return;
@@ -41,7 +53,27 @@ export function AmbientBackdrop() {
 
     window.addEventListener("pointermove", onMove, { passive: true });
     return () => window.removeEventListener("pointermove", onMove);
-  }, []);
+  }, [isDesktop]);
+
+  // Ultra-fast zero-WebGL pure CSS ambient backdrop for mobile / touch devices (0 GPU lag!)
+  if (!isDesktop) {
+    const mobileBg = isWebboard
+      ? "radial-gradient(ellipse 90% 55% at 50% 0%, rgba(56, 36, 210, 0.28) 0%, rgba(16, 18, 48, 0.14) 50%, transparent 80%), radial-gradient(ellipse 75% 45% at 80% 80%, rgba(37, 99, 235, 0.16) 0%, transparent 72%)"
+      : isRequests
+        ? "radial-gradient(ellipse 90% 55% at 50% 0%, rgba(56, 189, 248, 0.22) 0%, rgba(79, 124, 255, 0.12) 48%, transparent 78%), radial-gradient(ellipse 70% 45% at 20% 75%, rgba(99, 102, 241, 0.14) 0%, transparent 72%)"
+        : isModVault
+          ? "radial-gradient(ellipse 95% 50% at 30% 0%, rgba(56, 189, 248, 0.22) 0%, rgba(99, 102, 241, 0.14) 45%, transparent 76%), radial-gradient(ellipse 80% 45% at 85% 15%, rgba(168, 85, 247, 0.18) 0%, transparent 70%)"
+          : "radial-gradient(ellipse 90% 50% at 65% 10%, rgba(58, 86, 212, 0.22) 0%, rgba(79, 70, 229, 0.10) 45%, transparent 76%), radial-gradient(ellipse 75% 45% at 20% 70%, rgba(37, 99, 235, 0.12) 0%, transparent 72%)";
+
+    return (
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#05060b]"
+      >
+        <div className="absolute inset-0" style={{ background: mobileBg }} />
+      </div>
+    );
+  }
 
   return (
     <div
@@ -73,30 +105,38 @@ export function AmbientBackdrop() {
             }}
           />
         </>
-      ) : isRequests && !aeroFallback ? (
+      ) : isRequests ? (
         <>
-          <AeroShards
-            shardColor="#4f7cff"
-            accentColor="#38bdf8"
-            placement="full"
-            material="glass"
-            markers="plus"
-            count={1300}
-            depthOfField={0.75}
-            glow={0.36}
-            vignette={0.3}
-            mouseInteraction
-            pulseOnClick
-            holdToGather
-            dpr={1.5}
-            onError={() => setAeroFallback(true)}
-            className="absolute inset-0 w-full h-full"
-          />
+          {!aeroFallback ? (
+            <AeroShards
+              shardColor="#4f7cff"
+              accentColor="#38bdf8"
+              placement="full"
+              material="glass"
+              markers="plus"
+              count={1300}
+              depthOfField={0.75}
+              glow={0.36}
+              vignette={0.3}
+              mouseInteraction
+              pulseOnClick
+              holdToGather
+              dpr={1.5}
+              onError={() => setAeroFallback(true)}
+              className="absolute inset-0 w-full h-full"
+            />
+          ) : (
+            <AeroShardsCanvas
+              shardColor="#4f7cff"
+              accentColor="#38bdf8"
+              className="absolute inset-0 w-full h-full"
+            />
+          )}
           <div
             className="absolute inset-0"
             style={{
               background:
-                "radial-gradient(ellipse 85% 75% at 50% 25%, rgba(5,6,14,0.22) 0%, rgba(5,6,11,0.68) 100%)",
+                "radial-gradient(ellipse 85% 75% at 50% 25%, rgba(5,6,14,0.18) 0%, rgba(5,6,11,0.62) 100%)",
             }}
           />
         </>
@@ -116,7 +156,6 @@ export function AmbientBackdrop() {
             dpr={1.75}
             className="absolute inset-0 w-full h-full"
           />
-          {/* Balanced obsidian veil so /mods matches the luminance of other pages while keeping crisp aurora curtains */}
           <div
             className="absolute inset-0"
             style={{
@@ -127,7 +166,6 @@ export function AmbientBackdrop() {
         </>
       ) : (
         <>
-          {/* Official React Bits DarkVeil WebGL Silk Backdrop (Centered & Balanced across Ultrawide/Desktop) */}
           <DarkVeil
             color={isFestive ? "#c89d4c" : "#3a56d4"}
             speed={0.42}
@@ -145,7 +183,6 @@ export function AmbientBackdrop() {
             dpr={1.5}
             className="absolute inset-0 w-full h-full"
           />
-          {/* Symmetrical Atmospheric Depth Wash so left & right edges stay evenly balanced */}
           <div
             className="absolute inset-0"
             style={{
@@ -156,7 +193,6 @@ export function AmbientBackdrop() {
           />
         </>
       )}
-      {/* Subtle sapphire-violet mouse smoke trail */}
       <ChromaHaloCanvas />
     </div>
   );

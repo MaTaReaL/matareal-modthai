@@ -101,7 +101,7 @@ export function Navbar() {
       >
         {/* Spacious, Comfortable Floating Glass Navigation Bar (66px desktop, zero-clip mobile 360px+) */}
         <div
-          className={`pointer-events-auto w-full max-w-[1260px] h-[54px] sm:h-[66px] pl-2.5 pr-2.5 sm:pl-5 sm:pr-6 rounded-full flex items-center justify-between gap-2 sm:gap-5 transition-all duration-300 ${
+          className={`pointer-events-auto w-full max-w-[1360px] h-[54px] sm:h-[66px] pl-2.5 pr-2.5 sm:pl-4 sm:pr-4 lg:pl-5 lg:pr-5 rounded-full flex items-center justify-between gap-2 lg:gap-3 transition-all duration-300 ${
             scrolled ? "synapse-capsule synapse-capsule-scrolled" : "synapse-capsule"
           }`}
         >
@@ -123,9 +123,9 @@ export function Navbar() {
               onClick={(e) => handleNavClick(e)}
               className="flex items-center gap-1.5 sm:gap-2 group shrink-0 min-w-0"
             >
-              <span className="font-display font-bold text-[14px] sm:text-[16.5px] tracking-[0.09em] bg-clip-text text-transparent bg-gradient-to-r from-white via-[#d6e7ff] to-[#69beff] group-hover:brightness-110 transition whitespace-nowrap">
+              <span className="font-display font-bold text-[14px] sm:text-[16px] tracking-[0.09em] bg-clip-text text-transparent bg-gradient-to-r from-white via-[#d6e7ff] to-[#69beff] group-hover:brightness-110 transition whitespace-nowrap">
                 MATAREAL
-                <span className="hidden lg:inline font-medium tracking-normal text-white/75 ml-1.5">
+                <span className="hidden xl:inline font-medium tracking-normal text-white/75 ml-1.5">
                   ม็อดไทย
                 </span>
               </span>
@@ -133,10 +133,10 @@ export function Navbar() {
             </Link>
           </div>
 
-          {/* Center: High-Contrast Tactile 4-Tab Nav Pill Tray */}
+          {/* Center: High-Contrast Tactile Nav Pill Tray */}
           <nav
             aria-label="เมนูหลัก"
-            className="hidden md:flex items-center gap-1.5 p-1 rounded-full bg-white/[0.045] border border-white/[0.10] shrink-0"
+            className="hidden md:flex items-center gap-1 lg:gap-1.5 p-1 rounded-full bg-white/[0.045] border border-white/[0.10] shrink-0"
           >
             {navItems.map((nav) => {
               const Icon = nav.icon;
@@ -145,7 +145,7 @@ export function Navbar() {
                   key={nav.href}
                   href={nav.href}
                   onClick={(e) => handleNavClick(e, nav.isPageLink)}
-                  className={`relative h-9 px-4 rounded-full text-[13.5px] font-semibold inline-flex items-center gap-1.5 transition-all whitespace-nowrap active:scale-95 ${
+                  className={`relative h-9 px-3 xl:px-3.5 rounded-full text-[13px] font-semibold inline-flex items-center gap-1.5 transition-all whitespace-nowrap active:scale-95 ${
                     nav.active
                       ? "text-white"
                       : "text-[#dbe2f7] hover:text-white bg-white/[0.04] hover:bg-white/[0.12] border border-white/[0.07] hover:border-white/20"
@@ -167,25 +167,25 @@ export function Navbar() {
             <button
               type="button"
               onClick={openDevChat}
-              className="relative h-9 px-4 rounded-full text-[13.5px] font-semibold text-white bg-gradient-to-r from-[#4022b4]/85 via-[#6c3ae0]/80 to-[#0284c7]/80 hover:brightness-115 border border-[#efa5ff]/45 shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_8px_22px_-6px_rgba(120,72,222,0.75)] inline-flex items-center gap-1.5 transition-all whitespace-nowrap cursor-pointer active:scale-95"
+              className="relative h-9 px-3 xl:px-3.5 rounded-full text-[13px] font-semibold text-white bg-gradient-to-r from-[#4022b4]/85 via-[#6c3ae0]/80 to-[#0284c7]/80 hover:brightness-115 border border-[#efa5ff]/45 shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_8px_22px_-6px_rgba(120,72,222,0.75)] inline-flex items-center gap-1.5 transition-all whitespace-nowrap cursor-pointer active:scale-95"
             >
               <MessageCircle className="w-3.5 h-3.5 text-[#f3e8ff] shrink-0" />
               <span>ติดต่อผู้พัฒนา</span>
             </button>
           </nav>
 
-          {/* Right: Search, Bell, Snow, Nexus, Mobile Chat, User Account (Far Right with breathing room) */}
-          <div className="flex items-center gap-1.5 sm:gap-2.5 pr-0.5 shrink-0">
+          {/* Right: Search, Bell, Snow, Nexus, Mobile Chat, User Account (Always stays inside capsule!) */}
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
               aria-label="ค้นหาม็อด"
               title="ค้นหาม็อด (/ หรือ Ctrl+K)"
-              className="inline-flex items-center justify-center gap-2 w-8 h-8 sm:w-10 sm:h-10 xl:w-auto xl:px-4 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.11] hover:border-white/25 text-[13px] text-[#c5c9de] hover:text-white transition cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 w-8 h-8 sm:w-9 sm:h-9 2xl:w-auto 2xl:px-3.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.11] hover:border-white/25 text-[13px] text-[#c5c9de] hover:text-white transition cursor-pointer"
             >
               <Search className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
-              <span className="hidden xl:inline">ค้นหา</span>
-              <kbd className="hidden xl:inline px-1.5 py-0.5 rounded bg-white/[0.08] font-mono text-[10px] text-white/70 leading-none">
+              <span className="hidden 2xl:inline">ค้นหา</span>
+              <kbd className="hidden 2xl:inline px-1.5 py-0.5 rounded bg-white/[0.08] font-mono text-[10px] text-white/70 leading-none">
                 /
               </kbd>
             </button>
