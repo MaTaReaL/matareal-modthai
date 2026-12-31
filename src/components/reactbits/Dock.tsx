@@ -43,18 +43,19 @@ interface DockItemProps {
   icon: React.ReactNode;
   active?: boolean;
   badgeDot?: boolean;
+  compact?: boolean;
   mouseX: ReturnType<typeof useMotionValue<number>>;
   onClick?: () => void;
   href?: string;
 }
 
-function DockIcon({ label, icon, active, badgeDot, mouseX, onClick, href }: DockItemProps) {
+function DockIcon({ label, icon, active, badgeDot, compact = false, mouseX, onClick, href }: DockItemProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [hovered, setHovered] = useState(false);
 
   const distance = useTransform(mouseX, (val) => {
     const rect = ref.current?.getBoundingClientRect();
-    if (!rect || !Number.isFinite(val)) return 160;
+    if (compact || !rect || !Number.isFinite(val)) return 160;
     return val - (rect.left + rect.width / 2);
   });
 
@@ -64,11 +65,13 @@ function DockIcon({ label, icon, active, badgeDot, mouseX, onClick, href }: Dock
   const inner = (
     <motion.div
       ref={ref}
-      style={{ width, height: width }}
-      onMouseEnter={() => setHovered(true)}
+      style={compact ? { width: 38, height: 38 } : { width, height: width }}
+      onMouseEnter={() => {
+        if (!compact) setHovered(true);
+      }}
       onMouseLeave={() => setHovered(false)}
       whileTap={{ scale: 0.9 }}
-      className={`relative rounded-2xl flex items-center justify-center border transition-colors cursor-pointer ${
+      className={`relative ${compact ? "rounded-xl" : "rounded-2xl"} flex items-center justify-center border transition-colors cursor-pointer shrink-0 ${
         active
           ? "bg-gradient-to-br from-[#38bdf8]/35 to-[#6366f1]/35 border-[#7fd2ff]/55 text-white shadow-[0_0_20px_rgba(56,189,248,0.45)]"
           : "bg-white/[0.06] border-white/12 text-white/75 hover:text-white hover:bg-white/[0.12] hover:border-white/25"
@@ -79,7 +82,7 @@ function DockIcon({ label, icon, active, badgeDot, mouseX, onClick, href }: Dock
         <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
       )}
       <AnimatePresence>
-        {hovered && (
+        {hovered && !compact && (
           <motion.span
             initial={{ opacity: 0, y: 4, scale: 0.9 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -123,6 +126,7 @@ export function Dock() {
 
   const [musicOpen, setMusicOpen] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
   const [wheelVolBadge, setWheelVolBadge] = useState<string | null>(null);
   const [bgm, setBgm] = useState<BgmStateDetail>({
     enabled: true,
@@ -136,6 +140,13 @@ export function Dock() {
   });
   const bgmRef = useRef(bgm);
   bgmRef.current = bgm;
+
+  useEffect(() => {
+    const onResize = () => setIsMobile(window.innerWidth < 640);
+    onResize();
+    window.addEventListener("resize", onResize, { passive: true });
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setShowScrollTop(window.scrollY > 360);
@@ -226,7 +237,11 @@ export function Dock() {
   const currentSource = user && profile.musicSource === "user" && hasUserPlaylist ? "user" : "admin";
 
   return (
-    <div ref={dockRootRef} className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 flex flex-col items-center gap-2.5">
+    <div
+      ref={dockRootRef}
+      style={{ bottom: "max(12px, env(safe-area-inset-bottom))" }}
+      className="fixed left-1/2 -translate-x-1/2 z-40 flex flex-col items-center gap-2.5 max-w-[calc(100vw-16px)]"
+    >
       {/* Compact Music Popover (supports mouse-wheel volume & outside-click close) */}
       <AnimatePresence>
         {musicOpen && (
@@ -236,7 +251,7 @@ export function Dock() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.94 }}
             transition={{ type: "spring", stiffness: 360, damping: 28 }}
-            className="w-[310px] sm:w-[345px] rounded-2xl border border-white/15 bg-[#0b1020]/94 backdrop-blur-2xl shadow-[0_24px_60px_rgba(0,0,0,0.85)] p-3.5 space-y-3"
+            className="w-[min(calc(100vw-24px),345px)] rounded-2xl border border-white/15 bg-[#0b1020]/94 backdrop-blur-2xl shadow-[0_24px_60px_rgba(0,0,0,0.85)] p-3.5 space-y-3"
           >
             <div className="flex items-center gap-2.5 min-w-0">
               {bgm.trackThumbnail ? (
@@ -393,58 +408,70 @@ export function Dock() {
         )}
       </AnimatePresence>
 
-      {/* Simple Floating Magnification Dock */}
+      {/* Simple Floating Magnification Dock (zero horizontal clipping on 360px+ mobile) */}
       <motion.nav
         data-dock="true"
         aria-label="แถบนำทางด่วน"
-        onMouseMove={(e) => mouseX.set(e.pageX)}
+        onMouseMove={(e) => {
+          if (!isMobile) mouseX.set(e.pageX);
+        }}
         onMouseLeave={() => mouseX.set(Infinity)}
-        className="flex items-end gap-2 px-3 py-2 rounded-[22px] border border-white/15 bg-[#090e1c]/82 backdrop-blur-2xl shadow-[0_16px_44px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.16)]"
+        className={`flex items-end ${
+          isMobile ? "gap-1.5 px-2.5 py-1.5 rounded-[18px]" : "gap-2 px-3 py-2 rounded-[22px]"
+        } max-w-full border border-white/15 bg-[#090e1c]/86 backdrop-blur-2xl shadow-[0_16px_44px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.16)]`}
       >
         <DockIcon
           label="หน้าแรก"
           href="/"
           active={pathname === "/"}
+          compact={isMobile}
           mouseX={mouseX}
-          icon={<Home className="w-[18px] h-[18px]" />}
+          icon={<Home className="w-[17px] h-[17px] sm:w-[18px] sm:h-[18px]" />}
         />
         <DockIcon
           label="คลังม็อด"
           href="/mods"
           active={pathname === "/mods" || pathname?.startsWith("/mods/")}
+          compact={isMobile}
           mouseX={mouseX}
-          icon={<LayoutGrid className="w-[18px] h-[18px]" />}
+          icon={<LayoutGrid className="w-[17px] h-[17px] sm:w-[18px] sm:h-[18px]" />}
         />
         <DockIcon
           label="เว็บบอร์ด"
           href="/board"
           active={pathname === "/board" || pathname?.startsWith("/board/")}
+          compact={isMobile}
           mouseX={mouseX}
-          icon={<MessagesSquare className="w-[18px] h-[18px]" />}
+          icon={<MessagesSquare className="w-[17px] h-[17px] sm:w-[18px] sm:h-[18px]" />}
         />
-        <DockIcon
-          label="ค้นหาด่วน"
-          onClick={openSearch}
-          mouseX={mouseX}
-          icon={<Search className="w-[18px] h-[18px]" />}
-        />
+        {!isMobile && (
+          <DockIcon
+            label="ค้นหาด่วน"
+            onClick={openSearch}
+            mouseX={mouseX}
+            icon={<Search className="w-[18px] h-[18px]" />}
+          />
+        )}
         <DockIcon
           label="เสนอม็อด"
           href="/requests"
           active={pathname === "/requests"}
+          compact={isMobile}
           mouseX={mouseX}
-          icon={<MessageSquarePlus className="w-[18px] h-[18px]" />}
+          icon={<MessageSquarePlus className="w-[17px] h-[17px] sm:w-[18px] sm:h-[18px]" />}
         />
-        <DockIcon
-          label="ติดต่อผู้พัฒนา"
-          onClick={openDevChat}
-          mouseX={mouseX}
-          icon={<MessageCircle className="w-[18px] h-[18px]" />}
-        />
+        {!isMobile && (
+          <DockIcon
+            label="ติดต่อผู้พัฒนา"
+            onClick={openDevChat}
+            mouseX={mouseX}
+            icon={<MessageCircle className="w-[18px] h-[18px]" />}
+          />
+        )}
 
-        <span aria-hidden="true" className="w-px h-7 bg-white/12 mx-0.5 self-center" />
+        <span aria-hidden="true" className="w-px h-6 sm:h-7 bg-white/12 mx-0.5 self-center shrink-0" />
 
-        <div ref={musicTriggerRef} className="relative">
+        <div ref={musicTriggerRef} className="relative shrink-0">
           <AnimatePresence>
             {wheelVolBadge && !musicOpen && (
               <motion.span
@@ -461,20 +488,22 @@ export function Dock() {
             label={bgm.playing ? `${bgm.trackTitle} (เลื่อนลูกกลิ้งปรับเสียง)` : "เพลงประกอบ (เลื่อนลูกกลิ้งปรับเสียง)"}
             active={musicOpen}
             badgeDot={bgm.playing}
+            compact={isMobile}
             onClick={() => setMusicOpen((o) => !o)}
             mouseX={mouseX}
-            icon={<Headphones className="w-[18px] h-[18px]" />}
+            icon={<Headphones className="w-[17px] h-[17px] sm:w-[18px] sm:h-[18px]" />}
           />
         </div>
         <DockIcon
           label={user ? "บัญชีของฉัน" : "เข้าสู่ระบบ"}
           href="/account"
           active={pathname === "/account"}
+          compact={isMobile}
           mouseX={mouseX}
-          icon={<User className="w-[18px] h-[18px]" />}
+          icon={<User className="w-[17px] h-[17px] sm:w-[18px] sm:h-[18px]" />}
         />
 
-        {showScrollTop && (
+        {!isMobile && showScrollTop && (
           <DockIcon
             label="ขึ้นบนสุด"
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}

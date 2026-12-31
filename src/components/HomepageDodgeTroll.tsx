@@ -250,6 +250,13 @@ export function HomepageDodgeTroll() {
   });
 
   useEffect(() => {
+    // Only show the chasing character companion on desktop devices with a fine mouse pointer
+    const hasFinePointer =
+      typeof window !== "undefined" &&
+      window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
+      window.innerWidth >= 768;
+    if (!hasFinePointer) return;
+
     setMounted(true);
     const chosen = pickRandomCharacter();
     setCharacter(chosen);

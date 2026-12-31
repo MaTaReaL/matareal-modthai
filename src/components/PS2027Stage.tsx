@@ -252,12 +252,12 @@ export function PS2027Stage({
         />
       </motion.div>
 
-      {/* Top breathing room under spacious 66px navbar */}
-      <div className="h-28 sm:h-32 shrink-0" />
+      {/* Top breathing room under spacious navbar */}
+      <div className="h-[78px] sm:h-28 lg:h-32 shrink-0" />
 
       {/* LAYER 2: Asymmetric 12-Col Foreground */}
-      <div className="relative z-10 max-w-[1360px] w-full mx-auto px-4 sm:px-6 lg:px-10 flex-1 flex items-center py-6 lg:py-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center w-full">
+      <div className="relative z-10 max-w-[1360px] w-full mx-auto px-4 sm:px-6 lg:px-10 flex-1 flex items-center py-3 sm:py-6 lg:py-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-8 lg:gap-12 items-center w-full">
           {/* LEFT 7 COLS — Crisp Editorial Copy (Minimal, zero ad bloat) */}
           <motion.div
             style={{ y: leftY, opacity: leftOpacity }}
@@ -303,7 +303,7 @@ export function PS2027Stage({
 
                 <div className="space-y-1.5">
                   {/* Authentic React Bits NeonLogo (Thermal Rim -> Deep Core Spectrum) */}
-                  <div className="w-[240px] sm:w-[295px] h-[52px] sm:h-[62px] -ml-2">
+                  <div className="w-[196px] sm:w-[295px] h-[44px] sm:h-[62px] -ml-1.5 sm:-ml-2">
                     <NeonLogo
                       text="MATAREAL"
                       fontFamily="Plus Jakarta Sans, Inter, sans-serif"
@@ -332,7 +332,7 @@ export function PS2027Stage({
                     />
                   </div>
 
-                  <h1 className="font-display font-semibold text-4xl sm:text-5xl lg:text-[3.7rem] xl:text-[4.2rem] leading-[1.06] tracking-[-0.03em] [text-wrap:balance]">
+                  <h1 className="font-display font-semibold text-[2rem] sm:text-5xl lg:text-[3.7rem] xl:text-[4.2rem] leading-[1.06] tracking-[-0.03em] [text-wrap:balance]">
                     <GradientText
                       colors={["#ffffff", mood.primary, "#d8e4ff", "#a78bfa", "#ffffff"]}
                       animationSpeed={7}
@@ -340,22 +340,22 @@ export function PS2027Stage({
                       {mod.gameTitle}
                     </GradientText>
                   </h1>
-                  <p className="font-display font-medium text-lg sm:text-xl">
+                  <p className="font-display font-medium text-base sm:text-xl">
                     <ShinyText text={mod.thaiTitle} speed={4.5} />
                   </p>
                 </div>
 
-                <p className="text-sm sm:text-[15px] leading-relaxed text-[#a8adc7] max-w-[48ch] line-clamp-2">
+                <p className="text-[13.5px] sm:text-[15px] leading-relaxed text-[#a8adc7] max-w-[48ch] line-clamp-2">
                   {mod.shortDescription}
                 </p>
 
-                <div className="flex flex-wrap items-center gap-3.5 pt-2">
+                <div className="flex flex-wrap items-center gap-2.5 sm:gap-3.5 pt-1 sm:pt-2">
                   {/* Prominent Standout Flagship CTA to Catalog ("ดูคลังม็อดทั้งหมด" — no game count) */}
                   <MagneticPill strength={7}>
                     <TrollDodgeButton chance={0.25}>
                       <Link
                         href="/mods"
-                        className="group relative inline-flex items-center gap-2.5 px-7 sm:px-8 py-4 rounded-full overflow-hidden text-[15px] font-bold text-white bg-gradient-to-r from-[#06b6d4] via-[#2563eb] to-[#7c3aed] border border-white/40 shadow-[inset_0_1.5px_0_rgba(255,255,255,0.6),inset_0_-2px_8px_rgba(15,23,42,0.35),0_0_38px_-4px_rgba(56,189,248,0.65),0_18px_46px_-10px_rgba(99,102,241,0.85)] hover:shadow-[inset_0_1.5px_0_rgba(255,255,255,0.75),0_0_52px_-2px_rgba(56,189,248,0.85),0_22px_54px_-8px_rgba(124,58,237,0.9)] hover:brightness-110 hover:-translate-y-0.5 active:scale-95 transition-all duration-200"
+                        className="group relative inline-flex items-center gap-2 sm:gap-2.5 px-5 sm:px-8 py-3 sm:py-4 rounded-full overflow-hidden text-[13.5px] sm:text-[15px] font-bold text-white bg-gradient-to-r from-[#06b6d4] via-[#2563eb] to-[#7c3aed] border border-white/40 shadow-[inset_0_1.5px_0_rgba(255,255,255,0.6),inset_0_-2px_8px_rgba(15,23,42,0.35),0_0_38px_-4px_rgba(56,189,248,0.65),0_18px_46px_-10px_rgba(99,102,241,0.85)] hover:shadow-[inset_0_1.5px_0_rgba(255,255,255,0.75),0_0_52px_-2px_rgba(56,189,248,0.85),0_22px_54px_-8px_rgba(124,58,237,0.9)] hover:brightness-110 hover:-translate-y-0.5 active:scale-95 transition-all duration-200"
                       >
                         <span
                           aria-hidden="true"
@@ -381,7 +381,7 @@ export function PS2027Stage({
                         color={mood.primary}
                         speed="4.2s"
                         thickness={1.5}
-                        innerClassName="bg-white/95 hover:bg-white text-[#090b12] gap-2 px-5 sm:px-6 py-3.5 text-[14px] font-semibold active:scale-95 transition"
+                        innerClassName="bg-white/95 hover:bg-white text-[#090b12] gap-1.5 sm:gap-2 px-4 sm:px-6 py-3 sm:py-3.5 text-[13px] sm:text-[14px] font-semibold active:scale-95 transition"
                       >
                         <span>ดูม็อดนี้</span>
                         <ArrowRight className="w-4 h-4" />
@@ -453,7 +453,7 @@ export function PS2027Stage({
       </div>
 
       {/* LAYER 3: Minimal Bottom Circular Game Switcher (Zero arrows, zero instructional text!) */}
-      <div className="relative z-10 max-w-[1360px] w-full mx-auto px-4 sm:px-6 lg:px-10 pb-8 sm:pb-10 pt-2">
+      <div className="relative z-10 max-w-[1360px] w-full mx-auto px-4 sm:px-6 lg:px-10 pb-24 sm:pb-10 pt-2">
         <div className="flex items-center justify-center sm:justify-end gap-3.5">
           <span className="font-mono text-xs text-white/70 tabular-nums">
             0{safeIdx + 1} / 0{slides.length}

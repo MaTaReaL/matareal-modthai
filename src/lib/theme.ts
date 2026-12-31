@@ -6,9 +6,9 @@ import type {
 } from "@/data/types";
 
 export const DEFAULT_THEME_SETTINGS: SiteThemeSettings = {
-  mode: "auto",
+  mode: "normal",
   autoStart: "12-01",
-  autoEnd: "01-07",
+  autoEnd: "12-25",
   heroMode: "ps-stage",
 };
 
@@ -121,12 +121,8 @@ export function resolveThemeState(
     settings.autoEnd
   );
 
-  const isFestive =
-    settings.mode === "festive"
-      ? true
-      : settings.mode === "normal"
-        ? false
-        : isWithinAutoWindow;
+  // Disable automatic Christmas decorations for New Year 2027 — only show if admin explicitly picks "festive"
+  const isFestive = settings.mode === "festive";
 
   // Holiday sub-phase (Bangkok calendar)
   let holidayPhase: HolidayPhase = "xmas";

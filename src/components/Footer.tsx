@@ -14,7 +14,7 @@ export function Footer() {
   const { theme } = useSiteTheme();
 
   return (
-    <footer className="relative z-10 border-t border-white/[0.09] bg-[#05060b]/94 backdrop-blur-xl mt-12 pb-24">
+    <footer className="relative z-10 border-t border-white/[0.09] bg-[#05060b]/94 backdrop-blur-xl mt-12 pb-28 sm:pb-24">
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-10 py-10 sm:py-12 space-y-8">
         {/* Formal Distribution & Non-Commercial Policy Notice */}
         <div className="glass-panel rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-start gap-4 text-xs sm:text-[13px] leading-relaxed text-[#a8adc7]">

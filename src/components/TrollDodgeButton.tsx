@@ -83,15 +83,14 @@ export function TrollDodgeButton({
   className = "",
 }: TrollDodgeButtonProps) {
   const alreadyExhausted = Boolean(persistKey && PAGE_LOAD_EXHAUSTED_KEYS.has(persistKey));
-  const initialArmed = alwaysDodge && !alreadyExhausted;
   const wrapRef = useRef<HTMLDivElement>(null);
-  const [armed, setArmed] = useState(initialArmed);
+  const [armed, setArmed] = useState(false);
   const [offset, setOffset] = useState({ x: 0, y: 0 });
   const [dodges, setDodges] = useState(0);
   const [taunt, setTaunt] = useState<string | null>(null);
   const [fleeing, setFleeing] = useState(false);
 
-  const armedRef = useRef(initialArmed);
+  const armedRef = useRef(false);
   const dodgesRef = useRef(0);
   const claimedSlotRef = useRef(false);
   const lastDodgeTsRef = useRef(0);
@@ -100,7 +99,18 @@ export function TrollDodgeButton({
   offsetRef.current = offset;
 
   useEffect(() => {
-    if (persistKey && PAGE_LOAD_EXHAUSTED_KEYS.has(persistKey)) {
+    // Only arm button-dodging on desktop mouse devices so mobile touch taps work cleanly on the first tap
+    const hasFinePointer =
+      typeof window !== "undefined" &&
+      window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
+      window.innerWidth >= 768;
+    if (!hasFinePointer) {
+      armedRef.current = false;
+      setArmed(false);
+      return;
+    }
+
+    if (alreadyExhausted || (persistKey && PAGE_LOAD_EXHAUSTED_KEYS.has(persistKey))) {
       armedRef.current = false;
       setArmed(false);
       return;
@@ -117,7 +127,7 @@ export function TrollDodgeButton({
       armedRef.current = true;
       setArmed(true);
     }
-  }, [alwaysDodge, chance, persistKey]);
+  }, [alreadyExhausted, alwaysDodge, chance, persistKey]);
 
   const glideHome = useCallback(() => {
     setOffset({ x: 0, y: 0 });

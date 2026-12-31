@@ -101,7 +101,7 @@ export function Navbar() {
       >
         {/* Spacious, Comfortable Floating Glass Navigation Bar (66px desktop, zero-clip mobile 360px+) */}
         <div
-          className={`pointer-events-auto w-full max-w-[1260px] h-[54px] sm:h-[66px] pl-3 pr-3.5 sm:pl-5 sm:pr-6 rounded-full flex items-center justify-between gap-2 sm:gap-5 transition-all duration-300 ${
+          className={`pointer-events-auto w-full max-w-[1260px] h-[54px] sm:h-[66px] pl-2.5 pr-2.5 sm:pl-5 sm:pr-6 rounded-full flex items-center justify-between gap-2 sm:gap-5 transition-all duration-300 ${
             scrolled ? "synapse-capsule synapse-capsule-scrolled" : "synapse-capsule"
           }`}
         >
@@ -232,13 +232,15 @@ export function Navbar() {
               </button>
             )}
 
-            <NexusConfirmLink
-              href={SITE_CONFIG.nexusProfileUrl}
-              title={`Nexus Mods (${SITE_CONFIG.nexusUsername})`}
-              className="hidden sm:flex w-10 h-10 rounded-full bg-white/[0.06] hover:bg-[#D97B29]/22 border border-white/[0.11] hover:border-[#F5A64B]/60 items-center justify-center text-white transition shrink-0"
-            >
-              <NexusModsLogo className="w-4 h-4 shrink-0" />
-            </NexusConfirmLink>
+            <div className="hidden sm:flex shrink-0">
+              <NexusConfirmLink
+                href={SITE_CONFIG.nexusProfileUrl}
+                title={`Nexus Mods (${SITE_CONFIG.nexusUsername})`}
+                className="w-10 h-10 rounded-full bg-white/[0.06] hover:bg-[#D97B29]/22 border border-white/[0.11] hover:border-[#F5A64B]/60 inline-flex items-center justify-center text-white transition shrink-0"
+              >
+                <NexusModsLogo className="w-4 h-4 shrink-0" />
+              </NexusConfirmLink>
+            </div>
 
             <UserAuthMenu />
           </div>

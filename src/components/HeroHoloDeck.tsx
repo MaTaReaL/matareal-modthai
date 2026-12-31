@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
@@ -131,6 +131,14 @@ export function HeroHoloDeck({
   mood,
 }: HeroHoloDeckProps) {
   const [deckHovered, setDeckHovered] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const onResize = () => setIsMobile(window.innerWidth < 640);
+    onResize();
+    window.addEventListener("resize", onResize, { passive: true });
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
 
   const count = slides.length;
   if (count === 0) return null;
@@ -413,7 +421,7 @@ export function HeroHoloDeck({
 
   return (
     <div className="flex flex-col items-center lg:items-center w-full overflow-visible">
-      <div className="relative w-[308px] sm:w-[342px] lg:w-[366px] px-1 pb-4 pt-1 overflow-visible">
+      <div className="relative w-[min(78vw,292px)] sm:w-[342px] lg:w-[366px] px-1 pb-4 pt-1 overflow-visible">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -inset-10 rounded-full blur-3xl transition-all duration-700"
@@ -427,10 +435,10 @@ export function HeroHoloDeck({
           items={carouselItems}
           activeIndex={safeIdx}
           onIndexChange={setActiveIdx}
-          spacingX={116}
-          depthStep={135}
-          rotateStep={17}
-          maxVisibleSide={2}
+          spacingX={isMobile ? 38 : 116}
+          depthStep={isMobile ? 105 : 135}
+          rotateStep={isMobile ? 14 : 17}
+          maxVisibleSide={isMobile ? 1 : 2}
           onHoverChange={(h) => {
             setDeckHovered(h);
             setPaused(h);

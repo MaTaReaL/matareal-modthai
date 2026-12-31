@@ -75,7 +75,7 @@ export function NexusConfirmLink({
           e.stopPropagation();
           setOpen(true);
         }}
-        className={`inline-flex items-center cursor-pointer ${className}`}
+        className={`${/\bhidden\b/.test(className) ? "" : "inline-flex items-center"} cursor-pointer ${className}`}
       >
         {children}
       </button>

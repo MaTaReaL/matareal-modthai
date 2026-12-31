@@ -114,7 +114,7 @@ export function UserAuthMenu() {
             animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
             exit={{ opacity: 0, y: 8, scale: 0.96, filter: "blur(6px)" }}
             transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute right-0 mt-3 w-[340px] sm:w-[372px] rounded-[24px] bg-[#0a0e1e]/[0.98] backdrop-blur-2xl border border-white/[0.18] shadow-[0_32px_84px_-16px_rgba(0,0,0,0.96),inset_0_1px_0_rgba(255,255,255,0.16)] p-5 z-50"
+            className="fixed left-3 right-3 top-[74px] sm:absolute sm:left-auto sm:top-auto sm:right-0 sm:mt-3 sm:w-[372px] rounded-[24px] bg-[#0a0e1e]/[0.98] backdrop-blur-2xl border border-white/[0.18] shadow-[0_32px_84px_-16px_rgba(0,0,0,0.96),inset_0_1px_0_rgba(255,255,255,0.16)] p-5 z-50"
           >
             {user ? (
               <div className="space-y-4">
